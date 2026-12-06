@@ -158,7 +158,7 @@ map.on('load', async () => {
     else selectPlan(f.properties.k);
   });
   renderPanel();
-  const m = location.hash.match(/^#plan-([a-n])$/i);
+  const m = location.hash.match(/^#plan-([a-t])$/i);
   if (m) selectPlan(m[1].toUpperCase());
 });
 
