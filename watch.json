@@ -1,0 +1,2269 @@
+{
+"camps": [
+{
+"id": "rc:652",
+"name": "Half Moon Bay SB",
+"kind": "rc",
+"ref": 652,
+"url": "https://www.reservecalifornia.com/park/652",
+"area": "Bay Area and Santa Cruz Mountains",
+"stop": "Half Moon Bay",
+"plans": [
+"T"
+]
+},
+{
+"id": "rc:655",
+"name": "Henry Cowell Redwoods SP",
+"kind": "rc",
+"ref": 655,
+"url": "https://www.reservecalifornia.com/park/655",
+"area": "Bay Area and Santa Cruz Mountains",
+"stop": "Henry Cowell Redwoods",
+"plans": [
+"O"
+]
+},
+{
+"id": "x:Memorial Park / Pescadero",
+"name": "San Mateo County Parks reservations",
+"kind": "x",
+"ref": null,
+"url": "https://www.smcgov.org/parks/make-reservation",
+"area": "Bay Area and Santa Cruz Mountains",
+"stop": "Memorial Park / Pescadero",
+"plans": [
+"P"
+]
+},
+{
+"id": "x:Mount Madonna",
+"name": "Santa Clara County Parks camping",
+"kind": "x",
+"ref": null,
+"url": "https://gooutsideandplay.org/mbl/camping",
+"area": "Bay Area and Santa Cruz Mountains",
+"stop": "Mount Madonna",
+"plans": [
+"R"
+]
+},
+{
+"id": "rc:685",
+"name": "New Brighton SB",
+"kind": "rc",
+"ref": 685,
+"url": "https://www.reservecalifornia.com/park/685",
+"area": "Bay Area and Santa Cruz Mountains",
+"stop": "New Brighton State Beach",
+"plans": [
+"Q"
+]
+},
+{
+"id": "x:Sanborn County Park",
+"name": "Santa Clara County Parks camping",
+"kind": "x",
+"ref": null,
+"url": "https://gooutsideandplay.org/mbl/camping",
+"area": "Bay Area and Santa Cruz Mountains",
+"stop": "Sanborn County Park",
+"plans": [
+"S"
+]
+},
+{
+"id": "rg:233116",
+"name": "Kirk Creek",
+"kind": "rg",
+"ref": 233116,
+"url": "https://www.recreation.gov/camping/campgrounds/233116",
+"area": "Big Sur and the Central Coast",
+"stop": "Big Sur",
+"plans": [
+"U"
+]
+},
+{
+"id": "rc:666",
+"name": "Limekiln SP",
+"kind": "rc",
+"ref": 666,
+"url": "https://www.reservecalifornia.com/park/666",
+"area": "Big Sur and the Central Coast",
+"stop": "Big Sur",
+"plans": [
+"U"
+]
+},
+{
+"id": "rc:690",
+"name": "Pfeiffer Big Sur SP",
+"kind": "rc",
+"ref": 690,
+"url": "https://www.reservecalifornia.com/park/690",
+"area": "Big Sur and the Central Coast",
+"stop": "Big Sur",
+"plans": [
+"U"
+]
+},
+{
+"id": "rc:679",
+"name": "Montaña de Oro SP",
+"kind": "rc",
+"ref": 679,
+"url": "https://www.reservecalifornia.com/park/679",
+"area": "Big Sur and the Central Coast",
+"stop": "Montaña de Oro",
+"plans": [
+"U"
+]
+},
+{
+"id": "rc:680",
+"name": "Morro Bay SP",
+"kind": "rc",
+"ref": 680,
+"url": "https://www.reservecalifornia.com/park/680",
+"area": "Big Sur and the Central Coast",
+"stop": "Montaña de Oro",
+"plans": [
+"U"
+]
+},
+{
+"id": "rc:691",
+"name": "Pismo SB (Oceano)",
+"kind": "rc",
+"ref": 691,
+"url": "https://www.reservecalifornia.com/park/691",
+"area": "Big Sur and the Central Coast",
+"stop": "Pismo Beach",
+"plans": [
+"X"
+]
+},
+{
+"id": "rc:713",
+"name": "Hearst San Simeon SP",
+"kind": "rc",
+"ref": 713,
+"url": "https://www.reservecalifornia.com/park/713",
+"area": "Big Sur and the Central Coast",
+"stop": "San Simeon / Cambria",
+"plans": [
+"U"
+]
+},
+{
+"id": "rg:231959",
+"name": "Plaskett Creek",
+"kind": "rg",
+"ref": 231959,
+"url": "https://www.recreation.gov/camping/campgrounds/231959",
+"area": "Big Sur and the Central Coast",
+"stop": "San Simeon / Cambria",
+"plans": [
+"U"
+]
+},
+{
+"id": "rc:703",
+"name": "Salt Point SP",
+"kind": "rc",
+"ref": 703,
+"url": "https://www.reservecalifornia.com/park/703",
+"area": "North Coast and redwoods",
+"stop": "Bodega Bay",
+"plans": [
+"V"
+]
+},
+{
+"id": "rc:718",
+"name": "Sonoma Coast SP (Bodega Dunes, Wright's Beach)",
+"kind": "rc",
+"ref": 718,
+"url": "https://www.reservecalifornia.com/park/718",
+"area": "North Coast and redwoods",
+"stop": "Bodega Bay",
+"plans": [
+"V"
+]
+},
+{
+"id": "rc:657",
+"name": "Humboldt Redwoods SP",
+"kind": "rc",
+"ref": 657,
+"url": "https://www.reservecalifornia.com/park/657",
+"area": "North Coast and redwoods",
+"stop": "Burlington",
+"plans": [
+"A"
+]
+},
+{
+"id": "rc:668",
+"name": "MacKerricher SP",
+"kind": "rc",
+"ref": 668,
+"url": "https://www.reservecalifornia.com/park/668",
+"area": "North Coast and redwoods",
+"stop": "Fort Bragg / Mendocino",
+"plans": [
+"V"
+]
+},
+{
+"id": "rc:701",
+"name": "Russian Gulch SP",
+"kind": "rc",
+"ref": 701,
+"url": "https://www.reservecalifornia.com/park/701",
+"area": "North Coast and redwoods",
+"stop": "Fort Bragg / Mendocino",
+"plans": [
+"V"
+]
+},
+{
+"id": "rc:731",
+"name": "Van Damme SP",
+"kind": "rc",
+"ref": 731,
+"url": "https://www.reservecalifornia.com/park/731",
+"area": "North Coast and redwoods",
+"stop": "Fort Bragg / Mendocino",
+"plans": [
+"V"
+]
+},
+{
+"id": "rc:696",
+"name": "Elk Prairie",
+"kind": "rc",
+"ref": 696,
+"url": "https://www.reservecalifornia.com/park/696",
+"area": "North Coast and redwoods",
+"stop": "Gold Bluffs / Elk Prairie",
+"plans": [
+"A"
+]
+},
+{
+"id": "rc:697",
+"name": "Gold Bluffs Beach",
+"kind": "rc",
+"ref": 697,
+"url": "https://www.reservecalifornia.com/park/697",
+"area": "North Coast and redwoods",
+"stop": "Gold Bluffs / Elk Prairie",
+"plans": [
+"A"
+]
+},
+{
+"id": "rc:654",
+"name": "Hendy Woods SP",
+"kind": "rc",
+"ref": 654,
+"url": "https://www.reservecalifornia.com/park/654",
+"area": "North Coast and redwoods",
+"stop": "Hendy Woods / Anderson Valley",
+"plans": [
+"V"
+]
+},
+{
+"id": "rc:660",
+"name": "Jedediah Smith Redwoods SP",
+"kind": "rc",
+"ref": 660,
+"url": "https://www.reservecalifornia.com/park/660",
+"area": "North Coast and redwoods",
+"stop": "Jedediah Smith",
+"plans": [
+"F"
+]
+},
+{
+"id": "rg:234156",
+"name": "Butte Lake",
+"kind": "rg",
+"ref": 234156,
+"url": "https://www.recreation.gov/camping/campgrounds/234156",
+"area": "Shasta and Lassen",
+"stop": "Butte Lake",
+"plans": [
+"A"
+]
+},
+{
+"id": "rg:255119",
+"name": "Fowlers",
+"kind": "rg",
+"ref": 255119,
+"url": "https://www.recreation.gov/camping/campgrounds/255119",
+"area": "Shasta and Lassen",
+"stop": "Fowlers",
+"plans": [
+"A",
+"F"
+]
+},
+{
+"id": "rg:234039",
+"name": "Manzanita Lake",
+"kind": "rg",
+"ref": 234039,
+"url": "https://www.recreation.gov/camping/campgrounds/234039",
+"area": "Shasta and Lassen",
+"stop": "Manzanita Lake",
+"plans": [
+"G",
+"J"
+]
+},
+{
+"id": "rc:640",
+"name": "Donner Memorial SP",
+"kind": "rc",
+"ref": 640,
+"url": "https://www.reservecalifornia.com/park/640",
+"area": "Tahoe, Carson Pass and Lakes Basin",
+"stop": "Donner Lake",
+"plans": [
+"J",
+"K"
+]
+},
+{
+"id": "rc:637",
+"name": "D.L. Bliss SP",
+"kind": "rc",
+"ref": 637,
+"url": "https://www.reservecalifornia.com/park/637",
+"area": "Tahoe, Carson Pass and Lakes Basin",
+"stop": "Fallen Leaf",
+"plans": [
+"B"
+]
+},
+{
+"id": "rc:641",
+"name": "Emerald Bay (Eagle Point)",
+"kind": "rc",
+"ref": 641,
+"url": "https://www.reservecalifornia.com/park/641",
+"area": "Tahoe, Carson Pass and Lakes Basin",
+"stop": "Fallen Leaf",
+"plans": [
+"B"
+]
+},
+{
+"id": "rg:232769",
+"name": "Fallen Leaf",
+"kind": "rg",
+"ref": 232769,
+"url": "https://www.recreation.gov/camping/campgrounds/232769",
+"area": "Tahoe, Carson Pass and Lakes Basin",
+"stop": "Fallen Leaf",
+"plans": [
+"B"
+]
+},
+{
+"id": "rg:232185",
+"name": "Hope Valley",
+"kind": "rg",
+"ref": 232185,
+"url": "https://www.recreation.gov/camping/campgrounds/232185",
+"area": "Tahoe, Carson Pass and Lakes Basin",
+"stop": "Hope Valley",
+"plans": [
+"A",
+"B",
+"C",
+"H"
+]
+},
+{
+"id": "rg:232070",
+"name": "Loon Lake",
+"kind": "rg",
+"ref": 232070,
+"url": "https://www.recreation.gov/camping/campgrounds/232070",
+"area": "Tahoe, Carson Pass and Lakes Basin",
+"stop": "Loon Lake",
+"plans": [
+"M"
+]
+},
+{
+"id": "rc:692",
+"name": "Plumas-Eureka SP",
+"kind": "rc",
+"ref": 692,
+"url": "https://www.reservecalifornia.com/park/692",
+"area": "Tahoe, Carson Pass and Lakes Basin",
+"stop": "Plumas-Eureka",
+"plans": [
+"M"
+]
+},
+{
+"id": "rg:234540",
+"name": "Salmon Creek",
+"kind": "rg",
+"ref": 234540,
+"url": "https://www.recreation.gov/camping/campgrounds/234540",
+"area": "Tahoe, Carson Pass and Lakes Basin",
+"stop": "Sardine Lake / Lakes Basin",
+"plans": [
+"M"
+]
+},
+{
+"id": "rg:234539",
+"name": "Sardine Lake",
+"kind": "rg",
+"ref": 234539,
+"url": "https://www.recreation.gov/camping/campgrounds/234539",
+"area": "Tahoe, Carson Pass and Lakes Basin",
+"stop": "Sardine Lake / Lakes Basin",
+"plans": [
+"M"
+]
+},
+{
+"id": "rg:232452",
+"name": "Crane Flat",
+"kind": "rg",
+"ref": 232452,
+"url": "https://www.recreation.gov/camping/campgrounds/232452",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Hodgdon Meadow / Big Oak Flat",
+"plans": [
+"Y"
+]
+},
+{
+"id": "rg:232451",
+"name": "Hodgdon Meadow",
+"kind": "rg",
+"ref": 232451,
+"url": "https://www.recreation.gov/camping/campgrounds/232451",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Hodgdon Meadow / Big Oak Flat",
+"plans": [
+"Y"
+]
+},
+{
+"id": "rg:10005253",
+"name": "Lake Alpine West Shore",
+"kind": "rg",
+"ref": 10005253,
+"url": "https://www.recreation.gov/camping/campgrounds/10005253",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Lake Alpine / Ebbetts Pass",
+"plans": [
+"L"
+]
+},
+{
+"id": "rg:245489",
+"name": "Pine Marten",
+"kind": "rg",
+"ref": 245489,
+"url": "https://www.recreation.gov/camping/campgrounds/245489",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Lake Alpine / Ebbetts Pass",
+"plans": [
+"L"
+]
+},
+{
+"id": "rg:274410",
+"name": "Silver Tip",
+"kind": "rg",
+"ref": 274410,
+"url": "https://www.recreation.gov/camping/campgrounds/274410",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Lake Alpine / Ebbetts Pass",
+"plans": [
+"L"
+]
+},
+{
+"id": "rg:232254",
+"name": "Pinecrest",
+"kind": "rg",
+"ref": 232254,
+"url": "https://www.recreation.gov/camping/campgrounds/232254",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Pinecrest Lake",
+"plans": [
+"L"
+]
+},
+{
+"id": "rg:232448",
+"name": "Tuolumne Meadows",
+"kind": "rg",
+"ref": 232448,
+"url": "https://www.recreation.gov/camping/campgrounds/232448",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Tuolumne Meadows",
+"plans": [
+"B",
+"D"
+]
+},
+{
+"id": "rg:232446",
+"name": "Wawona",
+"kind": "rg",
+"ref": 232446,
+"url": "https://www.recreation.gov/camping/campgrounds/232446",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Wawona / Mariposa Grove",
+"plans": [
+"Y"
+]
+},
+{
+"id": "rg:232450",
+"name": "Lower Pines",
+"kind": "rg",
+"ref": 232450,
+"url": "https://www.recreation.gov/camping/campgrounds/232450",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Yosemite Valley",
+"plans": [
+"Y"
+]
+},
+{
+"id": "rg:232449",
+"name": "North Pines (lottery)",
+"kind": "rg",
+"ref": 232449,
+"url": "https://www.recreation.gov/camping/campgrounds/232449",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Yosemite Valley",
+"plans": [
+"Y"
+]
+},
+{
+"id": "rg:232447",
+"name": "Upper Pines",
+"kind": "rg",
+"ref": 232447,
+"url": "https://www.recreation.gov/camping/campgrounds/232447",
+"area": "Yosemite and the Hwy 108/4 passes",
+"stop": "Yosemite Valley",
+"plans": [
+"Y"
+]
+},
+{
+"id": "x:Benton Hot Springs",
+"name": "Benton Hot Springs (call the inn: 760-933-2287)",
+"kind": "x",
+"ref": null,
+"url": "tel:+17609332287",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Benton Hot Springs",
+"plans": [
+"L"
+]
+},
+{
+"id": "rg:10132033",
+"name": "Bishop Park",
+"kind": "rg",
+"ref": 10132033,
+"url": "https://www.recreation.gov/camping/campgrounds/10132033",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Bishop Creek",
+"plans": [
+"N"
+]
+},
+{
+"id": "rg:233807",
+"name": "Four Jeffrey",
+"kind": "rg",
+"ref": 233807,
+"url": "https://www.recreation.gov/camping/campgrounds/233807",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Bishop Creek",
+"plans": [
+"N"
+]
+},
+{
+"id": "rg:232058",
+"name": "Honeymoon Flat",
+"kind": "rg",
+"ref": 232058,
+"url": "https://www.recreation.gov/camping/campgrounds/232058",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Green Creek / Bodie",
+"plans": [
+"L"
+]
+},
+{
+"id": "rg:232119",
+"name": "Lower Twin Lakes",
+"kind": "rg",
+"ref": 232119,
+"url": "https://www.recreation.gov/camping/campgrounds/232119",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Green Creek / Bodie",
+"plans": [
+"L"
+]
+},
+{
+"id": "rg:232090",
+"name": "Robinson Creek North",
+"kind": "rg",
+"ref": 232090,
+"url": "https://www.recreation.gov/camping/campgrounds/232090",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Green Creek / Bodie",
+"plans": [
+"L"
+]
+},
+{
+"id": "rg:232069",
+"name": "Lone Pine Campground",
+"kind": "rg",
+"ref": 232069,
+"url": "https://www.recreation.gov/camping/campgrounds/232069",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Lone Pine",
+"plans": [
+"C",
+"D",
+"N",
+"W",
+"I"
+]
+},
+{
+"id": "rg:232123",
+"name": "Whitney Portal",
+"kind": "rg",
+"ref": 232123,
+"url": "https://www.recreation.gov/camping/campgrounds/232123",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Lone Pine",
+"plans": [
+"C",
+"D"
+]
+},
+{
+"id": "rg:234311",
+"name": "Convict Lake",
+"kind": "rg",
+"ref": 234311,
+"url": "https://www.recreation.gov/camping/campgrounds/234311",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Mammoth (optional)",
+"plans": [
+"C",
+"D",
+"N"
+]
+},
+{
+"id": "rg:233404",
+"name": "Lake Mary",
+"kind": "rg",
+"ref": 233404,
+"url": "https://www.recreation.gov/camping/campgrounds/233404",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Mammoth (optional)",
+"plans": [
+"C"
+]
+},
+{
+"id": "rg:232269",
+"name": "Oh! Ridge",
+"kind": "rg",
+"ref": 232269,
+"url": "https://www.recreation.gov/camping/campgrounds/232269",
+"area": "Eastern Sierra (Hwy 395)",
+"stop": "Oh! Ridge / Lundy",
+"plans": [
+"B",
+"C",
+"D",
+"H"
+]
+},
+{
+"id": "rg:10124502",
+"name": "Azalea (Grant Grove)",
+"kind": "rg",
+"ref": 10124502,
+"url": "https://www.recreation.gov/camping/campgrounds/10124502",
+"area": "Sequoia, Kings Canyon and the Kern",
+"stop": "Cedar Grove",
+"plans": [
+"E"
+]
+},
+{
+"id": "rg:10044761",
+"name": "Moraine",
+"kind": "rg",
+"ref": 10044761,
+"url": "https://www.recreation.gov/camping/campgrounds/10044761",
+"area": "Sequoia, Kings Canyon and the Kern",
+"stop": "Cedar Grove",
+"plans": [
+"C",
+"D",
+"E"
+]
+},
+{
+"id": "rg:253917",
+"name": "Sentinel",
+"kind": "rg",
+"ref": 253917,
+"url": "https://www.recreation.gov/camping/campgrounds/253917",
+"area": "Sequoia, Kings Canyon and the Kern",
+"stop": "Cedar Grove",
+"plans": [
+"C",
+"D",
+"E"
+]
+},
+{
+"id": "rg:10044765",
+"name": "Sheep Creek",
+"kind": "rg",
+"ref": 10044765,
+"url": "https://www.recreation.gov/camping/campgrounds/10044765",
+"area": "Sequoia, Kings Canyon and the Kern",
+"stop": "Cedar Grove",
+"plans": [
+"C"
+]
+},
+{
+"id": "rg:232889",
+"name": "Camp Three",
+"kind": "rg",
+"ref": 232889,
+"url": "https://www.recreation.gov/camping/campgrounds/232889",
+"area": "Sequoia, Kings Canyon and the Kern",
+"stop": "Kernville / Kern River",
+"plans": [
+"N",
+"W"
+]
+},
+{
+"id": "rg:232890",
+"name": "Fairview",
+"kind": "rg",
+"ref": 232890,
+"url": "https://www.recreation.gov/camping/campgrounds/232890",
+"area": "Sequoia, Kings Canyon and the Kern",
+"stop": "Kernville / Kern River",
+"plans": [
+"N",
+"W"
+]
+},
+{
+"id": "rg:232461",
+"name": "Lodgepole",
+"kind": "rg",
+"ref": 232461,
+"url": "https://www.recreation.gov/camping/campgrounds/232461",
+"area": "Sequoia, Kings Canyon and the Kern",
+"stop": "Lodgepole",
+"plans": [
+"C",
+"D",
+"E"
+]
+},
+{
+"id": "rc:2",
+"name": "Anza-Borrego Desert SP",
+"kind": "rc",
+"ref": 2,
+"url": "https://www.reservecalifornia.com/park/2",
+"area": "California deserts",
+"stop": "Borrego Springs / Anza-Borrego",
+"plans": [
+"X"
+]
+},
+{
+"id": "rg:232496",
+"name": "Furnace Creek",
+"kind": "rg",
+"ref": 232496,
+"url": "https://www.recreation.gov/camping/campgrounds/232496",
+"area": "California deserts",
+"stop": "Furnace Creek / Death Valley",
+"plans": [
+"W"
+]
+},
+{
+"id": "rg:232473",
+"name": "Black Rock",
+"kind": "rg",
+"ref": 232473,
+"url": "https://www.recreation.gov/camping/campgrounds/232473",
+"area": "California deserts",
+"stop": "Joshua Tree",
+"plans": [
+"X"
+]
+},
+{
+"id": "rg:232472",
+"name": "Indian Cove",
+"kind": "rg",
+"ref": 232472,
+"url": "https://www.recreation.gov/camping/campgrounds/232472",
+"area": "California deserts",
+"stop": "Joshua Tree",
+"plans": [
+"X"
+]
+},
+{
+"id": "rg:272300",
+"name": "Jumbo Rocks",
+"kind": "rg",
+"ref": 272300,
+"url": "https://www.recreation.gov/camping/campgrounds/272300",
+"area": "California deserts",
+"stop": "Joshua Tree",
+"plans": [
+"X"
+]
+},
+{
+"id": "x:Clyde Holliday / John Day",
+"name": "Clyde Holliday SRS",
+"kind": "x",
+"ref": null,
+"url": "https://stateparks.oregon.gov/park_11.php",
+"area": "Oregon",
+"stop": "Clyde Holliday / John Day",
+"plans": [
+"J"
+]
+},
+{
+"id": "rg:10337002",
+"name": "Mazama Campground",
+"kind": "rg",
+"ref": 10337002,
+"url": "https://www.recreation.gov/camping/campgrounds/10337002",
+"area": "Oregon",
+"stop": "Crater Lake",
+"plans": [
+"F",
+"G"
+]
+},
+{
+"id": "x:Emigrant Lake / Ashland",
+"name": "Emigrant Lake (Jackson County)",
+"kind": "x",
+"ref": null,
+"url": "https://www.jacksoncountyor.gov/departments/parks/reservations/emigrant_lake.php",
+"area": "Oregon",
+"stop": "Emigrant Lake / Ashland",
+"plans": [
+"G"
+]
+},
+{
+"id": "rg:251434",
+"name": "Lost Lake Resort",
+"kind": "rg",
+"ref": 251434,
+"url": "https://www.recreation.gov/camping/campgrounds/251434",
+"area": "Oregon",
+"stop": "Hood River",
+"plans": [
+"G"
+]
+},
+{
+"id": "x:Hood River",
+"name": "Memaloose SP",
+"kind": "x",
+"ref": null,
+"url": "https://stateparks.oregon.gov/park_163.php",
+"area": "Oregon",
+"stop": "Hood River",
+"plans": [
+"G"
+]
+},
+{
+"id": "x:Silver Falls",
+"name": "Silver Falls SP",
+"kind": "x",
+"ref": null,
+"url": "https://stateparks.oregon.gov/park_211.php",
+"area": "Oregon",
+"stop": "Silver Falls",
+"plans": [
+"F"
+]
+},
+{
+"id": "x:South Beach / Newport",
+"name": "South Beach SP",
+"kind": "x",
+"ref": null,
+"url": "https://stateparks.oregon.gov/park_209.php",
+"area": "Oregon",
+"stop": "South Beach / Newport",
+"plans": [
+"F"
+]
+},
+{
+"id": "x:Tumalo / Bend",
+"name": "Tumalo SP",
+"kind": "x",
+"ref": null,
+"url": "https://stateparks.oregon.gov/park_45.php",
+"area": "Oregon",
+"stop": "Tumalo / Bend",
+"plans": [
+"G",
+"J"
+]
+},
+{
+"id": "x:Wallowa Lake",
+"name": "Wallowa Lake SP",
+"kind": "x",
+"ref": null,
+"url": "https://stateparks.oregon.gov/park_27.php",
+"area": "Oregon",
+"stop": "Wallowa Lake",
+"plans": [
+"J"
+]
+},
+{
+"id": "rg:246855",
+"name": "Colonial Creek North",
+"kind": "rg",
+"ref": 246855,
+"url": "https://www.recreation.gov/camping/campgrounds/246855",
+"area": "Washington",
+"stop": "Colonial Creek",
+"plans": [
+"G"
+]
+},
+{
+"id": "rg:255201",
+"name": "Colonial Creek South",
+"kind": "rg",
+"ref": 255201,
+"url": "https://www.recreation.gov/camping/campgrounds/255201",
+"area": "Washington",
+"stop": "Colonial Creek",
+"plans": [
+"G"
+]
+},
+{
+"id": "rg:232466",
+"name": "Cougar Rock",
+"kind": "rg",
+"ref": 232466,
+"url": "https://www.recreation.gov/camping/campgrounds/232466",
+"area": "Washington",
+"stop": "Cougar Rock",
+"plans": [
+"F"
+]
+},
+{
+"id": "rg:232464",
+"name": "Kalaloch",
+"kind": "rg",
+"ref": 232464,
+"url": "https://www.recreation.gov/camping/campgrounds/232464",
+"area": "Washington",
+"stop": "Kalaloch",
+"plans": [
+"F"
+]
+},
+{
+"id": "rg:259084",
+"name": "Fairholme",
+"kind": "rg",
+"ref": 259084,
+"url": "https://www.recreation.gov/camping/campgrounds/259084",
+"area": "Washington",
+"stop": "Lake Crescent",
+"plans": [
+"F"
+]
+},
+{
+"id": "rg:232465",
+"name": "Ohanapecosh",
+"kind": "rg",
+"ref": 232465,
+"url": "https://www.recreation.gov/camping/campgrounds/232465",
+"area": "Washington",
+"stop": "Ohanapecosh",
+"plans": [
+"G"
+]
+},
+{
+"id": "x:Seaquest / St. Helens",
+"name": "Seaquest SP (Washington State Parks)",
+"kind": "x",
+"ref": null,
+"url": "https://washington.goingtocamp.com/",
+"area": "Washington",
+"stop": "Seaquest / St. Helens",
+"plans": [
+"G"
+]
+},
+{
+"id": "rg:234058",
+"name": "North Campground",
+"kind": "rg",
+"ref": 234058,
+"url": "https://www.recreation.gov/camping/campgrounds/234058",
+"area": "Nevada and Utah",
+"stop": "Bryce Canyon",
+"plans": [
+"H",
+"I"
+]
+},
+{
+"id": "rg:234079",
+"name": "Sunset Campground",
+"kind": "rg",
+"ref": 234079,
+"url": "https://www.recreation.gov/camping/campgrounds/234079",
+"area": "Nevada and Utah",
+"stop": "Bryce Canyon",
+"plans": [
+"H",
+"I"
+]
+},
+{
+"id": "rg:272245",
+"name": "Fruita",
+"kind": "rg",
+"ref": 272245,
+"url": "https://www.recreation.gov/camping/campgrounds/272245",
+"area": "Nevada and Utah",
+"stop": "Capitol Reef",
+"plans": [
+"H",
+"I"
+]
+},
+{
+"id": "x:Cathedral Gorge",
+"name": "Cathedral Gorge (Reserve Nevada)",
+"kind": "x",
+"ref": null,
+"url": "https://parks.nv.gov/reservations",
+"area": "Nevada and Utah",
+"stop": "Cathedral Gorge",
+"plans": [
+"H"
+]
+},
+{
+"id": "rg:10354639",
+"name": "Baker Creek",
+"kind": "rg",
+"ref": 10354639,
+"url": "https://www.recreation.gov/camping/campgrounds/10354639",
+"area": "Nevada and Utah",
+"stop": "Great Basin",
+"plans": [
+"I"
+]
+},
+{
+"id": "rg:10101362",
+"name": "Lower Lehman Creek",
+"kind": "rg",
+"ref": 10101362,
+"url": "https://www.recreation.gov/camping/campgrounds/10101362",
+"area": "Nevada and Utah",
+"stop": "Great Basin",
+"plans": [
+"I"
+]
+},
+{
+"id": "rg:10101374",
+"name": "Upper Lehman Creek",
+"kind": "rg",
+"ref": 10101374,
+"url": "https://www.recreation.gov/camping/campgrounds/10101374",
+"area": "Nevada and Utah",
+"stop": "Great Basin",
+"plans": [
+"H"
+]
+},
+{
+"id": "rg:232112",
+"name": "Thomas Canyon",
+"kind": "rg",
+"ref": 232112,
+"url": "https://www.recreation.gov/camping/campgrounds/232112",
+"area": "Nevada and Utah",
+"stop": "Lamoille Canyon / Ruby Mountains",
+"plans": [
+"J",
+"K"
+]
+},
+{
+"id": "x:Valley of Fire",
+"name": "Valley of Fire (Reserve Nevada)",
+"kind": "x",
+"ref": null,
+"url": "https://parks.nv.gov/reservations",
+"area": "Nevada and Utah",
+"stop": "Valley of Fire",
+"plans": [
+"I"
+]
+},
+{
+"id": "x:Washoe Lake",
+"name": "Washoe Lake (Reserve Nevada)",
+"kind": "x",
+"ref": null,
+"url": "https://parks.nv.gov/reservations",
+"area": "Nevada and Utah",
+"stop": "Washoe Lake",
+"plans": [
+"I",
+"K"
+]
+},
+{
+"id": "rg:232445",
+"name": "Watchman",
+"kind": "rg",
+"ref": 232445,
+"url": "https://www.recreation.gov/camping/campgrounds/232445",
+"area": "Nevada and Utah",
+"stop": "Zion",
+"plans": [
+"I"
+]
+},
+{
+"id": "rg:10400226",
+"name": "Canyon",
+"kind": "rg",
+"ref": 10400226,
+"url": "https://www.recreation.gov/camping/campgrounds/10400226",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Canyon Village",
+"plans": [
+"K"
+]
+},
+{
+"id": "x:City of Rocks",
+"name": "City of Rocks / Castle Rocks (Idaho State Parks)",
+"kind": "x",
+"ref": null,
+"url": "https://parksandrecreation.idaho.gov/?p=228",
+"area": "Idaho, Montana and Wyoming",
+"stop": "City of Rocks",
+"plans": [
+"K"
+]
+},
+{
+"id": "rg:248586",
+"name": "Lava Flow",
+"kind": "rg",
+"ref": 248586,
+"url": "https://www.recreation.gov/camping/campgrounds/248586",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Craters of the Moon",
+"plans": [
+"K"
+]
+},
+{
+"id": "x:Farragut",
+"name": "Farragut SP (Idaho State Parks)",
+"kind": "x",
+"ref": null,
+"url": "https://parksandrecreation.idaho.gov/?p=228",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Farragut",
+"plans": [
+"J"
+]
+},
+{
+"id": "rg:232493",
+"name": "Fish Creek",
+"kind": "rg",
+"ref": 232493,
+"url": "https://www.recreation.gov/camping/campgrounds/232493",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Fish Creek / Lake McDonald",
+"plans": [
+"J"
+]
+},
+{
+"id": "rg:247661",
+"name": "Gros Ventre",
+"kind": "rg",
+"ref": 247661,
+"url": "https://www.recreation.gov/camping/campgrounds/247661",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Gros Ventre / Grand Teton",
+"plans": [
+"K"
+]
+},
+{
+"id": "rg:241802",
+"name": "Lake Como",
+"kind": "rg",
+"ref": 241802,
+"url": "https://www.recreation.gov/camping/campgrounds/241802",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Lake Como / Bitterroot",
+"plans": [
+"J"
+]
+},
+{
+"id": "rg:10399482",
+"name": "Madison",
+"kind": "rg",
+"ref": 10399482,
+"url": "https://www.recreation.gov/camping/campgrounds/10399482",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Madison / Old Faithful",
+"plans": [
+"K"
+]
+},
+{
+"id": "rg:251869",
+"name": "Many Glacier",
+"kind": "rg",
+"ref": 251869,
+"url": "https://www.recreation.gov/camping/campgrounds/251869",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Many Glacier",
+"plans": [
+"J"
+]
+},
+{
+"id": "rg:232050",
+"name": "Glacier View",
+"kind": "rg",
+"ref": 232050,
+"url": "https://www.recreation.gov/camping/campgrounds/232050",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Redfish Lake / Sawtooths",
+"plans": [
+"J"
+]
+},
+{
+"id": "rg:232358",
+"name": "Outlet",
+"kind": "rg",
+"ref": 232358,
+"url": "https://www.recreation.gov/camping/campgrounds/232358",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Redfish Lake / Sawtooths",
+"plans": [
+"J"
+]
+},
+{
+"id": "rg:232085",
+"name": "Point",
+"kind": "rg",
+"ref": 232085,
+"url": "https://www.recreation.gov/camping/campgrounds/232085",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Redfish Lake / Sawtooths",
+"plans": [
+"J"
+]
+}
+],
+"trips": {
+"O": [
+{
+"to": "Henry Cowell Redwoods",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:655"
+]
+}
+],
+"P": [
+{
+"to": "Memorial Park / Pescadero",
+"off": 0,
+"n": 2,
+"camps": [
+"x:Memorial Park / Pescadero"
+]
+}
+],
+"Q": [
+{
+"to": "New Brighton State Beach",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:685"
+]
+}
+],
+"R": [
+{
+"to": "Mount Madonna",
+"off": 0,
+"n": 2,
+"camps": [
+"x:Mount Madonna"
+]
+}
+],
+"S": [
+{
+"to": "Sanborn County Park",
+"off": 0,
+"n": 2,
+"camps": [
+"x:Sanborn County Park"
+]
+}
+],
+"T": [
+{
+"to": "Half Moon Bay",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:652"
+]
+}
+],
+"A": [
+{
+"to": "Burlington",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:657"
+]
+},
+{
+"to": "Gold Bluffs / Elk Prairie",
+"off": 2,
+"n": 2,
+"camps": [
+"rc:697",
+"rc:696"
+]
+},
+{
+"to": "Fowlers",
+"off": 4,
+"n": 2,
+"camps": [
+"rg:255119"
+]
+},
+{
+"to": "Butte Lake",
+"off": 6,
+"n": 2,
+"camps": [
+"rg:234156"
+]
+},
+{
+"to": "Hope Valley",
+"off": 8,
+"n": 2,
+"camps": [
+"rg:232185"
+]
+}
+],
+"B": [
+{
+"to": "Tuolumne Meadows",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:232448"
+]
+},
+{
+"to": "Oh! Ridge / Lundy",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232269"
+]
+},
+{
+"to": "Hope Valley",
+"off": 4,
+"n": 2,
+"camps": [
+"rg:232185"
+]
+},
+{
+"to": "Fallen Leaf",
+"off": 6,
+"n": 2,
+"camps": [
+"rg:232769",
+"rc:641",
+"rc:637"
+]
+}
+],
+"C": [
+{
+"to": "Hope Valley",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:232185"
+]
+},
+{
+"to": "June Lake",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232269"
+]
+},
+{
+"to": "Mammoth (optional)",
+"off": 4,
+"n": 2,
+"camps": [
+"rg:234311",
+"rg:233404"
+]
+},
+{
+"to": "Lone Pine",
+"off": 6,
+"n": 2,
+"camps": [
+"rg:232123",
+"rg:232069"
+]
+},
+{
+"to": "Lodgepole",
+"off": 8,
+"n": 2,
+"camps": [
+"rg:232461"
+]
+},
+{
+"to": "Cedar Grove",
+"off": 10,
+"n": 2,
+"camps": [
+"rg:253917",
+"rg:10044761",
+"rg:10044765"
+]
+}
+],
+"D": [
+{
+"to": "Tuolumne Meadows",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:232448"
+]
+},
+{
+"to": "June Lake / Mammoth",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232269",
+"rg:234311"
+]
+},
+{
+"to": "Lone Pine",
+"off": 4,
+"n": 2,
+"camps": [
+"rg:232123",
+"rg:232069"
+]
+},
+{
+"to": "Lodgepole",
+"off": 6,
+"n": 2,
+"camps": [
+"rg:232461"
+]
+},
+{
+"to": "Cedar Grove",
+"off": 8,
+"n": 2,
+"camps": [
+"rg:253917",
+"rg:10044761"
+]
+}
+],
+"E": [
+{
+"to": "Cedar Grove",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:253917",
+"rg:10044761",
+"rg:10124502"
+]
+},
+{
+"to": "Lodgepole",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232461"
+]
+}
+],
+"L": [
+{
+"to": "Pinecrest Lake",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:232254"
+]
+},
+{
+"to": "Green Creek / Bodie",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232119",
+"rg:232058",
+"rg:232090"
+]
+},
+{
+"to": "Benton Hot Springs",
+"off": 4,
+"n": 2,
+"camps": [
+"x:Benton Hot Springs"
+]
+},
+{
+"to": "Lake Alpine / Ebbetts Pass",
+"off": 6,
+"n": 2,
+"camps": [
+"rg:10005253",
+"rg:245489",
+"rg:274410"
+]
+}
+],
+"M": [
+{
+"to": "Sardine Lake / Lakes Basin",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:234539",
+"rg:234540"
+]
+},
+{
+"to": "Plumas-Eureka",
+"off": 2,
+"n": 2,
+"camps": [
+"rc:692"
+]
+},
+{
+"to": "Loon Lake",
+"off": 4,
+"n": 2,
+"camps": [
+"rg:232070"
+]
+}
+],
+"N": [
+{
+"to": "Kernville / Kern River",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:232890",
+"rg:232889"
+]
+},
+{
+"to": "Tuttle Creek / Lone Pine",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232069"
+]
+},
+{
+"to": "Bishop Creek",
+"off": 4,
+"n": 2,
+"camps": [
+"rg:233807",
+"rg:10132033"
+]
+},
+{
+"to": "Convict Lake",
+"off": 6,
+"n": 2,
+"camps": [
+"rg:234311"
+]
+}
+],
+"U": [
+{
+"to": "Big Sur",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:690",
+"rg:233116",
+"rc:666"
+]
+},
+{
+"to": "San Simeon / Cambria",
+"off": 2,
+"n": 2,
+"camps": [
+"rc:713",
+"rg:231959"
+]
+},
+{
+"to": "Montaña de Oro",
+"off": 4,
+"n": 2,
+"camps": [
+"rc:679",
+"rc:680"
+]
+}
+],
+"V": [
+{
+"to": "Bodega Bay",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:718",
+"rc:703"
+]
+},
+{
+"to": "Fort Bragg / Mendocino",
+"off": 2,
+"n": 3,
+"camps": [
+"rc:668",
+"rc:701",
+"rc:731"
+]
+},
+{
+"to": "Hendy Woods / Anderson Valley",
+"off": 5,
+"n": 2,
+"camps": [
+"rc:654"
+]
+}
+],
+"W": [
+{
+"to": "Red Rock Canyon",
+"off": 0,
+"n": 2,
+"camps": []
+},
+{
+"to": "Furnace Creek / Death Valley",
+"off": 2,
+"n": 3,
+"camps": [
+"rg:232496"
+]
+},
+{
+"to": "Tuttle Creek / Lone Pine",
+"off": 5,
+"n": 2,
+"camps": [
+"rg:232069"
+]
+},
+{
+"to": "Kernville / Kern River",
+"off": 7,
+"n": 2,
+"camps": [
+"rg:232889",
+"rg:232890"
+]
+}
+],
+"X": [
+{
+"to": "Pismo Beach",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:691"
+]
+},
+{
+"to": "Joshua Tree",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232472",
+"rg:272300",
+"rg:232473"
+]
+},
+{
+"to": "Borrego Springs / Anza-Borrego",
+"off": 4,
+"n": 2,
+"camps": [
+"rc:2"
+]
+},
+{
+"to": "Red Rock Canyon",
+"off": 6,
+"n": 2,
+"camps": []
+}
+],
+"Y": [
+{
+"to": "Hodgdon Meadow / Big Oak Flat",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:232451",
+"rg:232452"
+]
+},
+{
+"to": "Yosemite Valley",
+"off": 2,
+"n": 3,
+"camps": [
+"rg:232447",
+"rg:232450",
+"rg:232449"
+]
+},
+{
+"to": "Wawona / Mariposa Grove",
+"off": 5,
+"n": 2,
+"camps": [
+"rg:232446"
+]
+}
+],
+"F": [
+{
+"to": "Jedediah Smith",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:660"
+]
+},
+{
+"to": "South Beach / Newport",
+"off": 2,
+"n": 2,
+"camps": [
+"x:South Beach / Newport"
+]
+},
+{
+"to": "Kalaloch",
+"off": 4,
+"n": 3,
+"camps": [
+"rg:232464"
+]
+},
+{
+"to": "Lake Crescent",
+"off": 7,
+"n": 2,
+"camps": [
+"rg:259084"
+]
+},
+{
+"to": "Cougar Rock",
+"off": 9,
+"n": 2,
+"camps": [
+"rg:232466"
+]
+},
+{
+"to": "Silver Falls",
+"off": 11,
+"n": 2,
+"camps": [
+"x:Silver Falls"
+]
+},
+{
+"to": "Crater Lake",
+"off": 13,
+"n": 2,
+"camps": [
+"rg:10337002"
+]
+},
+{
+"to": "Fowlers",
+"off": 15,
+"n": 2,
+"camps": [
+"rg:255119"
+]
+}
+],
+"G": [
+{
+"to": "Manzanita Lake",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:234039"
+]
+},
+{
+"to": "Crater Lake",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:10337002"
+]
+},
+{
+"to": "Tumalo / Bend",
+"off": 4,
+"n": 2,
+"camps": [
+"x:Tumalo / Bend"
+]
+},
+{
+"to": "Hood River",
+"off": 6,
+"n": 2,
+"camps": [
+"x:Hood River",
+"rg:251434"
+]
+},
+{
+"to": "Ohanapecosh",
+"off": 8,
+"n": 2,
+"camps": [
+"rg:232465"
+]
+},
+{
+"to": "Colonial Creek",
+"off": 10,
+"n": 3,
+"camps": [
+"rg:246855",
+"rg:255201"
+]
+},
+{
+"to": "Seaquest / St. Helens",
+"off": 13,
+"n": 2,
+"camps": [
+"x:Seaquest / St. Helens"
+]
+},
+{
+"to": "Emigrant Lake / Ashland",
+"off": 15,
+"n": 2,
+"camps": [
+"x:Emigrant Lake / Ashland"
+]
+}
+],
+"H": [
+{
+"to": "Hope Valley",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:232185"
+]
+},
+{
+"to": "Great Basin",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:10101374"
+]
+},
+{
+"to": "Capitol Reef",
+"off": 4,
+"n": 3,
+"camps": [
+"rg:272245"
+]
+},
+{
+"to": "Bryce Canyon",
+"off": 7,
+"n": 2,
+"camps": [
+"rg:234058",
+"rg:234079"
+]
+},
+{
+"to": "Cathedral Gorge",
+"off": 9,
+"n": 2,
+"camps": [
+"x:Cathedral Gorge"
+]
+},
+{
+"to": "June Lake",
+"off": 11,
+"n": 2,
+"camps": [
+"rg:232269"
+]
+}
+],
+"I": [
+{
+"to": "Lone Pine",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:232069"
+]
+},
+{
+"to": "Valley of Fire",
+"off": 2,
+"n": 2,
+"camps": [
+"x:Valley of Fire"
+]
+},
+{
+"to": "Zion",
+"off": 4,
+"n": 2,
+"camps": [
+"rg:232445"
+]
+},
+{
+"to": "Bryce Canyon",
+"off": 6,
+"n": 2,
+"camps": [
+"rg:234058",
+"rg:234079"
+]
+},
+{
+"to": "Capitol Reef",
+"off": 8,
+"n": 3,
+"camps": [
+"rg:272245"
+]
+},
+{
+"to": "Great Basin",
+"off": 11,
+"n": 2,
+"camps": [
+"rg:10101362",
+"rg:10354639"
+]
+},
+{
+"to": "Washoe Lake",
+"off": 13,
+"n": 2,
+"camps": [
+"x:Washoe Lake"
+]
+}
+],
+"J": [
+{
+"to": "Manzanita Lake",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:234039"
+]
+},
+{
+"to": "Tumalo / Bend",
+"off": 2,
+"n": 2,
+"camps": [
+"x:Tumalo / Bend"
+]
+},
+{
+"to": "Clyde Holliday / John Day",
+"off": 4,
+"n": 2,
+"camps": [
+"x:Clyde Holliday / John Day"
+]
+},
+{
+"to": "Wallowa Lake",
+"off": 6,
+"n": 2,
+"camps": [
+"x:Wallowa Lake"
+]
+},
+{
+"to": "Farragut",
+"off": 8,
+"n": 2,
+"camps": [
+"x:Farragut"
+]
+},
+{
+"to": "Fish Creek / Lake McDonald",
+"off": 10,
+"n": 3,
+"camps": [
+"rg:232493"
+]
+},
+{
+"to": "Many Glacier",
+"off": 13,
+"n": 3,
+"camps": [
+"rg:251869"
+]
+},
+{
+"to": "Lake Como / Bitterroot",
+"off": 16,
+"n": 2,
+"camps": [
+"rg:241802"
+]
+},
+{
+"to": "Redfish Lake / Sawtooths",
+"off": 18,
+"n": 2,
+"camps": [
+"rg:232358",
+"rg:232050",
+"rg:232085"
+]
+},
+{
+"to": "Lamoille Canyon / Ruby Mountains",
+"off": 20,
+"n": 2,
+"camps": [
+"rg:232112"
+]
+},
+{
+"to": "Donner Lake",
+"off": 22,
+"n": 2,
+"camps": [
+"rc:640"
+]
+}
+],
+"K": [
+{
+"to": "Washoe Lake",
+"off": 0,
+"n": 2,
+"camps": [
+"x:Washoe Lake"
+]
+},
+{
+"to": "Lamoille Canyon / Ruby Mountains",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232112"
+]
+},
+{
+"to": "City of Rocks",
+"off": 4,
+"n": 2,
+"camps": [
+"x:City of Rocks"
+]
+},
+{
+"to": "Gros Ventre / Grand Teton",
+"off": 6,
+"n": 3,
+"camps": [
+"rg:247661"
+]
+},
+{
+"to": "Madison / Old Faithful",
+"off": 9,
+"n": 3,
+"camps": [
+"rg:10399482"
+]
+},
+{
+"to": "Canyon Village",
+"off": 12,
+"n": 2,
+"camps": [
+"rg:10400226"
+]
+},
+{
+"to": "Craters of the Moon",
+"off": 14,
+"n": 2,
+"camps": [
+"rg:248586"
+]
+},
+{
+"to": "Water Canyon / Winnemucca",
+"off": 16,
+"n": 2,
+"camps": []
+},
+{
+"to": "Donner Lake",
+"off": 18,
+"n": 2,
+"camps": [
+"rc:640"
+]
+}
+]
+}
+}
