@@ -158,7 +158,7 @@ map.on('load', async () => {
     else selectPlan(f.properties.k);
   });
   renderPanel();
-  const m = location.hash.match(/^#plan-([a-t])$/i);
+  const m = location.hash.match(/^#plan-([a-y])$/i);
   if (m) selectPlan(m[1].toUpperCase());
 });
 
@@ -176,7 +176,7 @@ function showHike(h, ll) {
 function showStop(k, i) {
   const p = D.plans.find(q => q.k === k), s = p.stops[i];
   openPopup(s.c, `<div class="pop"><h3>${esc(s.n)}</h3><div class="m">Plan ${esc(p.k)}: ${esc(p.name)} · ${esc(s.days)}</div>
-    ${s.drive ? `<p><b>Drive in:</b> ${esc(s.drive)}${s.frm ? ` from ${esc(s.frm)}` : ''}</p>` : ''}${s.camp ? `<p><b>Camp:</b> ${esc(s.camp)}</p>` : ''}</div>`);
+    ${s.drive ? `<p><b>Drive in:</b> ${esc(s.drive)}${s.frm ? ` from ${esc(s.frm)}` : ''}</p>` : ''}${s.camp ? `<p><b>Camp:</b> ${esc(s.camp)}</p>` : ''}<p><b>Book:</b> ${s.book && s.book.length ? s.book.map(b => `<a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])} ↗</a>`).join(' · ') : 'First-come only'}</p></div>`);
 }
 function selectPlan(k) {
   sel = sel === k ? null : k;
