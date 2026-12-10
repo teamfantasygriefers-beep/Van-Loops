@@ -10,6 +10,12 @@
 "stop": "Half Moon Bay",
 "plans": [
 "T"
+],
+"best": [
+{
+"sites": "48, 16",
+"why": "Bluff-edge ocean views, reviewers' picks"
+}
 ]
 },
 {
@@ -22,6 +28,12 @@
 "stop": "Henry Cowell Redwoods",
 "plans": [
 "O"
+],
+"best": [
+{
+"sites": "2, 10, 12, 14, 23, 24, 33, 35, 42, 78, 103",
+"why": "Most-recommended sites in reviews"
+}
 ]
 },
 {
@@ -58,6 +70,12 @@
 "stop": "New Brighton State Beach",
 "plans": [
 "Q"
+],
+"best": [
+{
+"sites": "73, 75, 76, 78, 79, 82, 87, 88, 1, 2, 3, 7…",
+"why": "73–88 are the premium bluff-edge ocean-view sites"
+}
 ]
 },
 {
@@ -82,6 +100,12 @@
 "stop": "Big Sur",
 "plans": [
 "U"
+],
+"best": [
+{
+"sites": "9, 11, 15, 17, 19, 21, 22, 7, 8, 4",
+"why": "On the bluff edge with open ocean views"
+}
 ]
 },
 {
@@ -94,6 +118,12 @@
 "stop": "Big Sur",
 "plans": [
 "U"
+],
+"best": [
+{
+"sites": "1, 2, 3",
+"why": "Beach sites (ocean camp allows vans up to 24 ft)"
+}
 ]
 },
 {
@@ -106,6 +136,12 @@
 "stop": "Big Sur",
 "plans": [
 "U"
+],
+"best": [
+{
+"sites": "174, 175, 116, 10, 171, 172, 173, 174, 175, 176, 177, 178…",
+"why": "174/175 premium riverfront; 116 by the gorge; 10 deep forest; 171–189 on the river"
+}
 ]
 },
 {
@@ -118,6 +154,12 @@
 "stop": "Montaña de Oro",
 "plans": [
 "U"
+],
+"best": [
+{
+"sites": "18, 44, 10, 16, 25, 27, 30, 39, 40, 50",
+"why": "18 private under trees; 44 views; rest well reviewed"
+}
 ]
 },
 {
@@ -130,6 +172,12 @@
 "stop": "Montaña de Oro",
 "plans": [
 "U"
+],
+"best": [
+{
+"sites": "118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129…",
+"why": "The 118–134 loop is the campers' favorite"
+}
 ]
 },
 {
@@ -142,6 +190,12 @@
 "stop": "Pismo Beach",
 "plans": [
 "X"
+],
+"best": [
+{
+"sites": "72, 8, 14, 17, 20, 26, 28, 40, 45, 50, 53, 56…",
+"why": "Oceano: 72 most private; others well reviewed"
+}
 ]
 },
 {
@@ -154,6 +208,12 @@
 "stop": "San Simeon / Cambria",
 "plans": [
 "U"
+],
+"best": [
+{
+"sites": "1, 27",
+"why": "Views and near showers"
+}
 ]
 },
 {
@@ -166,6 +226,12 @@
 "stop": "San Simeon / Cambria",
 "plans": [
 "U"
+],
+"best": [
+{
+"sites": "13, 23, 33",
+"why": "Best per reviews (avoid 6–8)"
+}
 ]
 },
 {
@@ -178,6 +244,12 @@
 "stop": "Bodega Bay",
 "plans": [
 "V"
+],
+"best": [
+{
+"sites": "6, 7, 9, 12, 17",
+"why": "Best Gerstle Cove (ocean-side) sites"
+}
 ]
 },
 {
@@ -190,6 +262,16 @@
 "stop": "Bodega Bay",
 "plans": [
 "V"
+],
+"best": [
+{
+"sites": "65, 87, 89",
+"why": "Bodega Dunes: 65 water views; 87/89 secluded under cypress"
+},
+{
+"sites": "3, 7, 10",
+"why": "Wright's Beach: 3 wind-sheltered, 7 coast view, 10 private oceanfront"
+}
 ]
 },
 {
@@ -202,6 +284,12 @@
 "stop": "Burlington",
 "plans": [
 "A"
+],
+"best": [
+{
+"sites": "5, 9, 14, 19, 25, 26, 28, 37, 53",
+"why": "Burlington: most-recommended sites"
+}
 ]
 },
 {
@@ -214,6 +302,12 @@
 "stop": "Fort Bragg / Mendocino",
 "plans": [
 "V"
+],
+"best": [
+{
+"sites": "22, 30, 43, 45, 64, 65, 66, 68, 92, 88, 91",
+"why": "Consistently praised; 88/91/92 private near the beach path"
+}
 ]
 },
 {
@@ -226,6 +320,12 @@
 "stop": "Fort Bragg / Mendocino",
 "plans": [
 "V"
+],
+"best": [
+{
+"sites": "2, 5, 12, 13, 17, 25, 26, 27, 28",
+"why": "Camper recommendations"
+}
 ]
 },
 {
@@ -238,6 +338,12 @@
 "stop": "Fort Bragg / Mendocino",
 "plans": [
 "V"
+],
+"best": [
+{
+"sites": "30, 60, 64",
+"why": "Best per reviews (avoid 66–69)"
+}
 ]
 },
 {
@@ -286,6 +392,12 @@
 "stop": "Jedediah Smith",
 "plans": [
 "F"
+],
+"best": [
+{
+"sites": "50, 52",
+"why": "Best per reviews"
+}
 ]
 },
 {
@@ -298,6 +410,12 @@
 "stop": "Butte Lake",
 "plans": [
 "A"
+],
+"best": [
+{
+"sites": "A27, A38",
+"why": "Loop A, best for vans"
+}
 ]
 },
 {
@@ -311,6 +429,12 @@
 "plans": [
 "A",
 "F"
+],
+"best": [
+{
+"sites": "15-16",
+"why": "Best per reviews"
+}
 ]
 },
 {
@@ -324,6 +448,12 @@
 "plans": [
 "G",
 "J"
+],
+"best": [
+{
+"sites": "B38, A35",
+"why": "Roomy and flat, near flush toilets"
+}
 ]
 },
 {
@@ -337,6 +467,12 @@
 "plans": [
 "J",
 "K"
+],
+"best": [
+{
+"sites": "18, 19, 118, 145, 83, 8, 84, 87, 99, 122, 147",
+"why": "Most private; 83 by the creek"
+}
 ]
 },
 {
@@ -361,6 +497,12 @@
 "stop": "Fallen Leaf",
 "plans": [
 "B"
+],
+"best": [
+{
+"sites": "22, 1, 7, 9",
+"why": "22 big and private; 1 shaded; 7 tucked away"
+}
 ]
 },
 {
@@ -373,6 +515,12 @@
 "stop": "Fallen Leaf",
 "plans": [
 "B"
+],
+"best": [
+{
+"sites": "74, 75, 162, 184",
+"why": "74/75 by the lake trailheads; 162/184 roomy meadow-facing"
+}
 ]
 },
 {
@@ -388,6 +536,12 @@
 "B",
 "C",
 "H"
+],
+"best": [
+{
+"sites": "16, 2, 4",
+"why": "16 most praised; 2 and 4 level"
+}
 ]
 },
 {
@@ -400,6 +554,12 @@
 "stop": "Loon Lake",
 "plans": [
 "M"
+],
+"best": [
+{
+"sites": "29, 5, 10",
+"why": "29 the best (often held); 5 and 10 lake views"
+}
 ]
 },
 {
@@ -424,6 +584,12 @@
 "stop": "Sardine Lake / Lakes Basin",
 "plans": [
 "M"
+],
+"best": [
+{
+"sites": "33, 22, 23, 24, 25, 26, 27, 28, 29, 30",
+"why": "33 big and secluded; 20s roomier"
+}
 ]
 },
 {
@@ -436,6 +602,12 @@
 "stop": "Sardine Lake / Lakes Basin",
 "plans": [
 "M"
+],
+"best": [
+{
+"sites": "5, 20",
+"why": "Best per reviews"
+}
 ]
 },
 {
@@ -448,6 +620,12 @@
 "stop": "Hodgdon Meadow / Big Oak Flat",
 "plans": [
 "Y"
+],
+"best": [
+{
+"sites": "523",
+"why": "Spacious with some shade"
+}
 ]
 },
 {
@@ -472,6 +650,12 @@
 "stop": "Lake Alpine / Ebbetts Pass",
 "plans": [
 "L"
+],
+"best": [
+{
+"sites": "25",
+"why": "Best per reviews"
+}
 ]
 },
 {
@@ -508,6 +692,12 @@
 "stop": "Pinecrest Lake",
 "plans": [
 "L"
+],
+"best": [
+{
+"sites": "D17, D30 · Loop D",
+"why": "Loop D is the favorite"
+}
 ]
 },
 {
@@ -533,6 +723,12 @@
 "stop": "Wawona / Mariposa Grove",
 "plans": [
 "Y"
+],
+"best": [
+{
+"sites": "31, 37, 64",
+"why": "Loop C by the river"
+}
 ]
 },
 {
@@ -545,6 +741,12 @@
 "stop": "Yosemite Valley",
 "plans": [
 "Y"
+],
+"best": [
+{
+"sites": "18, 36",
+"why": "18 on the Merced with Half Dome view; 36 sunny"
+}
 ]
 },
 {
@@ -557,6 +759,12 @@
 "stop": "Yosemite Valley",
 "plans": [
 "Y"
+],
+"best": [
+{
+"sites": "111, 113, 109",
+"why": "River, shade and views"
+}
 ]
 },
 {
@@ -569,6 +777,12 @@
 "stop": "Yosemite Valley",
 "plans": [
 "Y"
+],
+"best": [
+{
+"sites": "182, 9, 225",
+"why": "182 roomy and secluded; 9 North Dome view; 225 by Happy Isles and the creek"
+}
 ]
 },
 {
@@ -605,6 +819,12 @@
 "stop": "Bishop Creek",
 "plans": [
 "N"
+],
+"best": [
+{
+"sites": "8",
+"why": "Right by the creek"
+}
 ]
 },
 {
@@ -617,6 +837,12 @@
 "stop": "Green Creek / Bodie",
 "plans": [
 "L"
+],
+"best": [
+{
+"sites": "3, 10",
+"why": "3 secluded; 10 closest to Robinson Creek"
+}
 ]
 },
 {
@@ -641,6 +867,12 @@
 "stop": "Green Creek / Bodie",
 "plans": [
 "L"
+],
+"best": [
+{
+"sites": "32, 35, 36, 30",
+"why": "Closest to Robinson Creek"
+}
 ]
 },
 {
@@ -657,6 +889,12 @@
 "N",
 "W",
 "I"
+],
+"best": [
+{
+"sites": "38, 43",
+"why": "38 by the creek; 43 wide Whitney views"
+}
 ]
 },
 {
@@ -670,6 +908,12 @@
 "plans": [
 "C",
 "D"
+],
+"best": [
+{
+"sites": "39, 12",
+"why": "39 secluded and spacious; 12 shady"
+}
 ]
 },
 {
@@ -684,6 +928,12 @@
 "C",
 "D",
 "N"
+],
+"best": [
+{
+"sites": "6, 57",
+"why": "Views and privacy"
+}
 ]
 },
 {
@@ -711,6 +961,12 @@
 "C",
 "D",
 "H"
+],
+"best": [
+{
+"sites": "Loop Bear",
+"why": "Bear Loop has the best lake views"
+}
 ]
 },
 {
@@ -723,6 +979,12 @@
 "stop": "Cedar Grove",
 "plans": [
 "E"
+],
+"best": [
+{
+"sites": "23, 104",
+"why": "23 private; 104 by the meadow"
+}
 ]
 },
 {
@@ -751,6 +1013,12 @@
 "C",
 "D",
 "E"
+],
+"best": [
+{
+"sites": "14, 19, 29, 55",
+"why": "River or meadow, more privacy"
+}
 ]
 },
 {
@@ -763,6 +1031,12 @@
 "stop": "Cedar Grove",
 "plans": [
 "C"
+],
+"best": [
+{
+"sites": "11, 59, 98, 16",
+"why": "By the river, cooler, views"
+}
 ]
 },
 {
@@ -803,6 +1077,12 @@
 "C",
 "D",
 "E"
+],
+"best": [
+{
+"sites": "125, 126, 132",
+"why": "Along the Marble Fork, more privacy"
+}
 ]
 },
 {
@@ -815,6 +1095,12 @@
 "stop": "Borrego Springs / Anza-Borrego",
 "plans": [
 "X"
+],
+"best": [
+{
+"sites": "104, 107, 116, 47, 49, 50, 51, 52, 66, 68, 70, 71…",
+"why": "104/107/116 have stone ramadas; the rest well reviewed"
+}
 ]
 },
 {
@@ -839,6 +1125,12 @@
 "stop": "Joshua Tree",
 "plans": [
 "X"
+],
+"best": [
+{
+"sites": "80, 45, 99",
+"why": "80 big and secluded; 45/99 Joshua-tree views"
+}
 ]
 },
 {
@@ -851,6 +1143,12 @@
 "stop": "Joshua Tree",
 "plans": [
 "X"
+],
+"best": [
+{
+"sites": "12, 30, 42",
+"why": "Privacy among the rock formations"
+}
 ]
 },
 {
@@ -863,6 +1161,12 @@
 "stop": "Joshua Tree",
 "plans": [
 "X"
+],
+"best": [
+{
+"sites": "6, 39, 84, 121",
+"why": "6 private with shade; 39 by a big rock; 121 views"
+}
 ]
 },
 {
@@ -888,6 +1192,12 @@
 "plans": [
 "F",
 "G"
+],
+"best": [
+{
+"sites": "F14, G20 · Loop F, Loop G",
+"why": "Loops F and G are quieter and scenic"
+}
 ]
 },
 {
@@ -985,6 +1295,12 @@
 "stop": "Colonial Creek",
 "plans": [
 "G"
+],
+"best": [
+{
+"sites": "36, 9, 28, 5",
+"why": "36 secluded; 9 private swim spot; 28 shady by the creek"
+}
 ]
 },
 {
@@ -997,6 +1313,12 @@
 "stop": "Colonial Creek",
 "plans": [
 "G"
+],
+"best": [
+{
+"sites": "79",
+"why": "Lakefront"
+}
 ]
 },
 {
@@ -1009,6 +1331,12 @@
 "stop": "Cougar Rock",
 "plans": [
 "F"
+],
+"best": [
+{
+"sites": "E22, B35",
+"why": "E22 Rainier view; B35 spacious and private"
+}
 ]
 },
 {
@@ -1033,6 +1361,12 @@
 "stop": "Lake Crescent",
 "plans": [
 "F"
+],
+"best": [
+{
+"sites": "83, 89",
+"why": "Lake views, more space (80s)"
+}
 ]
 },
 {
@@ -1045,6 +1379,12 @@
 "stop": "Ohanapecosh",
 "plans": [
 "G"
+],
+"best": [
+{
+"sites": "A44, D6",
+"why": "A44 secluded; D6 by the water"
+}
 ]
 },
 {
@@ -1070,6 +1410,12 @@
 "plans": [
 "H",
 "I"
+],
+"best": [
+{
+"sites": "103, 106 · Loop C, Loop D",
+"why": "Loops C and D quieter, near trails"
+}
 ]
 },
 {
@@ -1083,6 +1429,12 @@
 "plans": [
 "H",
 "I"
+],
+"best": [
+{
+"sites": "B262, C282",
+"why": "Corner sites"
+}
 ]
 },
 {
@@ -1096,6 +1448,12 @@
 "plans": [
 "H",
 "I"
+],
+"best": [
+{
+"sites": "65, 71, 29, 30 · Loop C",
+"why": "Roomy Loop C; 29/30 by the Fremont River"
+}
 ]
 },
 {
@@ -1120,6 +1478,12 @@
 "stop": "Great Basin",
 "plans": [
 "I"
+],
+"best": [
+{
+"sites": "15, 16, 37",
+"why": "15/16 creek and privacy; 37 level pull-through"
+}
 ]
 },
 {
@@ -1132,6 +1496,12 @@
 "stop": "Great Basin",
 "plans": [
 "I"
+],
+"best": [
+{
+"sites": "3",
+"why": "Private, by the creek"
+}
 ]
 },
 {
@@ -1144,6 +1514,12 @@
 "stop": "Great Basin",
 "plans": [
 "H"
+],
+"best": [
+{
+"sites": "21, 20, 24",
+"why": "Secluded, creek on both sides"
+}
 ]
 },
 {
@@ -1157,6 +1533,12 @@
 "plans": [
 "J",
 "K"
+],
+"best": [
+{
+"sites": "31, 33",
+"why": "31 by the creek; 33 trail access"
+}
 ]
 },
 {
@@ -1194,6 +1576,12 @@
 "stop": "Zion",
 "plans": [
 "I"
+],
+"best": [
+{
+"sites": "Loop F, Loop D, Loop B",
+"why": "Loop F shade, D privacy, B riverside"
+}
 ]
 },
 {
@@ -1206,6 +1594,12 @@
 "stop": "Canyon Village",
 "plans": [
 "K"
+],
+"best": [
+{
+"sites": "B33, I168, D84",
+"why": "Reviewers' favorites"
+}
 ]
 },
 {
@@ -1230,6 +1624,12 @@
 "stop": "Craters of the Moon",
 "plans": [
 "K"
+],
+"best": [
+{
+"sites": "12, 29, 38",
+"why": "12 roomy; 38 high with lava views"
+}
 ]
 },
 {
@@ -1254,6 +1654,12 @@
 "stop": "Fish Creek / Lake McDonald",
 "plans": [
 "J"
+],
+"best": [
+{
+"sites": "D161, C107",
+"why": "Recommended"
+}
 ]
 },
 {
@@ -1266,6 +1672,12 @@
 "stop": "Gros Ventre / Grand Teton",
 "plans": [
 "K"
+],
+"best": [
+{
+"sites": "179, 359",
+"why": "Near the river"
+}
 ]
 },
 {
@@ -1278,6 +1690,12 @@
 "stop": "Lake Como / Bitterroot",
 "plans": [
 "J"
+],
+"best": [
+{
+"sites": "6, 7, 10, 15",
+"why": "6/7 river and privacy"
+}
 ]
 },
 {
@@ -2263,6 +2681,1016 @@
 "camps": [
 "rc:640"
 ]
+}
+]
+},
+"prefs": {
+"rc:652": [
+{
+"s": [
+"48",
+"16"
+],
+"l": [],
+"f": [],
+"w": "Bluff-edge ocean views, reviewers' picks"
+}
+],
+"rc:655": [
+{
+"s": [
+"2",
+"10",
+"12",
+"14",
+"23",
+"24",
+"33",
+"35",
+"42",
+"78",
+"103"
+],
+"l": [],
+"f": [],
+"w": "Most-recommended sites in reviews"
+}
+],
+"rc:685": [
+{
+"s": [
+"73",
+"75",
+"76",
+"78",
+"79",
+"82",
+"87",
+"88",
+"1",
+"2",
+"3",
+"7",
+"14",
+"31",
+"35",
+"57",
+"59",
+"91",
+"92",
+"96"
+],
+"l": [],
+"f": [],
+"w": "73–88 are the premium bluff-edge ocean-view sites"
+}
+],
+"rg:233116": [
+{
+"s": [
+"9",
+"11",
+"15",
+"17",
+"19",
+"21",
+"22",
+"7",
+"8",
+"4"
+],
+"l": [],
+"f": [],
+"w": "On the bluff edge with open ocean views"
+}
+],
+"rc:690": [
+{
+"s": [
+"174",
+"175",
+"116",
+"10",
+"171",
+"172",
+"173",
+"174",
+"175",
+"176",
+"177",
+"178",
+"179",
+"180",
+"181",
+"182",
+"183",
+"184",
+"185",
+"186",
+"187",
+"188",
+"189"
+],
+"l": [],
+"f": [],
+"w": "174/175 premium riverfront; 116 by the gorge; 10 deep forest; 171–189 on the river"
+}
+],
+"rc:666": [
+{
+"s": [
+"1",
+"2",
+"3"
+],
+"l": [],
+"f": [
+1130
+],
+"w": "Beach sites (ocean camp allows vans up to 24 ft)"
+}
+],
+"rc:713": [
+{
+"s": [
+"1",
+"27"
+],
+"l": [],
+"f": [
+789
+],
+"w": "Views and near showers"
+}
+],
+"rg:231959": [
+{
+"s": [
+"13",
+"23",
+"33"
+],
+"l": [],
+"f": [],
+"w": "Best per reviews (avoid 6–8)"
+}
+],
+"rc:679": [
+{
+"s": [
+"18",
+"44",
+"10",
+"16",
+"25",
+"27",
+"30",
+"39",
+"40",
+"50"
+],
+"l": [],
+"f": [],
+"w": "18 private under trees; 44 views; rest well reviewed"
+}
+],
+"rc:680": [
+{
+"s": [
+"118",
+"119",
+"120",
+"121",
+"122",
+"123",
+"124",
+"125",
+"126",
+"127",
+"128",
+"129",
+"130",
+"131",
+"132",
+"133",
+"134",
+"30",
+"61",
+"63",
+"64",
+"66",
+"71",
+"78",
+"82",
+"83",
+"84",
+"87",
+"88",
+"92",
+"94",
+"96",
+"101",
+"102",
+"106",
+"110",
+"113",
+"114"
+],
+"l": [],
+"f": [],
+"w": "The 118–134 loop is the campers' favorite"
+}
+],
+"rc:691": [
+{
+"s": [
+"72",
+"8",
+"14",
+"17",
+"20",
+"26",
+"28",
+"40",
+"45",
+"50",
+"53",
+"56",
+"63",
+"68",
+"73",
+"79",
+"81"
+],
+"l": [],
+"f": [
+616,
+618
+],
+"w": "Oceano: 72 most private; others well reviewed"
+}
+],
+"rc:703": [
+{
+"s": [
+"6",
+"7",
+"9",
+"12",
+"17"
+],
+"l": [],
+"f": [
+648
+],
+"w": "Best Gerstle Cove (ocean-side) sites"
+}
+],
+"rc:718": [
+{
+"s": [
+"65",
+"87",
+"89"
+],
+"l": [],
+"f": [
+2061
+],
+"w": "Bodega Dunes: 65 water views; 87/89 secluded under cypress"
+},
+{
+"s": [
+"3",
+"7",
+"10"
+],
+"l": [],
+"f": [
+706
+],
+"w": "Wright's Beach: 3 wind-sheltered, 7 coast view, 10 private oceanfront"
+}
+],
+"rc:657": [
+{
+"s": [
+"5",
+"9",
+"14",
+"19",
+"25",
+"26",
+"28",
+"37",
+"53"
+],
+"l": [],
+"f": [
+509
+],
+"w": "Burlington: most-recommended sites"
+}
+],
+"rc:668": [
+{
+"s": [
+"22",
+"30",
+"43",
+"45",
+"64",
+"65",
+"66",
+"68",
+"92",
+"88",
+"91"
+],
+"l": [],
+"f": [],
+"w": "Consistently praised; 88/91/92 private near the beach path"
+}
+],
+"rc:701": [
+{
+"s": [
+"2",
+"5",
+"12",
+"13",
+"17",
+"25",
+"26",
+"27",
+"28"
+],
+"l": [],
+"f": [],
+"w": "Camper recommendations"
+}
+],
+"rc:731": [
+{
+"s": [
+"30",
+"60",
+"64"
+],
+"l": [],
+"f": [],
+"w": "Best per reviews (avoid 66–69)"
+}
+],
+"rc:660": [
+{
+"s": [
+"50",
+"52"
+],
+"l": [],
+"f": [],
+"w": "Best per reviews"
+}
+],
+"rg:255119": [
+{
+"s": [
+"1516"
+],
+"l": [],
+"f": [],
+"w": "Best per reviews"
+}
+],
+"rg:234156": [
+{
+"s": [
+"A27",
+"A38"
+],
+"l": [],
+"f": [],
+"w": "Loop A, best for vans"
+}
+],
+"rg:234039": [
+{
+"s": [
+"B38",
+"A35"
+],
+"l": [],
+"f": [],
+"w": "Roomy and flat, near flush toilets"
+}
+],
+"rc:640": [
+{
+"s": [
+"18",
+"19",
+"118",
+"145",
+"83",
+"8",
+"84",
+"87",
+"99",
+"122",
+"147"
+],
+"l": [],
+"f": [],
+"w": "Most private; 83 by the creek"
+}
+],
+"rc:641": [
+{
+"s": [
+"22",
+"1",
+"7",
+"9"
+],
+"l": [],
+"f": [
+786,
+472
+],
+"w": "22 big and private; 1 shaded; 7 tucked away"
+}
+],
+"rg:232769": [
+{
+"s": [
+"74",
+"75",
+"162",
+"184"
+],
+"l": [],
+"f": [],
+"w": "74/75 by the lake trailheads; 162/184 roomy meadow-facing"
+}
+],
+"rg:232185": [
+{
+"s": [
+"16",
+"2",
+"4"
+],
+"l": [],
+"f": [],
+"w": "16 most praised; 2 and 4 level"
+}
+],
+"rg:232070": [
+{
+"s": [
+"29",
+"5",
+"10"
+],
+"l": [],
+"f": [],
+"w": "29 the best (often held); 5 and 10 lake views"
+}
+],
+"rg:234539": [
+{
+"s": [
+"5",
+"20"
+],
+"l": [],
+"f": [],
+"w": "Best per reviews"
+}
+],
+"rg:234540": [
+{
+"s": [
+"33",
+"22",
+"23",
+"24",
+"25",
+"26",
+"27",
+"28",
+"29",
+"30"
+],
+"l": [],
+"f": [],
+"w": "33 big and secluded; 20s roomier"
+}
+],
+"rg:232447": [
+{
+"s": [
+"182",
+"9",
+"225"
+],
+"l": [],
+"f": [],
+"w": "182 roomy and secluded; 9 North Dome view; 225 by Happy Isles and the creek"
+}
+],
+"rg:232450": [
+{
+"s": [
+"18",
+"36"
+],
+"l": [],
+"f": [],
+"w": "18 on the Merced with Half Dome view; 36 sunny"
+}
+],
+"rg:232449": [
+{
+"s": [
+"111",
+"113",
+"109"
+],
+"l": [],
+"f": [],
+"w": "River, shade and views"
+}
+],
+"rg:232446": [
+{
+"s": [
+"31",
+"37",
+"64"
+],
+"l": [],
+"f": [],
+"w": "Loop C by the river"
+}
+],
+"rg:232452": [
+{
+"s": [
+"523"
+],
+"l": [],
+"f": [],
+"w": "Spacious with some shade"
+}
+],
+"rg:232254": [
+{
+"s": [
+"D17",
+"D30"
+],
+"l": [
+"D"
+],
+"f": [],
+"w": "Loop D is the favorite"
+}
+],
+"rg:10005253": [
+{
+"s": [
+"25"
+],
+"l": [],
+"f": [],
+"w": "Best per reviews"
+}
+],
+"rg:232058": [
+{
+"s": [
+"3",
+"10"
+],
+"l": [],
+"f": [],
+"w": "3 secluded; 10 closest to Robinson Creek"
+}
+],
+"rg:232090": [
+{
+"s": [
+"32",
+"35",
+"36",
+"30"
+],
+"l": [],
+"f": [],
+"w": "Closest to Robinson Creek"
+}
+],
+"rg:232069": [
+{
+"s": [
+"38",
+"43"
+],
+"l": [],
+"f": [],
+"w": "38 by the creek; 43 wide Whitney views"
+}
+],
+"rg:232123": [
+{
+"s": [
+"39",
+"12"
+],
+"l": [],
+"f": [],
+"w": "39 secluded and spacious; 12 shady"
+}
+],
+"rg:234311": [
+{
+"s": [
+"6",
+"57"
+],
+"l": [],
+"f": [],
+"w": "Views and privacy"
+}
+],
+"rg:232269": [
+{
+"s": [],
+"l": [
+"BEAR"
+],
+"f": [],
+"w": "Bear Loop has the best lake views"
+}
+],
+"rg:233807": [
+{
+"s": [
+"8"
+],
+"l": [],
+"f": [],
+"w": "Right by the creek"
+}
+],
+"rg:232461": [
+{
+"s": [
+"125",
+"126",
+"132"
+],
+"l": [],
+"f": [],
+"w": "Along the Marble Fork, more privacy"
+}
+],
+"rg:253917": [
+{
+"s": [
+"14",
+"19",
+"29",
+"55"
+],
+"l": [],
+"f": [],
+"w": "River or meadow, more privacy"
+}
+],
+"rg:10044765": [
+{
+"s": [
+"11",
+"59",
+"98",
+"16"
+],
+"l": [],
+"f": [],
+"w": "By the river, cooler, views"
+}
+],
+"rg:10124502": [
+{
+"s": [
+"23",
+"104"
+],
+"l": [],
+"f": [],
+"w": "23 private; 104 by the meadow"
+}
+],
+"rc:2": [
+{
+"s": [
+"104",
+"107",
+"116",
+"47",
+"49",
+"50",
+"51",
+"52",
+"66",
+"68",
+"70",
+"71",
+"73",
+"75",
+"77",
+"79",
+"81",
+"83",
+"85",
+"87",
+"103",
+"105",
+"108",
+"109",
+"112",
+"113",
+"117"
+],
+"l": [],
+"f": [],
+"w": "104/107/116 have stone ramadas; the rest well reviewed"
+}
+],
+"rg:272300": [
+{
+"s": [
+"6",
+"39",
+"84",
+"121"
+],
+"l": [],
+"f": [],
+"w": "6 private with shade; 39 by a big rock; 121 views"
+}
+],
+"rg:232472": [
+{
+"s": [
+"12",
+"30",
+"42"
+],
+"l": [],
+"f": [],
+"w": "Privacy among the rock formations"
+}
+],
+"rg:232473": [
+{
+"s": [
+"80",
+"45",
+"99"
+],
+"l": [],
+"f": [],
+"w": "80 big and secluded; 45/99 Joshua-tree views"
+}
+],
+"rg:10337002": [
+{
+"s": [
+"F14",
+"G20"
+],
+"l": [
+"F",
+"G"
+],
+"f": [],
+"w": "Loops F and G are quieter and scenic"
+}
+],
+"rg:259084": [
+{
+"s": [
+"83",
+"89"
+],
+"l": [],
+"f": [],
+"w": "Lake views, more space (80s)"
+}
+],
+"rg:232466": [
+{
+"s": [
+"E22",
+"B35"
+],
+"l": [],
+"f": [],
+"w": "E22 Rainier view; B35 spacious and private"
+}
+],
+"rg:232465": [
+{
+"s": [
+"A44",
+"D6"
+],
+"l": [],
+"f": [],
+"w": "A44 secluded; D6 by the water"
+}
+],
+"rg:246855": [
+{
+"s": [
+"36",
+"9",
+"28",
+"5"
+],
+"l": [],
+"f": [],
+"w": "36 secluded; 9 private swim spot; 28 shady by the creek"
+}
+],
+"rg:255201": [
+{
+"s": [
+"79"
+],
+"l": [],
+"f": [],
+"w": "Lakefront"
+}
+],
+"rg:234058": [
+{
+"s": [
+"103",
+"106"
+],
+"l": [
+"C",
+"D"
+],
+"f": [],
+"w": "Loops C and D quieter, near trails"
+}
+],
+"rg:234079": [
+{
+"s": [
+"B262",
+"C282"
+],
+"l": [],
+"f": [],
+"w": "Corner sites"
+}
+],
+"rg:272245": [
+{
+"s": [
+"65",
+"71",
+"29",
+"30"
+],
+"l": [
+"C"
+],
+"f": [],
+"w": "Roomy Loop C; 29/30 by the Fremont River"
+}
+],
+"rg:232445": [
+{
+"s": [],
+"l": [
+"F",
+"D",
+"B"
+],
+"f": [],
+"w": "Loop F shade, D privacy, B riverside"
+}
+],
+"rg:10101362": [
+{
+"s": [
+"3"
+],
+"l": [],
+"f": [],
+"w": "Private, by the creek"
+}
+],
+"rg:10101374": [
+{
+"s": [
+"21",
+"20",
+"24"
+],
+"l": [],
+"f": [],
+"w": "Secluded, creek on both sides"
+}
+],
+"rg:10354639": [
+{
+"s": [
+"15",
+"16",
+"37"
+],
+"l": [],
+"f": [],
+"w": "15/16 creek and privacy; 37 level pull-through"
+}
+],
+"rg:232112": [
+{
+"s": [
+"31",
+"33"
+],
+"l": [],
+"f": [],
+"w": "31 by the creek; 33 trail access"
+}
+],
+"rg:10400226": [
+{
+"s": [
+"B33",
+"I168",
+"D84"
+],
+"l": [],
+"f": [],
+"w": "Reviewers' favorites"
+}
+],
+"rg:248586": [
+{
+"s": [
+"12",
+"29",
+"38"
+],
+"l": [],
+"f": [],
+"w": "12 roomy; 38 high with lava views"
+}
+],
+"rg:241802": [
+{
+"s": [
+"6",
+"7",
+"10",
+"15"
+],
+"l": [],
+"f": [],
+"w": "6/7 river and privacy"
+}
+],
+"rg:232493": [
+{
+"s": [
+"D161",
+"C107"
+],
+"l": [],
+"f": [],
+"w": "Recommended"
+}
+],
+"rg:247661": [
+{
+"s": [
+"179",
+"359"
+],
+"l": [],
+"f": [],
+"w": "Near the river"
 }
 ]
 }

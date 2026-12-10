@@ -1,6 +1,7 @@
 # Hourly campsite check
 
 Used by the "Campsite availability alerts" scheduled task. Artifact slug: `58991905-2110-4ae2-a8e6-e395e5d95541` (public: every db_write needs `shared_live: "public"`).
+Preferred ("best") sites per campground live in watch.json under "prefs" (built from mapwork/prefs.py); openings at those sites are headlined in the email ("★ Preferred site open: …"). A watch with "prefOnly": true only emails for preferred sites.
 
 1. `db_query` collection `favorites`, then `alerts`. Save each as a JSON list of `{"id","version","data"}` to `/tmp/vl/fav.json` and `/tmp/vl/alerts.json`. If `favorites` is empty, stop.
 2. `git clone --depth 1 https://github.com/teamfantasygriefers-beep/van-loops /tmp/repo` (or `git -C /tmp/repo pull`).
