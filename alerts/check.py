@@ -40,18 +40,18 @@ def item_targets(x, t0):
         k = 0
         while d <= last and k < MAX_STARTS:
             yield c["id"], S(d), n, None; d += dt.timedelta(days=1); k += 1
-    elif x["kind"] == "trip":
-        legs = TRIPS.get(x["plan"], [])
+    elif x["kind"] in ("trip", "route"):
+        legs = TRIPS.get(x.get("plan"), []) if x["kind"] == "trip" else [l for l in (x.get("legs") or []) if isinstance(l, dict)][:20]
         d, last = D(x["from"]), D(x["to"])
         k = 0
         while d <= last and k < MAX_STARTS:
             for j, l in enumerate(legs):
-                ci = d + dt.timedelta(days=l["off"])
+                ci = d + dt.timedelta(days=int(l.get("off") or 0))
                 if ci < t0: continue
-                for cid in l["camps"]:
+                for cid in (l.get("camps") or [])[:8]:
                     c = CAMPS.get(cid)
                     if c and c["kind"] in ("rg", "rc"):
-                        yield cid, S(ci), l["n"], "Stop %d, %s (trip starting %s)" % (j + 1, l["to"], nice(S(d)))
+                        yield cid, S(ci), int(l["n"]), "Stop %d, %s (trip starting %s)" % (j + 1, str(l.get("to", ""))[:60], nice(S(d)))
             d += dt.timedelta(days=1); k += 1
 
 # Shared JS: N() normalizes a site label ('Site: 019', 'A050', 'Campsite #SC10' -> '19', 'A50', 'SC10'); num() is its number.
@@ -217,7 +217,7 @@ def report(outdir, rg_path, rc_path, fav_path, alerts_path):
                     h, tt = entry(*t)
                     (rows_p if t[6] else rows_o).append(h); text.append(tt)
                 more = f"<p>…and {len(new) - 40} more.</p>" if len(new) > 40 else ""
-                what_w = f"Plan {x['plan']}" if x["kind"] == "trip" else CAMPS.get(x.get("camp"), {}).get("name", "your campground")
+                what_w = f"Plan {x['plan']}" if x["kind"] == "trip" else ("your route " + str(x.get("name") or "")[:60]).strip() if x["kind"] == "route" else CAMPS.get(x.get("camp"), {}).get("name", "your campground")
                 body = ""
                 if rows_p:
                     body += ("<div style=\"border:2px solid #b07a12;background:#fff4d6;border-radius:8px;padding:10px 14px;margin:0 0 12px\">"

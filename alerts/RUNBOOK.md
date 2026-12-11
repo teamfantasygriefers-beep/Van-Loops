@@ -11,3 +11,5 @@ Preferred ("best") sites per campground live in watch.json under "prefs" (built 
 6. For each entry in `/tmp/vl/out.json` `emails`: Gmail `send_message` with `to`, `subject`, `htmlBody`, `body`.
 7. For each entry in `writes`: `db_write` op `set` at `path` with `data` (add `ifVersion` = `version` when it is not null).
 8. Close the tabs you opened.
+
+Watch items with kind "route" come from the Build a route tab. They carry their own stops in `legs` ([{to, off, n, camps}]) instead of a plan key; check.py treats them like trips.
