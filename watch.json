@@ -466,7 +466,8 @@
 "stop": "Donner Lake",
 "plans": [
 "J",
-"K"
+"K",
+"Z"
 ],
 "best": [
 {
@@ -1400,6 +1401,18 @@
 ]
 },
 {
+"id": "x:Bear Lake",
+"name": "Bear Lake SP, Rendezvous Beach (Utah State Parks)",
+"kind": "x",
+"ref": null,
+"url": "https://utahstateparks.reserveamerica.com/camping/bear-lake-state-park/r/campgroundDetails.do?contractCode=UT&parkId=343061",
+"area": "Nevada and Utah",
+"stop": "Bear Lake",
+"plans": [
+"Z"
+]
+},
+{
 "id": "rg:234058",
 "name": "North Campground",
 "kind": "rg",
@@ -1532,7 +1545,8 @@
 "stop": "Lamoille Canyon / Ruby Mountains",
 "plans": [
 "J",
-"K"
+"K",
+"Z"
 ],
 "best": [
 {
@@ -1563,7 +1577,8 @@
 "stop": "Washoe Lake",
 "plans": [
 "I",
-"K"
+"K",
+"Z"
 ]
 },
 {
@@ -1612,6 +1627,30 @@
 "stop": "City of Rocks",
 "plans": [
 "K"
+]
+},
+{
+"id": "rg:258830",
+"name": "Colter Bay",
+"kind": "rg",
+"ref": 258830,
+"url": "https://www.recreation.gov/camping/campgrounds/258830",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Colter Bay / Jackson Lake",
+"plans": [
+"Z"
+]
+},
+{
+"id": "rg:247663",
+"name": "Signal Mountain",
+"kind": "rg",
+"ref": 247663,
+"url": "https://www.recreation.gov/camping/campgrounds/247663",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Colter Bay / Jackson Lake",
+"plans": [
+"Z"
 ]
 },
 {
@@ -1671,7 +1710,8 @@
 "area": "Idaho, Montana and Wyoming",
 "stop": "Gros Ventre / Grand Teton",
 "plans": [
-"K"
+"K",
+"Z"
 ],
 "best": [
 {
@@ -1756,6 +1796,18 @@
 "stop": "Redfish Lake / Sawtooths",
 "plans": [
 "J"
+]
+},
+{
+"id": "rg:234264",
+"name": "North Fork (ID)",
+"kind": "rg",
+"ref": 234264,
+"url": "https://www.recreation.gov/camping/campgrounds/234264",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Wood River / Ketchum",
+"plans": [
+"Z"
 ]
 }
 ],
@@ -2680,6 +2732,71 @@
 "n": 2,
 "camps": [
 "rc:640"
+]
+}
+],
+"Z": [
+{
+"to": "Donner Lake",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:640"
+]
+},
+{
+"to": "Lamoille Canyon / Ruby Mountains",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232112"
+]
+},
+{
+"to": "Bear Lake",
+"off": 4,
+"n": 2,
+"camps": [
+"x:Bear Lake"
+]
+},
+{
+"to": "Colter Bay / Jackson Lake",
+"off": 6,
+"n": 3,
+"camps": [
+"rg:258830",
+"rg:247663"
+]
+},
+{
+"to": "Gros Ventre / Grand Teton",
+"off": 9,
+"n": 3,
+"camps": [
+"rg:247661"
+]
+},
+{
+"to": "Wood River / Ketchum",
+"off": 12,
+"n": 2,
+"camps": [
+"rg:234264"
+]
+},
+{
+"to": "Water Canyon / Winnemucca",
+"off": 14,
+"n": 2,
+"camps": []
+},
+{
+"to": "Washoe Lake",
+"off": 16,
+"n": 2,
+"camps": [
+"x:Washoe Lake"
 ]
 }
 ]
