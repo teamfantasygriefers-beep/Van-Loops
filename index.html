@@ -6,7 +6,7 @@
 <title>Van Loops: pick a trip</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: friendly field guide, practical, calm
    IDEA: a park-service road map with a ranger's itinerary card clipped beside it
@@ -264,7 +264,7 @@ panel.addEventListener('click', e => {
 function pick(i, leg) {
   P = i; L = leg;
   plansEl.querySelectorAll('.plan').forEach((b, j) => b.setAttribute('aria-pressed', j === P));
-  drawMap(); drawPanel();
+  drawMap(); drawPanel(); window.VLScene && window.VLScene(D.plans[P]);
   const h = 'plan-' + D.plans[P].key.toLowerCase();
   if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
 }
@@ -893,7 +893,151 @@ VL.render = render;
   db.doc('alerts/' + uid).onSnapshot(s => { const d = s.exists ? s.data() : null; alerts = d && d.items ? d.items : {}; render(); }, () => {});
 })();
 })();
+
+// ---------- Loop scenery: a dusk landscape drawn for each loop, behind the trail sign ----------
+(function () {
+  const W = 1440, H = 320;
+  const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const f = n => n.toFixed(1);
+  let R = Math.random;
+  const ridge = (base, amp, col, n = 14, rough = .6) => { let d = `M0 ${H}`, y = base; for (let i = 0; i <= n; i++) { y = base - amp * (0.35 + 0.65 * R()) * (i % 2 ? 1 : rough); d += ` L${f(i * W / n)} ${f(y)}`; } return `<path d="${d} L${W} ${H}Z" fill="${col}"/>`; };
+  const hills = (base, amp, col, n = 5) => { let d = `M0 ${f(base)}`; for (let i = 0; i < n; i++) { const x0 = i * W / n, x1 = (i + 1) * W / n; d += ` Q${f((x0 + x1) / 2)} ${f(base - amp * (0.5 + R()))} ${f(x1)} ${f(base + amp * 0.15 * (R() - .5))}`; } return `<path d="${d} L${W} ${H} L0 ${H}Z" fill="${col}"/>`; };
+  const jag = (base, pk, col, snow) => { let d = `M0 ${H} L0 ${base}`, s = ''; pk.forEach(([x, h, w]) => { d += ` L${x - w} ${base - h * .25} L${x - w * .35} ${base - h * .7} L${x} ${base - h} L${x + w * .3} ${base - h * .62} L${x + w} ${base - h * .2}`; if (snow) s += `<path d="M${x - w * .35} ${base - h * .7} L${x} ${base - h} L${x + w * .3} ${base - h * .62} L${x + w * .12} ${base - h * .7} L${x - w * .05} ${base - h * .6} L${x - w * .2} ${base - h * .72}Z" fill="${snow}"/>`; }); return `<path d="${d} L${W} ${base} L${W} ${H}Z" fill="${col}"/>` + s; };
+  const cone = (cx, base, w, h, col, snow) => `<path d="M${cx - w} ${base} Q${cx - w * .45} ${base - h * .55} ${cx - w * .12} ${base - h} L${cx + w * .12} ${base - h} Q${cx + w * .45} ${base - h * .55} ${cx + w} ${base}Z" fill="${col}"/>` + (snow ? `<path d="M${cx - w * .26} ${base - h * .74} L${cx - w * .12} ${base - h} L${cx + w * .12} ${base - h} L${cx + w * .27} ${base - h * .72} L${cx + w * .12} ${base - h * .78} L${cx} ${base - h * .7} L${cx - w * .12} ${base - h * .8}Z" fill="${snow}"/>` : '');
+  const dome = (cx, base, w, h, col, face) => `<path d="M${cx - w} ${base} C${cx - w * .9} ${base - h * .9} ${cx - w * .35} ${base - h * 1.02} ${cx} ${base - h} L${cx + w * .06} ${base}Z" fill="${col}"/>` + (face ? `<path d="M${cx} ${base - h} L${cx + w * .06} ${base} L${cx - w * .05} ${base}Z" fill="${face}"/>` : '');
+  const cap = (x, base, w, h, col, face) => `<path d="M${x} ${base} L${x + w * .05} ${base - h} Q${x + w * .5} ${base - h * 1.12} ${x + w} ${base - h * .9} L${x + w} ${base}Z" fill="${col}"/>` + (face ? `<path d="M${x} ${base} L${x + w * .05} ${base - h} L${x + w * .18} ${base - h * .96} L${x + w * .12} ${base}Z" fill="${face}"/>` : '');
+  const water = (y, col, shine) => `<rect x="0" y="${y}" width="${W}" height="${H - y}" fill="${col}"/>` + Array.from({ length: 9 }, () => `<rect x="${f(R() * W)}" y="${f(y + 6 + R() * (H - y - 20))}" width="${f(40 + R() * 120)}" height="2" rx="1" fill="${shine}" opacity=".45"/>`).join('');
+  const stacks = (xs, base, col) => xs.map(([x, w, h]) => `<path d="M${x} ${base} L${x + w * .1} ${base - h} Q${x + w * .5} ${base - h - 10} ${x + w * .9} ${base - h * .92} L${x + w} ${base}Z" fill="${col}"/>`).join('');
+  const cliff = (side, base, top, col) => side === 'l' ? `<path d="M0 ${H} L0 ${top} L180 ${top + 8} L260 ${top + 30} L300 ${base} L330 ${H}Z" fill="${col}"/>` : `<path d="M${W} ${H} L${W} ${top} L${W - 200} ${top + 6} L${W - 270} ${top + 34} L${W - 310} ${base} L${W - 340} ${H}Z" fill="${col}"/>`;
+  const mesa = (x, base, w, h, col, band) => `<path d="M${x} ${base} L${x + w * .1} ${base - h} L${x + w * .9} ${base - h} L${x + w} ${base}Z" fill="${col}"/>` + (band ? `<rect x="${x + w * .1}" y="${base - h * .62}" width="${w * .8}" height="${h * .12}" fill="${band}" opacity=".55"/>` : '');
+  const arch = (x, base, w, h, col) => `<path fill-rule="evenodd" d="M${x} ${base} L${x} ${base - h} Q${x + w / 2} ${base - h - 18} ${x + w} ${base - h} L${x + w} ${base}Z M${x + w * .2} ${base} L${x + w * .2} ${base - h * .45} Q${x + w / 2} ${base - h * .85} ${x + w * .8} ${base - h * .45} L${x + w * .8} ${base}Z" fill="${col}"/>`;
+  const dunes = (base, col, n = 4) => hills(base, 26, col, n);
+  const falls = (x, top, base, col) => `<rect x="${x}" y="${top}" width="7" height="${base - top}" fill="${col}" opacity=".8"/><ellipse cx="${x + 3}" cy="${base}" rx="22" ry="5" fill="${col}" opacity=".5"/>`;
+  const plume = (x, base) => Array.from({ length: 6 }, (_, i) => `<ellipse cx="${f(x + (R() - .5) * 18 + i * 6)}" cy="${base - 18 - i * 17}" rx="${16 + i * 6}" ry="${11 + i * 3}" fill="#e9eef0" opacity="${f(.32 - i * .04)}"/>`).join('');
+  const bridge = (x, base, w, h, col) => `<path fill-rule="evenodd" d="M${x} ${base - h} L${x + w} ${base - h} L${x + w} ${base - h + 8} L${x} ${base - h + 8}Z M${x + w * .2} ${base} Q${x + w / 2} ${base - h * 1.75} ${x + w * .8} ${base} L${x + w * .74} ${base} Q${x + w / 2} ${base - h * 1.5} ${x + w * .26} ${base}Z" fill="${col}"/>`;
+  const light = (x, base, col) => `<rect x="${x}" y="${base - 46}" width="12" height="46" fill="#efe7d4"/><rect x="${x - 2}" y="${base - 54}" width="16" height="9" fill="${col}"/><circle cx="${x + 6}" cy="${base - 50}" r="16" fill="#ffe9a8" opacity=".18"/>`;
+  // trees: kind = pine | fir | redwood | sequoia | oak | joshua | aspen | sage | palm
+  const tree = (k, x, b, h, c) => {
+    if (k === 'redwood' || k === 'sequoia') { const t = k === 'sequoia' ? h * .085 : h * .05; return `<rect x="${f(x - t / 2)}" y="${f(b - h * .7)}" width="${f(t)}" height="${f(h * .7)}" fill="${k === 'sequoia' ? '#6d3a22' : '#4a2a1c'}"/><path d="M${f(x)} ${f(b - h)} L${f(x - h * .11)} ${f(b - h * .55)} L${f(x + h * .11)} ${f(b - h * .55)}Z M${f(x)} ${f(b - h * .82)} L${f(x - h * .15)} ${f(b - h * .38)} L${f(x + h * .15)} ${f(b - h * .38)}Z" fill="${c}"/>`; }
+    if (k === 'oak') return `<rect x="${f(x - 3)}" y="${f(b - h * .45)}" width="6" height="${f(h * .45)}" fill="#2a1f14"/><ellipse cx="${f(x)}" cy="${f(b - h * .62)}" rx="${f(h * .55)}" ry="${f(h * .36)}" fill="${c}"/>`;
+    if (k === 'joshua') { const a = h * .3; return `<path d="M${x} ${b} L${x} ${b - h * .6} M${x} ${b - h * .55} L${x - a} ${b - h * .8} M${x} ${b - h * .5} L${x + a * .8} ${b - h * .9} M${x} ${b - h * .6} L${x + a * .2} ${b - h}" stroke="${c}" stroke-width="${f(h * .07)}" stroke-linecap="round" fill="none"/>` + [[x - a, b - h * .8], [x + a * .8, b - h * .9], [x + a * .2, b - h]].map(([px, py]) => `<circle cx="${f(px)}" cy="${f(py)}" r="${f(h * .07)}" fill="${c}"/>`).join(''); }
+    if (k === 'aspen') return `<rect x="${f(x - 2)}" y="${f(b - h)}" width="4" height="${f(h)}" fill="#e8e2d2"/><ellipse cx="${f(x)}" cy="${f(b - h * .78)}" rx="${f(h * .2)}" ry="${f(h * .3)}" fill="${c}"/>`;
+    if (k === 'sage') return `<ellipse cx="${f(x)}" cy="${f(b - h * .3)}" rx="${f(h * .8)}" ry="${f(h * .35)}" fill="${c}"/>`;
+    if (k === 'palm') return `<path d="M${x} ${b} Q${x + 6} ${b - h * .5} ${x + 2} ${b - h}" stroke="#3b2a1a" stroke-width="5" fill="none"/>` + [-1, 1].map(s => `<path d="M${x + 2} ${b - h} q${s * h * .25} -8 ${s * h * .35} ${h * .12} M${x + 2} ${b - h} q${s * h * .2} -18 ${s * h * .3} -6" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('');
+    const w = k === 'fir' ? h * .22 : h * .3; return `<path d="M${f(x)} ${f(b - h)} L${f(x - w)} ${f(b - h * .1)} L${f(x + w)} ${f(b - h * .1)}Z" fill="${c}"/><rect x="${f(x - 2)}" y="${f(b - h * .12)}" width="4" height="${f(h * .12)}" fill="${c}"/>`;
+  };
+  const trees = (k, n, x0, x1, b, h0, h1, c) => Array.from({ length: n }, () => [x0 + R() * (x1 - x0), h0 + R() * (h1 - h0)]).sort((a, b2) => a[1] - b2[1]).map(([x, h]) => tree(k, x, b + R() * 6, h, c)).join('');
+  const OPS = { ridge, hills, jag, cone, dome, cap, water, stacks, cliff, mesa, arch, dunes, falls, plume, bridge, light, trees };
+  // dusk palettes and compositions for each loop
+  const SC = {
+    redwoods: { sky: ['#14232a', '#5d6f62'], moon: [1160, 70], ops: [['ridge', 210, 50, '#33473d'], ['hills', 245, 30, '#263a30'], ['trees', 'redwood', 26, 0, 1440, 300, 150, 290, '#1b2e22'], ['trees', 'redwood', 10, 0, 1440, 315, 220, 330, '#142419']] },
+    redcoast: { sky: ['#1b2a3a', '#d59a6d'], sun: [1040, 205, '#f6c27a'], ops: [['water', 225, '#28485a', '#f6c27a'], ['stacks', [[880, 60, 50], [990, 34, 34]], 228, '#1c2b2a'], ['cliff', 'l', 250, 150, '#2b3b2c'], ['trees', 'redwood', 10, 0, 300, 175, 120, 210, '#182a1e']] },
+    beach: { sky: ['#1d3247', '#e7a77a'], sun: [720, 210, '#ffd59a'], ops: [['water', 215, '#2f5268', '#ffd59a'], ['dunes', 275, '#6e5a3e', 3], ['trees', 'palm', 3, 1100, 1400, 290, 90, 120, '#22331f']] },
+    bluff: { sky: ['#20334a', '#cf8f6c'], sun: [560, 200, '#f8c17f'], ops: [['water', 212, '#2b4c62', '#f8c17f'], ['cliff', 'r', 245, 165, '#3b4a33'], ['stacks', [[300, 40, 26]], 215, '#1e2c2a'], ['trees', 'sage', 14, 1120, 1440, 175, 14, 22, '#56664a']] },
+    bigsur: { sky: ['#1e2f45', '#e0956a'], sun: [380, 140, '#ffcf8a'], ops: [['ridge', 190, 70, '#3a4a3b', 8, .8], ['water', 228, '#294a60', '#ffcf8a'], ['cliff', 'r', 250, 150, '#2a3a2a'], ['bridge', 860, 258, 220, 46, '#d9cfb8'], ['stacks', [[560, 40, 30]], 232, '#1b2928']] },
+    mendo: { sky: ['#1c2e40', '#c98e6f'], sun: [300, 196, '#f8c995'], ops: [['water', 220, '#2a4a5e', '#f8c995'], ['cliff', 'r', 248, 160, '#36472f'], ['light', 1210, 160, '#b7322a'], ['stacks', [[620, 50, 36], [700, 26, 20]], 222, '#1b2928'], ['trees', 'fir', 8, 1300, 1440, 168, 40, 70, '#1d3022']] },
+    oakhills: { sky: ['#22304a', '#e3a56b'], sun: [1120, 160, '#ffd393'], ops: [['hills', 200, 40, '#7b6a3e'], ['hills', 240, 34, '#5f5230'], ['trees', 'oak', 12, 0, 1440, 255, 34, 60, '#2b3a22'], ['hills', 285, 18, '#3c3420']] },
+    waterfall: { sky: ['#1a2a36', '#8d8a6a'], moon: [260, 70], ops: [['hills', 190, 50, '#3c4a32'], ['cliff', 'r', 300, 140, '#3a3427'], ['falls', 1190, 148, 300, '#d6e6ea'], ['trees', 'oak', 10, 0, 1000, 265, 30, 54, '#2c3a24'], ['trees', 'redwood', 6, 0, 900, 300, 150, 220, '#1a2b1f']] },
+    granite: { sky: ['#1b2a3e', '#c7906b'], sun: [1260, 120, '#ffd59a'], ops: [['ridge', 170, 40, '#4c5463', 10], ['dome', 520, 250, 230, 175, '#9a9486', '#6a655b'], ['cap', 860, 255, 260, 150, '#8b867a', '#625e55'], ['trees', 'fir', 30, 0, 1440, 300, 50, 110, '#1c2e22']] },
+    yosemite: { sky: ['#1a2840', '#d0946e'], sun: [1280, 110, '#ffd59a'], ops: [['ridge', 175, 30, '#4c5463', 9], ['cap', 120, 270, 300, 185, '#a29b8b', '#6f6a5f'], ['dome', 1060, 270, 240, 195, '#9c9586', '#6a655b'], ['falls', 460, 120, 255, '#dfeaee'], ['trees', 'fir', 26, 0, 1440, 305, 50, 105, '#1c2e22'], ['trees', 'sequoia', 3, 560, 900, 312, 200, 260, '#20331f']] },
+    sequoia: { sky: ['#1d2a33', '#b08360'], sun: [1180, 140, '#ffd08a'], ops: [['ridge', 180, 50, '#3f4a43'], ['ridge', 225, 30, '#2c3a2f'], ['trees', 'sequoia', 7, 0, 1440, 315, 230, 300, '#22351f'], ['trees', 'fir', 14, 0, 1440, 315, 60, 110, '#18281c']] },
+    alpine: { sky: ['#182840', '#b58a74'], sun: [1200, 120, '#ffd8a0'], ops: [['jag', 180, [[260, 90, 120], [520, 120, 150], [820, 80, 120], [1100, 110, 150]], '#4b5262', '#e9e4da'], ['water', 222, '#244a5b', '#ffd8a0'], ['trees', 'pine', 22, 0, 1440, 300, 40, 90, '#1b2d22']] },
+    sierrafall: { sky: ['#1b2840', '#cf8b5f'], sun: [240, 120, '#ffd18a'], ops: [['jag', 185, [[400, 120, 160], [720, 140, 170], [1040, 110, 150], [1300, 90, 120]], '#56596a', '#ece6db'], ['hills', 240, 20, '#6a5a3a'], ['trees', 'aspen', 26, 0, 1440, 300, 50, 90, '#d9a43a'], ['trees', 'sage', 16, 0, 1440, 315, 10, 18, '#667257']] },
+    pass: { sky: ['#1c2a3c', '#b98a6b'], sun: [1100, 130, '#ffd8a0'], ops: [['jag', 190, [[300, 100, 150], [640, 120, 170], [980, 100, 150]], '#555a66', '#e9e4da'], ['hills', 245, 26, '#5c5a44'], ['trees', 'sage', 26, 0, 1440, 300, 10, 20, '#6e7a5e'], ['trees', 'pine', 9, 900, 1440, 305, 50, 90, '#1d2e22']] },
+    lakesbasin: { sky: ['#1a2a3e', '#bf8f70'], sun: [300, 120, '#ffd8a0'], ops: [['ridge', 190, 40, '#475060', 10], ['jag', 200, [[860, 150, 90], [960, 110, 70]], '#565a64', '#e6e1d8'], ['water', 232, '#25505e', '#ffd8a0'], ['trees', 'fir', 30, 0, 1440, 305, 50, 110, '#172719']] },
+    volcano: { sky: ['#1a2840', '#d39a6f'], sun: [300, 140, '#ffd59a'], ops: [['ridge', 215, 30, '#3a4a42'], ['cone', 880, 225, 300, 175, '#4f5866', '#eae6de'], ['hills', 255, 24, '#28392d'], ['trees', 'fir', 32, 0, 1440, 305, 50, 100, '#182a1e']] },
+    shasta: { sky: ['#1a2a3f', '#cf9670'], sun: [1260, 130, '#ffd59a'], ops: [['cone', 560, 230, 300, 185, '#525a68', '#ebe7df'], ['hills', 250, 26, '#2a3b2e'], ['trees', 'redwood', 14, 900, 1440, 305, 160, 260, '#182a1e'], ['trees', 'fir', 18, 0, 900, 305, 50, 95, '#1c2e22']] },
+    cascades: { sky: ['#1a2a40', '#c58f72'], sun: [1300, 110, '#ffd59a'], ops: [['cone', 360, 230, 220, 150, '#565e6c', '#ebe7df'], ['cone', 950, 230, 300, 190, '#4d5563', '#ebe7df'], ['hills', 250, 24, '#29392d'], ['trees', 'fir', 36, 0, 1440, 305, 50, 110, '#172719']] },
+    wacoast: { sky: ['#1c2b38', '#9c8f86'], moon: [1150, 70], ops: [['water', 225, '#294658', '#c9d4d8'], ['stacks', [[640, 70, 70], [760, 40, 46], [1020, 50, 30]], 228, '#1c2725'], ['trees', 'fir', 6, 640, 820, 160, 30, 50, '#1b2c22'], ['cliff', 'l', 255, 140, '#25362a'], ['trees', 'fir', 12, 0, 300, 160, 60, 110, '#142419']] },
+    desert: { sky: ['#2a2040', '#e5925b'], sun: [1040, 140, '#ffcf7e'], ops: [['ridge', 200, 60, '#5d4a5c', 9, .7], ['ridge', 235, 30, '#7a5a4a', 7], ['dunes', 270, '#b98a55', 4], ['dunes', 300, '#9a6f43', 3]] },
+    joshua: { sky: ['#2a2244', '#e39a62'], sun: [300, 150, '#ffd08a'], ops: [['ridge', 210, 40, '#5c4a5e', 8], ['hills', 255, 20, '#7b6447'], ['mesa', 900, 262, 160, 40, '#6a5340'], ['trees', 'joshua', 9, 0, 1440, 300, 60, 110, '#2a2a20'], ['trees', 'sage', 18, 0, 1440, 312, 8, 14, '#5e6650']] },
+    redrock: { sky: ['#22263f', '#e08a5a'], sun: [1260, 120, '#ffcf88'], ops: [['ridge', 210, 30, '#5a3f44'], ['mesa', 120, 250, 380, 120, '#9a4a2e', '#c97b4e'], ['mesa', 860, 255, 320, 95, '#8a4028', '#c07048'], ['arch', 600, 280, 170, 120, '#a3543a'], ['trees', 'sage', 20, 0, 1440, 310, 9, 15, '#69704f']] },
+    utahfall: { sky: ['#22263f', '#d98a58'], sun: [200, 120, '#ffcf88'], ops: [['mesa', 380, 240, 420, 120, '#93452c', '#c47548'], ['mesa', 1000, 245, 320, 90, '#87402a', '#bd6e46'], ['hills', 270, 22, '#5a3a2a'], ['trees', 'aspen', 30, 0, 1440, 305, 50, 95, '#e0a835']] },
+    tetons: { sky: ['#182740', '#d4936e'], sun: [1290, 140, '#ffd59a'], ops: [['jag', 205, [[420, 120, 90], [560, 180, 110], [700, 140, 90], [860, 100, 90], [1020, 70, 80]], '#4c5466', '#ece8df'], ['water', 228, '#2a7f86', '#ffd59a'], ['trees', 'fir', 30, 0, 1440, 305, 50, 105, '#172719'], ['trees', 'sage', 10, 900, 1440, 318, 9, 15, '#6c7658']] },
+    yellowstone: { sky: ['#1b2840', '#c9906c'], sun: [1260, 120, '#ffd59a'], ops: [['jag', 200, [[260, 100, 90], [380, 150, 100], [520, 110, 90]], '#4c5466', '#ece8df'], ['hills', 240, 24, '#5a5a44'], ['plume', 980, 250], ['trees', 'pine', 24, 0, 1440, 300, 40, 95, '#1b2d22']] },
+    glacier: { sky: ['#172640', '#b98c7a'], sun: [1200, 110, '#ffd8a0'], ops: [['jag', 190, [[240, 110, 160], [560, 140, 180], [900, 120, 170], [1220, 100, 150]], '#4a5262', '#ece8df'], ['water', 230, '#2a5e72', '#ffd8a0'], ['trees', 'fir', 34, 0, 1440, 305, 50, 110, '#172719']] },
+  };
+  const PLAN = { A: 'shasta', B: 'alpine', C: 'granite', D: 'yosemite', E: 'sequoia', F: 'wacoast', G: 'cascades', H: 'redrock', I: 'utahfall', J: 'glacier', K: 'yellowstone', L: 'pass', M: 'lakesbasin', N: 'sierrafall', O: 'redwoods', P: 'redcoast', Q: 'beach', R: 'waterfall', S: 'oakhills', T: 'bluff', U: 'bigsur', V: 'mendo', W: 'desert', X: 'joshua', Y: 'yosemite', Z: 'tetons' };
+  const draw = (key) => {
+    const s = SC[PLAN[key]] || SC.redwoods; let seed = 0; for (const ch of key + (PLAN[key] || '')) seed = seed * 31 + ch.charCodeAt(0); R = rng(seed);
+    let h = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="vsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.sky[0]}"/><stop offset="1" stop-color="${s.sky[1]}"/></linearGradient><linearGradient id="vfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211810" stop-opacity="0"/><stop offset="1" stop-color="#211810"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#vsky)"/>`;
+    if (s.sun) h += `<circle cx="${s.sun[0]}" cy="${s.sun[1]}" r="60" fill="${s.sun[2]}" opacity=".18"/><circle cx="${s.sun[0]}" cy="${s.sun[1]}" r="30" fill="${s.sun[2]}"/>`;
+    if (s.moon) { h += `<circle cx="${s.moon[0]}" cy="${s.moon[1]}" r="22" fill="#f3e6c0" opacity=".9"/>` + Array.from({ length: 40 }, () => `<circle cx="${f(R() * W)}" cy="${f(R() * 120)}" r="${f(.6 + R() * 1.1)}" fill="#f3e6c0" opacity="${f(.3 + R() * .6)}"/>`).join(''); }
+    s.ops.forEach(([op, ...a]) => { h += OPS[op](...a); });
+    return h + `<rect y="${H - 70}" width="${W}" height="70" fill="url(#vfade)"/></svg>`;
+  };
+  let cur = '';
+  window.VLScene = p => {
+    if (!p || p.key === cur) return; cur = p.key;
+    let el = document.getElementById('scene');
+    if (!el) { el = document.createElement('div'); el.id = 'scene'; document.body.prepend(el); }
+    el.innerHTML = draw(p.key);
+    el.setAttribute('data-scene', PLAN[p.key] || '');
+    const pn = document.getElementById('panel'); if (pn) pn.style.setProperty('--scene', `url("data:image/svg+xml,${encodeURIComponent(el.innerHTML)}")`);
+  };
+  try { const [P] = window.VL && window.VL.cur ? window.VL.cur() : [0]; window.VLScene(window.VL.D.plans[P]); } catch (e) {}
+})();
+
 </script>
 
+<style id="fsTheme">
+/* Forest Service sign theme: routed brown wood, cream lettering, campfire amber, pine-green map */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#211810;--ink:#f3e6c0;--soft:#cdb98c;--card:#32251a;--line:#5d4630;--land:#34503b;--land2:#283f2f;--water:#173039;--edge:#8a7350;--amb:#eab04a;--wood:#4a3423;--wood2:#3c2a1c;--cream:#f3e6c0;--pine:#2c4733}
+body{background:var(--bg);font-family:Overpass,system-ui,sans-serif;position:relative}
+#scene{position:absolute;left:0;right:0;top:0;height:clamp(260px,30vw,380px);z-index:0;pointer-events:none;overflow:hidden}#scene svg{width:100%;height:100%;display:block}
+.top>p:first-of-type{background:rgba(26,19,12,.82);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:22px;max-width:72ch;color:var(--soft);backdrop-filter:blur(2px)}
+.startbar .sbrow{display:inline-flex;background:rgba(26,19,12,.82);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.views{text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#panel{background:linear-gradient(180deg,rgba(50,37,26,0) 0,rgba(50,37,26,0) 95px,rgba(50,37,26,.75) 150px,var(--card) 198px) top/100% 200px no-repeat,var(--scene,none) top center/cover no-repeat,var(--card);background-size:100% 200px,100% 200px,auto;padding-top:120px}
+#panel>h2{text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.top,.main,.vpane,.foot{position:relative;z-index:1}
+h1,h2,h3,.plan b,.legs b{font-family:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;letter-spacing:.01em}
+.top h1{display:inline-block;color:var(--cream);font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.08;padding:18px 26px 16px;border-radius:12px;max-width:100%;
+  background:repeating-linear-gradient(178deg,rgba(0,0,0,.10) 0 2px,transparent 2px 9px),repeating-linear-gradient(181deg,rgba(255,255,255,.035) 0 1px,transparent 1px 13px),var(--wood);
+  box-shadow:inset 0 0 0 5px var(--wood),inset 0 0 0 7px var(--cream),0 6px 0 #1a120b,0 14px 28px rgba(0,0,0,.45);position:relative}
+.top h1::before,.top h1::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d8cba5,#6f6450)}
+.top h1::before{left:-14px}.top h1::after{right:-14px}
+.top>p{color:var(--soft)}
+.plan{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 30px}
+.plan::before{left:12px;top:15px;bottom:auto;width:8px;height:15px;border-radius:2px;background:var(--pc)}
+.plan b{color:var(--cream);font-weight:700}
+.plan[aria-pressed=true]{border-color:var(--amb);box-shadow:0 0 0 2px var(--amb) inset}
+.glabel{color:var(--amb);letter-spacing:0;text-transform:none;font-size:15px;font-family:"Zilla Slab",Georgia,serif;font-weight:700}
+.seasons button,.views button{color:var(--soft)}
+.seasons button{background:var(--card);border-color:var(--line)}
+.seasons button[aria-pressed=true]{background:var(--amb);color:#2a1d10;border-color:var(--amb)}
+.views{border-bottom-color:var(--line)!important}
+.views button[aria-selected=true]{color:var(--cream)!important;border-bottom-color:var(--amb)!important}
+.tabs button[aria-selected=true]{color:var(--cream);border-bottom-color:var(--amb)}
+.lnk,.book a,.hk a,.ge a,.rbcamp a,.rbleg a,dd.stx a,.cm a,.vpane a{color:var(--amb)}
+:focus-visible{outline-color:var(--amb)}
+.card,.rbpick,.rbstop,.rbtot div,.rbempty,#stPanel,.startbar #stPanel{background:var(--card);border-color:var(--line)}
+.card{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h2{color:var(--cream)}
+.chip{border-color:var(--line);color:var(--soft)}
+.legs button[aria-current=true]{border-color:var(--amb);background:rgba(234,176,74,.10)}
+.n.h{background:var(--cream);color:var(--wood)}
+.detail{border-top-color:var(--amb)}
+.note,.snote{background:rgba(234,176,74,.08);border-color:var(--line)}
+.seg button[aria-pressed=true]{background:var(--amb);color:#2a1d10}
+.nav button,.rbact a,.rbact button{border-color:var(--line);color:var(--cream)}
+.rbact .go,.stform .go,.wform .go,button.go{background:var(--amb)!important;color:#2a1d10!important;border-color:var(--amb)!important}
+.mapbox{background:var(--water);border-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mapbox svg .st,.rbmap .st{fill:var(--land2);stroke:var(--edge)}
+.mapbox svg .ca{fill:var(--land)}
+.mapbox svg text{stroke:#16110b}
+.rbmap{background:var(--water)}
+.rbmap .lb{stroke:#16110b}
+.rbmap .pin,.rbsh .num{fill:var(--amb);background:var(--amb);color:#2a1d10}
+.rbmap .pn{fill:#2a1d10}
+.rbmap .seg{stroke:var(--amb)}
+.legend{background:var(--card);border-top-color:var(--line)}
+.mapctl button{background:rgba(50,37,26,.92)!important;color:var(--cream)!important}
+.mapctl button[aria-pressed=true]{background:var(--amb)!important;color:#2a1d10!important}
+.sb.r3{background:#5a8a4a;color:#fff}.sb.r2{background:#34503b;color:#dfe9c8}.sb.r1{background:#6b5530;color:#f6e1ad}.sb.r0{background:#6b3326;color:#f6cfc2}
+input,select,textarea{color-scheme:dark}
+.foot{color:var(--soft)}
+@media(max-width:600px){.top h1{padding:14px 18px 12px}.top h1::before,.top h1::after{display:none}}
+</style>
 </body>
 </html>
