@@ -239,17 +239,17 @@ function list(a) { return a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).joi
 function drawPanel() {
   const p = D.plans[P], g = p.legs[L], last = L === p.legs.length - 1;
   document.documentElement.style.setProperty('--c', p.color);
-  const rows = [['Drive', g.drive], ['Route', g.route], ['On the way', g.way], ['Camp', last ? '' : g.camp]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')
+  const rows = [['Drive', g.drive], ['Route', g.route], ['Must see on the drive', g.way], ['Camp', last ? '' : g.camp]].filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')
     + (!last ? `<dt>Book</dt><dd class="book">${g.book && g.book.length ? g.book.map(b => `<a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.l)} ↗</a>`).join('') : 'First-come only; no reservations'}</dd>` : '')
     + (g.eat && g.eat.length ? `<dt>Eat, break, stroll</dt><dd>${list(g.eat)}</dd>` : '') + (g.todo.length ? `<dt>With the kid</dt><dd>${list(g.todo)}</dd>` : '') + (g.hk ? `<dt>Hikes</dt><dd><button class="lnk" data-tab="hikes">See ${g.hk.list.filter(h => !K || h.kid).length} top hikes near ${esc(g.to)} →</button></dd>` : '');
   const hl = g.hk ? g.hk.list.filter(h => !K || h.kid) : [];
   const hikesHtml = g.hk ? `<div class="seg" role="group" aria-label="Who is hiking"><button data-kid="1" aria-pressed="${K}">With the kid</button><button data-kid="0" aria-pressed="${!K}">Adults only</button></div><p class="hkh">${K ? `Best-loved hikes near ${esc(g.to)} (${esc(g.hk.area)}), up to 8 mi round trip and 1,500 ft of gain.` : `Everything near ${esc(g.to)} (${esc(g.hk.area)}), including longer and harder hikes and adult activities.`} ★ = AllTrails rating where checked; tap “Reviews” for current reviews.</p><ul class="hk">${hl.map(h => `<li>${D.TR[h.n] ? `<svg class="tr" viewBox="0 0 72 72" role="img" aria-label="Trail shape from OpenStreetMap"><path d="${D.TR[h.n].p}"/>${D.TR[h.n].e ? `<circle cx="${D.TR[h.n].e.split(' ')[0]}" cy="${D.TR[h.n].e.split(' ')[1]}" r="3"/>` : ''}</svg>` : ''}<div class="t"><b>${esc(h.n)}</b>${h.r ? `<span class="rt">★ ${h.r} (${h.rc.toLocaleString()})</span>` : ''}</div><div class="m">${h.mi ? `${h.mi} mi${/one-way|One-way/.test(h.note) ? '' : ' round trip'}${h.ft ? ` · ${h.ft.toLocaleString()} ft gain` : ''} · ${h.d}` : 'Activity'}${!h.kid ? ' · <span class="ad">adults</span>' : ''}</div><div class="nt">${esc(h.note)}</div>${h.de ? `<div class="de">${esc(h.de)}</div>` : ''}${h.say ? `<div class="say"><b>What hikers say:</b> ${esc(h.say)}</div>` : ''}${h.mi ? `<a href="https://www.google.com/search?q=${encodeURIComponent(h.n + ' ' + g.hk.area + ' alltrails')}" target="_blank" rel="noopener">Reviews ↗</a>` : ''}${HG[h.n] ? `<button class="lnk onmap" data-map="${esc(h.n)}">Show on map</button>` : ''}</li>`).join('')}</ul>` : '';
-  if (last || !g.hk) T = 'plan';
+  if (T === 'hikes' && (last || !g.hk)) T = 'plan';
   panel.innerHTML = `<h2>${esc(p.name)}</h2><div class="tag">${esc(p.tag)}</div><button class="lnk favb" data-favplan="${p.key}">☆ Watch this trip for open campsites</button>${window.VLCustomBtn ? window.VLCustomBtn(p) : ''}
     <div class="chips"><span class="chip">${esc(p.nights)}</span><span class="chip">Best: ${esc(p.month)}</span><span class="chip ${p.warn ? 'warn' : ''}">${esc(p.chip)}</span></div>
     <p class="why">${esc(p.why)}</p>${S !== 'all' ? `<div class="snote"><b>${RL[p.season[S][0]]} in ${SEAS.find(x => x[0] === S)[1]}:</b> ${esc(p.season[S][1])}</div>` : `<div class="snote"><b>By season:</b> ${SEAS.slice(1).map(([k, l]) => `${l}: ${RL[p.season[k][0]]}`).join(' · ')}</div>`}
-    <ol class="legs">${p.legs.map((x, i) => `<li><button data-leg="${i}" aria-current="${i === L}"><span class="n ${i === p.legs.length - 1 ? 'h' : ''}">${i === p.legs.length - 1 ? '★' : i + 1}</span><span><b>${esc(x.to)}</b><br><small>${esc(x.days)}</small></span><small class="${window.VLDriveCls ? window.VLDriveCls(x.drive) : ''}">${esc(x.drive.split(' · ')[0])}</small></button></li>`).join('')}</ol>
-    <div class="detail"><h3>${esc(g.frm)} → ${esc(g.to)}</h3><div class="dd">${esc(g.days)}</div>${g.hk ? `<div class="tabs" role="tablist"><button role="tab" data-tab="plan" aria-selected="${T === 'plan'}">Day plan</button><button role="tab" data-tab="hikes" aria-selected="${T === 'hikes'}">Hikes (${g.hk.list.filter(h => !K || h.kid).length})</button></div>` : ''}${T === 'hikes' ? hikesHtml : `<dl>${window.VLStartRow ? window.VLStartRow(p, L) : ''}${rows}</dl>${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}`}
+    <ol class="legs">${p.legs.map((x, i) => `<li><button data-leg="${i}" aria-current="${i === L}"><span class="n ${i === p.legs.length - 1 ? 'h' : ''}">${i === p.legs.length - 1 ? '★' : i + 1}</span><span><b>${esc(x.to)}</b><br><small>${esc(window.VLDays ? window.VLDays(p, i) : x.days)}</small></span><small class="${window.VLDriveCls ? window.VLDriveCls(x.drive) : ''}">${esc(x.drive.split(' · ')[0])}</small></button></li>`).join('')}</ol>
+    <div class="detail"><h3>${esc(g.frm)} → ${esc(g.to)}</h3><div class="dd">${esc(window.VLDays ? window.VLDays(p, L) : g.days)}</div><div class="tabs" role="tablist"><button role="tab" data-tab="plan" aria-selected="${T === 'plan'}">Day plan</button>${g.hk ? `<button role="tab" data-tab="hikes" aria-selected="${T === 'hikes'}">Hikes (${g.hk.list.filter(h => !K || h.kid).length})</button>` : ''}${window.VLDayTab ? `<button role="tab" data-tab="days" aria-selected="${T === 'days'}">Day by day</button>` : ''}</div>${T === 'days' && window.VLDayTab ? window.VLDayTab(p, L) : T === 'hikes' ? hikesHtml : `<dl>${window.VLStartRow ? window.VLStartRow(p, L) : ''}${window.VLMust ? window.VLMust(p, L) : ''}${rows}</dl>${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}`}
     <div class="nav"><button data-step="-1" ${L === 0 ? 'disabled' : ''}>← Previous leg</button><button data-step="1" ${last ? 'disabled' : ''}>Next leg →</button></div></div>
     <div class="forum"><h3>${esc(p.forumTitle || 'What the forums say')}</h3>${list(p.forum)}</div>`;
 }
@@ -398,6 +398,20 @@ dd.stx small{color:var(--soft)}
 .legs small.over{color:light-dark(#a3261b,#ff8f84);font-weight:700}
 .legs small.under{color:var(--soft);font-style:italic}
 .custb{display:block;margin-top:6px}
+.must{margin:2px 0 0;padding-left:18px}
+.must li{margin:2px 0}
+.rbmust{margin-top:8px;font-size:14px}
+.dbd{margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:rgba(0,0,0,.12)}
+.dbd summary{cursor:pointer;font-weight:700;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;min-height:36px;padding-top:6px}
+.dbd summary span{font-weight:400;color:var(--soft);font-size:14px}
+.dday{margin:8px 0 10px}
+.dday .dh{font-weight:700;font-size:15px}
+.dday .dn{display:inline-block;background:var(--amb,#c2502e);color:#2a1d10;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:800;margin-right:8px}
+.dday ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+.dday li{margin:3px 0}
+.dday .lv{color:var(--soft)}
+.lnight{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:4px 0}
+.lnight button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:800;font-size:18px}
 </style>
 <script>
 (() => {
@@ -831,6 +845,97 @@ function driveRange(t) {
 window.VLDriveCls = t => { const r = driveRange(t); if (!r) return ''; return r[1] > MAXH ? ' over' : (MINH > 0 && r[1] < MINH ? ' under' : ''); };
 window.VLCustomBtn = p => `<button class="lnk custb" data-custom="${esc(p.key)}">Customize nights and stops</button>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-custom]'); if (b) { loadPlan(b.dataset.custom); setView('route'); window.scrollTo(0, (document.getElementById('views') || document.body).getBoundingClientRect().top + scrollY - 10); } });
+// ---------- Must see and day-by-day planner ----------
+const STOPINFO = (() => {
+  const m = {};
+  D.plans.forEach(p => p.legs.forEach((g, i) => {
+    if (i === p.legs.length - 1) return;
+    const o = m[g.to] || (m[g.to] = { todo: [], hikes: [], eat: [], seen: new Set() });
+    (g.todo || []).forEach(t => { if (!o.seen.has(t)) { o.seen.add(t); o.todo.push(t); } });
+    ((g.hk && g.hk.list) || []).forEach(h => { if (!o.seen.has('h:' + h.n)) { o.seen.add('h:' + h.n); o.hikes.push(h); } });
+    (g.eat || []).forEach(t => { if (!o.seen.has('e:' + t)) { o.seen.add('e:' + t); o.eat.push(t); } });
+  }));
+  return m;
+})();
+const kidHikes = info => info.hikes.filter(h => h.kid && h.mi).sort((a, b) => (b.r || 0) - (a.r || 0) || a.mi - b.mi);
+const hikeTxt = h => `${h.n} (${h.mi} mi${/one-way/i.test(h.note || '') ? ' one-way' : ''}${h.ft ? `, ${h.ft.toLocaleString()} ft up` : ''})`;
+function mustSee(name) {
+  const o = STOPINFO[name]; if (!o) return [];
+  const hk = kidHikes(o), acts = o.hikes.filter(h => !h.mi && h.kid !== false).map(h => h.n);
+  return [o.todo[0], hk[0] && hikeTxt(hk[0]), o.todo[1] || acts[0], o.todo[2] || hk[1] && hikeTxt(hk[1])].filter(Boolean).slice(0, 4);
+}
+const wayBits = w => String(w || '').split(/;\s*/).map(x => x.trim()).filter(Boolean);
+// days at one stop: arrival day, full days, and what to do before leaving
+function planStop(name, n, arr) {
+  const o = STOPINFO[name] || { todo: [], hikes: [], eat: [] };
+  const low = o.todo.join(' ').toLowerCase();
+  const hk = kidHikes(o), acts = o.todo.slice(1).concat(o.hikes.filter(h => !h.mi && !low.includes(h.n.toLowerCase().split(/[,(]/)[0].trim())).map(h => `${h.n}: ${h.note}`));
+  const first = o.todo[0], eats = (arr && arr.eat) || [];
+  const days = [], flex = ['Slow day: sleep in, creek or beach time, a long nap, and a campfire', 'Town day: groceries, laundry, a playground and an early dinner out', 'Free day: repeat the favorite so far, or try one of the longer hikes in the Hikes tab'];
+  const shortHike = () => { const i = hk.findIndex(h => h.mi <= 2.5); return i >= 0 ? hk.splice(i, 1)[0] : null; };
+  const a = [];
+  if (arr) a.push(`Drive from ${arr.from}: about ${hrs(arr.m)}${arr.long ? ' (over your daily limit)' : ''}`);
+  if (arr && arr.way && arr.way.length) a.push(`Must see on the drive: ${arr.way.join('; ')}`);
+  if (!arr || arr.m <= 240) { const sh = shortHike(); a.push(first ? `Afternoon: ${first}` : sh ? `Afternoon: ${hikeTxt(sh)}` : 'Afternoon: set up camp and explore around the campground'); }
+  else a.push(`Set up camp${first ? `; save “${first}” for tomorrow` : ''} and take a short walk around the campground`);
+  if (eats[0]) a.push(`Eat: ${eats[0]}`);
+  days.push({ kind: 'arrive', items: a });
+  let ei = 1, fi = 0, firstDone = !arr || arr.m <= 240;
+  for (let d = 1; d < n; d++) {
+    const it = [];
+    if (!firstDone && first) { it.push(`Morning: ${first}`); firstDone = true; }
+    const h = hk.shift(); if (h) it.push(`${it.length ? 'Afternoon' : 'Morning'} hike: ${hikeTxt(h)}${h.note ? `. ${h.note}` : ''}`);
+    const ac = acts.shift(); if (ac) it.push(`${/dawn|sunrise/i.test(ac) ? 'Early morning' : /sunset|stars|night/i.test(ac) ? 'Evening' : it.length > 1 ? 'Evening' : 'Afternoon'}: ${ac}`);
+    if (!it.length) it.push(flex[fi++ % flex.length]);
+    if (eats[ei]) it.push(`Eat: ${eats[ei++]}`); else if (d % 2) it.push('Evening: campfire and stars');
+    days.push({ kind: 'full', items: it });
+  }
+  const leave = acts.shift() || (hk[0] && hk[0].mi <= 2 ? hikeTxt(hk.shift()) : '');
+  return { days, leave };
+}
+// nights per stop on a loop: the plan's, or the person's own override
+let LOV = {}; try { LOV = JSON.parse(localStorage.getItem('vl_nights') || '{}') || {}; } catch (e) {}
+const planNights = (p, i) => { const m = String(p.legs[i].days).match(/(\d+)\D+(\d+)/); return m ? +m[2] - +m[1] + 1 : 1; };
+const loopNights = (p, i) => (LOV[p.key] && LOV[p.key][i]) || planNights(p, i);
+function loopDays(p) {
+  const out = []; let d = 1;
+  p.legs.forEach((g, i) => {
+    const last = i === p.legs.length - 1, r = driveRange(g.drive), m = r ? r[1] : 0;
+    const arr = { from: i === 0 ? (START.home ? 'home' : START.name) : p.legs[i - 1].to, m, long: m > MAXH, way: wayBits(g.way), eat: (g.eat || []).concat(p.legs[i + 1] && i + 1 < p.legs.length - 1 ? [] : []) };
+    if (last) { out.push({ day: d, stop: i, title: `Drive home from ${g.frm}`, items: [`Drive: ${g.drive}`].concat(arr.way.length ? [`Must see on the drive: ${arr.way.join('; ')}`] : []).concat((g.eat || []).slice(0, 2).map(e => `Eat: ${e}`)) }); return; }
+    const n = loopNights(p, i), sp = planStop(g.to, n, arr);
+    sp.days.forEach((x, k) => out.push({ day: d + k, stop: i, title: k === 0 ? `${g.frm} → ${g.to}` : `${g.to}, day ${k + 1}`, items: x.items, leave: k === sp.days.length - 1 ? sp.leave : '' }));
+    d += n;
+  });
+  return out;
+}
+window.VLDays = (p, i) => {
+  let d = 1; for (let k = 0; k < i; k++) d += loopNights(p, k);
+  if (i === p.legs.length - 1) return `Day ${d}`;
+  const n = loopNights(p, i); return `Days ${d}–${d + n - 1}`;
+};
+window.VLMust = (p, L) => {
+  const g = p.legs[L], last = L === p.legs.length - 1, ms = last ? [] : mustSee(g.to);
+  return ms.length ? `<dt>Must see</dt><dd><ul class="must">${ms.map(x => `<li>${esc(x)}</li>`).join('')}</ul></dd>` : '';
+};
+window.VLDayTab = (p, L) => {
+  const all = loopDays(p), changed = LOV[p.key] && Object.keys(LOV[p.key]).length;
+  let h = `<p class="hkh">Every day of the trip, built from each stop's must-sees, kid hikes and food picks. Change the nights at any stop and the days rebuild.${changed ? ' <button class="lnk" data-lreset="' + esc(p.key) + '">Back to the planned nights</button>' : ''}</p>`;
+  p.legs.forEach((g, i) => {
+    const days = all.filter(x => x.stop === i), last = i === p.legs.length - 1, n = last ? 0 : loopNights(p, i);
+    h += `<details class="dbd"${i === L ? ' open' : ''}><summary><b>${esc(last ? 'Home' : g.to)}</b><span>${esc(window.VLDays(p, i))}${last ? '' : ` · ${n} night${n > 1 ? 's' : ''}`}</span></summary>`;
+    if (!last) h += `<div class="lnight">Nights here <button data-lnight="${esc(p.key)}|${i}|-1" aria-label="One fewer night at ${esc(g.to)}">−</button><b>${n}</b><button data-lnight="${esc(p.key)}|${i}|1" aria-label="One more night at ${esc(g.to)}">+</button></div>`;
+    h += days.map(x => `<div class="dday"><div class="dh"><span class="dn">Day ${x.day}</span>${esc(x.title)}</div><ul>${x.items.map(t => `<li>${esc(t)}</li>`).join('')}${x.leave ? `<li class="lv">Before you leave: ${esc(x.leave)}</li>` : ''}</ul></div>`).join('');
+    h += `</details>`;
+  });
+  return h;
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lnight]');
+  if (b) { const [k, i, dlt] = b.dataset.lnight.split('|'), p = D.plans.find(x => x.key === k); if (!p) return; const cur = loopNights(p, +i), v = Math.max(1, Math.min(14, cur + +dlt)); LOV[k] = LOV[k] || {}; if (v === planNights(p, +i)) delete LOV[k][i]; else LOV[k][i] = v; if (!Object.keys(LOV[k]).length) delete LOV[k]; try { localStorage.setItem('vl_nights', JSON.stringify(LOV)); } catch (err) {} VL.redraw && VL.redraw(); return; }
+  const r = e.target.closest('[data-lreset]'); if (r) { delete LOV[r.dataset.lreset]; try { localStorage.setItem('vl_nights', JSON.stringify(LOV)); } catch (err) {} VL.redraw && VL.redraw(); }
+});
+
 function drawMapOnly() { const m = document.getElementById('rbMap'); if (m) m.outerHTML = mapSvg(plan()); }
 function routeText(P) {
   const L = [`Van route from ${START.home ? 'home' : START.name}: ${P.stops.length} stop${P.stops.length > 1 ? 's' : ''}, ${P.nights} nights${R.start ? ', starting ' + dayDate(0) : ''}`, ''];
@@ -838,6 +943,9 @@ function routeText(P) {
     L.push(`Drive ${sName(o.from)} → ${RB.names[o.s]}: about ${hrs(o.m)}, ${o.mi} mi${o.m > MAXH ? ` (over your ${hrTxt(DP.max)} max)` : o.m < MINH ? ` (under your ${hrTxt(DP.min)} min)` : ''}`);
     L.push(`Stop ${j + 1}: ${RB.names[o.s]}, ${o.n} night${o.n > 1 ? 's' : ''} (day ${o.off + 1}${R.start ? ', ' + dayDate(o.off) : ''})`);
     o.camps.forEach(id => { const c = CAMP[id]; L.push(`  • ${c.name}: ${c.url}${c.best ? ' · best sites ' + c.best[0].sites : ''}`); });
+    const ms = mustSee(RB.names[o.s]); if (ms.length) L.push(`  Must see: ${ms.join('; ')}`);
+    const sp = planStop(RB.names[o.s], o.n, { from: j === 0 ? (START.home ? 'home' : START.name) : RB.names[o.from], m: o.m, long: o.m > MAXH, way: wayFor(o.from, o.s), eat: eatFor(o.from, o.s) });
+    sp.days.forEach((x, k) => L.push(`  Day ${o.off + 1 + k}${R.start ? ' (' + dayDate(o.off + k) + ')' : ''}: ${x.items.join(' · ')}${k === sp.days.length - 1 && sp.leave ? ' · Before you leave: ' + sp.leave : ''}`));
   });
   if (P.back) L.push(`Drive ${RB.names[P.back.from]} → Home: about ${hrs(P.back.m)}, ${P.back.mi} mi`);
   return L.join('\n');
@@ -853,6 +961,13 @@ function routeForm(P) {
     <label class="chk"><input type="checkbox" name="prefOnly"> Only email me for the ★ best sites</label>
     <div class="act"><button class="go" type="submit">Save to favorites</button><button type="button" data-rbcancel>Cancel</button></div>
     <p class="msg">Each stop is checked for its own nights, for every start day in the window. The watch shows up in ★ Favorites and alerts.</p></form>`;
+}
+function eatFor(a, b) { const k = RB.geo[a + ',' + b] || RB.geo[b + ',' + a]; return k ? (D.plans[k[0]].legs[k[1]].eat || []) : []; }
+function wayFor(a, b) { const k = RB.geo[a + ',' + b] || RB.geo[b + ',' + a]; return k ? wayBits(D.plans[k[0]].legs[k[1]].way) : []; }
+function stopDays(o, j) {
+  const nm = RB.names[o.s], ms = mustSee(nm), sp = planStop(nm, o.n, { from: j === 0 ? (START.home ? 'home' : START.name) : RB.names[o.from], m: o.m, long: o.m > MAXH, way: wayFor(o.from, o.s), eat: eatFor(o.from, o.s) });
+  return (ms.length ? `<div class="rbmust"><b>Must see</b><ul class="must">${ms.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '')
+    + `<details class="dbd"><summary>Day by day (${o.n} night${o.n > 1 ? 's' : ''})</summary>${sp.days.map((x, k) => `<div class="dday"><div class="dh"><span class="dn">Day ${o.off + 1 + k}${R.start ? ' · ' + esc(dayDate(o.off + k)) : ''}</span>${k === 0 ? 'Arrive' : esc(nm) + ', day ' + (k + 1)}</div><ul>${x.items.map(t => `<li>${esc(t)}</li>`).join('')}${k === sp.days.length - 1 && sp.leave ? `<li class="lv">Before you leave: ${esc(sp.leave)}</li>` : ''}</ul></div>`).join('')}</details>`;
 }
 function drawRoute() {
   const keep = vRoute.querySelector('.rblist'), top = keep ? keep.scrollTop : 0;
@@ -882,7 +997,7 @@ function drawRoute() {
       h += `<li><div class="rbleg${long ? ' long' : short ? ' short' : ''}">${j === 0 ? 'From ' + (START.home ? 'home' : esc(START.name)) : 'From ' + esc(RB.names[o.from])}: ${j === 0 && !startExact() ? 'roughly' : 'about'} ${hrs(o.m)} · ${o.mi} mi${long ? ` · over your ${hrTxt(DP.max)} limit` : short ? ` · under your ${hrTxt(DP.min)} minimum` : ''} · <a href="${gdir(o.from, o.s)}" target="_blank" rel="noopener">Directions ↗</a>${sp ? `<div class="rbsplit">Split it with a night at <b>${esc(RB.names[sp.s])}</b>: ${hrs(sp.m1)} + ${hrs(sp.m2)}${sp.ok ? '' : ' (still long)'} <button class="lnk" data-rbadd="${sp.s}" data-rbat="${j}">Add this stop</button></div>` : ''}${short ? `<div class="rbsplit">A short hop. Keep it for an easy day, or drop this stop and drive farther.</div>` : ''}</div>
       <div class="rbstop"><div class="rbsh"><span class="num">${j + 1}</span><b>${esc(RB.names[o.s])}</b><span class="d">Day ${o.off + 1}–${o.off + o.n + 1}${R.start ? ' · ' + esc(dayDate(o.off)) + ' to ' + esc(dayDate(o.off + o.n)) : ''}</span>
         <span class="ctl"><label>Nights <input type="number" min="1" max="14" value="${o.n}" data-rbn="${o.s}" aria-label="Nights at ${esc(RB.names[o.s])}"></label>${R.order === 'mine' ? `<button data-rbup="${o.s}" aria-label="Move earlier"${j === 0 ? ' disabled' : ''}>↑</button><button data-rbdn="${o.s}" aria-label="Move later"${j === P.stops.length - 1 ? ' disabled' : ''}>↓</button>` : ''}</span></div>
-        ${o.camps.map(id => { const c = CAMP[id]; return `<div class="rbcamp"><b>${esc(c.name)}</b> · ${c.url.startsWith('https://') ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${monitored(c) ? 'Book on ' + esc(srcName(c)) : 'Booking page'} ↗</a>` : c.url.startsWith('tel:') ? `<a href="${esc(c.url)}">Call to book</a>` : esc(srcName(c))}${c.best ? `<div class="best"><span class="star">★ Best sites</span> ${esc(c.best[0].sites)} <span class="why">· ${esc(c.best[0].why)}</span></div>` : ''}</div>`; }).join('')}</div></li>`;
+        ${o.camps.map(id => { const c = CAMP[id]; return `<div class="rbcamp"><b>${esc(c.name)}</b> · ${c.url.startsWith('https://') ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${monitored(c) ? 'Book on ' + esc(srcName(c)) : 'Booking page'} ↗</a>` : c.url.startsWith('tel:') ? `<a href="${esc(c.url)}">Call to book</a>` : esc(srcName(c))}${c.best ? `<div class="best"><span class="star">★ Best sites</span> ${esc(c.best[0].sites)} <span class="why">· ${esc(c.best[0].why)}</span></div>` : ''}</div>`; }).join('')}${stopDays(o, j)}</div></li>`;
     });
     if (P.back) h += `<li><div class="rbleg${P.back.m > MAXH ? ' long' : ''}">${START.home ? 'Home' : 'Back to ' + esc(START.name)} from ${esc(RB.names[P.back.from])}: ${startExact() ? 'about' : 'roughly'} ${hrs(P.back.m)} · ${P.back.mi} mi${P.back.m > MAXH ? ` · over your ${hrTxt(DP.max)} limit` : ''} · <a href="${gdir(P.back.from, 0)}" target="_blank" rel="noopener">Directions ↗</a></div></li>`;
     h += `</ol>`;
