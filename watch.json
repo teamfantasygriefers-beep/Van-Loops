@@ -391,7 +391,8 @@
 "area": "North Coast and redwoods",
 "stop": "Jedediah Smith",
 "plans": [
-"F"
+"F",
+"US"
 ],
 "best": [
 {
@@ -1051,7 +1052,8 @@
 "stop": "Kernville / Kern River",
 "plans": [
 "N",
-"W"
+"W",
+"US"
 ]
 },
 {
@@ -1064,7 +1066,8 @@
 "stop": "Kernville / Kern River",
 "plans": [
 "N",
-"W"
+"W",
+"US"
 ]
 },
 {
@@ -1114,7 +1117,8 @@
 "area": "California deserts",
 "stop": "Furnace Creek / Death Valley",
 "plans": [
-"W"
+"W",
+"US"
 ]
 },
 {
@@ -1259,7 +1263,8 @@
 "area": "Oregon",
 "stop": "South Beach / Newport",
 "plans": [
-"F"
+"F",
+"US"
 ]
 },
 {
@@ -1309,7 +1314,8 @@
 "area": "Washington",
 "stop": "Colonial Creek",
 "plans": [
-"G"
+"G",
+"US"
 ],
 "best": [
 {
@@ -1327,7 +1333,8 @@
 "area": "Washington",
 "stop": "Colonial Creek",
 "plans": [
-"G"
+"G",
+"US"
 ],
 "best": [
 {
@@ -1411,7 +1418,8 @@
 "area": "Washington",
 "stop": "Seaquest / St. Helens",
 "plans": [
-"G"
+"G",
+"US"
 ]
 },
 {
@@ -1582,7 +1590,8 @@
 "area": "Nevada and Utah",
 "stop": "Valley of Fire",
 "plans": [
-"I"
+"I",
+"US"
 ]
 },
 {
@@ -1616,6 +1625,18 @@
 "sites": "Loop F, Loop D, Loop B",
 "why": "Loop F shade, D privacy, B riverside"
 }
+]
+},
+{
+"id": "rg:233876",
+"name": "Sibley Lake",
+"kind": "rg",
+"ref": 233876,
+"url": "https://www.recreation.gov/camping/campgrounds/233876",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Bighorn Mountains",
+"plans": [
+"US"
 ]
 },
 {
@@ -1711,7 +1732,8 @@
 "area": "Idaho, Montana and Wyoming",
 "stop": "Fish Creek / Lake McDonald",
 "plans": [
-"J"
+"J",
+"US"
 ],
 "best": [
 {
@@ -1737,6 +1759,18 @@
 "sites": "179, 359",
 "why": "Near the river"
 }
+]
+},
+{
+"id": "x:Henrys Lake / Island Park",
+"name": "Idaho State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://parksandrecreation.idaho.gov/parks/henrys-lake/",
+"area": "Idaho, Montana and Wyoming",
+"stop": "Henrys Lake / Island Park",
+"plans": [
+"US"
 ]
 },
 {
@@ -1766,7 +1800,8 @@
 "area": "Idaho, Montana and Wyoming",
 "stop": "Madison / Old Faithful",
 "plans": [
-"K"
+"K",
+"US"
 ]
 },
 {
@@ -1983,6 +2018,878 @@
 "stop": "Saddlehorn / Colorado NM",
 "plans": [
 "CO"
+]
+},
+{
+"id": "rg:250874",
+"name": "Kanza View",
+"kind": "rg",
+"ref": 250874,
+"url": "https://www.recreation.gov/camping/campgrounds/250874",
+"area": "Southwest and the Plains",
+"stop": "Flint Hills / Council Grove",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:10159237",
+"name": "Neosho Park",
+"kind": "rg",
+"ref": 10159237,
+"url": "https://www.recreation.gov/camping/campgrounds/10159237",
+"area": "Southwest and the Plains",
+"stop": "Flint Hills / Council Grove",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:258825",
+"name": "Desert View",
+"kind": "rg",
+"ref": 258825,
+"url": "https://www.recreation.gov/camping/campgrounds/258825",
+"area": "Southwest and the Plains",
+"stop": "Grand Canyon South Rim",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:232490",
+"name": "Mather",
+"kind": "rg",
+"ref": 232490,
+"url": "https://www.recreation.gov/camping/campgrounds/232490",
+"area": "Southwest and the Plains",
+"stop": "Grand Canyon South Rim",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Indian Cave",
+"name": "Nebraska state parks",
+"kind": "x",
+"ref": null,
+"url": "https://outdoornebraska.gov/location/indian-cave/",
+"area": "Southwest and the Plains",
+"stop": "Indian Cave",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Mesa Verde",
+"name": "Morefield Campground",
+"kind": "x",
+"ref": null,
+"url": "https://www.visitmesaverde.com/lodging-camping/morefield-campground/",
+"area": "Southwest and the Plains",
+"stop": "Mesa Verde",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Moab / Dead Horse Point",
+"name": "Utah State Parks reservations",
+"kind": "x",
+"ref": null,
+"url": "https://utahstateparks.reserveamerica.com/",
+"area": "Southwest and the Plains",
+"stop": "Moab / Dead Horse Point",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Palo Duro Canyon",
+"name": "Texas State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://texasstateparks.reserveamerica.com/",
+"area": "Southwest and the Plains",
+"stop": "Palo Duro Canyon",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Santa Fe",
+"name": "New Mexico State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://newmexicostateparks.reserveamerica.com/",
+"area": "Southwest and the Plains",
+"stop": "Santa Fe",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:10038733",
+"name": "Doris",
+"kind": "rg",
+"ref": 10038733,
+"url": "https://www.recreation.gov/camping/campgrounds/10038733",
+"area": "Southwest and the Plains",
+"stop": "Wichita Mountains",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:234182",
+"name": "Mount Pisgah",
+"kind": "rg",
+"ref": 234182,
+"url": "https://www.recreation.gov/camping/campgrounds/234182",
+"area": "The South and Appalachians",
+"stop": "Blue Ridge Parkway / Asheville",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Chicot State Park",
+"name": "Louisiana State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.lastateparks.com/parks-preserves/chicot-state-park",
+"area": "The South and Appalachians",
+"stop": "Chicot State Park",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:232487",
+"name": "Elkmont",
+"kind": "rg",
+"ref": 232487,
+"url": "https://www.recreation.gov/camping/campgrounds/232487",
+"area": "The South and Appalachians",
+"stop": "Great Smoky Mountains",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:250796",
+"name": "Davis Bayou",
+"kind": "rg",
+"ref": 250796,
+"url": "https://www.recreation.gov/camping/campgrounds/250796",
+"area": "The South and Appalachians",
+"stop": "Gulf Islands / Ocean Springs",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Gulf State Park",
+"name": "Alabama State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.alapark.com/parks/gulf-state-park",
+"area": "The South and Appalachians",
+"stop": "Gulf State Park",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:247559",
+"name": "Gulpha Gorge",
+"kind": "rg",
+"ref": 247559,
+"url": "https://www.recreation.gov/camping/campgrounds/247559",
+"area": "The South and Appalachians",
+"stop": "Hot Springs",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Hunting Island",
+"name": "South Carolina State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://southcarolinaparks.com/hunting-island",
+"area": "The South and Appalachians",
+"stop": "Hunting Island",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Lake of the Ozarks",
+"name": "Missouri State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://mostateparks.com/park/lake-ozarks-state-park",
+"area": "The South and Appalachians",
+"stop": "Lake of the Ozarks",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Ledges State Park",
+"name": "Iowa state parks",
+"kind": "x",
+"ref": null,
+"url": "https://iowastateparks.reserveamerica.com/",
+"area": "The South and Appalachians",
+"stop": "Ledges State Park",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:232467",
+"name": "Mammoth Cave",
+"kind": "rg",
+"ref": 232467,
+"url": "https://www.recreation.gov/camping/campgrounds/232467",
+"area": "The South and Appalachians",
+"stop": "Mammoth Cave",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:New River Gorge",
+"name": "West Virginia State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://wvstateparks.com/park/babcock-state-park/",
+"area": "The South and Appalachians",
+"stop": "New River Gorge",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:232459",
+"name": "Big Meadows",
+"kind": "rg",
+"ref": 232459,
+"url": "https://www.recreation.gov/camping/campgrounds/232459",
+"area": "The South and Appalachians",
+"stop": "Shenandoah",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Skidaway Island / Savannah",
+"name": "Georgia State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://gastateparks.org/SkidawayIsland",
+"area": "The South and Appalachians",
+"stop": "Skidaway Island / Savannah",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:St. Augustine / Anastasia",
+"name": "Florida State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.floridastateparks.org/parks-and-trails/anastasia-state-park",
+"area": "The South and Appalachians",
+"stop": "St. Augustine / Anastasia",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:St. George Island",
+"name": "Florida State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.floridastateparks.org/parks-and-trails/dr-julian-g-bruce-st-george-island-state-park",
+"area": "The South and Appalachians",
+"stop": "St. George Island",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:232508",
+"name": "Blackwoods",
+"kind": "rg",
+"ref": 232508,
+"url": "https://www.recreation.gov/camping/campgrounds/232508",
+"area": "Mid-Atlantic and New England",
+"stop": "Acadia",
+"plans": [
+"NA",
+"US"
+]
+},
+{
+"id": "rg:234674",
+"name": "Seawall",
+"kind": "rg",
+"ref": 234674,
+"url": "https://www.recreation.gov/camping/campgrounds/234674",
+"area": "Mid-Atlantic and New England",
+"stop": "Acadia",
+"plans": [
+"NA",
+"US"
+]
+},
+{
+"id": "x:Adirondacks / Lake Placid",
+"name": "New York State campgrounds",
+"kind": "x",
+"ref": null,
+"url": "https://newyorkstateparks.reserveamerica.com/",
+"area": "Mid-Atlantic and New England",
+"stop": "Adirondacks / Lake Placid",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:232507",
+"name": "Assateague",
+"kind": "rg",
+"ref": 232507,
+"url": "https://www.recreation.gov/camping/campgrounds/232507",
+"area": "Mid-Atlantic and New England",
+"stop": "Assateague Island",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Belleplain / Cape May",
+"name": "NJ State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://dep.nj.gov/parksandforests/state-forest/belleplain-state-forest/",
+"area": "Mid-Atlantic and New England",
+"stop": "Belleplain / Cape May",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Berkshires / October Mountain",
+"name": "Massachusetts State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.mass.gov/locations/october-mountain-state-forest",
+"area": "Mid-Atlantic and New England",
+"stop": "Berkshires / October Mountain",
+"plans": [
+"NB"
+]
+},
+{
+"id": "x:Burlingame / Rhode Island shore",
+"name": "RI State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://riparks.ri.gov/campgrounds/burlingame-state-campground",
+"area": "Mid-Atlantic and New England",
+"stop": "Burlingame / Rhode Island shore",
+"plans": [
+"NC",
+"US"
+]
+},
+{
+"id": "x:Camden Hills",
+"name": "Maine State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.campwithme.com/",
+"area": "Mid-Atlantic and New England",
+"stop": "Camden Hills",
+"plans": [
+"NA"
+]
+},
+{
+"id": "x:Cape Cod",
+"name": "Massachusetts State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.mass.gov/locations/nickerson-state-park",
+"area": "Mid-Atlantic and New England",
+"stop": "Cape Cod",
+"plans": [
+"NC",
+"US"
+]
+},
+{
+"id": "x:Cape Henlopen",
+"name": "Delaware State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://destateparks.com/Beaches/CapeHenlopen",
+"area": "Mid-Atlantic and New England",
+"stop": "Cape Henlopen",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Green Mountains / Woodford",
+"name": "Vermont State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://vtstateparks.com/woodford.html",
+"area": "Mid-Atlantic and New England",
+"stop": "Green Mountains / Woodford",
+"plans": [
+"NB"
+]
+},
+{
+"id": "x:Hammonasset Beach",
+"name": "CT State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://portal.ct.gov/deep/state-parks/parks/hammonasset-beach-state-park",
+"area": "Mid-Atlantic and New England",
+"stop": "Hammonasset Beach",
+"plans": [
+"NC",
+"US"
+]
+},
+{
+"id": "x:Lake Champlain / Grand Isle",
+"name": "Vermont State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://vtstateparks.com/grandisle.html",
+"area": "Mid-Atlantic and New England",
+"stop": "Lake Champlain / Grand Isle",
+"plans": [
+"NB"
+]
+},
+{
+"id": "x:Pine Creek Gorge",
+"name": "PA State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.dcnr.pa.gov/StateParks/FindAPark/LeonardHarrisonStatePark/",
+"area": "Mid-Atlantic and New England",
+"stop": "Pine Creek Gorge",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Stowe / Little River",
+"name": "Vermont State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://vtstateparks.com/littleriver.html",
+"area": "Mid-Atlantic and New England",
+"stop": "Stowe / Little River",
+"plans": [
+"NB",
+"US"
+]
+},
+{
+"id": "x:White Mountains / Franconia Notch",
+"name": "NH State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.nhstateparks.org/visit/state-parks/lafayette-place-campground",
+"area": "Mid-Atlantic and New England",
+"stop": "White Mountains / Franconia Notch",
+"plans": [
+"NA",
+"NB",
+"US"
+]
+},
+{
+"id": "x:Black Hills / Custer",
+"name": "South Dakota State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://gfp.sd.gov/parks/detail/custer-state-park/",
+"area": "Great Lakes and Northern Plains",
+"stop": "Black Hills / Custer",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Cuyahoga Valley",
+"name": "Ohio State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/west-branch-state-park",
+"area": "Great Lakes and Northern Plains",
+"stop": "Cuyahoga Valley",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Devil's Lake",
+"name": "Wisconsin State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://dnr.wisconsin.gov/topic/parks/devilslake",
+"area": "Great Lakes and Northern Plains",
+"stop": "Devil's Lake",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Indiana Dunes",
+"name": "Indiana State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.in.gov/dnr/state-parks/parks-lakes/indiana-dunes-state-park/",
+"area": "Great Lakes and Northern Plains",
+"stop": "Indiana Dunes",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Itasca",
+"name": "Minnesota State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.dnr.state.mn.us/state_parks/reservations.html",
+"area": "Great Lakes and Northern Plains",
+"stop": "Itasca",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:North Shore / Gooseberry Falls",
+"name": "Minnesota State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://www.dnr.state.mn.us/state_parks/reservations.html",
+"area": "Great Lakes and Northern Plains",
+"stop": "North Shore / Gooseberry Falls",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:247602",
+"name": "Twelvemile Beach",
+"kind": "rg",
+"ref": 247602,
+"url": "https://www.recreation.gov/camping/campgrounds/247602",
+"area": "Great Lakes and Northern Plains",
+"stop": "Pictured Rocks",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Starved Rock",
+"name": "Illinois DNR",
+"kind": "x",
+"ref": null,
+"url": "https://dnr.illinois.gov/parks/park.starvedrock.html",
+"area": "Great Lakes and Northern Plains",
+"stop": "Starved Rock",
+"plans": [
+"US"
+]
+},
+{
+"id": "rg:251160",
+"name": "Cottonwood",
+"kind": "rg",
+"ref": 251160,
+"url": "https://www.recreation.gov/camping/campgrounds/251160",
+"area": "Great Lakes and Northern Plains",
+"stop": "Theodore Roosevelt NP",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Banff",
+"name": "Parks Canada reservations",
+"kind": "x",
+"ref": null,
+"url": "https://reservation.pc.gc.ca/",
+"area": "Canada and Alaska",
+"stop": "Banff",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Boya Lake",
+"name": "BC Parks camping",
+"kind": "x",
+"ref": null,
+"url": "https://camping.bcparks.ca/",
+"area": "Canada and Alaska",
+"stop": "Boya Lake",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Dawson Creek",
+"name": "Dawson Creek visitor info",
+"kind": "x",
+"ref": null,
+"url": "https://www.tourismdawsoncreek.com/",
+"area": "Canada and Alaska",
+"stop": "Dawson Creek",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Denali",
+"name": "Denali campgrounds",
+"kind": "x",
+"ref": null,
+"url": "https://www.reservedenali.com/",
+"area": "Canada and Alaska",
+"stop": "Denali",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Fairbanks / Chena",
+"name": "Alaska State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://dnr.alaska.gov/parks/",
+"area": "Canada and Alaska",
+"stop": "Fairbanks / Chena",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Fort Nelson",
+"name": "Northern Rockies visitor info",
+"kind": "x",
+"ref": null,
+"url": "https://www.northernrockies.ca/",
+"area": "Canada and Alaska",
+"stop": "Fort Nelson",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Jasper",
+"name": "Parks Canada reservations",
+"kind": "x",
+"ref": null,
+"url": "https://reservation.pc.gc.ca/",
+"area": "Canada and Alaska",
+"stop": "Jasper",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Kinaskan Lake",
+"name": "BC Parks camping",
+"kind": "x",
+"ref": null,
+"url": "https://camping.bcparks.ca/",
+"area": "Canada and Alaska",
+"stop": "Kinaskan Lake",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Kluane / Haines Junction",
+"name": "Parks Canada reservations",
+"kind": "x",
+"ref": null,
+"url": "https://reservation.pc.gc.ca/",
+"area": "Canada and Alaska",
+"stop": "Kluane / Haines Junction",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Kluane Lake",
+"name": "Yukon government campgrounds (first-come)",
+"kind": "x",
+"ref": null,
+"url": "https://yukon.ca/en/campgrounds",
+"area": "Canada and Alaska",
+"stop": "Kluane Lake",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Liard River Hot Springs",
+"name": "BC Parks camping",
+"kind": "x",
+"ref": null,
+"url": "https://camping.bcparks.ca/",
+"area": "Canada and Alaska",
+"stop": "Liard River Hot Springs",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Matanuska Glacier",
+"name": "Alaska State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://dnr.alaska.gov/parks/",
+"area": "Canada and Alaska",
+"stop": "Matanuska Glacier",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Prince George / Purden Lake",
+"name": "BC Parks camping",
+"kind": "x",
+"ref": null,
+"url": "https://camping.bcparks.ca/",
+"area": "Canada and Alaska",
+"stop": "Prince George / Purden Lake",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Seward / Kenai Fjords",
+"name": "City of Seward campgrounds",
+"kind": "x",
+"ref": null,
+"url": "https://www.cityofseward.us/departments/parks-recreation/campgrounds",
+"area": "Canada and Alaska",
+"stop": "Seward / Kenai Fjords",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Smithers",
+"name": "BC Parks camping",
+"kind": "x",
+"ref": null,
+"url": "https://camping.bcparks.ca/",
+"area": "Canada and Alaska",
+"stop": "Smithers",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Stewart / Hyder",
+"name": "District of Stewart",
+"kind": "x",
+"ref": null,
+"url": "https://districtofstewart.com/",
+"area": "Canada and Alaska",
+"stop": "Stewart / Hyder",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Teslin Lake",
+"name": "Yukon government campgrounds (first-come)",
+"kind": "x",
+"ref": null,
+"url": "https://yukon.ca/en/campgrounds",
+"area": "Canada and Alaska",
+"stop": "Teslin Lake",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Tok",
+"name": "Alaska State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://dnr.alaska.gov/parks/",
+"area": "Canada and Alaska",
+"stop": "Tok",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Tok, heading home",
+"name": "Alaska State Parks",
+"kind": "x",
+"ref": null,
+"url": "https://dnr.alaska.gov/parks/",
+"area": "Canada and Alaska",
+"stop": "Tok, heading home",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Watson Lake",
+"name": "Yukon government campgrounds (first-come)",
+"kind": "x",
+"ref": null,
+"url": "https://yukon.ca/en/campgrounds",
+"area": "Canada and Alaska",
+"stop": "Watson Lake",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Wells Gray",
+"name": "BC Parks camping",
+"kind": "x",
+"ref": null,
+"url": "https://camping.bcparks.ca/",
+"area": "Canada and Alaska",
+"stop": "Wells Gray",
+"plans": [
+"US"
+]
+},
+{
+"id": "x:Whitehorse",
+"name": "Yukon government campgrounds (first-come)",
+"kind": "x",
+"ref": null,
+"url": "https://yukon.ca/en/campgrounds",
+"area": "Canada and Alaska",
+"stop": "Whitehorse",
+"plans": [
+"US"
 ]
 }
 ],
@@ -3101,6 +4008,722 @@
 "x:Washoe Lake"
 ]
 }
+],
+"NA": [
+{
+"to": "Camden Hills",
+"off": 0,
+"n": 2,
+"camps": [
+"x:Camden Hills"
+]
+},
+{
+"to": "Acadia",
+"off": 2,
+"n": 3,
+"camps": [
+"rg:232508",
+"rg:234674"
+]
+},
+{
+"to": "White Mountains / Franconia Notch",
+"off": 5,
+"n": 2,
+"camps": [
+"x:White Mountains / Franconia Notch"
+]
+}
+],
+"NB": [
+{
+"to": "White Mountains / Franconia Notch",
+"off": 0,
+"n": 2,
+"camps": [
+"x:White Mountains / Franconia Notch"
+]
+},
+{
+"to": "Stowe / Little River",
+"off": 2,
+"n": 2,
+"camps": [
+"x:Stowe / Little River"
+]
+},
+{
+"to": "Lake Champlain / Grand Isle",
+"off": 4,
+"n": 2,
+"camps": [
+"x:Lake Champlain / Grand Isle"
+]
+},
+{
+"to": "Green Mountains / Woodford",
+"off": 6,
+"n": 2,
+"camps": [
+"x:Green Mountains / Woodford"
+]
+},
+{
+"to": "Berkshires / October Mountain",
+"off": 8,
+"n": 2,
+"camps": [
+"x:Berkshires / October Mountain"
+]
+}
+],
+"NC": [
+{
+"to": "Cape Cod",
+"off": 0,
+"n": 3,
+"camps": [
+"x:Cape Cod"
+]
+},
+{
+"to": "Burlingame / Rhode Island shore",
+"off": 3,
+"n": 2,
+"camps": [
+"x:Burlingame / Rhode Island shore"
+]
+},
+{
+"to": "Hammonasset Beach",
+"off": 5,
+"n": 2,
+"camps": [
+"x:Hammonasset Beach"
+]
+}
+],
+"US": [
+{
+"to": "Kernville / Kern River",
+"off": 0,
+"n": 2,
+"camps": [
+"rg:232889",
+"rg:232890"
+]
+},
+{
+"to": "Furnace Creek / Death Valley",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232496"
+]
+},
+{
+"to": "Valley of Fire",
+"off": 4,
+"n": 2,
+"camps": [
+"x:Valley of Fire"
+]
+},
+{
+"to": "Grand Canyon South Rim",
+"off": 6,
+"n": 3,
+"camps": [
+"rg:232490",
+"rg:258825"
+]
+},
+{
+"to": "Moab / Dead Horse Point",
+"off": 9,
+"n": 3,
+"camps": [
+"x:Moab / Dead Horse Point"
+]
+},
+{
+"to": "Mesa Verde",
+"off": 12,
+"n": 2,
+"camps": [
+"x:Mesa Verde"
+]
+},
+{
+"to": "Santa Fe",
+"off": 14,
+"n": 2,
+"camps": [
+"x:Santa Fe"
+]
+},
+{
+"to": "Palo Duro Canyon",
+"off": 16,
+"n": 2,
+"camps": [
+"x:Palo Duro Canyon"
+]
+},
+{
+"to": "Wichita Mountains",
+"off": 18,
+"n": 2,
+"camps": [
+"rg:10038733"
+]
+},
+{
+"to": "Flint Hills / Council Grove",
+"off": 20,
+"n": 2,
+"camps": [
+"rg:250874",
+"rg:10159237"
+]
+},
+{
+"to": "Indian Cave",
+"off": 22,
+"n": 2,
+"camps": [
+"x:Indian Cave"
+]
+},
+{
+"to": "Ledges State Park",
+"off": 24,
+"n": 2,
+"camps": [
+"x:Ledges State Park"
+]
+},
+{
+"to": "Lake of the Ozarks",
+"off": 26,
+"n": 2,
+"camps": [
+"x:Lake of the Ozarks"
+]
+},
+{
+"to": "Hot Springs",
+"off": 28,
+"n": 2,
+"camps": [
+"rg:247559"
+]
+},
+{
+"to": "Chicot State Park",
+"off": 30,
+"n": 2,
+"camps": [
+"x:Chicot State Park"
+]
+},
+{
+"to": "Gulf Islands / Ocean Springs",
+"off": 32,
+"n": 2,
+"camps": [
+"rg:250796"
+]
+},
+{
+"to": "Gulf State Park",
+"off": 34,
+"n": 2,
+"camps": [
+"x:Gulf State Park"
+]
+},
+{
+"to": "St. George Island",
+"off": 36,
+"n": 2,
+"camps": [
+"x:St. George Island"
+]
+},
+{
+"to": "St. Augustine / Anastasia",
+"off": 38,
+"n": 2,
+"camps": [
+"x:St. Augustine / Anastasia"
+]
+},
+{
+"to": "Skidaway Island / Savannah",
+"off": 40,
+"n": 2,
+"camps": [
+"x:Skidaway Island / Savannah"
+]
+},
+{
+"to": "Hunting Island",
+"off": 42,
+"n": 2,
+"camps": [
+"x:Hunting Island"
+]
+},
+{
+"to": "Blue Ridge Parkway / Asheville",
+"off": 44,
+"n": 2,
+"camps": [
+"rg:234182"
+]
+},
+{
+"to": "Great Smoky Mountains",
+"off": 46,
+"n": 3,
+"camps": [
+"rg:232487"
+]
+},
+{
+"to": "Mammoth Cave",
+"off": 49,
+"n": 2,
+"camps": [
+"rg:232467"
+]
+},
+{
+"to": "New River Gorge",
+"off": 51,
+"n": 2,
+"camps": [
+"x:New River Gorge"
+]
+},
+{
+"to": "Shenandoah",
+"off": 53,
+"n": 2,
+"camps": [
+"rg:232459"
+]
+},
+{
+"to": "Assateague Island",
+"off": 55,
+"n": 2,
+"camps": [
+"rg:232507"
+]
+},
+{
+"to": "Cape Henlopen",
+"off": 57,
+"n": 2,
+"camps": [
+"x:Cape Henlopen"
+]
+},
+{
+"to": "Belleplain / Cape May",
+"off": 59,
+"n": 2,
+"camps": [
+"x:Belleplain / Cape May"
+]
+},
+{
+"to": "Hammonasset Beach",
+"off": 61,
+"n": 2,
+"camps": [
+"x:Hammonasset Beach"
+]
+},
+{
+"to": "Burlingame / Rhode Island shore",
+"off": 63,
+"n": 2,
+"camps": [
+"x:Burlingame / Rhode Island shore"
+]
+},
+{
+"to": "Cape Cod",
+"off": 65,
+"n": 3,
+"camps": [
+"x:Cape Cod"
+]
+},
+{
+"to": "Acadia",
+"off": 68,
+"n": 3,
+"camps": [
+"rg:232508",
+"rg:234674"
+]
+},
+{
+"to": "White Mountains / Franconia Notch",
+"off": 71,
+"n": 2,
+"camps": [
+"x:White Mountains / Franconia Notch"
+]
+},
+{
+"to": "Stowe / Little River",
+"off": 73,
+"n": 2,
+"camps": [
+"x:Stowe / Little River"
+]
+},
+{
+"to": "Adirondacks / Lake Placid",
+"off": 75,
+"n": 2,
+"camps": [
+"x:Adirondacks / Lake Placid"
+]
+},
+{
+"to": "Pine Creek Gorge",
+"off": 77,
+"n": 2,
+"camps": [
+"x:Pine Creek Gorge"
+]
+},
+{
+"to": "Cuyahoga Valley",
+"off": 79,
+"n": 2,
+"camps": [
+"x:Cuyahoga Valley"
+]
+},
+{
+"to": "Indiana Dunes",
+"off": 81,
+"n": 2,
+"camps": [
+"x:Indiana Dunes"
+]
+},
+{
+"to": "Starved Rock",
+"off": 83,
+"n": 2,
+"camps": [
+"x:Starved Rock"
+]
+},
+{
+"to": "Devil's Lake",
+"off": 85,
+"n": 2,
+"camps": [
+"x:Devil's Lake"
+]
+},
+{
+"to": "Pictured Rocks",
+"off": 87,
+"n": 2,
+"camps": [
+"rg:247602"
+]
+},
+{
+"to": "North Shore / Gooseberry Falls",
+"off": 89,
+"n": 2,
+"camps": [
+"x:North Shore / Gooseberry Falls"
+]
+},
+{
+"to": "Itasca",
+"off": 91,
+"n": 2,
+"camps": [
+"x:Itasca"
+]
+},
+{
+"to": "Theodore Roosevelt NP",
+"off": 93,
+"n": 2,
+"camps": [
+"rg:251160"
+]
+},
+{
+"to": "Black Hills / Custer",
+"off": 95,
+"n": 2,
+"camps": [
+"x:Black Hills / Custer"
+]
+},
+{
+"to": "Bighorn Mountains",
+"off": 97,
+"n": 2,
+"camps": [
+"rg:233876"
+]
+},
+{
+"to": "Madison / Old Faithful",
+"off": 99,
+"n": 3,
+"camps": [
+"rg:10399482"
+]
+},
+{
+"to": "Henrys Lake / Island Park",
+"off": 102,
+"n": 2,
+"camps": [
+"x:Henrys Lake / Island Park"
+]
+},
+{
+"to": "Fish Creek / Lake McDonald",
+"off": 104,
+"n": 3,
+"camps": [
+"rg:232493"
+]
+},
+{
+"to": "Banff",
+"off": 107,
+"n": 3,
+"camps": [
+"x:Banff"
+]
+},
+{
+"to": "Jasper",
+"off": 110,
+"n": 2,
+"camps": [
+"x:Jasper"
+]
+},
+{
+"to": "Dawson Creek",
+"off": 112,
+"n": 2,
+"camps": [
+"x:Dawson Creek"
+]
+},
+{
+"to": "Fort Nelson",
+"off": 114,
+"n": 2,
+"camps": [
+"x:Fort Nelson"
+]
+},
+{
+"to": "Liard River Hot Springs",
+"off": 116,
+"n": 2,
+"camps": [
+"x:Liard River Hot Springs"
+]
+},
+{
+"to": "Watson Lake",
+"off": 118,
+"n": 2,
+"camps": [
+"x:Watson Lake"
+]
+},
+{
+"to": "Whitehorse",
+"off": 120,
+"n": 2,
+"camps": [
+"x:Whitehorse"
+]
+},
+{
+"to": "Kluane / Haines Junction",
+"off": 122,
+"n": 2,
+"camps": [
+"x:Kluane / Haines Junction"
+]
+},
+{
+"to": "Tok",
+"off": 124,
+"n": 2,
+"camps": [
+"x:Tok"
+]
+},
+{
+"to": "Fairbanks / Chena",
+"off": 126,
+"n": 2,
+"camps": [
+"x:Fairbanks / Chena"
+]
+},
+{
+"to": "Denali",
+"off": 128,
+"n": 3,
+"camps": [
+"x:Denali"
+]
+},
+{
+"to": "Seward / Kenai Fjords",
+"off": 131,
+"n": 3,
+"camps": [
+"x:Seward / Kenai Fjords"
+]
+},
+{
+"to": "Matanuska Glacier",
+"off": 134,
+"n": 2,
+"camps": [
+"x:Matanuska Glacier"
+]
+},
+{
+"to": "Tok, heading home",
+"off": 136,
+"n": 2,
+"camps": [
+"x:Tok, heading home"
+]
+},
+{
+"to": "Kluane Lake",
+"off": 138,
+"n": 2,
+"camps": [
+"x:Kluane Lake"
+]
+},
+{
+"to": "Teslin Lake",
+"off": 140,
+"n": 2,
+"camps": [
+"x:Teslin Lake"
+]
+},
+{
+"to": "Boya Lake",
+"off": 142,
+"n": 2,
+"camps": [
+"x:Boya Lake"
+]
+},
+{
+"to": "Kinaskan Lake",
+"off": 144,
+"n": 2,
+"camps": [
+"x:Kinaskan Lake"
+]
+},
+{
+"to": "Stewart / Hyder",
+"off": 146,
+"n": 2,
+"camps": [
+"x:Stewart / Hyder"
+]
+},
+{
+"to": "Smithers",
+"off": 148,
+"n": 2,
+"camps": [
+"x:Smithers"
+]
+},
+{
+"to": "Prince George / Purden Lake",
+"off": 150,
+"n": 2,
+"camps": [
+"x:Prince George / Purden Lake"
+]
+},
+{
+"to": "Wells Gray",
+"off": 152,
+"n": 2,
+"camps": [
+"x:Wells Gray"
+]
+},
+{
+"to": "Colonial Creek",
+"off": 154,
+"n": 2,
+"camps": [
+"rg:246855",
+"rg:255201"
+]
+},
+{
+"to": "Seaquest / St. Helens",
+"off": 156,
+"n": 2,
+"camps": [
+"x:Seaquest / St. Helens"
+]
+},
+{
+"to": "South Beach / Newport",
+"off": 158,
+"n": 2,
+"camps": [
+"x:South Beach / Newport"
+]
+},
+{
+"to": "Jedediah Smith",
+"off": 160,
+"n": 2,
+"camps": [
+"rc:660"
+]
+},
+{
+"to": "Burlington",
+"off": 162,
+"n": 2,
+"camps": []
+}
 ]
 },
 "prefs": {
@@ -4140,6 +5763,10 @@
 "J": "Glacier by way of Oregon and Idaho",
 "K": "Yellowstone and Grand Teton",
 "Z": "Grand Teton by way of Bear Lake",
-"CO": "Colorado Rockies"
+"CO": "Colorado Rockies",
+"NA": "Acadia and the Maine coast",
+"NB": "White Mountains and Vermont",
+"NC": "Cape Cod and the New England shore",
+"US": "Every state: Lower 48 and Alaska"
 }
 }
