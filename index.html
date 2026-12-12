@@ -245,10 +245,10 @@ function drawPanel() {
   const hl = g.hk ? g.hk.list.filter(h => !K || h.kid) : [];
   const hikesHtml = g.hk ? `<div class="seg" role="group" aria-label="Who is hiking"><button data-kid="1" aria-pressed="${K}">With the kid</button><button data-kid="0" aria-pressed="${!K}">Adults only</button></div><p class="hkh">${K ? `Best-loved hikes near ${esc(g.to)} (${esc(g.hk.area)}), up to 8 mi round trip and 1,500 ft of gain.` : `Everything near ${esc(g.to)} (${esc(g.hk.area)}), including longer and harder hikes and adult activities.`} ★ = AllTrails rating where checked; tap “Reviews” for current reviews.</p><ul class="hk">${hl.map(h => `<li>${D.TR[h.n] ? `<svg class="tr" viewBox="0 0 72 72" role="img" aria-label="Trail shape from OpenStreetMap"><path d="${D.TR[h.n].p}"/>${D.TR[h.n].e ? `<circle cx="${D.TR[h.n].e.split(' ')[0]}" cy="${D.TR[h.n].e.split(' ')[1]}" r="3"/>` : ''}</svg>` : ''}<div class="t"><b>${esc(h.n)}</b>${h.r ? `<span class="rt">★ ${h.r} (${h.rc.toLocaleString()})</span>` : ''}</div><div class="m">${h.mi ? `${h.mi} mi${/one-way|One-way/.test(h.note) ? '' : ' round trip'}${h.ft ? ` · ${h.ft.toLocaleString()} ft gain` : ''} · ${h.d}` : 'Activity'}${!h.kid ? ' · <span class="ad">adults</span>' : ''}</div><div class="nt">${esc(h.note)}</div>${h.de ? `<div class="de">${esc(h.de)}</div>` : ''}${h.say ? `<div class="say"><b>What hikers say:</b> ${esc(h.say)}</div>` : ''}${h.mi ? `<a href="https://www.google.com/search?q=${encodeURIComponent(h.n + ' ' + g.hk.area + ' alltrails')}" target="_blank" rel="noopener">Reviews ↗</a>` : ''}${HG[h.n] ? `<button class="lnk onmap" data-map="${esc(h.n)}">Show on map</button>` : ''}</li>`).join('')}</ul>` : '';
   if (last || !g.hk) T = 'plan';
-  panel.innerHTML = `<h2>${esc(p.name)}</h2><div class="tag">${esc(p.tag)}</div><button class="lnk favb" data-favplan="${p.key}">☆ Watch this trip for open campsites</button>
+  panel.innerHTML = `<h2>${esc(p.name)}</h2><div class="tag">${esc(p.tag)}</div><button class="lnk favb" data-favplan="${p.key}">☆ Watch this trip for open campsites</button>${window.VLCustomBtn ? window.VLCustomBtn(p) : ''}
     <div class="chips"><span class="chip">${esc(p.nights)}</span><span class="chip">Best: ${esc(p.month)}</span><span class="chip ${p.warn ? 'warn' : ''}">${esc(p.chip)}</span></div>
     <p class="why">${esc(p.why)}</p>${S !== 'all' ? `<div class="snote"><b>${RL[p.season[S][0]]} in ${SEAS.find(x => x[0] === S)[1]}:</b> ${esc(p.season[S][1])}</div>` : `<div class="snote"><b>By season:</b> ${SEAS.slice(1).map(([k, l]) => `${l}: ${RL[p.season[k][0]]}`).join(' · ')}</div>`}
-    <ol class="legs">${p.legs.map((x, i) => `<li><button data-leg="${i}" aria-current="${i === L}"><span class="n ${i === p.legs.length - 1 ? 'h' : ''}">${i === p.legs.length - 1 ? '★' : i + 1}</span><span><b>${esc(x.to)}</b><br><small>${esc(x.days)}</small></span><small>${esc(x.drive.split(' · ')[0])}</small></button></li>`).join('')}</ol>
+    <ol class="legs">${p.legs.map((x, i) => `<li><button data-leg="${i}" aria-current="${i === L}"><span class="n ${i === p.legs.length - 1 ? 'h' : ''}">${i === p.legs.length - 1 ? '★' : i + 1}</span><span><b>${esc(x.to)}</b><br><small>${esc(x.days)}</small></span><small class="${window.VLDriveCls ? window.VLDriveCls(x.drive) : ''}">${esc(x.drive.split(' · ')[0])}</small></button></li>`).join('')}</ol>
     <div class="detail"><h3>${esc(g.frm)} → ${esc(g.to)}</h3><div class="dd">${esc(g.days)}</div>${g.hk ? `<div class="tabs" role="tablist"><button role="tab" data-tab="plan" aria-selected="${T === 'plan'}">Day plan</button><button role="tab" data-tab="hikes" aria-selected="${T === 'hikes'}">Hikes (${g.hk.list.filter(h => !K || h.kid).length})</button></div>` : ''}${T === 'hikes' ? hikesHtml : `<dl>${window.VLStartRow ? window.VLStartRow(p, L) : ''}${rows}</dl>${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}`}
     <div class="nav"><button data-step="-1" ${L === 0 ? 'disabled' : ''}>← Previous leg</button><button data-step="1" ${last ? 'disabled' : ''}>Next leg →</button></div></div>
     <div class="forum"><h3>${esc(p.forumTitle || 'What the forums say')}</h3>${list(p.forum)}</div>`;
@@ -386,6 +386,18 @@ body[data-view=camps] .loopsOnly,body[data-view=favs] .loopsOnly,body[data-view=
 .startbar .msg{margin:8px 0 0;font-size:13px;color:var(--soft)}
 dd.stx.long{color:light-dark(#a3261b,#ff8f84)}
 dd.stx small{color:var(--soft)}
+.startbar .dpsep{color:var(--soft)}
+.dppanel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;max-width:720px}
+.dprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.dprow label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+.dpin{display:flex;align-items:center;gap:6px;font-weight:400;font-size:14px}
+.dpin input{width:84px;font:inherit;font-size:16px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px}
+.rbleg.short{color:var(--soft)}
+.rbsplit{margin-top:4px;font-weight:600}
+.rbsplit .lnk{margin-left:6px}
+.legs small.over{color:light-dark(#a3261b,#ff8f84);font-weight:700}
+.legs small.under{color:var(--soft);font-style:italic}
+.custb{display:block;margin-top:6px}
 </style>
 <script>
 (() => {
@@ -537,7 +549,13 @@ async function addItem(x, msg) {
 // ---------- Build a route ----------
 const RB = D.RB, RBA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const RDEC = {}; for (let i = 0; i < 64; i++) RDEC[RBA[i]] = i;
-const NS = RB.names.length, PACE = 1.15, MAXH = 420, MAXSTOPS = 14;
+const NS = RB.names.length, PACE = 1.15, MAXSTOPS = 14;
+// driving and stay preferences (shared by every tab)
+let DP = { min: 0, max: 7, nights: 2 };
+try { const d = JSON.parse(localStorage.getItem('vl_drive') || 'null'); if (d) DP = { min: Math.max(0, Math.min(10, +d.min || 0)), max: Math.max(1, Math.min(12, +d.max || 7)), nights: Math.max(1, Math.min(14, Math.round(+d.nights) || 2)) }; } catch (e) {}
+if (DP.min > DP.max - 0.5) DP.min = Math.max(0, DP.max - 0.5);
+let MAXH = DP.max * 60, MINH = DP.min * 60;
+const hrTxt = v => (Math.round(v * 10) / 10) + ' hr';
 const mat = (i, j) => { const o = (i * NS + j) * 4, s = RB.m; return [RDEC[s[o]] * 64 + RDEC[s[o + 1]], RDEC[s[o + 2]] * 64 + RDEC[s[o + 3]]]; };
 const dmin = (i, j) => (i === 0 || j === 0) && i !== j && !START.home ? startLeg(i === 0 ? j : i, i === 0 ? 'to' : 'from')[0] : mat(i, j)[0] * PACE,
   dmi = (i, j) => (i === 0 || j === 0) && i !== j && !START.home ? startLeg(i === 0 ? j : i, i === 0 ? 'to' : 'from')[1] : mat(i, j)[1];
@@ -557,7 +575,7 @@ function syncMine() {
 }
 syncMine();
 const saveR = () => { try { localStorage.setItem('vl_route', JSON.stringify(R)); } catch (e) {} };
-const nightsAt = s => Math.max(1, Math.min(14, +R.nights[s] || 2));
+const nightsAt = s => Math.max(1, Math.min(14, +R.nights[s] || DP.nights));
 const legCost = (a, b) => { const m = dmin(a, b); return m + Math.max(0, m - MAXH) * 3; };
 function seqCost(q, loop) { let t = 0, p = 0; for (const s of q) { t += legCost(p, s); p = s; } return t + (loop && q.length ? legCost(p, 0) : 0); }
 function bestOrder(st, loop) {
@@ -679,6 +697,10 @@ function setStart(name, ll) {
   saveStart(); applyStart(); rbForm = false; redrawAll(); fetchStartTable();
 }
 window.VLStartRow = (p, L) => {
+  const r = driveRange(p.legs[L].drive), lim = r && r[1] > MAXH ? `<dt>Your limits</dt><dd class="stx long">This drive is longer than your ${hrTxt(DP.max)} daily limit. Use “Customize nights and stops” to split it with an extra night.</dd>` : r && MINH > 0 && r[1] < MINH && L > 0 ? `<dt>Your limits</dt><dd class="stx">Shorter than your ${hrTxt(DP.min)} minimum: an easy day.</dd>` : '';
+  return lim + startRowOnly(p, L);
+};
+const startRowOnly = (p, L) => {
   if (START.home) return '';
   const last = L === p.legs.length - 1, sx = p.stopsLL ? null : p.stopsXY;
   const llOf = i => p.stops && Array.isArray(p.stops[i]) && Array.isArray(p.stops[i][1]) ? p.stops[i][1] : p.stopsLL ? p.stopsLL[i] : unxy(sx[i].xy || sx[i]), nmOf = i => (p.stops && p.stops[i] && (p.stops[i][0] || p.stops[i].name)) || (sx && sx[i] && sx[i].name) || p.legs[i].to;
@@ -692,7 +714,13 @@ window.VLStartRow = (p, L) => {
 (function startBar() {
   const views = document.getElementById('views'); if (!views) return;
   const el = document.createElement('div'); el.className = 'startbar'; el.id = 'startBar';
-  el.innerHTML = `<div class="sbrow"><span>Starting from <b id="stName"></b></span><button class="lnk" id="stChange" aria-expanded="false" aria-controls="stPanel">Change</button><span class="stnote" id="stNote"></span></div>
+  el.innerHTML = `<div class="sbrow"><span>Starting from <b id="stName"></b></span><button class="lnk" id="stChange" aria-expanded="false" aria-controls="stPanel">Change</button><span class="dpsep" aria-hidden="true">·</span><span>Drive <b id="dpTxt"></b> a day, <b id="npTxt"></b> a stop</span><button class="lnk" id="dpChange" aria-expanded="false" aria-controls="dpPanel">Adjust</button><span class="stnote" id="stNote"></span></div>
+    <div id="dpPanel" class="dppanel" hidden><div class="dprow">
+      <label for="dpMin">Shortest drive I'd like<span class="dpin"><input id="dpMin" type="number" min="0" max="10" step="0.5"> hr</span></label>
+      <label for="dpMax">Longest drive in a day<span class="dpin"><input id="dpMax" type="number" min="1" max="12" step="0.5"> hr</span></label>
+      <label for="dpN">Nights at each stop<span class="dpin"><input id="dpN" type="number" min="1" max="14" step="1"> nights</span></label></div>
+      <p class="msg" id="dpMsg">Drives outside these hours are flagged on every loop and in Build a route, where long drives get a suggested stop to split them. New stops in Build a route start with this many nights; change any one stop there.</p>
+      <div class="stact"><button class="lnk" id="dpAll">Set every stop in my route to this many nights</button><button class="lnk" id="dpReset">Reset to 0–7 hr and 2 nights</button></div></div>
     <div id="stPanel" hidden><form id="stForm" class="stform"><label for="stQ">City, town, campground, or latitude, longitude</label><div class="strow"><input id="stQ" list="stList" autocomplete="off" placeholder="e.g. Sacramento, or 38.58, -121.49"><button type="submit" class="go">Set start</button></div></form>
     <datalist id="stList">${[...PLACES.values()].map(p => `<option value="${esc(p.name)}">`).join('')}</datalist>
     <div class="stact"><button class="lnk" id="stGeo">Use my current location</button><button class="lnk" id="stHome">Back to Milpitas</button></div><p class="msg" id="stMsg" role="status"></p></div>`;
@@ -720,7 +748,18 @@ window.VLStartRow = (p, L) => {
     }
     msg.textContent = RB.live ? 'Couldn’t find that place. Try a nearby city, or type latitude, longitude.' : 'Not in this page’s list of places. Pick a nearby city from the list, or type latitude, longitude.';
   });
-  applyStart(); fetchStartTable();
+  const dp = el.querySelector('#dpPanel'), dc = el.querySelector('#dpChange'), mi = el.querySelector('#dpMin'), ma = el.querySelector('#dpMax'), nn = el.querySelector('#dpN'), dm = el.querySelector('#dpMsg');
+  const showDP = () => { el.querySelector('#dpTxt').textContent = `${DP.min ? DP.min + '–' : 'up to '}${DP.max} hr`; el.querySelector('#npTxt').textContent = `${DP.nights} night${DP.nights > 1 ? 's' : ''}`; mi.value = DP.min; ma.value = DP.max; nn.value = DP.nights; };
+  const setDP = d => { DP = d; MAXH = DP.max * 60; MINH = DP.min * 60; try { localStorage.setItem('vl_drive', JSON.stringify(DP)); } catch (e) {} showDP(); redrawAll(); };
+  dc.addEventListener('click', () => { dp.hidden = !dp.hidden; dc.setAttribute('aria-expanded', String(!dp.hidden)); });
+  [mi, ma, nn].forEach(x => x.addEventListener('change', () => {
+    let a = Math.max(0, Math.min(10, Math.round(+mi.value * 2) / 2 || 0)), b = Math.max(1, Math.min(12, Math.round(+ma.value * 2) / 2 || 7)), n = Math.max(1, Math.min(14, Math.round(+nn.value) || 2));
+    if (a > b - 0.5) { if (x === mi) b = Math.min(12, a + 0.5); else a = Math.max(0, b - 0.5); }
+    setDP({ min: a, max: b, nights: n });
+  }));
+  el.querySelector('#dpAll').addEventListener('click', () => { R.nights = {}; rbChanged(); dm.textContent = `Every stop in Build a route now has ${DP.nights} night${DP.nights > 1 ? 's' : ''}.`; });
+  el.querySelector('#dpReset').addEventListener('click', () => setDP({ min: 0, max: 7, nights: 2 }));
+  showDP(); applyStart(); fetchStartTable(); if (VL.redraw) VL.redraw();
 })();
 function mapSvg(P) {
   const pts = [0, ...P.seq], legs = [];
@@ -754,11 +793,49 @@ function mapSvg(P) {
   });
   return s + '</svg>';
 }
+function splitFor(a, b, used) {
+  let best = null;
+  for (let s = 1; s < NS; s++) {
+    if (used.has(s) || s === a || s === b) continue;
+    const m1 = dmin(a, s), m2 = dmin(s, b), w = Math.max(m1, m2);
+    if (m1 + m2 > dmin(a, b) * 1.45 + 30) continue;
+    if (!best || w < best.w) best = { s, w, m1, m2 };
+  }
+  if (best && best.w > dmin(a, b) * 0.85) return null;
+  if (best) best.ok = best.w <= MAXH;
+  return best;
+}
+function addStopAt(s, at) {
+  const cs = D.camps.filter(c => c.stop === RB.names[s]); const c = cs.find(monitored) || cs[0]; if (!c) return;
+  if (R.mine.length >= MAXSTOPS) { rbMsg = `Keep it to ${MAXSTOPS} stops or fewer.`; return drawRoute(); }
+  if (R.order === 'best') R.mine = plan().seq;
+  R.order = 'mine'; R.mine.splice(Math.max(0, Math.min(at, R.mine.length)), 0, s); R.camps.push(c.id);
+  rbChanged(); rbMsg = `Added ${RB.names[s]}. The stops are now in your own order so it stays between those two.`; drawRoute();
+}
+function loadPlan(key) {
+  const legs = D.trips[key] || [];
+  R.camps = []; R.mine = []; R.nights = {};
+  legs.forEach(l => { const ids = l.camps.filter(id => CAMP[id] && STOPI[CAMP[id].stop] != null); if (!ids.length) return; const s = stopOf(ids[0]); if (R.mine.includes(s) || R.mine.length >= MAXSTOPS) return; R.mine.push(s); R.nights[s] = l.n; ids.forEach(id => R.camps.push(id)); });
+  R.order = 'mine'; R.loop = true; rbForm = false;
+  const skipped = legs.filter(l => !l.camps.some(id => CAMP[id] && STOPI[CAMP[id].stop] != null)).map(l => l.to);
+  rbChanged(); rbMsg = `Copied ${(D.plans.find(p => p.key === key) || { name: 'the loop' }).name} in its own order. Change the nights at each stop, add or remove stops, or switch to Best order.${skipped.length ? ' Left out (no bookable campground here): ' + skipped.join(', ') + '.' : ''}`; drawRoute();
+}
+// hours from a loop's drive text such as "5.5–6 hr" or "45 min–1 hr": [low, high] in minutes
+function driveRange(t) {
+  const m = String(t).split(' · ')[0], nums = [...m.matchAll(/(\d+(?:\.\d+)?)\s*(hr|min)?/g)];
+  if (!nums.length) return null;
+  const unitAt = i => { for (let j = i; j < nums.length; j++) if (nums[j][2]) return nums[j][2]; return 'hr'; };
+  const val = i => +nums[i][1] * (unitAt(i) === 'min' ? 1 : 60);
+  return [val(0), val(nums.length - 1)];
+}
+window.VLDriveCls = t => { const r = driveRange(t); if (!r) return ''; return r[1] > MAXH ? ' over' : (MINH > 0 && r[1] < MINH ? ' under' : ''); };
+window.VLCustomBtn = p => `<button class="lnk custb" data-custom="${esc(p.key)}">Customize nights and stops</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-custom]'); if (b) { loadPlan(b.dataset.custom); setView('route'); window.scrollTo(0, (document.getElementById('views') || document.body).getBoundingClientRect().top + scrollY - 10); } });
 function drawMapOnly() { const m = document.getElementById('rbMap'); if (m) m.outerHTML = mapSvg(plan()); }
 function routeText(P) {
   const L = [`Van route from ${START.home ? 'home' : START.name}: ${P.stops.length} stop${P.stops.length > 1 ? 's' : ''}, ${P.nights} nights${R.start ? ', starting ' + dayDate(0) : ''}`, ''];
   P.stops.forEach((o, j) => {
-    L.push(`Drive ${sName(o.from)} → ${RB.names[o.s]}: about ${hrs(o.m)}, ${o.mi} mi${o.m > MAXH ? ' (over 7 hours)' : ''}`);
+    L.push(`Drive ${sName(o.from)} → ${RB.names[o.s]}: about ${hrs(o.m)}, ${o.mi} mi${o.m > MAXH ? ` (over your ${hrTxt(DP.max)} max)` : o.m < MINH ? ` (under your ${hrTxt(DP.min)} min)` : ''}`);
     L.push(`Stop ${j + 1}: ${RB.names[o.s]}, ${o.n} night${o.n > 1 ? 's' : ''} (day ${o.off + 1}${R.start ? ', ' + dayDate(o.off) : ''})`);
     o.camps.forEach(id => { const c = CAMP[id]; L.push(`  • ${c.name}: ${c.url}${c.best ? ' · best sites ' + c.best[0].sites : ''}`); });
   });
@@ -794,20 +871,20 @@ function drawRoute() {
     <label>Start date <input type="date" id="rbStart" value="${esc(R.start || '')}"></label>
     ${R.camps.length ? '<button class="lnk" data-rbclear>Clear all</button>' : ''}</div>`;
   h += mapSvg(P);
-  h += `<div class="rbkey">Solid lines follow the real roads of a loop leg; dashed lines are straight-line stand-ins for legs no loop drives${RB.live ? ' (real roads load in a moment)' : ''}. Red means more than 7 hours. Drive times are van-pace estimates without stops.</div>`;
+  h += `<div class="rbkey">Solid lines follow the real roads of a loop leg; dashed lines are straight-line stand-ins for legs no loop drives${RB.live ? ' (real roads load in a moment)' : ''}. Red means over your daily driving limit. Drive times are van-pace estimates without stops.</div>`;
   if (rbMsg) h += `<div class="notice">${esc(rbMsg)}</div>`;
   if (!P.stops.length) h += `<div class="rbempty">Nothing picked yet. Tick a few campgrounds on the left, click dots on the map, or copy one of the loops to tweak it.</div>`;
   else {
     const legs = P.stops.map(o => o.m).concat(P.back ? [P.back.m] : []), tm = legs.reduce((a, b) => a + b, 0), tmi = P.stops.reduce((a, o) => a + o.mi, 0) + (P.back ? P.back.mi : 0), lg = Math.max(...legs), over = legs.filter(m => m > MAXH).length;
-    h += `<div class="rbtot"><div><b>${P.stops.length}</b>stops</div><div><b>${P.nights}</b>nights</div><div><b>${hrs(tm)}</b>driving</div><div><b>${tmi.toLocaleString()} mi</b>total</div><div><b>${hrs(lg)}</b>longest day${over ? ` · <span style="color:light-dark(#a3261b,#ff8f84);font-weight:700">${over} over 7 hr</span>` : ''}</div></div><ol class="rbit">`;
+    h += `<div class="rbtot"><div><b>${P.stops.length}</b>stops</div><div><b>${P.nights}</b>nights</div><div><b>${hrs(tm)}</b>driving</div><div><b>${tmi.toLocaleString()} mi</b>total</div><div><b>${hrs(lg)}</b>longest day${over ? ` · <span style="color:light-dark(#a3261b,#ff8f84);font-weight:700">${over} over ${hrTxt(DP.max)}</span>` : ''}</div></div><ol class="rbit">`;
     P.stops.forEach((o, j) => {
-      const long = o.m > MAXH;
-      h += `<li><div class="rbleg${long ? ' long' : ''}">${j === 0 ? 'From ' + (START.home ? 'home' : esc(START.name)) : 'From ' + esc(RB.names[o.from])}: ${j === 0 && !startExact() ? 'roughly' : 'about'} ${hrs(o.m)} · ${o.mi} mi${long ? ' · over 7 hours, consider an extra stop' : ''} · <a href="${gdir(o.from, o.s)}" target="_blank" rel="noopener">Directions ↗</a></div>
+      const long = o.m > MAXH, short = !long && o.m < MINH && j > 0, sp = long ? splitFor(o.from, o.s, new Set(P.seq)) : null;
+      h += `<li><div class="rbleg${long ? ' long' : short ? ' short' : ''}">${j === 0 ? 'From ' + (START.home ? 'home' : esc(START.name)) : 'From ' + esc(RB.names[o.from])}: ${j === 0 && !startExact() ? 'roughly' : 'about'} ${hrs(o.m)} · ${o.mi} mi${long ? ` · over your ${hrTxt(DP.max)} limit` : short ? ` · under your ${hrTxt(DP.min)} minimum` : ''} · <a href="${gdir(o.from, o.s)}" target="_blank" rel="noopener">Directions ↗</a>${sp ? `<div class="rbsplit">Split it with a night at <b>${esc(RB.names[sp.s])}</b>: ${hrs(sp.m1)} + ${hrs(sp.m2)}${sp.ok ? '' : ' (still long)'} <button class="lnk" data-rbadd="${sp.s}" data-rbat="${j}">Add this stop</button></div>` : ''}${short ? `<div class="rbsplit">A short hop. Keep it for an easy day, or drop this stop and drive farther.</div>` : ''}</div>
       <div class="rbstop"><div class="rbsh"><span class="num">${j + 1}</span><b>${esc(RB.names[o.s])}</b><span class="d">Day ${o.off + 1}–${o.off + o.n + 1}${R.start ? ' · ' + esc(dayDate(o.off)) + ' to ' + esc(dayDate(o.off + o.n)) : ''}</span>
         <span class="ctl"><label>Nights <input type="number" min="1" max="14" value="${o.n}" data-rbn="${o.s}" aria-label="Nights at ${esc(RB.names[o.s])}"></label>${R.order === 'mine' ? `<button data-rbup="${o.s}" aria-label="Move earlier"${j === 0 ? ' disabled' : ''}>↑</button><button data-rbdn="${o.s}" aria-label="Move later"${j === P.stops.length - 1 ? ' disabled' : ''}>↓</button>` : ''}</span></div>
         ${o.camps.map(id => { const c = CAMP[id]; return `<div class="rbcamp"><b>${esc(c.name)}</b> · ${c.url.startsWith('https://') ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${monitored(c) ? 'Book on ' + esc(srcName(c)) : 'Booking page'} ↗</a>` : c.url.startsWith('tel:') ? `<a href="${esc(c.url)}">Call to book</a>` : esc(srcName(c))}${c.best ? `<div class="best"><span class="star">★ Best sites</span> ${esc(c.best[0].sites)} <span class="why">· ${esc(c.best[0].why)}</span></div>` : ''}</div>`; }).join('')}</div></li>`;
     });
-    if (P.back) h += `<li><div class="rbleg${P.back.m > MAXH ? ' long' : ''}">${START.home ? 'Home' : 'Back to ' + esc(START.name)} from ${esc(RB.names[P.back.from])}: ${startExact() ? 'about' : 'roughly'} ${hrs(P.back.m)} · ${P.back.mi} mi${P.back.m > MAXH ? ' · over 7 hours' : ''} · <a href="${gdir(P.back.from, 0)}" target="_blank" rel="noopener">Directions ↗</a></div></li>`;
+    if (P.back) h += `<li><div class="rbleg${P.back.m > MAXH ? ' long' : ''}">${START.home ? 'Home' : 'Back to ' + esc(START.name)} from ${esc(RB.names[P.back.from])}: ${startExact() ? 'about' : 'roughly'} ${hrs(P.back.m)} · ${P.back.mi} mi${P.back.m > MAXH ? ` · over your ${hrTxt(DP.max)} limit` : ''} · <a href="${gdir(P.back.from, 0)}" target="_blank" rel="noopener">Directions ↗</a></div></li>`;
     h += `</ol>`;
     const wl = gwhole([0, ...P.seq, ...(P.back ? [0] : [])]);
     h += `<div class="rbact">${wl.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">${wl.length > 1 ? `Google Maps, part ${i + 1} ↗` : 'Whole route in Google Maps ↗'}</a>`).join('')}<button data-rbcopy>Copy itinerary</button>${ready && db && canWrite ? `<button class="go" data-rbwatch>Watch this route for open campsites</button>` : ''}</div>`;
@@ -833,6 +910,7 @@ function toggleStop(s) {
 vRoute.addEventListener('click', async e => {
   const t = e.target;
   const ar = t.closest('[data-rbarea]'); if (ar) { R.area = ar.dataset.rbarea; saveR(); vRoute.querySelector('.rblist') && (vRoute.querySelector('.rblist').scrollTop = 0); return drawRoute(); }
+  const ad = t.closest('[data-rbadd]'); if (ad) return addStopAt(+ad.dataset.rbadd, +ad.dataset.rbat);
   const st = t.closest('[data-rbstop]'); if (st) return toggleStop(+st.dataset.rbstop);
   const od = t.closest('[data-rborder]'); if (od) { if (od.dataset.rborder === 'mine' && R.order === 'best') R.mine = plan().seq; R.order = od.dataset.rborder; return rbChanged(); }
   const up = t.closest('[data-rbup],[data-rbdn]'); if (up) { const s = +(up.dataset.rbup ?? up.dataset.rbdn), i = R.mine.indexOf(s), j = i + (up.dataset.rbup != null ? -1 : 1); if (i >= 0 && j >= 0 && j < R.mine.length) [R.mine[i], R.mine[j]] = [R.mine[j], R.mine[i]]; return rbChanged(); }
@@ -857,13 +935,7 @@ vRoute.addEventListener('change', e => {
   if (t.dataset.rbn) { R.nights[t.dataset.rbn] = Math.max(1, Math.min(14, Math.round(+t.value) || 2)); return rbChanged(); }
   if (t.id === 'rbLoop') { R.loop = t.checked; return rbChanged(); }
   if (t.id === 'rbStart') { R.start = t.value; return rbChanged(); }
-  if (t.id === 'rbFrom' && t.value) {
-    const legs = D.trips[t.value] || [];
-    R.camps = []; R.mine = []; R.nights = {};
-    legs.forEach(l => { const ids = l.camps.filter(id => CAMP[id] && STOPI[CAMP[id].stop] != null); if (!ids.length) return; const s = stopOf(ids[0]); if (R.mine.includes(s) || R.mine.length >= MAXSTOPS) return; R.mine.push(s); R.nights[s] = l.n; ids.forEach(id => R.camps.push(id)); });
-    R.order = 'mine'; R.loop = true; rbForm = false;
-    rbChanged(); rbMsg = `Copied ${(D.plans.find(p => p.key === t.value) || { name: 'the loop' }).name} in its own order. Add or remove stops, or switch to Best order.`; drawRoute();
-  }
+  if (t.id === 'rbFrom' && t.value) { loadPlan(t.value); }
 });
 vRoute.addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)), msg = f.querySelector('.msg');
