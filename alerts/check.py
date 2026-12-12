@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WATCH = json.load(open(os.path.join(HERE, "..", "watch.json")))
 CAMPS = {c["id"]: c for c in WATCH["camps"]}
 TRIPS = WATCH["trips"]
+NAMES = WATCH.get("names", {})
 PREF = WATCH.get("prefs", {})
 PAGE = "https://claude.ai/artifact/BwYihrsQnVFUw53YMnZ3XW"
 MAX_STARTS = 61
@@ -217,7 +218,7 @@ def report(outdir, rg_path, rc_path, fav_path, alerts_path):
                     h, tt = entry(*t)
                     (rows_p if t[6] else rows_o).append(h); text.append(tt)
                 more = f"<p>…and {len(new) - 40} more.</p>" if len(new) > 40 else ""
-                what_w = f"Plan {x['plan']}" if x["kind"] == "trip" else ("your route " + str(x.get("name") or "")[:60]).strip() if x["kind"] == "route" else CAMPS.get(x.get("camp"), {}).get("name", "your campground")
+                what_w = NAMES.get(x.get("plan"), "your loop") if x["kind"] == "trip" else ("your route " + str(x.get("name") or "")[:60]).strip() if x["kind"] == "route" else CAMPS.get(x.get("camp"), {}).get("name", "your campground")
                 body = ""
                 if rows_p:
                     body += ("<div style=\"border:2px solid #b07a12;background:#fff4d6;border-radius:8px;padding:10px 14px;margin:0 0 12px\">"
