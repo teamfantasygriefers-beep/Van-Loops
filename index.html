@@ -252,6 +252,7 @@ function drawPanel() {
     <div class="detail"><h3>${esc(g.frm)} → ${esc(g.to)}</h3><div class="dd">${esc(window.VLDays ? window.VLDays(p, L) : g.days)}</div><div class="tabs" role="tablist"><button role="tab" data-tab="plan" aria-selected="${T === 'plan'}">Day plan</button>${g.hk ? `<button role="tab" data-tab="hikes" aria-selected="${T === 'hikes'}">Hikes (${g.hk.list.filter(h => !K || h.kid).length})</button>` : ''}${window.VLDayTab ? `<button role="tab" data-tab="days" aria-selected="${T === 'days'}">Day by day</button>` : ''}</div>${T === 'days' && window.VLDayTab ? window.VLDayTab(p, L) : T === 'hikes' ? hikesHtml : `<dl>${window.VLStartRow ? window.VLStartRow(p, L) : ''}${window.VLMust ? window.VLMust(p, L) : ''}${rows}</dl>${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}`}
     <div class="nav"><button data-step="-1" ${L === 0 ? 'disabled' : ''}>← Previous leg</button><button data-step="1" ${last ? 'disabled' : ''}>Next leg →</button></div></div>
     <div class="forum"><h3>${esc(p.forumTitle || 'What the forums say')}</h3>${list(p.forum)}</div>`;
+  if (window.VLPhotos) window.VLPhotos(panel, p, L, T);
 }
 panel.addEventListener('click', e => {
   const mb = e.target.closest('[data-map]'); if (mb) return showHike(mb.dataset.map);
@@ -279,6 +280,13 @@ fromHash();
 </script>
 <style>
 .views{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 4px;border-bottom:1px solid var(--line)}
+.mytrips{margin:6px 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--card) 80%,transparent)}
+.mytrips h3{margin:0 0 6px}
+.mtrip{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.mtrip:first-of-type{border-top:0}
+.mtrip .mt{display:flex;flex-direction:column;min-width:0;flex:1 1 220px}
+.mtrip small{opacity:.8}.mtrip .mtw{opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtrip .mtb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .views button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;font-weight:700;color:var(--soft);min-height:44px;margin-bottom:-1px}
 .views button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
 body[data-view=camps] .loopsOnly,body[data-view=favs] .loopsOnly,body[data-view=route] .loopsOnly{display:none!important}
@@ -538,10 +546,36 @@ function accessNote() {
   if (!canWrite) return `<div class="notice">You can browse, but saving watches needs Contributor access to this page. Ask the owner to share it with you as a Contributor.</div>`;
   return '';
 }
+// ---- My trips: routes saved from Build a route (this browser)
+let MT = []; try { const v = JSON.parse(localStorage.getItem('vl_mytrips') || '[]'); if (Array.isArray(v)) MT = v.filter(t => t && t.id && t.R); } catch (e) {}
+const saveMT = () => { try { localStorage.setItem('vl_mytrips', JSON.stringify(MT)); } catch (e) {} };
+let mtUndo = null, rbFormName = '';
+const tripWatched = t => items.some(x => x.kind === 'route' && x.name === t.name);
+function myTripsHtml(where) {
+  if (!MT.length) return where === 'favs' ? `<h3 style="margin:22px 0 8px">My trips</h3><p class="lead">Trips you save in Build a route show up here. Tap ☆ Favorite on one to watch all its campgrounds for open sites.</p>` : '';
+  return `<div class="mytrips"><h3>My trips</h3>${MT.map(t => { const w = tripWatched(t); return `<div class="mtrip"><div class="mt"><b>${esc(t.name)}</b><small>${t.stops} stop${t.stops > 1 ? 's' : ''} · ${t.nights} nights${t.R.start ? ' · from ' + esc(t.R.start) : ''} · saved ${esc(t.saved)}</small><small class="mtw">${esc(t.names.join(' → '))}</small></div><span class="mtb"><button data-mtopen="${esc(t.id)}">Open</button><button class="${w ? '' : 'go'}" data-mtfav="${esc(t.id)}" aria-pressed="${w}">${w ? '★ Watching' : '☆ Favorite'}</button><button class="lnk" data-mtdel="${esc(t.id)}" aria-label="Delete ${esc(t.name)}">Delete</button></span></div>`; }).join('')}${mtUndo ? `<p class="cm">Deleted “${esc(mtUndo.name)}”. <button class="lnk" data-mtundo>Undo</button></p>` : ''}</div>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target, op = t.closest('[data-mtopen],[data-mtfav]'), del = t.closest('[data-mtdel]');
+  if (op) {
+    const tr = MT.find(x => x.id === (op.dataset.mtopen || op.dataset.mtfav)); if (!tr) return;
+    Object.assign(R, JSON.parse(JSON.stringify(tr.R))); rbMsg = ''; rbCopy = ''; syncMine(); saveR();
+    const fav = op.dataset.mtfav != null && !tripWatched(tr);
+    if (op.dataset.mtfav != null && tripWatched(tr)) { setView('favs'); return; }
+    const can = ready && db && canWrite; rbForm = fav && can; rbFormName = rbForm ? tr.name : ''; rbMsg = fav ? (can ? '' : 'Watching campsites needs the shared alert list; see the note below.') : `Opened “${tr.name}”.`;
+    setView('route');
+    const f = fav && document.getElementById('rbForm');
+    if (f) f.scrollIntoView({ block: 'center' }); else window.scrollTo(0, (document.getElementById('views') || document.body).getBoundingClientRect().top + scrollY - 10);
+    return;
+  }
+  if (del) { const i = MT.findIndex(x => x.id === del.dataset.mtdel); if (i < 0) return; mtUndo = MT.splice(i, 1)[0]; mtUndo.at = i; saveMT(); return render(); }
+  if (t.closest('[data-mtundo]') && mtUndo) { MT.splice(Math.min(mtUndo.at, MT.length), 0, mtUndo); delete mtUndo.at; mtUndo = null; saveMT(); return render(); }
+});
 function drawFavs() {
   let h = `<h2>Favorites and alerts</h2><p class="lead">Save a whole trip with a window of possible start dates, pick single campgrounds from the Campsites tab, or watch a route you made in Build a route. About once an hour, while the owner's computer and Chrome are on, a check looks for open sites and emails the address on each watch (sent from the owner's Gmail). Book quickly: open sites go fast.</p>`;
   h += accessNote();
   if (ready && db && canWrite) h += `<h3 style="margin:10px 0 0">Watch a whole trip</h3>` + tripForm();
+  h += myTripsHtml('favs');
   h += `<h3 style="margin:22px 0 8px">Your watches</h3>`;
   h += items.length ? items.map(itemHtml).join('') : `<p class="lead">${ready && db ? 'Nothing saved yet.' : ''}</p>`;
   vFavs.innerHTML = h;
@@ -596,7 +630,7 @@ const SXY = RB.ll.map(p => pxy(p[0], p[1]));
 const STOPI = Object.fromEntries(RB.names.map((n, i) => [n, i]));
 const PATHS = D.paths && D.paths.length ? D.paths : (RB.paths || []);
 const LIVE = {}, TRIED = {};
-let R = { camps: [], mine: [], nights: {}, loop: true, order: 'best', start: '', area: 'all' }, rbForm = false, rbCopy = '', rbMsg = '';
+let R = { camps: [], mine: [], nights: {}, loop: true, order: 'best', start: '', area: 'all' }, rbSave = false, rbForm = false, rbCopy = '', rbMsg = '';
 try { const s = JSON.parse(localStorage.getItem('vl_route') || '{}'); if (s && typeof s === 'object') Object.assign(R, s); } catch (e) {}
 R.camps = (Array.isArray(R.camps) ? R.camps : []).filter(id => CAMP[id] && STOPI[CAMP[id].stop] != null);
 const stopOf = id => STOPI[CAMP[id].stop];
@@ -941,7 +975,7 @@ window.VLDayTab = (p, L) => {
   let h = `<p class="hkh">Every day of the trip, built from each stop's must-sees, kid hikes and food picks. Change the nights at any stop and the days rebuild.${changed ? ' <button class="lnk" data-lreset="' + esc(p.key) + '">Back to the planned nights</button>' : ''}</p>`;
   p.legs.forEach((g, i) => {
     const days = all.filter(x => x.stop === i), last = i === p.legs.length - 1, n = last ? 0 : loopNights(p, i);
-    h += `<details class="dbd"${i === L ? ' open' : ''}><summary><b>${esc(last ? 'Home' : g.to)}</b><span>${esc(window.VLDays(p, i))}${last ? '' : ` · ${n} night${n > 1 ? 's' : ''}`}</span></summary>`;
+    h += `<details class="dbd"${i === L ? ' open' : ''}><summary><b>${esc(last ? 'Home' : g.to)}</b><span>${esc(window.VLDays(p, i))}${last ? '' : ` · ${n} night${n > 1 ? 's' : ''}`}</span></summary>${!last && window.VLPhotoHero ? window.VLPhotoHero(g.to) : ''}`;
     if (!last) h += `<div class="lnight">Nights here <button data-lnight="${esc(p.key)}|${i}|-1" aria-label="One fewer night at ${esc(g.to)}">−</button><b>${n}</b><button data-lnight="${esc(p.key)}|${i}|1" aria-label="One more night at ${esc(g.to)}">+</button></div>`;
     h += days.map(x => `<div class="dday"><div class="dh"><span class="dn">Day ${x.day}</span>${esc(x.title)}</div><ul>${x.items.map(t => `<li>${esc(t)}</li>`).join('')}${x.leave ? `<li class="lv">Before you leave: ${esc(x.leave)}</li>` : ''}</ul></div>`).join('');
     h += `</details>`;
@@ -970,7 +1004,7 @@ function routeText(P) {
 }
 function routeForm(P) {
   const f = R.start && R.start >= today() ? R.start : addDays(today(), 60);
-  const nm = 'My route: ' + P.stops.map(o => RB.names[o.s]).join(' → ');
+  const nm = rbFormName || 'My route: ' + P.stops.map(o => RB.names[o.s]).join(' → ');
   return `<form class="wform" id="rbForm">
     <label style="grid-column:1/-1">Name<input name="name" maxlength="90" value="${esc(nm.slice(0, 90))}" required></label>
     <label>Earliest start date<input type="date" name="from" min="${today()}" value="${f}" required></label>
@@ -990,7 +1024,7 @@ function stopDays(o, j) {
 function drawRoute() {
   const keep = vRoute.querySelector('.rblist'), top = keep ? keep.scrollTop : 0;
   const P = plan(), list = D.camps.filter(c => STOPI[c.stop] != null && (R.area === 'all' || c.area === R.area));
-  let h = `<h2>Build a route</h2><p class="lead">Tick the campgrounds you want, or click dots on the map. The planner puts the stops in the shortest driving order from your starting point (set it at the top of the page), adds the nights and drive times, and flags any day over 7 hours behind the wheel. Your picks are saved in this browser.</p>`;
+  let h = `<h2>Build a route</h2><p class="lead">Tick the campgrounds you want, or click dots on the map. The planner puts the stops in the shortest driving order from your starting point (set it at the top of the page), adds the nights and drive times, and flags any day over 7 hours behind the wheel. Your picks are saved in this browser. Tap <b>Save trip</b> to keep a route in My trips, then ☆ Favorite it to watch every campground on it for open sites.</p>` + myTripsHtml('route');
   h += `<div class="rbwrap"><div class="rbpick"><label style="font-size:13px;font-weight:700">Start from one of the loops<select id="rbFrom"><option value="">Choose a loop to copy…</option>${D.plans.map(p => `<option value="${esc(p.key)}">${esc(p.name)}</option>`).join('')}</select></label>`;
   h += `<div class="afilt" role="group" aria-label="Filter by area"><button data-rbarea="all" aria-pressed="${R.area === 'all'}">All</button>${D.areas.map(a => `<button data-rbarea="${esc(a)}" aria-pressed="${R.area === a}">${esc(a)}</button>`).join('')}</div><div class="rblist">`;
   let last = '';
@@ -1020,7 +1054,8 @@ function drawRoute() {
     if (P.back) h += `<li><div class="rbleg${P.back.m > MAXH ? ' long' : ''}">${START.home ? 'Home' : 'Back to ' + esc(START.name)} from ${esc(RB.names[P.back.from])}: ${startExact() ? 'about' : 'roughly'} ${hrs(P.back.m)} · ${P.back.mi} mi${P.back.m > MAXH ? ` · over your ${hrTxt(DP.max)} limit` : ''} · <a href="${gdir(P.back.from, 0)}" target="_blank" rel="noopener">Directions ↗</a></div></li>`;
     h += `</ol>`;
     const wl = gwhole([0, ...P.seq, ...(P.back ? [0] : [])]);
-    h += `<div class="rbact">${wl.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">${wl.length > 1 ? `Google Maps, part ${i + 1} ↗` : 'Whole route in Google Maps ↗'}</a>`).join('')}<button data-rbcopy>Copy itinerary</button>${ready && db && canWrite ? `<button class="go" data-rbwatch>Watch this route for open campsites</button>` : ''}</div>`;
+    h += `<div class="rbact">${wl.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">${wl.length > 1 ? `Google Maps, part ${i + 1} ↗` : 'Whole route in Google Maps ↗'}</a>`).join('')}<button data-rbcopy>Copy itinerary</button><button class="go" data-rbsave>Save trip</button>${ready && db && canWrite ? `<button data-rbwatch>Watch this route for open campsites</button>` : ''}</div>`;
+    if (rbSave) { const dn = 'Trip to ' + P.stops.map(o => RB.names[o.s].split(' / ')[0]).slice(0, 3).join(', ') + (P.stops.length > 3 ? '…' : ''); h += `<form class="wform" id="rbSaveForm"><label style="grid-column:1/-1">Trip name<input name="tname" maxlength="80" value="${esc(dn)}" required></label><div class="act"><button class="go" type="submit">Save to My trips</button><button type="button" data-rbsavecancel>Cancel</button></div><p class="msg">Saved in this browser. Saving again with the same name replaces it.</p></form>`; }
     if (rbCopy) h += `<p class="cm">${esc(rbCopy)}</p>${rbCopy.startsWith('Copying') ? `<textarea class="rbtext" id="rbText" readonly>${esc(routeText(P))}</textarea>` : ''}`;
     if (rbForm) h += routeForm(P);
     else if (!(ready && db && canWrite)) h += accessNote();
@@ -1049,7 +1084,9 @@ vRoute.addEventListener('click', async e => {
   const up = t.closest('[data-rbup],[data-rbdn]'); if (up) { const s = +(up.dataset.rbup ?? up.dataset.rbdn), i = R.mine.indexOf(s), j = i + (up.dataset.rbup != null ? -1 : 1); if (i >= 0 && j >= 0 && j < R.mine.length) [R.mine[i], R.mine[j]] = [R.mine[j], R.mine[i]]; return rbChanged(); }
   if (t.closest('[data-rbclear]')) { R.camps = []; R.mine = []; rbForm = false; return rbChanged(); }
   if (t.closest('[data-rbwatch]')) { rbForm = true; drawRoute(); const f = document.getElementById('rbForm'); f && f.scrollIntoView({ block: 'nearest' }); return; }
-  if (t.closest('[data-rbcancel]')) { rbForm = false; return drawRoute(); }
+  if (t.closest('[data-rbcancel]')) { rbForm = false; rbFormName = ''; return drawRoute(); }
+  if (t.closest('[data-rbsave]')) { rbSave = true; rbForm = false; drawRoute(); const f = document.getElementById('rbSaveForm'); if (f) { f.scrollIntoView({ block: 'nearest' }); f.tname.select(); } return; }
+  if (t.closest('[data-rbsavecancel]')) { rbSave = false; return drawRoute(); }
   if (t.closest('[data-rbcopy]')) {
     const txt = routeText(plan());
     try { await navigator.clipboard.writeText(txt); rbCopy = 'Itinerary copied. Paste it into a note or message.'; }
@@ -1073,10 +1110,16 @@ vRoute.addEventListener('change', e => {
 vRoute.addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)), msg = f.querySelector('.msg');
   const P = plan();
+  if (f.id === 'rbSaveForm') {
+    const name = String(v.tname || '').trim().slice(0, 80) || 'My trip';
+    const tr = { id: Date.now().toString(36), name, saved: today(), R: JSON.parse(JSON.stringify({ camps: R.camps, mine: R.mine, nights: R.nights, loop: R.loop, order: R.order, start: R.start })), stops: P.stops.length, nights: P.nights, names: P.stops.map(o => RB.names[o.s]) };
+    const i = MT.findIndex(x => x.name.toLowerCase() === name.toLowerCase()); if (i >= 0) { tr.id = MT[i].id; MT[i] = tr; } else MT.unshift(tr);
+    saveMT(); rbSave = false; rbMsg = `Saved “${name}” to My trips. Tap ☆ Favorite on it to watch its campsites.`; drawRoute(); vRoute.scrollIntoView({ block: 'start' }); return;
+  }
   const legs = P.stops.map(o => ({ to: RB.names[o.s], off: o.off, n: o.n, camps: o.camps.filter(id => monitored(CAMP[id])) }));
   const bad = !legs.some(l => l.camps.length) ? 'None of these campgrounds can be checked automatically (only Recreation.gov and ReserveCalifornia can).' : v.from < today() ? 'The earliest start is in the past.' : v.to < v.from ? 'The latest start has to be on or after the earliest.' : nightsBetween(v.from, v.to) > 60 ? 'Keep the window to 60 days or less.' : !okMail(v.email) ? 'Enter a valid email address.' : '';
   if (bad) { msg.textContent = bad; msg.classList.add('err'); return; }
-  if (await addItem({ kind: 'route', name: String(v.name || '').trim().slice(0, 90) || 'My route', legs, from: v.from, to: v.to, email: v.email.trim(), prefOnly: !!v.prefOnly }, msg)) { rbForm = false; rbMsg = 'Saved. You can see it under ★ Favorites and alerts.'; drawRoute(); }
+  if (await addItem({ kind: 'route', name: String(v.name || '').trim().slice(0, 90) || 'My route', legs, from: v.from, to: v.to, email: v.email.trim(), prefOnly: !!v.prefOnly }, msg)) { rbForm = false; rbFormName = ''; rbMsg = 'Saved. You can see it under ★ Favorites and alerts.'; drawRoute(); }
 });
 
 function render() { if (view === 'camps') drawCamps(); if (view === 'favs') drawFavs(); if (view === 'route') drawRoute(); }
