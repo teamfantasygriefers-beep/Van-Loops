@@ -1391,7 +1391,7 @@ async function saveOffline(p) {
   if (!('caches' in window)) return 'This browser can’t keep an offline copy.';
   const c = await caches.open('rtp-trips'), urls = tripPhotoUrls(p); let ok = 0;
   await Promise.all(['./', './index.html'].map(u => c.add(u).catch(() => {})));
-  for (let i = 0; i < urls.length; i += 6) await Promise.all(urls.slice(i, i + 6).map(u => c.add(new Request(u, { mode: 'no-cors' })).then(() => ok++).catch(() => {})));
+  for (let i = 0; i < urls.length; i += 6) await Promise.all(urls.slice(i, i + 6).map(u => { const rq = new Request(u, { mode: 'no-cors' }); return fetch(rq).then(r => c.put(rq, r)).then(() => ok++).catch(() => {}); }));
   OFF[p.key] = today(); try { localStorage.setItem('vl_offline', JSON.stringify(OFF)); } catch (e) {}
   return `Saved for offline: the trip plan, day-by-day, booking links and ${ok} photo${ok === 1 ? '' : 's'}. Open this page from your home screen or bookmark when you have no signal. Live fire alerts and the satellite map still need a connection.`;
 }
