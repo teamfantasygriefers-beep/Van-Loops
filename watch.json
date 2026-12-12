@@ -9,7 +9,8 @@
 "area": "Bay Area and Santa Cruz Mountains",
 "stop": "Half Moon Bay",
 "plans": [
-"T"
+"T",
+"PR"
 ],
 "best": [
 {
@@ -27,7 +28,8 @@
 "area": "Bay Area and Santa Cruz Mountains",
 "stop": "Henry Cowell Redwoods",
 "plans": [
-"O"
+"O",
+"PR"
 ],
 "best": [
 {
@@ -76,6 +78,18 @@
 "sites": "73, 75, 76, 78, 79, 82, 87, 88, 1, 2, 3, 7…",
 "why": "73–88 are the premium bluff-edge ocean-view sites"
 }
+]
+},
+{
+"id": "rc:705",
+"name": "Samuel P. Taylor SP",
+"kind": "rc",
+"ref": 705,
+"url": "https://www.reservecalifornia.com/park/705",
+"area": "Bay Area and Santa Cruz Mountains",
+"stop": "Samuel P. Taylor / Point Reyes",
+"plans": [
+"PR"
 ]
 },
 {
@@ -2954,6 +2968,32 @@
 ]
 }
 ],
+"PR": [
+{
+"to": "Henry Cowell Redwoods",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:655"
+]
+},
+{
+"to": "Half Moon Bay",
+"off": 2,
+"n": 2,
+"camps": [
+"rc:652"
+]
+},
+{
+"to": "Samuel P. Taylor / Point Reyes",
+"off": 4,
+"n": 2,
+"camps": [
+"rc:705"
+]
+}
+],
 "A": [
 {
 "to": "Burlington",
@@ -5743,6 +5783,7 @@
 "R": "Mount Madonna and Uvas Canyon waterfalls",
 "S": "Sanborn: the 30-minute escape",
 "T": "Half Moon Bay on the bluff",
+"PR": "Santa Cruz Mountains to Point Reyes",
 "A": "North loop",
 "B": "Sierra loop",
 "C": "Grand Sierra loop",
