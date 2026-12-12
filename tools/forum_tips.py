@@ -2,7 +2,10 @@
 import json, re
 from collections import defaultdict
 
-KB = open('kb.md').read().split('\n## Sources')[0]
+import sys
+KBPATH = sys.argv[1] if len(sys.argv) > 1 else 'kb.md'
+PAGE = sys.argv[2] if len(sys.argv) > 2 else 'loops.html'
+KB = open(KBPATH).read().split('\n## Sources')[0]
 URL = {'ProMaster Forum': 'https://www.promasterforum.com/threads/{}/', 'Van Living Forum': 'https://www.vanlivingforum.com/threads/{}/',
        'Expedition Portal': 'https://forum.expeditionportal.com/threads/{}/', 'iRV2': 'https://www.irv2.com/threads/{}/',
        'Sprinter-Source': 'https://sprinter-source.com/forums/index.php?threads/{}/'}
@@ -45,9 +48,9 @@ for line in KB.split('\n'):
     B.append(dict(sec=sec, year=year, text=text, src=srcs[0], low=body.lower()))
 print('bullets', len(B))
 
-t = open('loops.html').read(); a = t.index('<script id="data" type="application/json">') + 42; b = t.index('</script>', a)
+t = open(PAGE).read(); a = t.index('<script id="data" type="application/json">') + 42; b = t.index('</script>', a)
 D = json.loads(t[a:b].replace('<\\/', '</'))
-AL = json.load(open('alerts.json'))
+AL = D['AL'] if 'AL' in D else json.load(open('alerts.json'))
 camps = defaultdict(list)
 for c in D['camps']: camps[c['stop']].append(c['name'])
 
@@ -157,5 +160,5 @@ for i in keep:
     x = B[i]; f, tid = x['src']
     T.append([x['text'][:1].upper() + x['text'][1:], x['year'], SHORT[f], URL[f].format(tid)])
 out = dict(T=T, S={s: [remap[i] for i in v] for s, v in TIPS.items() if v}, W={k: [remap[i] for i in v] for k, v in WAY.items()})
-json.dump(out, open('forum.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(out, open(sys.argv[3] if len(sys.argv) > 3 else 'forum.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('tips', len(T), 'stops with tips', len(out['S']), 'of', len(TIPS), 'legs with drive tips', len(out['W']), 'bytes', len(json.dumps(out, ensure_ascii=False)))
