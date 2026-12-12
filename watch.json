@@ -1262,6 +1262,19 @@
 ]
 },
 {
+"id": "rg:273782",
+"name": "Soda Creek",
+"kind": "rg",
+"ref": 273782,
+"url": "https://www.recreation.gov/camping/campgrounds/273782",
+"area": "Oregon",
+"stop": "Tumalo / Bend",
+"plans": [
+"G",
+"J"
+]
+},
+{
 "id": "x:Tumalo / Bend",
 "name": "Tumalo SP",
 "kind": "x",
@@ -2414,7 +2427,8 @@
 "off": 4,
 "n": 2,
 "camps": [
-"x:Tumalo / Bend"
+"x:Tumalo / Bend",
+"rg:273782"
 ]
 },
 {
@@ -2585,7 +2599,8 @@
 "off": 2,
 "n": 2,
 "camps": [
-"x:Tumalo / Bend"
+"x:Tumalo / Bend",
+"rg:273782"
 ]
 },
 {
