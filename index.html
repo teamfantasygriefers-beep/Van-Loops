@@ -72,7 +72,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lnk{background:none;border:0;padding:0;color:var(--c);font-weight:700;text-decoration:underline;min-height:0}
 </style>
 <header class="top">
-  <h1>Van loops from Milpitas. Tap a stop to see that day.</h1>
+  <h1>Van loops from <span id="stH">Milpitas</span>. Tap a stop to see that day.</h1>
   <p>Each loop starts and ends at home in North Berryessa, with at least 2 nights per stop and drives kept to about 6–7 hours. Plans O–T are Friday-to-Sunday weekends within about an hour of home. Plans A–E are for summer 2027, L–N are more Sierra loops picked from van forums, and U–Y are coast, desert and Yosemite road trips from forum trip reports (the desert ones are for winter and early spring). Plans F–K are longer trips for later: two to Washington, two to Capitol Reef, one to Glacier, one to Yellowstone and Grand Teton, and Plan Z, a Grand Teton loop by way of Bear Lake. Drive times are approximate; add time for toddler stops. Every leg lists booking links for its campgrounds.</p>
   <nav class="views" id="views" role="tablist" aria-label="Views"><button role="tab" data-view="loops" aria-selected="true">Loops</button><button role="tab" data-view="camps" aria-selected="false">Campsites by area</button><button role="tab" data-view="route" aria-selected="false">Build a route</button><button role="tab" data-view="favs" aria-selected="false">★ Favorites and alerts</button></nav>
   <div class="seasons loopsOnly" id="seasons" role="group" aria-label="When are you going?"></div>
@@ -249,7 +249,7 @@ function drawPanel() {
     <div class="chips"><span class="chip">${esc(p.nights)}</span><span class="chip">Best: ${esc(p.month)}</span><span class="chip ${p.warn ? 'warn' : ''}">${esc(p.chip)}</span></div>
     <p class="why">${esc(p.why)}</p>${S !== 'all' ? `<div class="snote"><b>${RL[p.season[S][0]]} in ${SEAS.find(x => x[0] === S)[1]}:</b> ${esc(p.season[S][1])}</div>` : `<div class="snote"><b>By season:</b> ${SEAS.slice(1).map(([k, l]) => `${l}: ${RL[p.season[k][0]]}`).join(' · ')}</div>`}
     <ol class="legs">${p.legs.map((x, i) => `<li><button data-leg="${i}" aria-current="${i === L}"><span class="n ${i === p.legs.length - 1 ? 'h' : ''}">${i === p.legs.length - 1 ? '★' : i + 1}</span><span><b>${esc(x.to)}</b><br><small>${esc(x.days)}</small></span><small>${esc(x.drive.split(' · ')[0])}</small></button></li>`).join('')}</ol>
-    <div class="detail"><h3>${esc(g.frm)} → ${esc(g.to)}</h3><div class="dd">${esc(g.days)}</div>${g.hk ? `<div class="tabs" role="tablist"><button role="tab" data-tab="plan" aria-selected="${T === 'plan'}">Day plan</button><button role="tab" data-tab="hikes" aria-selected="${T === 'hikes'}">Hikes (${g.hk.list.filter(h => !K || h.kid).length})</button></div>` : ''}${T === 'hikes' ? hikesHtml : `<dl>${rows}</dl>${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}`}
+    <div class="detail"><h3>${esc(g.frm)} → ${esc(g.to)}</h3><div class="dd">${esc(g.days)}</div>${g.hk ? `<div class="tabs" role="tablist"><button role="tab" data-tab="plan" aria-selected="${T === 'plan'}">Day plan</button><button role="tab" data-tab="hikes" aria-selected="${T === 'hikes'}">Hikes (${g.hk.list.filter(h => !K || h.kid).length})</button></div>` : ''}${T === 'hikes' ? hikesHtml : `<dl>${window.VLStartRow ? window.VLStartRow(p, L) : ''}${rows}</dl>${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}`}
     <div class="nav"><button data-step="-1" ${L === 0 ? 'disabled' : ''}>← Previous leg</button><button data-step="1" ${last ? 'disabled' : ''}>Next leg →</button></div></div>
     <div class="forum"><h3>${esc(p.forumTitle || 'What the forums say')}</h3>${list(p.forum)}</div>`;
 }
@@ -268,8 +268,8 @@ function pick(i, leg) {
   const h = 'plan-' + D.plans[P].key.toLowerCase();
   if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
 }
-function fromHash() { const m = location.hash.match(/^#plan-([a-y])$/); const i = m ? D.plans.findIndex(p => p.key.toLowerCase() === m[1]) : 0; pick(i < 0 ? 0 : i, 0); }
-window.VL = { D, pick: (i, l) => pick(i, l) };
+function fromHash() { const m = location.hash.match(/^#plan-([a-z])$/); const i = m ? D.plans.findIndex(p => p.key.toLowerCase() === m[1]) : 0; pick(i < 0 ? 0 : i, 0); }
+window.VL = { D, pick: (i, l) => pick(i, l), cur: () => [P, L], redraw: () => drawPanel() };
 drawSeasons();
 window.addEventListener('hashchange', fromHash);
 fromHash();
@@ -374,6 +374,18 @@ body[data-view=camps] .loopsOnly,body[data-view=favs] .loopsOnly,body[data-view=
 .rbact .go{background:var(--ink);color:var(--card)}
 .rbtext{width:100%;min-height:180px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px}
 .rbempty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--soft);margin-top:12px}
+.startbar{margin:4px 0 14px;font-size:15px}
+.startbar .sbrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.startbar .stnote{color:var(--soft);font-size:13px;flex-basis:100%}
+.startbar #stPanel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;max-width:560px}
+.stform label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.stform .strow{display:flex;gap:8px}
+.stform input{flex:1;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px;min-width:0}
+.stform .go{border:0;border-radius:9px;padding:8px 14px;font-weight:700;background:var(--ink);color:var(--card);min-height:42px}
+.stact{display:flex;gap:16px;margin-top:10px;font-size:14px}
+.startbar .msg{margin:8px 0 0;font-size:13px;color:var(--soft)}
+dd.stx.long{color:light-dark(#a3261b,#ff8f84)}
+dd.stx small{color:var(--soft)}
 </style>
 <script>
 (() => {
@@ -527,7 +539,8 @@ const RB = D.RB, RBA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123
 const RDEC = {}; for (let i = 0; i < 64; i++) RDEC[RBA[i]] = i;
 const NS = RB.names.length, PACE = 1.15, MAXH = 420, MAXSTOPS = 14;
 const mat = (i, j) => { const o = (i * NS + j) * 4, s = RB.m; return [RDEC[s[o]] * 64 + RDEC[s[o + 1]], RDEC[s[o + 2]] * 64 + RDEC[s[o + 3]]]; };
-const dmin = (i, j) => mat(i, j)[0] * PACE, dmi = (i, j) => mat(i, j)[1];
+const dmin = (i, j) => (i === 0 || j === 0) && i !== j && !START.home ? startLeg(i === 0 ? j : i, i === 0 ? 'to' : 'from')[0] : mat(i, j)[0] * PACE,
+  dmi = (i, j) => (i === 0 || j === 0) && i !== j && !START.home ? startLeg(i === 0 ? j : i, i === 0 ? 'to' : 'from')[1] : mat(i, j)[1];
 const KX = Math.cos(38.5 * Math.PI / 180), pxy = (lo, la) => [(lo + 124.7) * KX * 100, (42.2 - la) * 100];
 const SXY = RB.ll.map(p => pxy(p[0], p[1]));
 const STOPI = Object.fromEntries(RB.names.map((n, i) => [n, i]));
@@ -585,7 +598,7 @@ function plan() {
   return { seq, stops, back, nights: off };
 }
 const hrs = m => m < 55 ? `${Math.max(5, Math.round(m / 5) * 5)} min` : `${(Math.round(m / 6) / 10).toFixed(1)} hr`;
-const sName = i => i === 0 ? 'Home' : RB.names[i];
+const sName = i => i === 0 ? (START.home ? 'Home' : START.name) : RB.names[i];
 const gll = i => `${RB.ll[i][1]},${RB.ll[i][0]}`;
 const gdir = (a, b) => `https://www.google.com/maps/dir/?api=1&origin=${gll(a)}&destination=${gll(b)}&travelmode=driving`;
 function gwhole(pts) {
@@ -599,7 +612,8 @@ function gwhole(pts) {
 }
 const dayDate = d => R.start ? new Date(addDays(R.start, d) + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) : '';
 function geoFor(a, b) {
-  const f = RB.geo[a + ',' + b], r = RB.geo[b + ',' + a], g = (k, rev) => { const p = D.plans[k[0]]; let pts = p.legsGeo ? p.legsGeo[k[1]] : (p.legsLL[k[1]] || []).map(c => pxy(c[0], c[1])); return rev ? pts.slice().reverse() : pts; };
+  let f = RB.geo[a + ',' + b], r = RB.geo[b + ',' + a]; const g = (k, rev) => { const p = D.plans[k[0]]; let pts = p.legsGeo ? p.legsGeo[k[1]] : (p.legsLL[k[1]] || []).map(c => pxy(c[0], c[1])); return rev ? pts.slice().reverse() : pts; };
+  if (!START.home && (a === 0 || b === 0)) f = r = null;
   if (f) return g(f, false); if (r) return g(r, true);
   return LIVE[a + ',' + b] || (LIVE[b + ',' + a] ? LIVE[b + ',' + a].slice().reverse() : null);
 }
@@ -611,6 +625,103 @@ function fetchLive(pairs) {
       .then(r => r.json()).then(j => { const c = j && j.routes && j.routes[0] && j.routes[0].geometry.coordinates; if (c) { LIVE[a + ',' + b] = c.map(p => pxy(p[0], p[1])); if (view === 'route') drawMapOnly(); } }).catch(() => {});
   });
 }
+// ---------- Starting point (shared by Loops and Build a route) ----------
+const HOME_LL = RB.ll[0].slice(), HOME_NAME = 'Milpitas';
+const CITIES = [['San Francisco',-122.42,37.77],['Oakland',-122.27,37.80],['San Jose',-121.89,37.34],['Palo Alto',-122.14,37.44],['Sacramento',-121.49,38.58],['Fresno',-119.79,36.74],['Modesto',-120.99,37.64],['Stockton',-121.29,37.96],['Santa Rosa',-122.71,38.44],['Santa Cruz',-122.03,36.97],['Monterey',-121.89,36.60],['San Luis Obispo',-120.66,35.28],['Santa Barbara',-119.70,34.42],['Ventura',-119.23,34.28],['Bakersfield',-119.02,35.37],['Los Angeles',-118.24,34.05],['Pasadena',-118.14,34.15],['Irvine',-117.82,33.68],['Riverside',-117.40,33.95],['San Diego',-117.16,32.72],['Palm Springs',-116.55,33.83],['Redding',-122.39,40.59],['Chico',-121.84,39.73],['Eureka',-124.16,40.80],['Truckee',-120.18,39.33],['South Lake Tahoe',-119.98,38.94],['Reno',-119.81,39.53],['Carson City',-119.77,39.16],['Las Vegas',-115.14,36.17],['Medford',-122.87,42.33],['Eugene',-123.09,44.05],['Bend',-121.31,44.06],['Portland',-122.68,45.52],['Seattle',-122.33,47.61],['Spokane',-117.43,47.66],['Boise',-116.20,43.62],['Salt Lake City',-111.89,40.76],['Phoenix',-112.07,33.45],['Tucson',-110.97,32.22],['Flagstaff',-111.65,35.20],['Albuquerque',-106.65,35.08],['Denver',-104.99,39.74],['Missoula',-113.99,46.87],['Bozeman',-111.04,45.68],['Jackson',-110.76,43.48]];
+const unxy = xy => [+(xy[0] / (KX * 100) - 124.7).toFixed(4), +(42.2 - xy[1] / 100).toFixed(4)];
+const PLACES = (() => { const m = new Map(); const add = (n, ll) => { const k = n.toLowerCase(); if (!m.has(k)) m.set(k, { name: n, ll }); };
+  CITIES.forEach(c => add(c[0], [c[1], c[2]])); (D.towns || []).forEach(t => add(t.name, unxy(t.xy))); RB.names.forEach((n, i) => { if (i) add(n, RB.ll[i]); }); add(HOME_NAME, HOME_LL); return m; })();
+let START = { name: HOME_NAME, ll: HOME_LL, home: true, tbl: null };
+try { const s = JSON.parse(localStorage.getItem('vl_start') || 'null'); if (s && Array.isArray(s.ll) && s.ll.length === 2 && isFinite(s.ll[0]) && isFinite(s.ll[1]) && !s.home) START = { name: String(s.name || 'My start').slice(0, 60), ll: [+s.ll[0], +s.ll[1]], home: false, tbl: s.tbl && s.tbl.to && s.tbl.to.length === NS ? s.tbl : null }; } catch (e) {}
+const hav = (a, b) => { const r = Math.PI / 180, dp = (b[1] - a[1]) * r, dl = (b[0] - a[0]) * r, x = Math.sin(dp / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dl / 2) ** 2; return 7917.6 * Math.asin(Math.sqrt(x)); };
+// rough drive estimate (calibrated against the OSRM table for these stops): road miles and van-pace minutes
+function estDrive(a, b) {
+  const h = hav(a, b), f = h < 60 ? 1.7 : h < 150 ? 1.5 : h < 300 ? 1.43 : h < 600 ? 1.36 : 1.34, mi = h * f;
+  const mpm = h < 60 ? 1.4 : h < 150 ? 1.23 : h < 300 ? 1.13 : h < 600 ? 1.05 : 1.01;
+  return [Math.round(mi * mpm), Math.round(mi)];
+}
+const startExact = () => START.home || !!START.tbl;
+// drive between the start and stop k, as [van minutes, miles]; dir 'to' = start → k
+function startLeg(k, dir) {
+  if (START.home) { const m = dir === 'to' ? mat(0, k) : mat(k, 0); return [m[0] * PACE, m[1]]; }
+  if (START.tbl) { const v = START.tbl[dir][k]; return [v[0] * PACE, v[1]]; }
+  return estDrive(START.ll, RB.ll[k]);
+}
+function startTo(ll, name, dir) { // any point (loops tab), by name when it is a known stop
+  const k = STOPI[name];
+  if (k != null && k > 0 && startExact()) return [...startLeg(k, dir), true];
+  return [...estDrive(dir === 'to' ? START.ll : ll, dir === 'to' ? ll : START.ll), START.home];
+}
+function applyStart() {
+  RB.ll[0] = START.ll.slice(); SXY[0] = pxy(START.ll[0], START.ll[1]);
+  Object.keys(LIVE).forEach(k => { if (/^0,|,0$/.test(k)) delete LIVE[k]; }); Object.keys(TRIED).forEach(k => { if (/^0,|,0$/.test(k)) delete TRIED[k]; });
+  const h = document.getElementById('stH'); if (h) h.textContent = START.home ? HOME_NAME : START.name;
+  const b = document.getElementById('stName'); if (b) b.textContent = START.home ? 'Milpitas (home)' : START.name;
+  const n = document.getElementById('stNote'); if (n) n.textContent = START.home ? '' : `Loops are planned from Milpitas; the first and last drive of each loop now show times from ${START.name}${startExact() ? '' : ' (estimated)'}.`;
+}
+function saveStart() { try { localStorage.setItem('vl_start', JSON.stringify(START.home ? null : START)); } catch (e) {} }
+async function fetchStartTable() {
+  if (!RB.live || START.home || START.tbl) return;
+  const s = START, pts = [s.ll, ...RB.ll.slice(1)].map(p => p[0] + ',' + p[1]).join(';');
+  try {
+    const [a, b] = await Promise.all(['sources=0', 'destinations=0'].map(q => fetch(`https://router.project-osrm.org/table/v1/driving/${pts}?${q}&annotations=duration,distance`).then(r => r.json())));
+    if (s !== START || a.code !== 'Ok' || b.code !== 'Ok') return;
+    const cell = (d, m) => d == null || m == null ? null : [Math.round(d / 60 * 0.75), Math.round(m / 1609.344)];
+    const to = a.durations[0].map((d, j) => cell(d, a.distances[0][j])), fr = b.durations.map((r, j) => cell(r[0], b.distances[j][0]));
+    if (to.slice(1).some(v => !v) || fr.slice(1).some(v => !v)) return;
+    START.tbl = { to, from: fr }; saveStart(); applyStart(); redrawAll();
+  } catch (e) {}
+}
+function redrawAll() { if (view === 'route') drawRoute(); if (VL.redraw) VL.redraw(); }
+function setStart(name, ll) {
+  START = ll ? { name, ll: [+ll[0].toFixed(4), +ll[1].toFixed(4)], home: false, tbl: null } : { name: HOME_NAME, ll: HOME_LL.slice(), home: true, tbl: null };
+  if (ll && hav(ll, HOME_LL) < 3) START = { name: HOME_NAME, ll: HOME_LL.slice(), home: true, tbl: null };
+  saveStart(); applyStart(); rbForm = false; redrawAll(); fetchStartTable();
+}
+window.VLStartRow = (p, L) => {
+  if (START.home) return '';
+  const last = L === p.legs.length - 1, sx = p.stopsLL ? null : p.stopsXY;
+  const llOf = i => p.stops && Array.isArray(p.stops[i]) && Array.isArray(p.stops[i][1]) ? p.stops[i][1] : p.stopsLL ? p.stopsLL[i] : unxy(sx[i].xy || sx[i]), nmOf = i => (p.stops && p.stops[i] && (p.stops[i][0] || p.stops[i].name)) || (sx && sx[i] && sx[i].name) || p.legs[i].to;
+  if (L !== 0 && !last) return '';
+  const i = L === 0 ? 0 : p.legs.length - 2, ll = llOf(i), nm = nmOf(i);
+  const [m, mi, exact] = startTo(ll, nm, L === 0 ? 'to' : 'from');
+  const a = L === 0 ? START.ll : ll, b = L === 0 ? ll : START.ll;
+  const u = `https://www.google.com/maps/dir/?api=1&origin=${a[1]},${a[0]}&destination=${b[1]},${b[0]}&travelmode=driving`;
+  return `<dt>From your start</dt><dd class="stx${m > MAXH ? ' long' : ''}">${L === 0 ? `${esc(START.name)} → ${esc(nm)}` : `${esc(nm)} → ${esc(START.name)}`}: ${exact ? 'about' : 'roughly'} ${hrs(m)} · ${mi.toLocaleString()} mi${exact ? '' : ' (straight-line estimate)'}${m > MAXH ? ' · over 7 hours, so add a stop on the way' : ''} · <a href="${u}" target="_blank" rel="noopener">Directions ↗</a><br><small>The drive above is from Milpitas.</small></dd>`;
+};
+(function startBar() {
+  const views = document.getElementById('views'); if (!views) return;
+  const el = document.createElement('div'); el.className = 'startbar'; el.id = 'startBar';
+  el.innerHTML = `<div class="sbrow"><span>Starting from <b id="stName"></b></span><button class="lnk" id="stChange" aria-expanded="false" aria-controls="stPanel">Change</button><span class="stnote" id="stNote"></span></div>
+    <div id="stPanel" hidden><form id="stForm" class="stform"><label for="stQ">City, town, campground, or latitude, longitude</label><div class="strow"><input id="stQ" list="stList" autocomplete="off" placeholder="e.g. Sacramento, or 38.58, -121.49"><button type="submit" class="go">Set start</button></div></form>
+    <datalist id="stList">${[...PLACES.values()].map(p => `<option value="${esc(p.name)}">`).join('')}</datalist>
+    <div class="stact"><button class="lnk" id="stGeo">Use my current location</button><button class="lnk" id="stHome">Back to Milpitas</button></div><p class="msg" id="stMsg" role="status"></p></div>`;
+  views.parentNode.insertBefore(el, views);
+  const panel = el.querySelector('#stPanel'), msg = el.querySelector('#stMsg'), q = el.querySelector('#stQ'), ch = el.querySelector('#stChange');
+  const close = () => { panel.hidden = true; ch.setAttribute('aria-expanded', 'false'); msg.textContent = ''; };
+  ch.addEventListener('click', () => { panel.hidden = !panel.hidden; ch.setAttribute('aria-expanded', String(!panel.hidden)); if (!panel.hidden) { q.value = ''; q.focus(); } });
+  el.querySelector('#stHome').addEventListener('click', () => { setStart(); close(); });
+  el.querySelector('#stGeo').addEventListener('click', () => {
+    if (!navigator.geolocation) { msg.textContent = 'This browser can’t share your location. Type a town instead.'; return; }
+    msg.textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(p => { setStart('My location', [p.coords.longitude, p.coords.latitude]); close(); },
+      () => { msg.textContent = 'Location isn’t available here. Type a town or a latitude, longitude instead.'; }, { timeout: 10000, maximumAge: 600000 });
+  });
+  el.querySelector('#stForm').addEventListener('submit', async e => {
+    e.preventDefault(); const v = q.value.trim(); if (!v) return;
+    const c = v.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+    if (c) { let la = +c[1], lo = +c[2]; if (Math.abs(la) > 90) [la, lo] = [lo, la]; if (Math.abs(la) <= 90 && Math.abs(lo) <= 180) { setStart(`${la.toFixed(3)}, ${lo.toFixed(3)}`, [lo, la]); return close(); } }
+    const k = v.toLowerCase(), hit = PLACES.get(k) || [...PLACES.values()].find(p => p.name.toLowerCase().startsWith(k)) || [...PLACES.values()].find(p => p.name.toLowerCase().includes(k));
+    if (hit) { setStart(hit.name, hit.ll); return close(); }
+    if (RB.live) {
+      msg.textContent = 'Looking it up…';
+      try { const r = await (await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(v)}`)).json();
+        if (r && r[0]) { setStart(r[0].display_name.split(',').slice(0, 2).join(',').trim().slice(0, 60), [+r[0].lon, +r[0].lat]); return close(); } } catch (err) {}
+    }
+    msg.textContent = RB.live ? 'Couldn’t find that place. Try a nearby city, or type latitude, longitude.' : 'Not in this page’s list of places. Pick a nearby city from the list, or type latitude, longitude.';
+  });
+  applyStart(); fetchStartTable();
+})();
 function mapSvg(P) {
   const pts = [0, ...P.seq], legs = [];
   for (let i = 0; i < pts.length - 1; i++) legs.push([pts[i], pts[i + 1]]);
@@ -645,7 +756,7 @@ function mapSvg(P) {
 }
 function drawMapOnly() { const m = document.getElementById('rbMap'); if (m) m.outerHTML = mapSvg(plan()); }
 function routeText(P) {
-  const L = [`Van route from home: ${P.stops.length} stop${P.stops.length > 1 ? 's' : ''}, ${P.nights} nights${R.start ? ', starting ' + dayDate(0) : ''}`, ''];
+  const L = [`Van route from ${START.home ? 'home' : START.name}: ${P.stops.length} stop${P.stops.length > 1 ? 's' : ''}, ${P.nights} nights${R.start ? ', starting ' + dayDate(0) : ''}`, ''];
   P.stops.forEach((o, j) => {
     L.push(`Drive ${sName(o.from)} → ${RB.names[o.s]}: about ${hrs(o.m)}, ${o.mi} mi${o.m > MAXH ? ' (over 7 hours)' : ''}`);
     L.push(`Stop ${j + 1}: ${RB.names[o.s]}, ${o.n} night${o.n > 1 ? 's' : ''} (day ${o.off + 1}${R.start ? ', ' + dayDate(o.off) : ''})`);
@@ -669,7 +780,7 @@ function routeForm(P) {
 function drawRoute() {
   const keep = vRoute.querySelector('.rblist'), top = keep ? keep.scrollTop : 0;
   const P = plan(), list = D.camps.filter(c => STOPI[c.stop] != null && (R.area === 'all' || c.area === R.area));
-  let h = `<h2>Build a route</h2><p class="lead">Tick the campgrounds you want, or click dots on the map. The planner puts the stops in the shortest driving order from home, adds the nights and drive times, and flags any day over 7 hours behind the wheel. Your picks are saved in this browser.</p>`;
+  let h = `<h2>Build a route</h2><p class="lead">Tick the campgrounds you want, or click dots on the map. The planner puts the stops in the shortest driving order from your starting point (set it at the top of the page), adds the nights and drive times, and flags any day over 7 hours behind the wheel. Your picks are saved in this browser.</p>`;
   h += `<div class="rbwrap"><div class="rbpick"><label style="font-size:13px;font-weight:700">Start from one of the loops<select id="rbFrom"><option value="">Choose a loop to copy…</option>${D.plans.map(p => `<option value="${esc(p.key)}">Plan ${esc(p.key)} · ${esc(p.name)}</option>`).join('')}</select></label>`;
   h += `<div class="afilt" role="group" aria-label="Filter by area"><button data-rbarea="all" aria-pressed="${R.area === 'all'}">All</button>${D.areas.map(a => `<button data-rbarea="${esc(a)}" aria-pressed="${R.area === a}">${esc(a)}</button>`).join('')}</div><div class="rblist">`;
   let last = '';
@@ -679,7 +790,7 @@ function drawRoute() {
   }
   h += `</div></div><div class="rbout">`;
   h += `<div class="rbopts"><span class="seg" role="group" aria-label="Stop order"><button data-rborder="best" aria-pressed="${R.order === 'best'}">Best order</button><button data-rborder="mine" aria-pressed="${R.order === 'mine'}">My order</button></span>
-    <label><input type="checkbox" id="rbLoop"${R.loop ? ' checked' : ''}> Drive back home at the end</label>
+    <label><input type="checkbox" id="rbLoop"${R.loop ? ' checked' : ''}> Return to ${START.home ? 'home' : esc(START.name)} at the end</label>
     <label>Start date <input type="date" id="rbStart" value="${esc(R.start || '')}"></label>
     ${R.camps.length ? '<button class="lnk" data-rbclear>Clear all</button>' : ''}</div>`;
   h += mapSvg(P);
@@ -691,12 +802,12 @@ function drawRoute() {
     h += `<div class="rbtot"><div><b>${P.stops.length}</b>stops</div><div><b>${P.nights}</b>nights</div><div><b>${hrs(tm)}</b>driving</div><div><b>${tmi.toLocaleString()} mi</b>total</div><div><b>${hrs(lg)}</b>longest day${over ? ` · <span style="color:light-dark(#a3261b,#ff8f84);font-weight:700">${over} over 7 hr</span>` : ''}</div></div><ol class="rbit">`;
     P.stops.forEach((o, j) => {
       const long = o.m > MAXH;
-      h += `<li><div class="rbleg${long ? ' long' : ''}">${j === 0 ? 'From home' : 'From ' + esc(RB.names[o.from])}: about ${hrs(o.m)} · ${o.mi} mi${long ? ' · over 7 hours, consider an extra stop' : ''} · <a href="${gdir(o.from, o.s)}" target="_blank" rel="noopener">Directions ↗</a></div>
+      h += `<li><div class="rbleg${long ? ' long' : ''}">${j === 0 ? 'From ' + (START.home ? 'home' : esc(START.name)) : 'From ' + esc(RB.names[o.from])}: ${j === 0 && !startExact() ? 'roughly' : 'about'} ${hrs(o.m)} · ${o.mi} mi${long ? ' · over 7 hours, consider an extra stop' : ''} · <a href="${gdir(o.from, o.s)}" target="_blank" rel="noopener">Directions ↗</a></div>
       <div class="rbstop"><div class="rbsh"><span class="num">${j + 1}</span><b>${esc(RB.names[o.s])}</b><span class="d">Day ${o.off + 1}–${o.off + o.n + 1}${R.start ? ' · ' + esc(dayDate(o.off)) + ' to ' + esc(dayDate(o.off + o.n)) : ''}</span>
         <span class="ctl"><label>Nights <input type="number" min="1" max="14" value="${o.n}" data-rbn="${o.s}" aria-label="Nights at ${esc(RB.names[o.s])}"></label>${R.order === 'mine' ? `<button data-rbup="${o.s}" aria-label="Move earlier"${j === 0 ? ' disabled' : ''}>↑</button><button data-rbdn="${o.s}" aria-label="Move later"${j === P.stops.length - 1 ? ' disabled' : ''}>↓</button>` : ''}</span></div>
         ${o.camps.map(id => { const c = CAMP[id]; return `<div class="rbcamp"><b>${esc(c.name)}</b> · ${c.url.startsWith('https://') ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${monitored(c) ? 'Book on ' + esc(srcName(c)) : 'Booking page'} ↗</a>` : c.url.startsWith('tel:') ? `<a href="${esc(c.url)}">Call to book</a>` : esc(srcName(c))}${c.best ? `<div class="best"><span class="star">★ Best sites</span> ${esc(c.best[0].sites)} <span class="why">· ${esc(c.best[0].why)}</span></div>` : ''}</div>`; }).join('')}</div></li>`;
     });
-    if (P.back) h += `<li><div class="rbleg${P.back.m > MAXH ? ' long' : ''}">Home from ${esc(RB.names[P.back.from])}: about ${hrs(P.back.m)} · ${P.back.mi} mi${P.back.m > MAXH ? ' · over 7 hours' : ''} · <a href="${gdir(P.back.from, 0)}" target="_blank" rel="noopener">Directions ↗</a></div></li>`;
+    if (P.back) h += `<li><div class="rbleg${P.back.m > MAXH ? ' long' : ''}">${START.home ? 'Home' : 'Back to ' + esc(START.name)} from ${esc(RB.names[P.back.from])}: ${startExact() ? 'about' : 'roughly'} ${hrs(P.back.m)} · ${P.back.mi} mi${P.back.m > MAXH ? ' · over 7 hours' : ''} · <a href="${gdir(P.back.from, 0)}" target="_blank" rel="noopener">Directions ↗</a></div></li>`;
     h += `</ol>`;
     const wl = gwhole([0, ...P.seq, ...(P.back ? [0] : [])]);
     h += `<div class="rbact">${wl.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">${wl.length > 1 ? `Google Maps, part ${i + 1} ↗` : 'Whole route in Google Maps ↗'}</a>`).join('')}<button data-rbcopy>Copy itinerary</button>${ready && db && canWrite ? `<button class="go" data-rbwatch>Watch this route for open campsites</button>` : ''}</div>`;
