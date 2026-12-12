@@ -191,6 +191,8 @@ try {
     map.addLayer({ id: 'hl', type: 'line', source: 'hl', minzoom: 9, layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['case', ['get', 'kid'], '#7CFC9A', '#FFB070'], 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 15, 4] } });
     map.addLayer({ id: 'hp', type: 'circle', source: 'hp', minzoom: 6, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 13, 7], 'circle-color': ['case', ['get', 'kid'], '#3cb371', '#e0592b'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
     map.addLayer({ id: 'hp-lab', type: 'symbol', source: 'hp', minzoom: 11, layout: { 'text-field': ['get', 'n'], 'text-font': ['Open Sans Semibold'], 'text-size': 12, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.4 } });
+    map.addLayer({ id: 'stops-pulse', type: 'circle', source: 'stops', filter: ['==', ['get', 'on'], true], paint: { 'circle-radius': 13, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': ['get', 'c'], 'circle-stroke-width': 3, 'circle-stroke-opacity': 0.5 } });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const t0 = performance.now(); let last = 0; const tick = now => { if (now - last < 50) { requestAnimationFrame(tick); return; } last = now; const f = ((now - t0) % 2400) / 2400, e = Math.min(1, f / 0.7); try { map.setPaintProperty('stops-pulse', 'circle-radius', 13 + 13 * e); map.setPaintProperty('stops-pulse', 'circle-stroke-opacity', 0.55 * (1 - e)); } catch (x) {} if (!document.hidden) requestAnimationFrame(tick); else document.addEventListener('visibilitychange', () => requestAnimationFrame(tick), { once: true }); }; requestAnimationFrame(tick); }
     map.addLayer({ id: 'stops', type: 'circle', source: 'stops', paint: { 'circle-radius': ['case', ['get', 'on'], 13, 10], 'circle-color': ['get', 'c'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.5 } });
     map.addLayer({ id: 'stops-n', type: 'symbol', source: 'stops', layout: { 'text-field': ['get', 'num'], 'text-font': ['Open Sans Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
     map.addLayer({ id: 'stops-lab', type: 'symbol', source: 'stops', layout: { 'text-field': ['get', 'name'], 'text-font': ['Open Sans Semibold'], 'text-size': 13, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.6 } });
@@ -242,6 +244,15 @@ document.querySelector('.mapctl').addEventListener('click', e => {
 
 function list(a) { return a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; }
 
+let vlPanelKey = '';
+function vlAnimPanel(panelEl) {
+  const k = P + '|' + L + '|' + T, [pp, pl, pt] = vlPanelKey.split('|'); vlPanelKey = k;
+  if (pp === undefined || pp === '') return;
+  if (String(P) !== pp) { panelEl.classList.remove('penter'); void panelEl.offsetWidth; panelEl.classList.add('penter'); return; }
+  const d = panelEl.querySelector('.detail'); if (!d) return;
+  if (String(L) !== pl) d.classList.add('enter');
+  else if (String(T) !== pt) { const c = d.querySelector('.tabs'); let n = c && c.nextElementSibling; while (n && !n.classList.contains('nav')) { n.classList.add('tenter'); n = n.nextElementSibling; } }
+}
 function drawPanel() {
   const p = D.plans[P], g = p.legs[L], last = L === p.legs.length - 1;
   document.documentElement.style.setProperty('--c', p.color);
@@ -259,6 +270,7 @@ function drawPanel() {
     <div class="detail"><h3>${esc(g.frm)} → ${esc(g.to)}</h3><div class="dd">${esc(window.VLDays ? window.VLDays(p, L) : g.days)}</div><div class="tabs" role="tablist"><button role="tab" data-tab="plan" aria-selected="${T === 'plan'}">Day plan</button>${g.hk ? `<button role="tab" data-tab="hikes" aria-selected="${T === 'hikes'}">Hikes (${g.hk.list.filter(h => !K || h.kid).length})</button>` : ''}${window.VLDayTab ? `<button role="tab" data-tab="days" aria-selected="${T === 'days'}">Day by day</button>` : ''}</div>${T === 'days' && window.VLDayTab ? window.VLDayTab(p, L) : T === 'hikes' ? hikesHtml : `<dl>${window.VLStartRow ? window.VLStartRow(p, L) : ''}${window.VLMust ? window.VLMust(p, L) : ''}${window.VLForum ? window.VLForum(p, L) : ''}${rows}</dl>${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}`}
     <div class="nav"><button data-step="-1" ${L === 0 ? 'disabled' : ''}>← Previous leg</button><button data-step="1" ${last ? 'disabled' : ''}>Next leg →</button></div></div>
     <div class="forum"><h3>${esc(p.forumTitle || 'What the forums say')}</h3>${list(p.forum)}</div>`;
+  vlAnimPanel(panel);
   if (window.VLPhotos) window.VLPhotos(panel, p, L, T);
 }
 panel.addEventListener('click', e => {
@@ -331,6 +343,30 @@ body[data-view=camps] .loopsOnly,body[data-view=favs] .loopsOnly,body[data-view=
 .favb{display:inline-block;margin-top:8px;font-size:15px}
 .best{font-size:14px;margin-top:6px}
 .ttools{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 2px}.tmsg{margin:6px 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px}.tmsg .shin{display:block;width:100%;margin:6px 0 4px;font:inherit;font-size:13px;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.tmsg small{display:block;color:var(--soft)}.tmsg .gl{margin:6px 0 0;padding-left:18px}.gcal{display:block;font-size:13px;margin-top:2px}.alertdd .alrow{margin:4px 0 6px;padding:6px 9px;border-radius:9px;border:1px solid var(--line);font-size:14px}.alertdd .alrow ul{margin:3px 0 0;padding-left:18px}.alertdd .alrow.ok{border-color:color-mix(in srgb,#2f7d4f 45%,var(--line))}.alertdd .alrow.warn{border-color:#c98a1a;background:color-mix(in srgb,#c98a1a 10%,transparent)}.alertdd .alrow.bad{border-color:#c2410c;background:color-mix(in srgb,#c2410c 12%,transparent)}.alertdd .alcat{font-size:12px;font-weight:700;color:var(--soft)}.alertdd .allinks{margin:4px 0;padding-left:18px;columns:2 220px}.alertdd .alfire{margin-top:6px;font-size:14px}.alertdd .soft{color:var(--soft);margin:2px 0 4px}.alertdd .alnote{font-size:12px}
+/* ---- subtle motion (all of it is switched off under prefers-reduced-motion) */
+@keyframes vlUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vlFade{from{opacity:0}to{opacity:1}}
+@keyframes vlDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes vlPulse{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes vlPop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.penter>*{animation:vlUp .38s cubic-bezier(.2,.7,.3,1) both}
+.penter>*:nth-child(2){animation-delay:.03s}.penter>*:nth-child(3){animation-delay:.06s}.penter>*:nth-child(4){animation-delay:.09s}.penter>*:nth-child(n+5){animation-delay:.12s}
+.detail.enter{animation:vlUp .32s cubic-bezier(.2,.7,.3,1) both}
+.detail.enter dd,.detail.enter dt{animation:vlFade .4s ease both}
+.tenter{animation:vlFade .28s ease both}
+#vCamps:not([hidden]),#vFavs:not([hidden]),#vRoute:not([hidden]){animation:vlFade .3s ease both}
+path.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:vlDraw .9s cubic-bezier(.35,0,.25,1) .05s forwards}
+circle.pulse{transform-box:fill-box;transform-origin:center;animation:vlPulse 2.4s ease-out infinite;pointer-events:none}
+g.stop.pop circle{transform-box:fill-box;transform-origin:center;animation:vlPop .4s ease-out both}
+.plan{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.plan:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.plan:active,.lnk:active,button:active{transform:scale(.98)}
+.legs button{transition:background-color .18s ease,transform .18s ease}
+.legs button:hover{transform:translateX(2px)}
+details.dbd[open]>*:not(summary),details[open]>.dbody{animation:vlUp .3s ease both}
+.allive>*,.tmsg,.mich,.rvw,.ftips ul{animation:vlFade .35s ease both}
+.ph-hero img,.ph-hero .ph-pic{transition:transform .6s ease}.ph-hero:hover img,.ph-hero:hover .ph-pic{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.penter>*,.detail.enter,.detail.enter dd,.detail.enter dt,.tenter,path.draw,circle.pulse,g.stop.pop circle,.allive>*,.tmsg,.mich,.rvw,.ftips ul,details[open]>*{animation:none!important}path.draw{stroke-dasharray:none}.plan:hover,.legs button:hover{transform:none}}
 .ftips .fh{font-weight:700;font-size:13px;color:var(--soft);margin:2px 0}.ftips ul{margin:0 0 6px;padding-left:18px}.ftips li{margin:3px 0;font-size:14.5px}.ftips .fsrc{font-size:12px;white-space:nowrap}.ftips .fnote{font-size:12px;color:var(--soft);margin:2px 0 0}
 .rvw{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.rvw .mh{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent,#2f6b4f);margin-bottom:4px}.rvw ul{margin:0;padding-left:18px}.rvw li{margin:4px 0}.rvw .src{font-size:12px;color:var(--soft)}
 .mich{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--card) 70%,transparent)}.mich .mh{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#e2534a;margin-bottom:4px}.mich ul{margin:0;padding-left:18px}.mich li{margin:4px 0}.mbadge{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;font-size:12px;font-weight:800;background:#b91c1c;color:#fff}.mbadge.mB{background:#c2410c}.msub{display:block;font-size:13px;color:var(--soft)}
