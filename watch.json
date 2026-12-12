@@ -467,7 +467,8 @@
 "plans": [
 "J",
 "K",
-"Z"
+"Z",
+"CO"
 ],
 "best": [
 {
@@ -1422,7 +1423,8 @@
 "area": "Nevada and Utah",
 "stop": "Bear Lake",
 "plans": [
-"Z"
+"Z",
+"CO"
 ]
 },
 {
@@ -1473,7 +1475,8 @@
 "stop": "Capitol Reef",
 "plans": [
 "H",
-"I"
+"I",
+"CO"
 ],
 "best": [
 {
@@ -1539,7 +1542,8 @@
 "area": "Nevada and Utah",
 "stop": "Great Basin",
 "plans": [
-"H"
+"H",
+"CO"
 ],
 "best": [
 {
@@ -1559,7 +1563,8 @@
 "plans": [
 "J",
 "K",
-"Z"
+"Z",
+"CO"
 ],
 "best": [
 {
@@ -1591,7 +1596,8 @@
 "plans": [
 "I",
 "K",
-"Z"
+"Z",
+"CO"
 ]
 },
 {
@@ -1821,6 +1827,162 @@
 "stop": "Wood River / Ketchum",
 "plans": [
 "Z"
+]
+},
+{
+"id": "rg:234777",
+"name": "Green River (Dinosaur NM)",
+"kind": "rg",
+"ref": 234777,
+"url": "https://www.recreation.gov/camping/campgrounds/234777",
+"area": "Colorado Rockies",
+"stop": "Green River / Dinosaur",
+"plans": [
+"CO"
+]
+},
+{
+"id": "rg:233810",
+"name": "Marshall Park",
+"kind": "rg",
+"ref": 233810,
+"url": "https://www.recreation.gov/camping/campgrounds/233810",
+"area": "Colorado Rockies",
+"stop": "Marshall Park / Creede",
+"plans": [
+"CO"
+]
+},
+{
+"id": "rg:233187",
+"name": "Aspenglen",
+"kind": "rg",
+"ref": 233187,
+"url": "https://www.recreation.gov/camping/campgrounds/233187",
+"area": "Colorado Rockies",
+"stop": "Moraine Park / Rocky Mountain NP",
+"plans": [
+"CO"
+]
+},
+{
+"id": "rg:232462",
+"name": "Glacier Basin",
+"kind": "rg",
+"ref": 232462,
+"url": "https://www.recreation.gov/camping/campgrounds/232462",
+"area": "Colorado Rockies",
+"stop": "Moraine Park / Rocky Mountain NP",
+"plans": [
+"CO"
+]
+},
+{
+"id": "rg:232463",
+"name": "Moraine Park",
+"kind": "rg",
+"ref": 232463,
+"url": "https://www.recreation.gov/camping/campgrounds/232463",
+"area": "Colorado Rockies",
+"stop": "Moraine Park / Rocky Mountain NP",
+"plans": [
+"CO"
+]
+},
+{
+"id": "rg:231868",
+"name": "Collegiate Peaks",
+"kind": "rg",
+"ref": 231868,
+"url": "https://www.recreation.gov/camping/campgrounds/231868",
+"area": "Colorado Rockies",
+"stop": "O'Haver Lake / Salida",
+"plans": [
+"CO"
+]
+},
+{
+"id": "rg:231870",
+"name": "O'Haver Lake",
+"kind": "rg",
+"ref": 231870,
+"url": "https://www.recreation.gov/camping/campgrounds/231870",
+"area": "Colorado Rockies",
+"stop": "O'Haver Lake / Salida",
+"plans": [
+"CO"
+]
+},
+{
+"id": "rg:234685",
+"name": "Piñon Flats",
+"kind": "rg",
+"ref": 234685,
+"url": "https://www.recreation.gov/camping/campgrounds/234685",
+"area": "Colorado Rockies",
+"stop": "Piñon Flats / Great Sand Dunes",
+"plans": [
+"CO"
+]
+},
+{
+"id": "rg:261715",
+"name": "Zapata Falls (BLM)",
+"kind": "rg",
+"ref": 261715,
+"url": "https://www.recreation.gov/camping/campgrounds/261715",
+"area": "Colorado Rockies",
+"stop": "Piñon Flats / Great Sand Dunes",
+"plans": [
+"CO"
+]
+},
+{
+"id": "rg:232275",
+"name": "Amphitheater (Ouray)",
+"kind": "rg",
+"ref": 232275,
+"url": "https://www.recreation.gov/camping/campgrounds/232275",
+"area": "Colorado Rockies",
+"stop": "Ridgway / Ouray",
+"plans": [
+"CO"
+]
+},
+{
+"id": "x:Ridgway / Ouray",
+"name": "Ridgway SP (Colorado State Parks)",
+"kind": "x",
+"ref": null,
+"url": "https://cpwshop.com/camping/",
+"area": "Colorado Rockies",
+"stop": "Ridgway / Ouray",
+"plans": [
+"CO"
+]
+},
+{
+"id": "x:Rifle Falls",
+"name": "Rifle Falls SP (Colorado State Parks)",
+"kind": "x",
+"ref": null,
+"url": "https://cpwshop.com/camping/",
+"area": "Colorado Rockies",
+"stop": "Rifle Falls",
+"plans": [
+"CO"
+]
+},
+{
+"id": "rg:234778",
+"name": "Saddlehorn",
+"kind": "rg",
+"ref": 234778,
+"url": "https://www.recreation.gov/camping/campgrounds/234778",
+"area": "Colorado Rockies",
+"stop": "Saddlehorn / Colorado NM",
+"plans": [
+"CO"
 ]
 }
 ],
@@ -2809,6 +2971,131 @@
 {
 "to": "Washoe Lake",
 "off": 16,
+"n": 2,
+"camps": [
+"x:Washoe Lake"
+]
+}
+],
+"CO": [
+{
+"to": "Donner Lake",
+"off": 0,
+"n": 2,
+"camps": [
+"rc:640"
+]
+},
+{
+"to": "Lamoille Canyon / Ruby Mountains",
+"off": 2,
+"n": 2,
+"camps": [
+"rg:232112"
+]
+},
+{
+"to": "Bear Lake",
+"off": 4,
+"n": 2,
+"camps": [
+"x:Bear Lake"
+]
+},
+{
+"to": "Green River / Dinosaur",
+"off": 6,
+"n": 2,
+"camps": [
+"rg:234777"
+]
+},
+{
+"to": "Rifle Falls",
+"off": 8,
+"n": 2,
+"camps": [
+"x:Rifle Falls"
+]
+},
+{
+"to": "Moraine Park / Rocky Mountain NP",
+"off": 10,
+"n": 3,
+"camps": [
+"rg:232463",
+"rg:232462",
+"rg:233187"
+]
+},
+{
+"to": "O'Haver Lake / Salida",
+"off": 13,
+"n": 2,
+"camps": [
+"rg:231870",
+"rg:231868"
+]
+},
+{
+"to": "Piñon Flats / Great Sand Dunes",
+"off": 15,
+"n": 3,
+"camps": [
+"rg:234685",
+"rg:261715"
+]
+},
+{
+"to": "Marshall Park / Creede",
+"off": 18,
+"n": 2,
+"camps": [
+"rg:233810"
+]
+},
+{
+"to": "Ridgway / Ouray",
+"off": 20,
+"n": 2,
+"camps": [
+"x:Ridgway / Ouray",
+"rg:232275"
+]
+},
+{
+"to": "Saddlehorn / Colorado NM",
+"off": 22,
+"n": 2,
+"camps": [
+"rg:234778"
+]
+},
+{
+"to": "Capitol Reef",
+"off": 24,
+"n": 3,
+"camps": [
+"rg:272245"
+]
+},
+{
+"to": "Great Basin",
+"off": 27,
+"n": 2,
+"camps": [
+"rg:10101374"
+]
+},
+{
+"to": "Water Canyon / Winnemucca",
+"off": 29,
+"n": 2,
+"camps": []
+},
+{
+"to": "Washoe Lake",
+"off": 31,
 "n": 2,
 "camps": [
 "x:Washoe Lake"
@@ -3852,6 +4139,7 @@
 "I": "Utah parks fall loop",
 "J": "Glacier by way of Oregon and Idaho",
 "K": "Yellowstone and Grand Teton",
-"Z": "Grand Teton by way of Bear Lake"
+"Z": "Grand Teton by way of Bear Lake",
+"CO": "Colorado Rockies"
 }
 }
