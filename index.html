@@ -157,7 +157,7 @@ function drawPlans() {
 plansEl.innerHTML = D.plans.map((p, i) => (i === 0 || D.plans[i - 1].group !== p.group ? `<div class="glabel">${GL[p.group]}</div>` : '') + `<button class="plan" style="--pc:${p.color}" data-i="${i}" aria-pressed="false"><b>${esc(p.name)}</b><span>${esc(p.nights)} · ${esc(p.month)}</span>${S !== 'all' ? `<span class="sb r${p.season[S][0]}">${RL[p.season[S][0]]} in ${SEAS.find(x => x[0] === S)[1]}</span>` : ''}</button>`).join('');
   plansEl.querySelectorAll('.plan').forEach(b => { const p = D.plans[+b.dataset.i]; b.classList.toggle('dim', S !== 'all' && p.season[S][0] === 0); b.setAttribute('aria-pressed', +b.dataset.i === P); });
 }
-plansEl.addEventListener('click', e => { const b = e.target.closest('.plan'); if (b) pick(+b.dataset.i, 0); });
+plansEl.addEventListener('click', e => { const b = e.target.closest('.plan'); if (b) { document.body.classList.add('picked'); pick(+b.dataset.i, 0); window.dispatchEvent(new Event('resize')); window.scrollTo(0, document.querySelector('.main').getBoundingClientRect().top + scrollY - 10); } });
 
 
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
@@ -264,11 +264,11 @@ panel.addEventListener('click', e => {
 function pick(i, leg) {
   P = i; L = leg;
   plansEl.querySelectorAll('.plan').forEach((b, j) => b.setAttribute('aria-pressed', j === P));
-  drawMap(); drawPanel(); window.VLScene && window.VLScene(D.plans[P]);
+  drawMap(); drawPanel(); window.VLScene && window.VLScene(D.plans[P]); window.VLSide && window.VLSide();
   const h = 'plan-' + D.plans[P].key.toLowerCase();
   if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
 }
-function fromHash() { const m = location.hash.match(/^#plan-([a-z])$/); const i = m ? D.plans.findIndex(p => p.key.toLowerCase() === m[1]) : 0; pick(i < 0 ? 0 : i, 0); }
+function fromHash() { const m = location.hash.match(/^#plan-([a-z0-9]+)$/); if (m) document.body.classList.add('picked'); const i = m ? D.plans.findIndex(p => p.key.toLowerCase() === m[1]) : 0; pick(i < 0 ? 0 : i, 0); }
 window.VL = { D, pick: (i, l) => pick(i, l), cur: () => [P, L], redraw: () => drawPanel() };
 drawSeasons();
 window.addEventListener('hashchange', fromHash);
@@ -412,6 +412,24 @@ dd.stx small{color:var(--soft)}
 .dday .lv{color:var(--soft)}
 .lnight{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:4px 0}
 .lnight button{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:800;font-size:18px}
+#side{display:none}
+body.picked .plans{display:none}
+body.picked .main{grid-template-columns:220px minmax(0,1.2fr) minmax(0,1fr)}
+body.picked #side{display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sidehd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 6px}
+.sidehd b{font-family:"Zilla Slab",Georgia,serif;font-size:18px}
+.sidehd .lnk{font-size:13px}
+.sideg{font-family:"Zilla Slab",Georgia,serif;color:var(--amb,#c2502e);font-weight:700;font-size:14px;margin:10px 4px 4px}
+.sidei{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:6px 8px;min-height:40px}
+.sidei .bl{flex:none;width:7px;height:13px;border-radius:2px;background:var(--pc);margin-top:4px}
+.sidei .tx{display:flex;flex-direction:column}
+.sidei b{font-size:14px;font-weight:600;line-height:1.25}
+.sidei small{font-size:12px;color:var(--soft)}
+.sidei:hover{background:rgba(255,255,255,.04)}
+.sidei[aria-current=true]{border-color:var(--amb,#c2502e);background:rgba(234,176,74,.10)}
+@media(max-width:1100px){body.picked .main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}body.picked #side{grid-column:1/-1;position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:8px;align-items:stretch}
+  .sidehd{flex-direction:column;justify-content:center;margin:0 6px 0 2px;flex:none}.sideg{display:none}.sidei{flex:none;width:190px;border-color:var(--line)}}
+@media(max-width:860px){body.picked .main{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
 (() => {
@@ -1164,6 +1182,28 @@ VL.render = render;
   };
   try { const [P] = window.VL && window.VL.cur ? window.VL.cur() : [0]; window.VLScene(window.VL.D.plans[P]); } catch (e) {}
 })();
+
+
+// ---------- Loop sidebar: once a loop is picked, the card grid folds into this list ----------
+window.VLSide = () => {
+  const VL = window.VL, D = VL.D, esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const main = document.querySelector('.main'); if (!main) return;
+  let el = document.getElementById('side');
+  if (!el) { el = document.createElement('aside'); el.id = 'side'; el.setAttribute('aria-label', 'All loops'); main.prepend(el);
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-si]'); if (b) { VL.pick(+b.dataset.si, 0); return; }
+      if (e.target.closest('[data-sall]')) { document.body.classList.remove('picked'); window.dispatchEvent(new Event('resize')); const pl = document.getElementById('plans'); pl && pl.scrollIntoView({ block: 'start' }); }
+    }); }
+  const [cur] = VL.cur ? VL.cur() : [0], GLS = { weekend: 'Weekends', now: 'Summer 2027', sierra: 'More Sierra', scrapes: 'Road trips', later: 'Washington and Utah', later2: 'Glacier and Yellowstone', east: 'New England', big: 'Every state' };
+  let h = `<div class="sidehd"><b>Loops</b><button class="lnk" data-sall>Show all as cards</button></div>`, last = '';
+  D.plans.forEach((p, i) => {
+    if (p.group !== last) { h += `<div class="sideg">${esc(GLS[p.group] || p.group)}</div>`; last = p.group; }
+    h += `<button class="sidei" data-si="${i}" aria-current="${i === cur}" style="--pc:${esc(p.color)}"><span class="bl" aria-hidden="true"></span><span class="tx"><b>${esc(p.name)}</b><small>${esc(p.nights)}</small></span></button>`;
+  });
+  el.innerHTML = h;
+  const on = el.querySelector('[aria-current=true]'); if (on && document.body.classList.contains('picked')) { const r = on.getBoundingClientRect(), rr = el.getBoundingClientRect(); if (r.top < rr.top || r.bottom > rr.bottom || r.left < rr.left || r.right > rr.right) on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+};
+window.VLSide();
 
 </script>
 
