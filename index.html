@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Van Loops: pick a trip</title>
+<title>Road Trip Planner</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
@@ -70,10 +70,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ge{font-size:14px;margin:10px 0 0}.ge a{color:var(--c);font-weight:700}
 .hk .ad{color:var(--c);font-weight:700}
 .lnk{background:none;border:0;padding:0;color:var(--c);font-weight:700;text-decoration:underline;min-height:0}
+h1 .from{font-size:.5em;font-weight:600;opacity:.8;letter-spacing:.02em;margin-left:.3em;white-space:nowrap}
 </style>
 <header class="top">
-  <h1>Van loops from <span id="stH">Milpitas</span>. Tap a stop to see that day.</h1>
-  <p>Each loop starts and ends at home in North Berryessa, with at least 2 nights per stop and drives kept to about 6–7 hours. There are Friday-to-Sunday weekends within about an hour of home, loops for summer 2027, more Sierra loops picked from van forums, coast, desert and Yosemite road trips from forum trip reports (the desert ones are for winter and early spring), and longer trips for later to Washington, Capitol Reef, Glacier, Yellowstone and Grand Teton. Drive times are approximate; add time for toddler stops. Every leg lists booking links for its campgrounds.</p>
+  <h1>Road Trip Planner <small class="from">from <span id="stH">Milpitas</span></small></h1>
   <nav class="views" id="views" role="tablist" aria-label="Views"><button role="tab" data-view="loops" aria-selected="true">Loops</button><button role="tab" data-view="camps" aria-selected="false">Campsites by area</button><button role="tab" data-view="route" aria-selected="false">Build a route</button><button role="tab" data-view="favs" aria-selected="false">★ Favorites and alerts</button></nav>
   <div class="seasons loopsOnly" id="seasons" role="group" aria-label="When are you going?"></div>
   <div class="plans loopsOnly" id="plans" role="group" aria-label="Choose a loop"></div>
