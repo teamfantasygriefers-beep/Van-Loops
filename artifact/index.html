@@ -74,9 +74,9 @@ h1 .from{font-size:.5em;font-weight:600;opacity:.8;letter-spacing:.02em;margin-l
 </style>
 <header class="top">
   <h1>Road Trip Planner</h1>
-  <nav class="views" id="views" role="tablist" aria-label="Views"><button role="tab" data-view="loops" aria-selected="true">Loops</button><button role="tab" data-view="camps" aria-selected="false">Campsites by area</button><button role="tab" data-view="route" aria-selected="false">Build a route</button><button role="tab" data-view="itin" aria-selected="false">Itinerary</button><button role="tab" data-view="favs" aria-selected="false">★ Favorites and alerts</button></nav>
+  <nav class="views" id="views" role="tablist" aria-label="Views"><button role="tab" data-view="loops" aria-selected="true">Trips</button><button role="tab" data-view="camps" aria-selected="false">Campsites by area</button><button role="tab" data-view="route" aria-selected="false">Build a route</button><button role="tab" data-view="itin" aria-selected="false">Itinerary</button><button role="tab" data-view="favs" aria-selected="false">★ Favorites and alerts</button></nav>
   <div class="seasons loopsOnly" id="seasons" role="group" aria-label="When are you going?"></div>
-  <div class="plans loopsOnly" id="plans" role="group" aria-label="Choose a loop"></div>
+  <div class="plans loopsOnly" id="plans" role="group" aria-label="Choose a trip"></div>
   <p class="ge loopsOnly"><button class="lnk" id="geDl" hidden>Download the satellite map for Google Earth</button><span id="geNo">A satellite map for Google Earth is available</span>: every loop, campground and hike, with trail paths you can zoom into. Open it at earth.google.com (Projects → Import KML file).</p>
 </header>
 
@@ -492,6 +492,24 @@ body.picked #side{display:block;position:sticky;top:12px;max-height:calc(100vh -
 @media(max-width:1100px){body.picked .main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}body.picked #side{grid-column:1/-1;position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:8px;align-items:stretch}
   .sidehd{flex-direction:column;justify-content:center;margin:0 6px 0 2px;flex:none}.sideg{display:none}.sidei{flex:none;width:190px;border-color:var(--line)}}
 @media(max-width:860px){body.picked .main{grid-template-columns:minmax(0,1fr)}}
+
+html body.picked #side{display:none!important}
+html body.picked .main{grid-template-columns:minmax(0,1.5fr) minmax(380px,1fr)}
+@media(max-width:1100px){html body.picked .main{grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr)}}
+@media(max-width:860px){html body.picked .main{grid-template-columns:minmax(0,1fr)}}
+html body:not(.browse) #seasons,html body:not(.browse) .tpclose,html body:not(.browse) p.ge{display:none!important}
+html body.picked.browse .plans{display:grid!important}
+body[data-view=camps] .plans,body[data-view=favs] .plans,body[data-view=route] .plans,body[data-view=itin] .plans{display:none!important}
+#tripbar{position:relative;z-index:3;display:flex;align-items:center;gap:8px;max-width:1840px;margin:4px auto 8px;padding:0 max(2.5vw,16px);box-sizing:border-box}
+#tripbar .tpnow{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+#tripbar .tpnow .bl{width:6px;align-self:stretch;border-radius:3px;background:var(--pc)}
+#tripbar .tpnow small{display:block;font-size:11px;opacity:.75;letter-spacing:.04em;text-transform:uppercase}
+#tripbar .tpnow b{font-size:16px}#tripbar .tpnow em{font-style:normal;opacity:.75;font-size:13px}
+#tripbar .tpprev{width:38px;height:38px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:22px;line-height:1;cursor:pointer}
+#tripbar .tpprev:disabled{opacity:.35;cursor:default}
+#tripbar .tpall{flex:0 0 auto;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;border:0;background:var(--accent,#e8b54a);color:#2a1d10}
+.tpclose{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;max-width:1840px;margin:4px auto 6px;padding:0 max(2.5vw,16px);box-sizing:border-box;font-size:18px}
+@media(max-width:640px){#tripbar{flex-wrap:wrap}#tripbar .tpnow{order:-1;flex-basis:100%}#tripbar .tpall{flex:1}#tripbar .tpnow b{font-size:15px}}
 </style>
 <script>
 (() => {
@@ -723,7 +741,7 @@ function campForm(c) {
 }
 function drawCamps() {
   const list = D.camps.filter(c => area === 'all' || c.area === area);
-  let h = `<h2>Campsites by area</h2><p class="lead">Every campground in the loops, grouped by area. Pick dates to watch one: about once an hour, while the checker can run, it looks for open sites on Recreation.gov and ReserveCalifornia and emails you when something frees up. County and out-of-state systems can't be checked automatically, so those show a booking link only.</p>`;
+  let h = `<h2>Campsites by area</h2><p class="lead">Every campground on the trips, grouped by area. Pick dates to watch one: about once an hour, while the checker can run, it looks for open sites on Recreation.gov and ReserveCalifornia and emails you when something frees up. County and out-of-state systems can't be checked automatically, so those show a booking link only.</p>`;
   h += accessNote();
   h += `<div class="afilt" role="group" aria-label="Filter by area"><button data-area="all" aria-pressed="${area === 'all'}">All areas</button>${D.areas.map(a => `<button data-area="${esc(a)}" aria-pressed="${area === a}">${esc(a)}</button>`).join('')}</div>`;
   let last = '';
@@ -1007,7 +1025,7 @@ function applyStart() {
   Object.keys(LIVE).forEach(k => { if (/^0,|,0$/.test(k)) delete LIVE[k]; }); Object.keys(TRIED).forEach(k => { if (/^0,|,0$/.test(k)) delete TRIED[k]; });
   const h = document.getElementById('stH'); if (h) h.textContent = START.home ? HOME_NAME : START.name;
   const b = document.getElementById('stName'); if (b) b.textContent = START.home ? 'Milpitas (home)' : START.name;
-  const n = document.getElementById('stNote'); if (n) n.textContent = START.home ? '' : `Loops are planned from Milpitas; the first and last drive of each loop now show times from ${START.name}${startExact() ? '' : ' (estimated)'}.`;
+  const n = document.getElementById('stNote'); if (n) n.textContent = START.home ? '' : `Trips are planned from Milpitas; the first and last drive of each trip now show times from ${START.name}${startExact() ? '' : ' (estimated)'}.`;
 }
 function saveStart() { try { localStorage.setItem('vl_start', JSON.stringify(START.home ? null : START)); } catch (e) {} }
 async function fetchStartTable() {
@@ -1051,7 +1069,7 @@ const startRowOnly = (p, L) => {
       <label for="dpMin">Shortest drive I'd like<span class="dpin"><input id="dpMin" type="number" min="0" max="10" step="0.5"> hr</span></label>
       <label for="dpMax">Longest drive in a day<span class="dpin"><input id="dpMax" type="number" min="1" max="12" step="0.5"> hr</span></label>
       <label for="dpN">Nights at each stop<span class="dpin"><input id="dpN" type="number" min="1" max="14" step="1"> nights</span></label></div>
-      <p class="msg" id="dpMsg">Drives outside these hours are flagged on every loop and in Build a route, where long drives get a suggested stop to split them. New stops in Build a route start with this many nights; change any one stop there.</p>
+      <p class="msg" id="dpMsg">Drives outside these hours are flagged on every trip and in Build a route, where long drives get a suggested stop to split them. New stops in Build a route start with this many nights; change any one stop there.</p>
       <div class="stact"><button class="lnk" id="dpAll">Set every stop in my route to this many nights</button><button class="lnk" id="dpReset">Reset to 0–7 hr and 2 nights</button></div></div>
     <div id="stPanel" hidden><form id="stForm" class="stform"><label for="stQ">City, town, campground, or latitude, longitude</label><div class="strow"><input id="stQ" list="stList" autocomplete="off" placeholder="e.g. Sacramento, or 38.58, -121.49"><button type="submit" class="go">Set start</button></div></form>
     <datalist id="stList">${[...PLACES.values()].map(p => `<option value="${esc(p.name)}">`).join('')}</datalist>
@@ -1158,7 +1176,7 @@ function loadPlan(key) {
   legs.forEach(l => { const ids = l.camps.filter(id => CAMP[id] && STOPI[CAMP[id].stop] != null); if (!ids.length) return; const s = stopOf(ids[0]); if (R.mine.includes(s) || R.mine.length >= MAXSTOPS) return; R.mine.push(s); R.nights[s] = l.n; ids.forEach(id => R.camps.push(id)); });
   R.order = 'mine'; R.loop = true; rbForm = false;
   const skipped = legs.filter(l => !l.camps.some(id => CAMP[id] && STOPI[CAMP[id].stop] != null)).map(l => l.to);
-  rbChanged(); rbMsg = `Copied ${(D.plans.find(p => p.key === key) || { name: 'the loop' }).name} in its own order. Change the nights at each stop, add or remove stops, or switch to Best order.${skipped.length ? ' Left out (no bookable campground here): ' + skipped.join(', ') + '.' : ''}`; drawRoute();
+  rbChanged(); rbMsg = `Copied ${(D.plans.find(p => p.key === key) || { name: 'the trip' }).name} in its own order. Change the nights at each stop, add or remove stops, or switch to Best order.${skipped.length ? ' Left out (no bookable campground here): ' + skipped.join(', ') + '.' : ''}`; drawRoute();
 }
 // hours from a loop's drive text such as "5.5–6 hr" or "45 min–1 hr": [low, high] in minutes
 function driveRange(t) {
@@ -1364,7 +1382,7 @@ function drawRoute() {
   const keep = vRoute.querySelector('.rblist'), top = keep ? keep.scrollTop : 0;
   const P = plan(), list = D.camps.filter(c => STOPI[c.stop] != null && (R.area === 'all' || c.area === R.area));
   let h = `<h2>Build a route</h2><p class="lead">Tick the campgrounds you want, or click dots on the map. The planner puts the stops in the shortest driving order from your starting point (set it at the top of the page), adds the nights and drive times, and flags any day over 7 hours behind the wheel. Your picks are saved in this browser. Tap <b>Save trip</b> to keep a route in My trips, then ☆ Favorite it to watch every campground on it for open sites.</p>` + myTripsHtml('route');
-  h += `<div class="rbwrap"><div class="rbpick"><label style="font-size:13px;font-weight:700">Start from one of the loops<select id="rbFrom"><option value="">Choose a loop to copy…</option>${D.plans.map(p => `<option value="${esc(p.key)}">${esc(p.name)}</option>`).join('')}</select></label>`;
+  h += `<div class="rbwrap"><div class="rbpick"><label style="font-size:13px;font-weight:700">Start from one of the trips<select id="rbFrom"><option value="">Choose a trip to copy…</option>${D.plans.map(p => `<option value="${esc(p.key)}">${esc(p.name)}</option>`).join('')}</select></label>`;
   h += `<div class="afilt" role="group" aria-label="Filter by area"><button data-rbarea="all" aria-pressed="${R.area === 'all'}">All</button>${D.areas.map(a => `<button data-rbarea="${esc(a)}" aria-pressed="${R.area === a}">${esc(a)}</button>`).join('')}</div><div class="rblist">`;
   let last = '';
   for (const c of list) {
@@ -1377,9 +1395,9 @@ function drawRoute() {
     <label>Start date <input type="date" id="rbStart" value="${esc(R.start || '')}"></label>
     ${R.camps.length ? '<button class="lnk" data-rbclear>Clear all</button>' : ''}</div>`;
   h += rbBaseBar() + (rbUseGL() ? '<div id="rbGL" class="rbgl" role="img" aria-label="Satellite or topo map of your route"></div>' : mapSvg(P));
-  h += `<div class="rbkey">Solid lines follow the real roads of a loop leg; dashed lines are straight-line stand-ins for legs no loop drives${RB.live ? ' (real roads load in a moment)' : ''}. Red means over your daily driving limit. Drive times are van-pace estimates without stops.</div>`;
+  h += `<div class="rbkey">Solid lines follow the real roads of a trip leg; dashed lines are straight-line stand-ins for legs no trip drives${RB.live ? ' (real roads load in a moment)' : ''}. Red means over your daily driving limit. Drive times are van-pace estimates without stops.</div>`;
   if (rbMsg) h += `<div class="notice">${esc(rbMsg)}</div>`;
-  if (!P.stops.length) h += `<div class="rbempty">Nothing picked yet. Tick a few campgrounds on the left, click dots on the map, or copy one of the loops to tweak it.</div>`;
+  if (!P.stops.length) h += `<div class="rbempty">Nothing picked yet. Tick a few campgrounds on the left, click dots on the map, or copy one of the trips to tweak it.</div>`;
   else {
     const legs = P.stops.map(o => o.m).concat(P.back ? [P.back.m] : []), tm = legs.reduce((a, b) => a + b, 0), tmi = P.stops.reduce((a, o) => a + o.mi, 0) + (P.back ? P.back.mi : 0), lg = Math.max(...legs), over = legs.filter(m => m > MAXH).length;
     h += `<div class="rbtot"><div><b>${P.stops.length}</b>stops</div><div><b>${P.nights}</b>nights</div><div><b>${hrs(tm)}</b>driving</div><div><b>${tmi.toLocaleString()} mi</b>total</div><div><b>${hrs(lg)}</b>longest day${over ? ` · <span style="color:light-dark(#a3261b,#ff8f84);font-weight:700">${over} over ${hrTxt(DP.max)}</span>` : ''}</div></div><ol class="rbit">`;
@@ -1479,7 +1497,7 @@ function ptUTC(d, hr) {
 }
 const icsT = t => t.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
 const hourOf = r => r && r.time ? +(r.time.match(/(\d+)/) || [0, 9])[1] : 0;
-// every booking-open reminder and every campground stay for a loop, using the trip dates at the top
+// every booking-open reminder and every campground stay for a trip, using the trip dates at the top
 function tripEvents(p) {
   if (!TD.from) return [];
   const ev = []; let off = 0;
@@ -1886,7 +1904,7 @@ window.VLSide = () => {
   const VL = window.VL, D = VL.D, esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const main = document.querySelector('.main'); if (!main) return;
   let el = document.getElementById('side');
-  if (!el) { el = document.createElement('aside'); el.id = 'side'; el.setAttribute('aria-label', 'All loops'); main.prepend(el);
+  if (!el) { el = document.createElement('aside'); el.id = 'side'; el.setAttribute('aria-label', 'All trips'); main.prepend(el);
     el.addEventListener('click', e => {
       const b = e.target.closest('[data-si]'); if (b) { VL.pick(+b.dataset.si, 0); return; }
       if (e.target.closest('[data-sall]')) { document.body.classList.remove('picked'); window.dispatchEvent(new Event('resize')); const pl = document.getElementById('plans'); pl && pl.scrollIntoView({ block: 'start' }); }
@@ -1901,6 +1919,26 @@ window.VLSide = () => {
   const on = el.querySelector('[aria-current=true]'); if (on && document.body.classList.contains('picked')) { const r = on.getBoundingClientRect(), rr = el.getBoundingClientRect(); if (r.top < rr.top || r.bottom > rr.bottom || r.left < rr.left || r.right > rr.right) on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 };
 window.VLSide();
+// ---------- Trip picker: the trip cards stay folded away until the Trips tab (or "All trips") is clicked ----------
+(() => {
+  const VL = window.VL, D = VL.D, esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const B = document.body, plans = document.getElementById('plans'), main = document.querySelector('.main'), tabs = document.getElementById('views');
+  if (!plans || !main) return;
+  B.classList.add('picked');
+  const bar = document.createElement('div'); bar.id = 'tripbar'; bar.className = 'loopsOnly'; main.parentNode.insertBefore(bar, main);
+  const close = document.createElement('div'); close.className = 'tpclose loopsOnly'; close.innerHTML = `<b>All trips</b><button class="lnk" data-tpx>Close ✕</button>`;
+  const seasons = document.getElementById('seasons'); (seasons || plans).parentNode.insertBefore(close, seasons || plans);
+  const draw = () => { const [cur] = VL.cur ? VL.cur() : [0], p = D.plans[cur] || D.plans[0];
+    bar.innerHTML = `<button class="tpprev" data-tpstep="-1" aria-label="Previous trip"${cur <= 0 ? ' disabled' : ''}>‹</button><div class="tpnow" style="--pc:${esc(p.color)}"><span class="bl" aria-hidden="true"></span><span><small>Trip ${cur + 1} of ${D.plans.length}</small><b>${esc(p.name)}</b> <em>${esc(p.nights)}</em></span></div><button class="tpprev" data-tpstep="1" aria-label="Next trip"${cur >= D.plans.length - 1 ? ' disabled' : ''}>›</button><button class="tpall" data-tpopen aria-expanded="${B.classList.contains('browse')}">${B.classList.contains('browse') ? 'Hide trips ▴' : `Browse all ${D.plans.length} trips ▾`}</button>`; };
+  const open = on => { B.classList.toggle('browse', on); draw(); window.dispatchEvent(new Event('resize')); if (on) close.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const side = window.VLSide; window.VLSide = () => { side(); draw(); };
+  bar.addEventListener('click', e => { if (e.target.closest('[data-tpopen]')) return open(!B.classList.contains('browse')); const s = e.target.closest('[data-tpstep]'); if (s) { const [cur] = VL.cur(); VL.pick(Math.max(0, Math.min(D.plans.length - 1, cur + +s.dataset.tpstep)), 0); } });
+  close.addEventListener('click', e => { if (e.target.closest('[data-tpx]')) open(false); });
+  plans.addEventListener('click', e => { if (e.target.closest('.plan')) { B.classList.remove('browse'); setTimeout(() => { draw(); bar.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0); } });
+  if (tabs) tabs.addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (!b || b.dataset.view !== 'loops') return; const was = (B.dataset.view || 'loops') === 'loops'; if (was) open(!B.classList.contains('browse')); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && B.classList.contains('browse')) open(false); });
+  draw();
+})();
 
 </script>
 
