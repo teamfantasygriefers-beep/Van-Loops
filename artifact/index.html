@@ -359,6 +359,13 @@ details.dbd[open]>*:not(summary),details[open]>.dbody{animation:vlUp .3s ease bo
 .itbtns{display:flex;gap:2px}.itbtns button{min-width:34px;min-height:34px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit}.itbtns button:disabled{opacity:.3}
 .itrow.k-must{border-left-color:#d9a441}.itrow.k-hike{border-left-color:#3cb371}.itrow.k-eat{border-left-color:#e0592b}.itrow.k-kid{border-left-color:#5aa9e6}.itrow.k-hist{border-left-color:#a77bd6}.itrow.k-drive{border-left-color:#8a8f98}.itrow.k-note{border-left-color:#e6c35a}.itrow.k-leave{border-left-color:#8a8f98}
 .itempty{color:var(--soft);font-size:14px;padding:6px 2px}
+.itdrive{font-size:13px;margin:2px 0 6px;opacity:.95}.itdrive .soft{font-size:12px}
+.itmeals{margin:8px 0 2px;padding:8px 0 2px;border-top:1px dashed var(--line)}.itmh{font-weight:700;font-size:14px;margin-bottom:4px}.itmh .soft{font-weight:400}
+.itmrow{display:grid;grid-template-columns:150px auto minmax(0,1fr);gap:6px 10px;align-items:center;padding:4px 0}.itmn{font-size:14px;font-weight:600}
+.itmseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:0 0 auto}.itmseg button{font:inherit;font-size:13px;padding:4px 11px;border:0;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}.itmseg button[aria-pressed=true]{background:var(--amb,#e8b54a);color:#2a1d10;font-weight:700}
+.itmb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-width:0}.itmb select,.itmb input{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%;min-width:0;flex:1 1 220px}.itmmap{font-size:13px;white-space:nowrap}.itmf{font-size:12px}
+.itmdef{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0;font-size:14px}.itmdef>span:first-child{font-weight:700}.itmdef .soft{font-size:12.5px;flex-basis:100%}
+@media(max-width:640px){.itmrow{grid-template-columns:1fr auto}.itmb{grid-column:1/-1}}
 .itaddb{margin-top:6px}.itadd{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.itaddh{font-weight:700;font-size:14px;margin-bottom:6px}
 .itchips{display:flex;flex-wrap:wrap;gap:6px}.itchip{font:inherit;font-size:13.5px;text-align:left;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}.itchip span{font-weight:800;font-size:11px;text-transform:uppercase;color:var(--soft);margin-right:4px}.itchip:hover{border-color:var(--c,#d9a441)}
 .itcustom{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.itcustom input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.itcustom input[name=text]{flex:1 1 220px}.itcustom button{font:inherit;padding:6px 14px;border-radius:8px;border:0;background:var(--c,#d9a441);color:#1d1408;font-weight:700}
@@ -1709,6 +1716,80 @@ function itOptions(p, d) {
   const have = new Set(d.items.map(x => x.text));
   return o.filter(([, t]) => !have.has(t));
 }
+// ---- Meals: breakfast, lunch and dinner per day, each "cook" or "eat out"; eat-out picks come from our saved food stops, critics' picks and MICHELIN picks ----
+const MEALS = [['b', 'Breakfast'], ['l', 'Lunch'], ['d', 'Dinner']];
+const BRX = /breakfast|brunch|bakery|bakeries|\bcaf[eé]|coffee|diner|donut|doughnut|bagel|pastr|pancake|biscuit|croissant|espresso/i;
+const NOTDIN = /\b(coffee|bakery|donuts?|doughnuts?|bagels?|espresso)\b/i, DINOK = /dinner|pizza|taquer|restaurant|grill|tavern|brew|pub|thai|indian|noodle|ramen|sushi|bistro/i;
+const FOODW = /\beat|food|caf[eé]|coffee|bak|taco|taquer|pizz|burger|deli\b|sandwich|restaurant|grill|diner|brew|market|ice cream|creamery|bbq|barbecue|thai|noodle|sushi|lunch|dinner|breakfast|brunch|bistro|kitchen|\bpie|donut|bagel|tavern|\bpub\b|saloon|smokehouse|cheese|farm stand|fruit stand|grocer|chocolate|soup|ramen|mexican|italian|indian|vegan|vegetarian|falafel|burrito|pho\b|dumpling|shake|fudge|cider|winery|tamale|pupusa|crepe|bagel|gelato/i;
+const isDriveDay = (p, it, di) => { const d = it.days[di]; return it.days.findIndex(x => x.stop === d.stop) === di; };
+const mealDef = (p, it, di, m) => { const d = it.days[di], drive = isDriveDay(p, it, di), home = d.stop === p.legs.length - 1;
+  if (drive && m === 'l') return 'out'; if (home && m === 'd') return 'cook'; return it.meal === 'out' ? 'out' : 'cook'; };
+const mealGet = (p, it, di, m) => { const x = (it.days[di].meals || {})[m] || {}; return { m: x.m || mealDef(p, it, di, m), pick: x.pick || '', note: x.note || '' }; };
+const foodOk = s => (FOOD === 'all' || FOODRX[FOOD].test(s)) && (!VEG || FOODRX.veg.test(s) || MVEG.test(s));
+const EATTO = {}, EATPAIR = {};
+D.plans.forEach(pp => pp.legs.forEach(gg => { (gg.eat || []).forEach(x => { (EATTO[gg.to] = EATTO[gg.to] || new Set()).add(x); const k = [gg.frm, gg.to].sort().join('|'); (EATPAIR[k] = EATPAIR[k] || new Set()).add(x); }); }));
+function mealOpts(p, it, di, m) {
+  const d = it.days[di], L = d.stop, g = p.legs[L], drive = isDriveDay(p, it, di), out = [], seen = new Set();
+  const push = (label, kind, where) => { const k = label.split(/[,(:·]/)[0].trim().toLowerCase(); if (seen.has(k)) return; seen.add(k); out.push({ label, kind, where }); };
+  const way = () => { (RV.WAY[p.key + '|' + L] || []).forEach(i => { const t = RV.T[i]; push(`${t[0]}, ${t[1]} · ${t[2]}`, t[2] + ' ' + t[3], 'on the drive'); });
+    (MI.WAY[p.key + '|' + L] || []).forEach(i => { const t = MI.T[i]; push(`${t[0]} · ${t[2]} (MICHELIN ${t[1] === 'B' ? 'Bib Gourmand' : t[1] + ' star'})`, t[2], 'on the drive'); }); };
+  const saved = w => (g.eat || []).filter(x => FOODW.test(x)).forEach(x => push(x, x, w));
+  const nearOf = (place, w) => { if (!place || place === 'Home' || place === p.homeName) return; (RV.NEAR[place] || []).forEach(i => { const t = RV.T[i]; push(`${t[0]}, ${t[1]} · ${t[2]}`, t[2] + ' ' + t[3], w); });
+    (MI.NEAR[place] || []).slice().sort((a, b) => a[1] - b[1]).forEach(([i, km]) => { const t = MI.T[i]; push(`${t[0]} · ${t[2]} (MICHELIN ${t[1] === 'B' ? 'Bib Gourmand' : t[1] + ' star'})`, t[2], w === 'near camp' ? `${Math.round(km * 0.62)} mi from camp` : w); }); };
+  const near = () => { if (L !== p.legs.length - 1) nearOf(g.to, 'near camp'); };
+  const pooled = (set, w) => [...(set || [])].filter(x => FOODW.test(x)).forEach(x => push(x, x, w));
+  const pair = EATPAIR[[g.frm, g.to].sort().join('|')], home = L === p.legs.length - 1;
+  if (drive && m === 'l') { way(); saved('on the way'); pooled(pair, 'on the way'); if (home) nearOf(g.frm, 'near where you start'); else { pooled(EATTO[g.to], 'by your next camp'); near(); } if (L > 0 && !home) nearOf(g.frm, 'near where you start'); }
+  else if (drive && m === 'b') { if (L > 0) { nearOf(g.frm, 'before you leave'); pooled(EATTO[g.frm], 'before you leave'); } saved('on the way'); }
+  else { near(); saved('our saved stop'); pooled(EATTO[g.to], 'near camp'); }
+  const fit = o => m === 'b' ? BRX.test(o.label + ' ' + o.kind) : m === 'd' ? !(NOTDIN.test(o.label) && !DINOK.test(o.label + ' ' + o.kind)) : true;
+  let list = out.filter(fit); if (!list.length) list = out;
+  const f = list.filter(o => foodOk(o.label + ' ' + o.kind));
+  return { list: f.length ? f : list, filtered: !f.length && list.length && (FOOD !== 'all' || VEG) };
+}
+function mealsHtml(p, it, di) {
+  const d = it.days[di], g = p.legs[d.stop], drive = isDriveDay(p, it, di), home = d.stop === p.legs.length - 1;
+  const town = (home ? g.frm : g.to).split(' / ').pop(), F = FOODS.find(f => f[0] === FOOD) || FOODS[0];
+  return `<div class="itmeals"><div class="itmh">Meals${drive ? ` <span class="soft">· driving ${esc(g.frm)} → ${esc(home ? (p.homeName || 'home') : g.to)}</span>` : ''}</div>${MEALS.map(([m, name]) => {
+    const x = mealGet(p, it, di, m), lab = drive && m === 'l' ? `Lunch on the drive${d._t && d._t.lunch ? ` · ~${to12(d._t.lunch)}` : ''}` : di === 0 && m === 'b' ? 'Breakfast (home)' : home && m === 'd' ? 'Dinner (home)' : name;
+    let body = '';
+    if (x.m === 'cook') body = `<input class="itmnote" data-day="${di}" data-m="${m}" value="${esc(x.note)}" maxlength="120" placeholder="${m === 'b' ? 'e.g. oatmeal and fruit' : m === 'l' ? (drive ? 'e.g. sandwiches packed for the road' : 'e.g. picnic at the lake') : 'e.g. foil-pack veggies, pasta'}" aria-label="${esc(name)} plan">`;
+    else { const o = mealOpts(p, it, di, m), q = `${VEG ? 'vegetarian ' : ''}${m === 'b' ? 'breakfast' : F[2]} near ${town}`;
+      body = o.list.length ? `<select class="itmpick" data-day="${di}" data-m="${m}" aria-label="${esc(name)} spot"><option value="">${drive && m === 'l' ? 'Pick a stop on the way…' : 'Pick a spot…'} (${o.list.length})</option>${o.list.map(r => `<option value="${esc(r.label)}"${r.label === x.pick ? ' selected' : ''}>${esc((r.label.length > 80 ? r.label.slice(0, 78) + '…' : r.label) + ' — ' + r.where)}</option>`).join('')}</select>` : `<span class="soft">No saved spots for this ${drive && m === 'l' ? 'drive' : 'stop'}.</span>`;
+      if (o.filtered) body += `<span class="soft itmf">None match your food filter, so all are shown.</span>`;
+      const t2 = drive && !home && d.stop > 0 && m !== 'd' ? g.frm.split(' / ').pop() : '', town1 = m === 'b' && t2 ? t2 : town;
+      body += ` <a class="itmmap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q.replace(town, town1))}" target="_blank" rel="noopener">More near ${esc(town1)} ↗</a>`;
+      if (drive && m === 'l') body += ` <a class="itmmap" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(home ? g.frm.split(' / ').pop() : (d.stop > 0 ? g.frm.split(' / ').pop() : (START.home ? 'Milpitas, CA' : START.name)))}&destination=${encodeURIComponent(home ? (START.home ? 'Milpitas, CA' : START.name) : town)}" target="_blank" rel="noopener">Route in Google Maps ↗</a>`; }
+    return `<div class="itmrow"><span class="itmn">${esc(lab)}</span><span class="itmseg" role="group" aria-label="${esc(name)}"><button data-itml="${di}|${m}|cook" aria-pressed="${x.m === 'cook'}">${(di === 0 && m === 'b') || (home && m === 'd') ? 'At home' : 'Cook'}</button><button data-itml="${di}|${m}|out" aria-pressed="${x.m === 'out'}">Eat out</button></span><span class="itmb">${body}</span></div>`; }).join('')}</div>`;
+}
+// ---- Driving-day timing: leave at the Drive row's time (9:00 AM unless changed), then place stops along the drive by drive time ----
+const hm = m => { m = Math.round(m / 5) * 5; m = Math.max(0, Math.min(23 * 60 + 55, m)); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const NEAREND = /on the way in|way into|entering|entrance|before camp|as you arrive|near camp|at the end of the drive/i;
+function itTimes(p, it) {
+  it.days.forEach((d, di) => {
+    d._t = null; if (!isDriveDay(p, it, di)) return;
+    const dr = d.items.find(x => x.kind === 'drive'); if (!dr) return;
+    const g = p.legs[d.stop], r = driveRange(/about\s/.test(dr.text) ? dr.text.split(/about\s/).pop() : g.drive) || driveRange(g.drive); if (!r) return;
+    const D = (r[0] + r[1]) / 2;
+    if (!dr.time || dr.auto) { dr.time = '09:00'; dr.auto = true; }
+    const t0 = mins(dr.time), stops = [];
+    const end = g.to.split(' / ')[0].toLowerCase();
+    d.items.forEach(x => { if (x.kind === 'must' && /on the drive|on the way/i.test(x.text) || x.kind === 'hist' && /^Stop on the drive/i.test(x.text)) stops.push({ x, at: NEAREND.test(x.text) || x.text.toLowerCase().includes(end) ? Math.max(D - 30, D * 0.8) : D * 0.5, dur: x.kind === 'must' ? 45 : 30 }); });
+    const lunch = D >= 90 && t0 + D > 11.5 * 60 && t0 < 14 * 60 ? { lunch: true, at: Math.min(D - 20, Math.max(D * 0.45, 11.75 * 60 - t0)), dur: mealGet(p, it, di, 'l').m === 'out' ? 50 : 35 } : null;
+    if (lunch && lunch.at < D) stops.push(lunch);
+    stops.sort((a, b) => a.at - b.at);
+    let delay = 0, lunchAt = '';
+    stops.forEach(s => { const t = t0 + s.at + delay; if (s.lunch) lunchAt = hm(t); else if (!s.x.time || s.x.auto) { s.x.time = hm(t); s.x.auto = true; } delay += s.dur; });
+    const arrive = t0 + D + delay;
+    d.items.forEach(x => { if ((!x.time || x.auto) && x.kind === 'plan' && /^Set up camp/i.test(x.text)) { x.time = hm(arrive); x.auto = true; } });
+    let after = arrive + 45;
+    d.items.forEach(x => { if ((!x.time || x.auto) && x.kind === 'must' && !/on the drive|on the way/i.test(x.text)) { x.time = hm(after); x.auto = true; after += 75; } });
+    d._t = { leave: dr.time, drive: D, stopsMin: delay, arrive: hm(arrive), lunch: lunchAt };
+  });
+}
+const durTxt = m => { m = Math.round(m / 15) * 15; const h = Math.floor(m / 60), r = m % 60; return h ? `${h}${r ? `:${String(r).padStart(2, '0')}` : ''} hr` : `${r} min`; };
+const mealText = (p, it, di) => MEALS.map(([m, name]) => { const x = mealGet(p, it, di, m); return `${name}: ${x.m === 'cook' ? 'cook' + (x.note ? ' (' + x.note + ')' : '') : 'eat out' + (x.pick ? ' at ' + x.pick : '')}`; }).join(' · ');
 const fmtDay = (i) => TD.from ? fmtShort(addDays(TD.from, i)) : '';
 const to12 = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 function drawItin() {
@@ -1716,15 +1797,18 @@ function drawItin() {
   const groups = {}; D.plans.forEach(p => { (groups[p.group] = groups[p.group] || []).push(p); });
   if (!D.plans.some(p => p.key === itKey)) itKey = (D.plans[window.VL && VL.cur ? VL.cur()[0] : 0] || D.plans[0]).key;
   const p = D.plans.find(x => x.key === itKey), it = itGet(p);
+  itTimes(p, it); saveItin();
   let h = `<h2>Itinerary builder</h2><p class="lead">Pick a trip and shape each day: set times, reorder, drop what you won't do and add must-sees, hikes, food, kid stops and history from that day's stop. It saves on this device as you go.</p>
   <div class="itbar"><label>Trip <select id="itPlan">${Object.entries(groups).map(([gname, ps]) => `<optgroup label="${esc((typeof GL !== 'undefined' && GL[gname]) || gname)}">${ps.map(x => `<option value="${esc(x.key)}"${x.key === itKey ? ' selected' : ''}>${esc(x.name)} (${esc(x.nights)})</option>`).join('')}</optgroup>`).join('')}</select></label>
   <span class="itdates">${TD.from ? `Starts <b>${esc(fmtShort(TD.from))}</b> (from Trip dates at the top)` : 'Add Trip dates at the top to put real dates on each day.'}</span></div>
   <div class="itact"><button class="lnk" data-itcal>Add to calendar</button><button class="lnk" data-itcopy>Copy as text</button><button class="lnk" data-itshow>See this trip on the map</button><button class="lnk" data-itreset>Reset to the suggested plan</button></div>
+  <div class="itmdef"><span>Meals on this trip</span><span class="itmseg" role="group" aria-label="Meals on this trip"><button data-itmdef="cook" aria-pressed="${it.meal !== 'out'}">Mostly cook at camp</button><button data-itmdef="out" aria-pressed="${it.meal === 'out'}">Mostly eat out</button></span><span class="soft">Lunch on driving days is set to eat out, with food stops along the way. Change any meal below. The Food and Vegetarian-friendly settings at the top filter the picks.</span></div>
   ${itMsg ? `<div class="tmsg" role="status">${itMsg}</div>` : ''}`;
   it.days.forEach((d, di) => {
     const opts = itAdd === di ? itOptions(p, d) : [];
-    h += `<section class="itday" data-day="${di}"><div class="itdh"><span class="dn">Day ${di + 1}</span><b>${esc(d.title)}</b>${fmtDay(di) ? `<span class="itdt">${esc(fmtDay(di))}</span>` : ''}<button class="lnk itsort" data-itsort="${di}" title="Put timed items in order">Sort by time</button></div>
+    h += `<section class="itday" data-day="${di}"><div class="itdh"><span class="dn">Day ${di + 1}</span><b>${esc(d.title)}</b>${fmtDay(di) ? `<span class="itdt">${esc(fmtDay(di))}</span>` : ''}<button class="lnk itsort" data-itsort="${di}" title="Put timed items in order">Sort by time</button></div>${d._t ? `<div class="itdrive">Leave ${esc(to12(d._t.leave))} · about ${esc(durTxt(d._t.drive))} driving${d._t.stopsMin ? ` + ${esc(durTxt(d._t.stopsMin))} of stops` : ''} · arrive around <b>${esc(to12(d._t.arrive))}</b><span class="soft"> · change the Drive time to leave earlier or later and the stops will follow</span></div>` : ''}
     <ol class="itlist" data-day="${di}">${d.items.map((x, k) => `<li class="itrow k-${esc(x.kind)}" draggable="true" data-day="${di}" data-k="${k}"><span class="itgrip" aria-hidden="true">⋮⋮</span><input class="ittime" type="time" value="${esc(x.time)}" aria-label="Time" data-day="${di}" data-k="${k}"><span class="itkind">${esc(IKIND[x.kind] || 'Plan')}</span><textarea class="ittext" rows="1" aria-label="Item" data-day="${di}" data-k="${k}">${esc(x.text)}</textarea><span class="itbtns"><button data-itmv="${di}|${k}|-1" aria-label="Move up"${k === 0 ? ' disabled' : ''}>↑</button><button data-itmv="${di}|${k}|1" aria-label="Move down"${k === d.items.length - 1 ? ' disabled' : ''}>↓</button><button data-itdel="${di}|${k}" aria-label="Remove">✕</button></span></li>`).join('') || '<li class="itempty">Nothing planned yet: a rest day, or add something below.</li>'}</ol>
+    ${mealsHtml(p, it, di)}
     ${itAdd === di ? `<div class="itadd"><div class="itaddh">Add to day ${di + 1}</div><div class="itchips">${opts.map(([k, t], n) => `<button class="itchip k-${k}" data-itpick="${di}|${n}"><span>${esc(IKIND[k])}</span> ${esc(t.length > 90 ? t.slice(0, 88) + '…' : t)}</button>`).join('') || '<span class="soft">Everything suggested for this stop is already in the day.</span>'}</div>
       <form class="itcustom" data-day="${di}"><input type="time" name="time" aria-label="Time"><input name="text" placeholder="Your own item, e.g. Nap time, Ice cream in town" aria-label="Your own item" maxlength="200"><button>Add</button></form><button class="lnk" data-itaddclose>Done adding</button></div>` : `<button class="lnk itaddb" data-itadd="${di}">+ Add to this day</button>`}</section>`;
   });
@@ -1734,13 +1818,13 @@ function drawItin() {
 const itP = () => D.plans.find(x => x.key === itKey);
 const itSave = (redraw = true) => { saveItin(); if (redraw) drawItin(); };
 function itText(p, it) {
-  return `${p.name}\n` + it.days.map((d, i) => `\nDay ${i + 1}${fmtDay(i) ? ' (' + fmtDay(i) + ')' : ''}: ${d.title}\n` + d.items.map(x => `  ${x.time ? to12(x.time) + '  ' : '- '}${x.text}`).join('\n')).join('\n');
+  return `${p.name}\n` + it.days.map((d, i) => `\nDay ${i + 1}${fmtDay(i) ? ' (' + fmtDay(i) + ')' : ''}: ${d.title}\n` + d.items.map(x => `  ${x.time ? to12(x.time) + '  ' : '- '}${x.text}`).join('\n') + `\n  Meals: ${mealText(p, it, i)}`).join('\n');
 }
 function itIcs(p, it) {
   const now = icsT(new Date()), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Road Trip Planner//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsEsc(p.name + ' itinerary')];
   it.days.forEach((d, i) => {
     const day = addDays(TD.from, i), untimed = d.items.filter(x => !x.time);
-    L.push('BEGIN:VEVENT', `UID:${p.key}-it-${i}-${ymd(TD.from)}@road-trip-planner`, 'DTSTAMP:' + now, 'SUMMARY:' + icsEsc(`Day ${i + 1}: ${d.title}`), 'DESCRIPTION:' + icsEsc(d.items.map(x => (x.time ? to12(x.time) + ' ' : '- ') + x.text).join('\n')), 'DTSTART;VALUE=DATE:' + ymd(day), 'DTEND;VALUE=DATE:' + ymd(addDays(day, 1)), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+    L.push('BEGIN:VEVENT', `UID:${p.key}-it-${i}-${ymd(TD.from)}@road-trip-planner`, 'DTSTAMP:' + now, 'SUMMARY:' + icsEsc(`Day ${i + 1}: ${d.title}`), 'DESCRIPTION:' + icsEsc(d.items.map(x => (x.time ? to12(x.time) + ' ' : '- ') + x.text).join('\n') + '\nMeals: ' + mealText(p, it, i)), 'DTSTART;VALUE=DATE:' + ymd(day), 'DTEND;VALUE=DATE:' + ymd(addDays(day, 1)), 'TRANSP:TRANSPARENT', 'END:VEVENT');
     d.items.filter(x => x.time).forEach((x, k) => { const [hh, mm] = x.time.split(':'); const st = `${ymd(day)}T${hh}${mm}00`, endH = String(Math.min(23, +hh + 1)).padStart(2, '0');
       L.push('BEGIN:VEVENT', `UID:${p.key}-it-${i}-${x.id}@road-trip-planner`, 'DTSTAMP:' + now, 'SUMMARY:' + icsEsc(x.text.length > 70 ? x.text.slice(0, 68) + '…' : x.text), 'DESCRIPTION:' + icsEsc(x.text), 'DTSTART:' + st, 'DTEND:' + `${ymd(day)}T${endH}${mm}00`, 'END:VEVENT'); });
     void untimed;
@@ -1759,6 +1843,8 @@ document.addEventListener('click', async e => {
   if (add) { itAdd = +add.dataset.itadd; itMsg = ''; drawItin(); const f = document.querySelector('.itadd'); if (f) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   if (t.closest('[data-itaddclose]')) { itAdd = null; return drawItin(); }
   if (pick) { const [d, n] = pick.dataset.itpick.split('|').map(Number), o = document.getElementById('vItin')._opts[n]; if (!o) return; it.days[d].items.push({ id: iid(), text: o[1], time: '', kind: o[0] }); return itSave(); }
+  const ml = t.closest('[data-itml]'); if (ml) { const [d, m, v] = ml.dataset.itml.split('|'), day = it.days[+d]; day.meals = day.meals || {}; day.meals[m] = Object.assign(day.meals[m] || {}, { m: v }); return itSave(); }
+  const md = t.closest('[data-itmdef]'); if (md) { it.meal = md.dataset.itmdef; it.days.forEach(day => { if (day.meals) MEALS.forEach(([m]) => { if (day.meals[m]) delete day.meals[m].m; }); }); itMsg = it.meal === 'out' ? 'Every meal is set to eat out. Breakfast on the first day and dinner on the last day are at home.' : 'Meals are set to cook at camp, except lunch on driving days.'; return itSave(); }
   if (srt) { const d = +srt.dataset.itsort, a = it.days[d].items, timed = a.filter(x => x.time).sort((x, y) => x.time.localeCompare(y.time)); let q = 0; it.days[d].items = a.map(x => x.time ? timed[q++] : x); return itSave(); }
   if (t.closest('[data-itreset]')) { if (!it._confirm) { it._confirm = 1; itMsg = 'This replaces your edits for this trip with the suggested plan. <button class="lnk" data-itreset>Yes, reset it</button>'; return drawItin(); } ITIN[p.key] = { sig: itSig(p), days: itSuggest(p) }; itMsg = 'Back to the suggested plan.'; return itSave(); }
   if (t.closest('[data-itshow]')) { setView('loops'); VL.pick(D.plans.indexOf(p), 0); document.body.classList.add('picked'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
@@ -1773,7 +1859,8 @@ document.addEventListener('change', e => {
   const t = e.target; if (!t.closest || !t.closest('#vItin')) return;
   if (t.id === 'itPlan') { itKey = t.value; itAdd = null; itMsg = ''; saveItin(); return drawItin(); }
   const p = itP(); if (!p) return; const it = itGet(p);
-  if (t.classList.contains('ittime')) { it.days[+t.dataset.day].items[+t.dataset.k].time = t.value; return itSave(false); }
+  if (t.classList.contains('itmpick') || t.classList.contains('itmnote')) { const day = it.days[+t.dataset.day]; day.meals = day.meals || {}; const cur = day.meals[t.dataset.m] || {}; if (!cur.m) cur.m = mealGet(p, it, +t.dataset.day, t.dataset.m).m; cur[t.classList.contains('itmpick') ? 'pick' : 'note'] = t.value; day.meals[t.dataset.m] = cur; return itSave(false); }
+  if (t.classList.contains('ittime')) { const x = it.days[+t.dataset.day].items[+t.dataset.k]; x.time = t.value; x.auto = false; return itSave(x.kind === 'drive'); }
   if (t.classList.contains('ittext')) { const v = t.value.trim(); if (v) { it.days[+t.dataset.day].items[+t.dataset.k].text = v; itSave(false); } }
 });
 document.addEventListener('submit', e => {
