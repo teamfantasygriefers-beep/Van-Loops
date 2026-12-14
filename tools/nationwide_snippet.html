@@ -1,3 +1,4 @@
+
 <style>
 .nwtog{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}.nwtog button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
 .nwtog button[aria-pressed=true]{background:var(--amb);color:#1b130c;border-color:var(--amb)}
@@ -35,19 +36,18 @@
   window.VLNWPopup = popup;
 
   // ---- Campsites tab: "All US campgrounds" browser
-  const vC = document.getElementById('vCamps') || document.querySelector('[data-panel=camps]') || null;
-  const orig = window.drawCamps;
-  window.drawCamps = function () {
-    const box = typeof vCamps !== 'undefined' ? vCamps : vC;
-    if (!NW.on) { orig(); box.insertAdjacentHTML('afterbegin', tog()); return; }
-    box.innerHTML = tog() + `<h2>All US campgrounds</h2><p class="lead" id="nwlead">Campgrounds and RV parks across the country from OpenStreetMap, the free map anyone can edit. Details vary: big public campgrounds are usually well described, small ones may only have a name. Check the official site before you go.</p>
+  const box = () => document.getElementById('vCamps');
+  window.VLNW = { draw: () => { if (!NW.on) return false; drawNW(); return true; }, tog: () => tog() };
+  const redrawCamps = () => { if (NW.on) drawNW(); else { NW.on = false; const t = document.querySelector('[data-view=camps]'); t && t.click(); } };
+  function drawNW() {
+    box().innerHTML = tog() + `<h2>All US campgrounds</h2><p class="lead" id="nwlead">Campgrounds and RV parks across the country from OpenStreetMap, the free map anyone can edit.</p>
       <div class="nwctl"><label>State <select id="nwst">${Object.entries(ST).map(([k, v]) => `<option value="${k}"${k === NW.st ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
       <input type="search" id="nwq" placeholder="Search by name or operator" value="${esc(NW.q)}" aria-label="Search campgrounds"></div>
       <div class="nwk" role="group" aria-label="Who runs it">${Object.entries(KIND).map(([k, [l, c]]) => `<button data-nwk="${k}" aria-pressed="${NW.kinds.has(k)}"><i style="background:${c}"></i>${l}</button>`).join('')}</div>
       <div class="nwctl" role="group" aria-label="Must have">${['w', 's', 'd', 'e', 'r', '0'].map(c => `<label><input type="checkbox" data-nwa="${c}"${NW.am.has(c) ? ' checked' : ''}> ${AM[c]}</label>`).join('')}</div>
       <div id="nwmap" role="region" aria-label="Map of campgrounds"></div><div id="nwlist"><p class="soft">Loading…</p></div>`;
     nwRender();
-  };
+  }
   const tog = () => `<div class="nwtog" role="group" aria-label="Which campgrounds"><button data-nwon="0" aria-pressed="${!NW.on}">Campgrounds on our trips</button><button data-nwon="1" aria-pressed="${NW.on}">All US campgrounds</button></div>`;
   async function nwRender() {
     if (!NW.st) { NW.st = 'CA'; try { const ll = (window.VLStart && window.VLStart()) || D.homeLL; const s = await statesAt(ll[0], ll[1], 0); if (s.length) NW.st = s[0]; } catch (e) {} }
@@ -84,7 +84,7 @@
   }
   document.addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('[data-nwon],[data-nwk],[data-nwmore]'); if (!t) return;
-    if (t.dataset.nwon != null) { NW.on = t.dataset.nwon === '1'; return window.drawCamps(); }
+    if (t.dataset.nwon != null) { NW.on = t.dataset.nwon === '1'; if (NW.map) { try { NW.map.remove(); } catch (x) {} NW.map = null; } return redrawCamps(); }
     if (t.dataset.nwk) { const k = t.dataset.nwk; NW.kinds.has(k) ? NW.kinds.delete(k) : NW.kinds.add(k); if (!NW.kinds.size) NW.kinds.add(k); t.setAttribute('aria-pressed', NW.kinds.has(k)); return nwRender(); }
     if (t.dataset.nwmore != null) { NW.shown += 300; return nwRender(); }
   });
@@ -113,3 +113,4 @@
   const leg = document.querySelector('.mapleg ul'); if (leg) leg.insertAdjacentHTML('beforeend', `<li><i style="background:#5aa9d6;border:1px solid #fff"></i>Other campgrounds within 20 mi (zoom in)</li>`);
 })();
 </script>
+
