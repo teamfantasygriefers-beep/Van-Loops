@@ -173,6 +173,7 @@
     if (t.dataset.nwk) { const k = t.dataset.nwk; NW.kinds.has(k) ? NW.kinds.delete(k) : NW.kinds.add(k); if (!NW.kinds.size) NW.kinds.add(k); t.setAttribute('aria-pressed', NW.kinds.has(k)); return nwRender(); }
     if (t.dataset.nwmore != null) { NW.shown += 300; return nwRender(); }
   });
+  window.addEventListener('vl-rig', e => { const v = e.detail && +e.detail.len; if (v) { NW.rig = Math.max(10, Math.min(60, Math.round(v))); try { save(); } catch (x) {} if (document.getElementById('nwlist')) nwRender(); } });
   document.addEventListener('change', e => {
     if (e.target.id === 'nwacc') { NW.acc = VLAccess.save(e.target.value); NW.shown = 150; return nwRender(); }
     if (e.target.id === 'nwfit') { NW.fit = e.target.checked; NW.shown = 150; return nwRender(); }
