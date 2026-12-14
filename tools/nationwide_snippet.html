@@ -51,8 +51,10 @@
   const tog = () => `<div class="nwtog" role="group" aria-label="Which campgrounds"><button data-nwon="0" aria-pressed="${!NW.on}">Campgrounds on our trips</button><button data-nwon="1" aria-pressed="${NW.on}">All US campgrounds</button></div>`;
   async function nwRender() {
     if (!NW.st) { NW.st = 'CA'; try { const ll = (window.VLStart && window.VLStart()) || D.homeLL; const s = await statesAt(ll[0], ll[1], 0); if (s.length) NW.st = s[0]; } catch (e) {} }
+    const sel = document.getElementById('nwst'); if (sel) sel.value = NW.st;
     const rows = await load(NW.st), q = NW.q.toLowerCase();
     const list = rows.filter(r => NW.kinds.has(r[3]) && [...NW.am].every(c => r[4].includes(c)) && (!q || (r[0] + ' ' + r[9]).toLowerCase().includes(q)));
+    list.sort((a, b) => (/^[a-z]/i.test(a[0]) ? 0 : 1) - (/^[a-z]/i.test(b[0]) ? 0 : 1) || a[0].localeCompare(b[0]));
     const ix = await idx(), lead = document.getElementById('nwlead');
     if (lead && ix && ix._meta) lead.innerHTML = `${ix._meta.total.toLocaleString()} campgrounds and RV parks across the US from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (updated ${esc(ix._meta.fetched)}). Details vary: big public campgrounds are usually well described, small ones may only have a name. Check the official site before you go.`;
     const el = document.getElementById('nwlist'); if (!el) return;
