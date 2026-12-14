@@ -62,6 +62,26 @@ def rec(e):
     url = t.get("website") or t.get("contact:website") or t.get("url") or ""
     return [name[:80], round(lat, 5), round(lon, 5), k, f, url[:160], mlf, sites[:6], e["type"][0] + str(e["id"]), (t.get("operator") or "")[:60]]
 
+
+JUNK = re.compile(r"^(?:[a-z]?\d+[a-z]?|[a-z]|[a-z]{1,2}\s*circle|(?:camp\s*)?(?:site|pitch|space|spot|pad|loop|lot)s?\s*#?\s*[\w-]*\d[\w-]*|rv\s+spaces?.*\d.*|group\s+(?:camp\w*\s+)?#?\d+|\d+[-\s]*\d*\s*tents?)$", re.I)
+DROPW = re.compile(r"abandon|closed|former |mobile home|manufactured home|community room|house\b|apartment|hike[- ]and[- ]bike|bike[- ]in|boat[- ]in only|backpack", re.I)
+NSTATE = re.compile(r"state park|state beach|state recreation|\bSRA\b|state forest|state campground|state historic|state natural|state site|department of parks|parks and recreation department|state of ", re.I)
+NFED = re.compile(r"national forest|national park|\bNRA\b|\bLTVA\b|\bBLM\b|forest camp|recreation\.gov|army corps|\bCOE\b|corps of engineers", re.I)
+NLOCAL = re.compile(r"county|regional park|city park|municipal|town park|metro ?park", re.I)
+NPRIV = re.compile(r"\bRV\b|\bKOA\b|resort|jellystone|thousand trails|campground (?:&|and) rv|cabins|\bLLC\b|\bInc\b", re.I)
+
+def clean(rows):
+    """Drop single sites, junk and non-campgrounds; re-derive who runs it from the name when OSM tags don't say."""
+    out = []
+    for r in rows:
+        n = r[0].strip()
+        if len(n) < 3 or JUNK.match(n) or DROPW.search(n) or n.lower() in {"tent", "tents", "camp", "camping", "campsite", "campground", "rv", "rv parking", "parking"}: continue
+        txt = n + " " + (r[9] or "")
+        if r[3] == "U":
+            r[3] = "S" if NSTATE.search(txt) else "F" if NFED.search(txt) else "L" if NLOCAL.search(txt) else "P" if NPRIV.search(txt) else "U"
+        out.append(r)
+    return out
+
 def fetch(st):
     q = f'[out:json][timeout:240];area["ISO3166-2"="US-{st}"]["admin_level"="4"]->.a;(nwr["tourism"="camp_site"](area.a);nwr["tourism"="caravan_site"](area.a););out center tags;'
     for i in range(4):
@@ -86,7 +106,7 @@ def main():
         if time.time() > budget: print("time budget used; the rest next run"); break
         try: els = fetch(st)
         except Exception as ex: print("SKIP", st, ex, flush=True); continue
-        rows = [r for r in (rec(e) for e in els) if r and not ("b" in r[4])]
+        rows = clean([r for r in (rec(e) for e in els) if r and not ("b" in r[4])])
         seen, out = set(), []
         for r in sorted(rows, key=lambda r: (r[0], r[1])):          # drop duplicates (same name within ~1 km)
             key = (r[0].lower(), round(r[1], 2), round(r[2], 2))
@@ -100,6 +120,13 @@ def main():
                         "total": sum(v["n"] for k, v in idx.items() if k in STATES)}
         json.dump(idx, open(ip, "w"), indent=1)
         time.sleep(4)
+    for st in STATES:                                     # apply the latest cleanup rules to every stored state
+        p = f"{OUT}/{st}.json"
+        if st in idx and os.path.exists(p):
+            out = clean(json.load(open(p))); json.dump(out, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
+            idx[st].update(n=len(out), kinds={k: sum(1 for r in out if r[3] == k) for k in "FSLPU"})
+    if "_meta" in idx: idx["_meta"]["total"] = sum(v["n"] for k, v in idx.items() if k in STATES)
+    json.dump(idx, open(ip, "w"), indent=1)
     print("states done:", sum(1 for k in idx if k in STATES), "of", len(STATES))
 
 if __name__ == "__main__":
