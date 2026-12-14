@@ -44,6 +44,32 @@ def specific(c):
     if len(w) == 1: return len(w[0]) >= 6 and w[0] not in GENERIC
     return not all(x in GENERIC for x in w) and len(c) >= 7
 
+def merge_ridb(st, rows):
+    """Attach Recreation.gov facilities (data/ridb/<ST>.json) to matching campgrounds; add ones OpenStreetMap lacks.
+    Returns {id(row): [recgov_id, max_vehicle_ft, fit_hist, n_sites]}."""
+    p = f"{DATA}/ridb/{st}.json"
+    if not os.path.exists(p): return {}
+    extra = {}
+    for f in json.load(open(p)):
+        fid, name, lat, lon, ag, res, n, mx, hist, url, _ = f
+        fc = core(name); best, bd = None, 9e9
+        for r in rows:
+            d = mi(lon, lat, r[2], r[1])
+            if d > 2.5: continue
+            rc = core(r[0])
+            same = fc and rc and (fc == rc or (len(fc) > 4 and (fc in rc or rc in fc)))
+            if (same and d < bd) or (d < 0.25 and d < bd and not best): best, bd = r, d
+        if best is None:
+            best = [name, lat, lon, "F", "", url, mx, str(n or ""), "R" + str(fid), ag]; rows.append(best)
+        else:
+            best[3] = "F"
+            if not best[9] and ag: best[9] = ag
+            if not best[5]: best[5] = url
+            if mx and not best[6]: best[6] = mx
+        if res and "r" not in best[4]: best[4] += "r"
+        extra[id(best)] = [str(fid), mx, hist, n]
+    return extra
+
 def main():
     kb = json.load(open(f"{DATA}/kb_bullets.json"))           # [[section, text, year, forum, url], ...]
     byreg = {}
@@ -61,12 +87,13 @@ def main():
     for st in [k for k in idx if len(k) == 2]:
         p = f"{DATA}/camps/{st}.json"
         if not os.path.exists(p): continue
-        rows = json.load(open(p))
+        rows = [r for r in json.load(open(p)) if not str(r[8]).startswith("R")]     # drop last run's Recreation.gov-only rows
+        for r in rows: r[:] = r[:10]
+        rid = merge_ridb(st, rows)
         regs = [REGION.get(st, "")] + EXTRA.get(st, [])
         pool = [b for r in regs if r for sec, bl in byreg.items() if sec.startswith(r) for b in bl]
         low = [(b, b[1].lower()) for b in pool]
         for r in rows:
-            r[:] = r[:10]
             name, lat, lon, kind, flags = r[0], r[1], r[2], r[3], r[4]
             c = core(name); s = 0; badges = ""; tips = []
             # 1. on a Loops trip (same core name within 30 mi of a trip stop)
@@ -99,7 +126,7 @@ def main():
             if "r" in flags or r[5]: s += 3
             if "w" in flags or "t" in flags: s += 2
             if name.startswith("Campsite ("): s -= 10
-            r += [max(0, min(100, round(s))), badges, tips, npn, slug]
+            r += [max(0, min(100, round(s))), badges, tips, npn, slug] + rid.get(id(r), [None, None, None, None])
         json.dump(rows, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
         top = sum(1 for r in rows if r[10] >= 35)
         idx[st]["top"] = top
