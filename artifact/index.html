@@ -873,7 +873,7 @@ function drawCamps() {
       ${c.best ? c.best.map(b => `<div class="best"><span class="star">★ Best sites</span> ${esc(b.sites)} <span class="why">· ${esc(b.why)}</span></div>`).join('') : monitored(c) ? `<div class="best none">No standout site numbers in camper reviews; any open site will alert.</div>` : ''}
       ${monitored(c) && ready && canWrite && db ? (openForm === c.id ? campForm(c) : `<div style="margin-top:8px"><button class="wbtn" data-openwatch="${esc(c.id)}">Watch dates</button></div>`) : ''}</div>`;
   }
-  vCamps.innerHTML = (window.VLNW ? window.VLNW.tog() : '') + h;
+  vCamps.innerHTML = (window.VLNW ? window.VLNW.tog() : '') + h + (window.VLOverland ? window.VLOverland.panel() : '');
 }
 vCamps.addEventListener('click', e => {
   const a = e.target.closest('[data-area]'); if (a) { area = a.dataset.area; return drawCamps(); }

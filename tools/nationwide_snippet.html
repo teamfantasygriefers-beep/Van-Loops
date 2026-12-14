@@ -1,4 +1,42 @@
+ block of site_template.html) – 4 small edits:
+ *  1. Include this file's contents in a <script> placed BEFORE the nationwide IIFE (it only defines window.VLAccess).
+ *  2. NW state (line ~24, `const NW = {...}`): add   acc: window.VLAccess ? VLAccess.load() : 'any'
+ *  3. badges(r) (line ~45): before `return out.join('');` add
+ *         if (window.VLAccess) out.push(VLAccess(r));
+ *  4. nwRender() filters (lines ~95-96, after `if (NW.fit) ...`): add
+ *         if (window.VLAccess) list = list.filter(r => VLAccess.pass(r, NW.acc));
+ *     Controls row (line ~83, after the "Fits my rig" label): add  ${window.VLAccess ? VLAccess.control(NW.acc) : ''}
+ *     The 'change' listener (line ~136): add
+ *         if (e.target.id === 'nwacc') { NW.acc = VLAccess.save(e.target.value); NW.shown = 150; return nwRender(); }
+ *  Optional: popup(r) can append VLAccess(r) too, and VLNearby dots can skip !VLAccess.pass(r, NW.acc).
+ * Unknown roads (most rows) are never hidden: the filter only removes campgrounds known to need more than you have.
+ */
+(function () {
+  const CODES = {
+    '2WD': ['2WD OK', 'Paved or graded road within about 150 m (OpenStreetMap / forum reports)', 'acc-2'],
+    'HC': ['High clearance', 'Nearest roads are rough tracks (grade 3–4, bad surface, dirt or sand): fine for a lifted van, slow for a stock 2WD', 'acc-h'],
+    '4x4': ['4x4 only', 'Only 4x4 tracks nearby (4wd_only, grade 5 or horrible surface): do not take a 2WD van', 'acc-4'],
+  };
+  const MODES = { any: 'Any road', '2wd': '2WD van (hide HC + 4x4)', hc: 'High clearance (hide 4x4)' };
+  const code = r => (r && r[19]) || null;
 
+  const css = document.createElement('style');
+  css.textContent = '.nwb.acc-2{background:#24452a;color:#bfeab0}.nwb.acc-h{background:#5a4512;color:#f6d98c}.nwb.acc-4{background:#5e2216;color:#ffb8a3}';
+  (document.head || document.documentElement).appendChild(css);
+
+  /* VLAccess(r) -> badge HTML ('' when the road is unknown). Uses the same .nwb pill class as the other badges. */
+  const VLAccess = r => { const c = CODES[code(r)]; return c ? `<span class="nwb ${c[2]}" title="${c[1]}">${c[0]}</span>` : ''; };
+  VLAccess.code = code;
+  /* pass(r, mode): mode 'any' keeps all; '2wd' drops HC and 4x4; 'hc' drops 4x4. Unknown always passes. */
+  VLAccess.pass = (r, mode) => { const c = code(r); return !c || mode === 'hc' ? c !== '4x4' : mode === '2wd' ? c === '2WD' : true; };
+  VLAccess.control = mode => `<label>Road <select id="nwacc" aria-label="Access road filter">${Object.entries(MODES).map(([k, v]) => `<option value="${k}"${k === mode ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`;
+  VLAccess.load = () => { try { const m = localStorage.getItem('vl_acc'); return MODES[m] ? m : 'any'; } catch (e) { return 'any'; } };
+  VLAccess.save = m => { m = MODES[m] ? m : 'any'; try { localStorage.setItem('vl_acc', m); } catch (e) {} return m; };
+  window.VLAccess = VLAccess;
+})();
+
+</script>
+<!--NW-->
 <style>
 .nwtog{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}.nwtog button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
 .nwtog button[aria-pressed=true]{background:var(--amb);color:#1b130c;border-color:var(--amb)}
@@ -21,7 +59,7 @@
   const KIND = { F: ['Federal', '#7fb36e'], S: ['State park', '#5aa9d6'], L: ['County or city', '#c9a0e0'], P: ['Private or RV park', '#f4b63f'], U: ['Other', '#cdb98c'] };
   const AM = { w: 'Water', t: 'Toilets', s: 'Showers', d: 'Dump station', e: 'Hookups', r: 'Reservations', v: 'RV park', '0': 'Free' };
   const ST = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
-  const NW = { idx: null, cache: {}, on: false, st: null, kinds: new Set('FSLPU'), am: new Set(), q: '', shown: 150, map: null, sort: 'best', top: false, rig: 20, fit: false };
+  const NW = { idx: null, cache: {}, on: false, st: null, kinds: new Set('FSLPU'), am: new Set(), q: '', shown: 150, map: null, sort: 'best', top: false, rig: 20, fit: false, acc: window.VLAccess ? VLAccess.load() : 'any' };
   try { const s = JSON.parse(localStorage.getItem('vl_nw') || '{}'); if (s.st) NW.st = s.st; if (s.rig) NW.rig = +s.rig; } catch (e) {}
   const save = () => { try { localStorage.setItem('vl_nw', JSON.stringify({ st: NW.st, rig: NW.rig })); } catch (e) {} };
   const idx = () => NW.idx || (NW.idx = fetch('data/camps/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null));
@@ -47,6 +85,7 @@
     else if (TOP(r)) out.push(`<span class="nwb nwb-t">Top pick</span>`);
     if (b.includes('F')) out.push(`<span class="nwb nwb-f">Forum favorite</span>`);
     if (r[13]) out.push(`<span class="nwb nwb-n">${b.includes('N') ? 'By' : 'Near'} ${esc(r[13])}</span>`);
+    if (window.VLAccess) out.push(VLAccess(r));
     return out.join(''); };
   const tips = (r, n = 1) => { const t = r[12] || []; if (!t.length) return '';
     const one = x => `<li>${esc(x[0])} <span class="m">(<a href="${esc(x[3])}" target="_blank" rel="noopener nofollow">${esc(x[2])}</a>${x[1] ? ', ' + x[1] : ''})</span></li>`;
@@ -80,7 +119,7 @@
       <input type="search" id="nwq" placeholder="Search by name or operator" value="${esc(NW.q)}" aria-label="Search campgrounds">
       <label>Sort <select id="nwsort"><option value="best"${NW.sort === 'best' ? ' selected' : ''}>Best first</option><option value="az"${NW.sort === 'az' ? ' selected' : ''}>A to Z</option></select></label>
       <label><input type="checkbox" id="nwtop"${NW.top ? ' checked' : ''}> Top picks only</label>
-      <label>My rig <input type="number" id="nwrig" min="10" max="60" step="1" value="${NW.rig}" style="width:4.2em" aria-label="Rig length in feet"> ft</label><label><input type="checkbox" id="nwfit"${NW.fit ? ' checked' : ''}> Fits my rig</label></div>
+      <label>My rig <input type="number" id="nwrig" min="10" max="60" step="1" value="${NW.rig}" style="width:4.2em" aria-label="Rig length in feet"> ft</label><label><input type="checkbox" id="nwfit"${NW.fit ? ' checked' : ''}> Fits my rig</label>${window.VLAccess ? VLAccess.control(NW.acc) : ''}</div>
       <div class="nwk" role="group" aria-label="Who runs it">${Object.entries(KIND).map(([k, [l, c]]) => `<button data-nwk="${k}" aria-pressed="${NW.kinds.has(k)}"><i style="background:${c}"></i>${l}</button>`).join('')}</div>
       <div class="nwctl" role="group" aria-label="Must have">${['w', 's', 'd', 'e', 'r', '0'].map(c => `<label><input type="checkbox" data-nwa="${c}"${NW.am.has(c) ? ' checked' : ''}> ${AM[c]}</label>`).join('')}</div>
       <div id="nwmap" role="region" aria-label="Map of campgrounds"></div><div id="nwlist"><p class="soft">Loading…</p></div>`;
@@ -94,6 +133,7 @@
     let list = rows.filter(r => NW.kinds.has(r[3]) && [...NW.am].every(c => r[4].includes(c)) && (!q || (r[0] + ' ' + r[9]).toLowerCase().includes(q)));
     if (NW.top) list = list.filter(TOP);
     if (NW.fit) list = list.filter(r => fits(r) === true);
+    if (window.VLAccess) list = list.filter(r => VLAccess.pass(r, NW.acc));
     const az = (a, b) => (/^[a-z]/i.test(a[0]) ? 0 : 1) - (/^[a-z]/i.test(b[0]) ? 0 : 1) || a[0].localeCompare(b[0]);
     list.sort(NW.sort === 'best' ? (a, b) => (b[10] || 0) - (a[10] || 0) || az(a, b) : az);
     const ix = await idx(), lead = document.getElementById('nwlead');
@@ -134,6 +174,7 @@
     if (t.dataset.nwmore != null) { NW.shown += 300; return nwRender(); }
   });
   document.addEventListener('change', e => {
+    if (e.target.id === 'nwacc') { NW.acc = VLAccess.save(e.target.value); NW.shown = 150; return nwRender(); }
     if (e.target.id === 'nwfit') { NW.fit = e.target.checked; NW.shown = 150; return nwRender(); }
     if (e.target.id === 'nwrig') { NW.rig = Math.max(10, Math.min(60, +e.target.value || 20)); save(); return nwRender(); }
     if (e.target.id === 'nwsort') { NW.sort = e.target.value; return nwRender(); }
@@ -162,4 +203,112 @@
   const leg = document.querySelector('.mapleg ul'); if (leg) leg.insertAdjacentHTML('beforeend', `<li><i style="background:#5aa9d6;border:1px solid #fff"></i>Other campgrounds within 20 mi (zoom in); gold ring = top pick</li>`);
 })();
 </script>
+
+<script>window.LOOPS_SUPABASE = { url: 'https://fjkhizwixkxrczdmjltn.supabase.co', key: 'sb_publishable_pLFxCYhM5xBmDQ2zy7tkMw_qn1_uVgq' };
+if (window.LOOPS_SUPABASE && window.VLAuth) {}
+window.VLAfterSync = trips => { try { localStorage.setItem('vl_mytrips', JSON.stringify(trips)); } catch (e) {} if (window.VL && VL.redraw) VL.redraw(); };</script>
+<script type="module" src="supabase/auth.js"></script>
+<!--ACCOUNT-->
+<!-- Loops account button + sign-in sheet. Hidden entirely unless window.LOOPS_SUPABASE is set.
+     Place the <button> where the header actions live, and the rest before </body>, after auth.js. -->
+<style>
+#vlAcct{display:none;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer}
+#vlAcct.on{display:inline-flex}
+#vlAcct img{width:22px;height:22px;border-radius:50%}
+#vlAcct .dot{width:8px;height:8px;border-radius:50%;background:var(--amb,#d99a2b)}
+#vlSheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45)}
+#vlSheet.open{display:flex}
+#vlSheet .box{width:min(420px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:20px 20px 28px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+@media(min-width:700px){#vlSheet{align-items:center}#vlSheet .box{border-radius:16px}}
+#vlSheet h3{margin:0 0 4px;font-size:20px;font-weight:800}
+#vlSheet p.sub{margin:0 0 14px;color:var(--soft);font-size:14px}
+#vlSheet .row{display:flex;flex-direction:column;gap:8px}
+#vlSheet button.sso,#vlSheet button.go,#vlSheet button.out{font:inherit;font-weight:700;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+#vlSheet button.go{background:var(--amb,#d99a2b);border-color:var(--amb,#d99a2b);color:#1d1a12}
+#vlSheet button:hover{filter:brightness(1.07)}
+#vlSheet .or{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:12px;margin:12px 0}
+#vlSheet .or:before,#vlSheet .or:after{content:"";flex:1;border-top:1px solid var(--line)}
+#vlSheet input{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 12px}
+#vlSheet .msg{min-height:1.2em;font-size:13px;margin-top:8px;color:var(--soft)}
+#vlSheet .msg.err{color:#c2502e}
+#vlSheet .who{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+#vlSheet .who img{width:40px;height:40px;border-radius:50%}
+#vlSheet .x{float:right;background:none;border:0;color:var(--soft);font-size:22px;line-height:1;cursor:pointer;min-width:44px;min-height:44px;margin:-12px -12px 0 0}
+#vlSheet .fine{font-size:12px;color:var(--soft);margin-top:14px}
+#vlSheet .fine a{color:inherit}
+</style>
+
+<button id="vlAcct" type="button" aria-haspopup="dialog" aria-controls="vlSheet">Sign in</button>
+
+<div id="vlSheet" role="dialog" aria-modal="true" aria-labelledby="vlSheetT">
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div id="vlSheetBody"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const btn = document.getElementById('vlAcct'), sheet = document.getElementById('vlSheet'), body = document.getElementById('vlSheetBody');
+  if (!btn || !window.LOOPS_SUPABASE || !window.LOOPS_SUPABASE.url) return;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const G = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  const GH = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z"/></svg>';
+  let lastFocus = null;
+
+  function open() { lastFocus = document.activeElement; draw(); sheet.classList.add('open'); const f = sheet.querySelector('button.sso, button.out'); if (f) f.focus(); }
+  function close() { sheet.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+
+  function draw(msg, err) {
+    const A = window.VLAuth, u = A && A.user();
+    if (u) {
+      body.innerHTML = `<h3 id="vlSheetT">Your account</h3>
+        <div class="who">${u.avatar ? `<img src="${esc(u.avatar)}" alt="">` : ''}<div><b>Signed in as ${esc(u.name)}</b><br><span style="color:var(--soft);font-size:13px">${esc(u.email)}</span></div></div>
+        <p class="sub">Your trips sync across devices. Trips you save in Build a route on this phone show up on your laptop, and the other way round.</p>
+        <div class="row"><button class="out" type="button" data-out>Sign out</button></div>
+        <div class="msg${err ? ' err' : ''}">${esc(msg || '')}</div>`;
+    } else {
+      body.innerHTML = `<h3 id="vlSheetT">Sign in to Loops</h3>
+        <p class="sub">Your trips sync across devices, and campsite alerts follow you. Free, no password needed.</p>
+        <div class="row">
+          <button class="sso" type="button" data-sso="google">${G} Continue with Google</button>
+          <button class="sso" type="button" data-sso="github">${GH} Continue with GitHub</button>
+        </div>
+        <div class="or">or get a sign-in link by email</div>
+        <form class="row" data-email novalidate>
+          <input type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required>
+          <button class="go" type="submit">Email me a link</button>
+        </form>
+        <div class="msg${err ? ' err' : ''}" role="status">${esc(msg || '')}</div>
+        <p class="fine">Trips saved before you sign in are copied to your account. See the <a href="privacy/">privacy page</a>.</p>`;
+    }
+  }
+
+  function paint(u) {
+    btn.classList.add('on');
+    btn.innerHTML = u ? (u.avatar ? `<img src="${esc(u.avatar)}" alt="">` : '<span class="dot"></span>') + `<span>${esc((u.name || 'Account').split(' ')[0])}</span>` : 'Sign in';
+    btn.setAttribute('aria-label', u ? `Account: signed in as ${u.name}` : 'Sign in');
+    if (sheet.classList.contains('open')) draw();
+  }
+
+  btn.addEventListener('click', open);
+  sheet.addEventListener('click', async e => {
+    if (e.target === sheet || e.target.closest('[data-close]')) return close();
+    const s = e.target.closest('[data-sso]');
+    if (s) { try { draw('Opening ' + (s.dataset.sso === 'google' ? 'Google' : 'GitHub') + '…'); await window.VLAuth.signIn(s.dataset.sso); } catch (err) { draw(err.message || 'Sign-in failed. Try again.', true); } return; }
+    if (e.target.closest('[data-out]')) { await window.VLAuth.signOut(); draw('Signed out. Your trips stay saved in this browser too.'); }
+  });
+  sheet.addEventListener('submit', async e => {
+    const f = e.target.closest('[data-email]'); if (!f) return; e.preventDefault();
+    const em = f.email.value;
+    try { await window.VLAuth.signInWithEmail(em); draw(`Check ${em} for a sign-in link. You can close this.`); }
+    catch (err) { draw(err.message || 'Could not send the link. Try again.', true); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('open')) close(); });
+
+  const hook = () => { window.VLAuth.onChange(paint); };
+  if (window.VLAuth) hook(); else { let n = 0; const t = setInterval(() => { if (window.VLAuth) { clearInterval(t); hook(); } else if (++n > 100) clearInterval(t); }, 100); }
+})();
+</script>
+<!--/ACCOUNT-->
 
