@@ -85,7 +85,8 @@ def main():
             if key in seen: continue
             seen.add(key); out.append(r)
         json.dump(out, open(f"{OUT}/{st}.json", "w"), ensure_ascii=False, separators=(",", ":"))
-        idx[st] = {"n": len(out), "kinds": {k: sum(1 for r in out if r[3] == k) for k in "FSLPU"}}
+        idx[st] = {"n": len(out), "kinds": {k: sum(1 for r in out if r[3] == k) for k in "FSLPU"},
+                   "bb": [min(r[2] for r in out), min(r[1] for r in out), max(r[2] for r in out), max(r[1] for r in out)] if out else None}
         print(st, len(els), "->", len(out), idx[st]["kinds"], flush=True)
         time.sleep(4)
     idx["_meta"] = {"source": "OpenStreetMap contributors (ODbL), via Overpass API", "fetched": time.strftime("%Y-%m-%d"), "total": sum(v["n"] for k, v in idx.items() if k != "_meta")}
