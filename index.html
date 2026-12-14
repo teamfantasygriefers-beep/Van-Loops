@@ -2412,7 +2412,7 @@ input,select,textarea{color-scheme:dark}
   window.VLNearby = async () => {
     const m = VL.gl && VL.gl(); if (!m || !m.getSource) return;
     const [P, L] = VL.cur(), p = D.plans[P], g = p.legs[L]; if (!g || g.to === 'Home') return;
-    const ll = (p.stopsLL || [])[L + 1] || (p.stopsLL || [])[L]; if (!ll) return;
+    const ll = (p.stopsLL || [])[L]; if (!ll) return;
     const sts = await statesAt(ll[0], ll[1]); const rows = (await Promise.all(sts.map(load))).flat();
     const near = rows.filter(r => mi(ll[0], ll[1], r[2], r[1]) < 20);
     const data = { type: 'FeatureCollection', features: near.map(r => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r[2], r[1]] }, properties: { k: r[3], h: popup(r), n: r[0] } })) };
