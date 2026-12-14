@@ -1,0 +1,27 @@
+name: Refresh nationwide campgrounds (OpenStreetMap)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 3 * *"   # monthly, 3rd at 09:17 UTC
+  push:
+    paths: [tools/osm_camps.py, .github/workflows/osm-camps.yml]
+permissions:
+  contents: write
+concurrency: { group: osm-camps, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/osm_camps.py data/camps
+      - name: Commit if changed
+        run: |
+          git config user.name "loops-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/camps
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Refresh nationwide campgrounds from OpenStreetMap"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
