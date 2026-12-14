@@ -56,6 +56,7 @@
     const ix = await idx(), lead = document.getElementById('nwlead');
     if (lead && ix && ix._meta) lead.innerHTML = `${ix._meta.total.toLocaleString()} campgrounds and RV parks across the US from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (updated ${esc(ix._meta.fetched)}). Details vary: big public campgrounds are usually well described, small ones may only have a name. Check the official site before you go.`;
     const el = document.getElementById('nwlist'); if (!el) return;
+    if (!ix || !ix[NW.st]) { el.innerHTML = `<p class="soft">We're still collecting campgrounds for ${ST[NW.st]} (the nationwide list fills in over the next day). Try another state, or check back soon.</p>`; nwMap([]); return; }
     el.innerHTML = `<p class="soft">${list.length.toLocaleString()} of ${rows.length.toLocaleString()} in ${ST[NW.st]}${list.length > NW.shown ? `, showing the first ${NW.shown}` : ''}.</p>` + list.slice(0, NW.shown).map(r => `<div class="nwrow"><b>${esc(r[0])}</b><div class="m"><i class="k" style="background:${KIND[r[3]][1]}"></i>${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[6] ? ` · RVs to ${r[6]} ft` : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div>${r[4] ? `<div class="a">${ams(r[4])}</div>` : ''}<div class="a">${links(r)}</div></div>`).join('') + (list.length > NW.shown ? `<p><button class="wbtn" data-nwmore>Show more</button></p>` : '');
     nwMap(list);
   }
