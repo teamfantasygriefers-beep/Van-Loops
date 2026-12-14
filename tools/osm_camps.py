@@ -63,7 +63,7 @@ def rec(e):
     return [name[:80], round(lat, 5), round(lon, 5), k, f, url[:160], mlf, sites[:6], e["type"][0] + str(e["id"]), (t.get("operator") or "")[:60]]
 
 
-JUNK = re.compile(r"^(?:[a-z]?\d+[a-z]?|[a-z]|[a-z]{1,2}\s*circle|(?:camp\s*)?(?:site|pitch|space|spot|pad|loop|lot)s?\s*#?\s*[\w-]*\d[\w-]*|rv\s+spaces?.*\d.*|group\s+(?:camp\w*\s+)?#?\d+|\d+[-\s]*\d*\s*tents?)$", re.I)
+JUNK = re.compile(r"^(?:[a-z]?\d+[a-z]?|[a-z]|[a-z]{1,2}\s*circle|(?:camp\s*)?(?:site|pitch|space|spot|pad|loop|lot)s?\s*#?\s*[\w-]*\d[\w-]*|rv\s+spaces?.*\d.*|group\s+(?:camp\w*\s+)?#?\d+|\d+[-\s]*\d*\s*tents?|\d+\s*-?\s*(?:rv|tent|site|camp)s?)$", re.I)
 DROPW = re.compile(r"abandon|closed|former |mobile home|manufactured home|community room|house\b|apartment|hike[- ]and[- ]bike|bike[- ]in|boat[- ]in only|backpack", re.I)
 NSTATE = re.compile(r"state park|state beach|state recreation|\bSRA\b|state forest|state campground|state historic|state natural|state site|department of parks|parks and recreation department|state of ", re.I)
 NFED = re.compile(r"national forest|national park|\bNRA\b|\bLTVA\b|\bBLM\b|forest camp|recreation\.gov|army corps|\bCOE\b|corps of engineers", re.I)
