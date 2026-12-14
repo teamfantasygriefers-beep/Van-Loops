@@ -152,8 +152,8 @@ const watchRow = w => ({
   campground_ref: w.camp || w.campground_ref || null,
   recgov_id: w.recgov_id || null,
   url: w.url || null,
-  name: w.name || w.camp || w.plan || null,
-  spec: { plan: w.plan, legs: w.legs },
+  name: (w.name || (Array.isArray(w.checks) && w.checks.length === 1 ? w.checks[0].name : '') || w.camp || w.plan || '').slice(0, 160) || null,
+  spec: { plan: w.plan, legs: w.legs, checks: Array.isArray(w.checks) ? w.checks.slice(0, 60) : undefined, notify: w.notify !== false, cid: w.id || undefined },
   from_date: w.from, to_date: w.to,
   nights: w.n || null,
   preferred_sites: Array.isArray(w.preferred_sites) ? w.preferred_sites : [],
@@ -162,8 +162,9 @@ const watchRow = w => ({
   active: w.on !== false,
 });
 const rowWatch = r => ({
-  _row: r.id, kind: r.kind, camp: r.campground_ref || undefined, plan: r.spec && r.spec.plan, legs: r.spec && r.spec.legs,
-  name: r.kind === 'route' ? r.name : undefined, from: r.from_date, to: r.to_date, n: r.nights || undefined,
+  _row: r.id, id: (r.spec && r.spec.cid) || r.id, kind: r.kind, checks: r.spec && r.spec.checks, notify: !(r.spec && r.spec.notify === false),
+  last_text: r.last_seen && r.last_seen.text, camp: r.campground_ref || undefined, plan: r.spec && r.spec.plan, legs: r.spec && r.spec.legs,
+  name: r.kind === 'route' ? r.name : undefined, created: r.created_at, from: r.from_date, to: r.to_date, n: r.nights || undefined,
   email: r.email, prefOnly: r.pref_only, on: r.active, recgov_id: r.recgov_id, url: r.url,
   preferred_sites: r.preferred_sites, last_checked: r.last_checked, last_notified: r.last_notified,
 });

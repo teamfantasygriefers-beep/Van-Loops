@@ -1,0 +1,43 @@
+name: Campsite availability alerts
+
+# Reads Loops watches from Supabase, checks Recreation.gov availability (read-only) and emails
+# the watch owner when a site newly opens. Skips cleanly until the secrets are added
+# (see supabase/ALERTS_SETUP.md).
+on:
+  schedule:
+    - cron: "19 * * * *"        # hourly, off the top of the hour
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check and log only (no emails, no writes)"
+        type: boolean
+        default: false
+  push:
+    paths: [tools/alerts_check.py, .github/workflows/alerts.yml]
+
+concurrency:
+  group: alerts
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Offline tests
+        run: python3 tests/test_alerts.py
+      - name: Check watches
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}
+          SMTP_URL: ${{ secrets.SMTP_URL }}
+          ALERTS_DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '0' }}
+        run: python3 tools/alerts_check.py

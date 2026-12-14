@@ -183,15 +183,31 @@ page("about/", f"About {NAME}", f"{NAME} plans road trips around campsites: whic
 <h2>Free</h2><p>Planning, saved trips and unlimited stops are free.</p>
 <h2>Contact</h2><p>Found something wrong, or a campground we should add? <a href="{CONTACT}">Tell us here</a>.</p>""", 1)
 
+# one-click unsubscribe from alert emails (not in the sitemap)
+UNSUB_JS = """<script>(function(){var C={url:'https://fjkhizwixkxrczdmjltn.supabase.co',key:'sb_publishable_pLFxCYhM5xBmDQ2zy7tkMw_qn1_uVgq'};
+var out=document.getElementById('us'),t=new URLSearchParams(location.search).get('t')||'';
+function say(h){out.innerHTML=h;}
+if(!/^[0-9a-f-]{36}$/i.test(t)){say('This link is missing its code. Open the link from your alert email again, or pause the watch in <a href="../#favs">Favorites and alerts</a>.');return;}
+fetch(C.url+'/rest/v1/rpc/unsubscribe',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({token:t})})
+.then(function(r){return r.json();}).then(function(v){
+ if(v==='stopped')say('<b>Done.</b> You won\u2019t get more emails for that watch. Your other watches are unchanged. To start it again, sign in and resume it in <a href="../#favs">Favorites and alerts</a>.');
+ else if(v==='already_stopped')say('Alerts for that watch were already stopped. Nothing else to do.');
+ else say('We couldn\u2019t find that watch. It may have been removed already. You can manage your watches in <a href="../#favs">Favorites and alerts</a>.');
+}).catch(function(){say('Something went wrong reaching the server. Try the link again in a minute, or pause the watch in <a href="../#favs">Favorites and alerts</a>.');});
+})();</script>"""
+page("unsubscribe/", f"Stop alerts | {NAME}", "Stop availability alert emails for one watch.",
+     '<h1>Stop alerts</h1><p id="us" role="status">Stopping alerts for this watch…</p>' + UNSUB_JS, 1)
+SITEMAP.remove("unsubscribe/")
+
 page("privacy/", f"Privacy | {NAME}", f"How {NAME} handles your information.",
      f"""<h1>Privacy</h1><p class="soft">Last updated {TODAY}</p>
 <p>{NAME} is built to work without an account. This page explains what is stored and where.</p>
 <h2>Stored on your device</h2><p>Your trip settings, saved trips, itinerary edits, food and hike preferences and starting point are kept in your browser's local storage. They stay on your device. Clearing your browser data removes them.</p>
 <h2>Optional account</h2><p>You can sign in with Google, GitHub or an emailed link to sync your trips across devices. Signing in stores your email address, your saved trips, favorite campgrounds, campsite watches and a few settings (rig length, starting point, food and hike preferences) in our database, hosted by Supabase in the United States. Each account can only read its own data; a trip is visible to others only if you share its link. To delete your account and everything in it, <a href="{CONTACT}">contact us</a>.</p>
-<h2>Availability alerts</h2><p>If you set an alert, we store the email address you enter, the campgrounds and the dates. We use them only to check availability and email you about it. Every alert email will have a link to stop alerts, and you can ask us to delete your information at any time.</p>
+<h2>Availability alerts</h2><p>If you watch a campground or a trip while signed in, we store the watch with your account: the campgrounds, the dates, the site numbers to prefer and whether to email you. About once an hour an automated check reads public availability from Recreation.gov for those campgrounds (it never books or signs in anywhere) and keeps a short record of which sites were open, so it only emails you about sites that newly open, at most once every 6 hours per watch. Alert emails go to your account email address and are sent through our email provider (Resend). Every alert email has a one-click link to stop alerts for that watch, and you can pause or remove watches in Favorites and alerts at any time. On the claude.ai version of Loops, watches are kept in that page's own storage and alert emails are sent from the page owner's Gmail. You can ask us to delete your information at any time.</p>
 <h2>Services the page connects to</h2><p>To draw maps, photos and routes, your browser loads content from other services, which see your IP address the way any website does:</p>
 <ul><li>Map imagery and topo maps: Esri (ArcGIS)</li><li>Map library: jsDelivr</li><li>Fonts: Google Fonts</li><li>Photos: Wikimedia Commons</li>
-<li>Sign-in and sync, only if you create an account: Supabase</li><li>Routes and place search when you build a route or set a starting point: OSRM (project-osrm.org) and Nominatim (OpenStreetMap)</li></ul>
+<li>Sign-in, sync and alert storage, only if you create an account: Supabase</li><li>Alert emails: Resend</li><li>Routes and place search when you build a route or set a starting point: OSRM (project-osrm.org) and Nominatim (OpenStreetMap)</li></ul>
 <p>Links to booking sites, forums, Wikipedia and restaurants take you to those sites, under their own privacy policies.</p>
 <h2>No selling, no ad tracking</h2><p>We don't sell personal information and don't use advertising trackers. If we add analytics, we'll use a privacy-friendly tool without cross-site tracking and update this page.</p>
 <h2>Children</h2><p>{NAME} is meant for adults planning trips and doesn't knowingly collect information from children under 13.</p>

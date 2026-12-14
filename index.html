@@ -900,7 +900,7 @@ function campForm(c) {
     <label>First night<input type="date" name="from" min="${today()}" value="${f}" required></label>
     <label>Check-out day<input type="date" name="to" min="${today()}" value="${t}" required></label>
     <label>Nights needed in a row<input type="number" name="n" min="1" max="21" value="2" required></label>
-    <label>Email the alert to<input type="email" name="email" value="${esc(email0)}" placeholder="you@example.com" required></label>
+    ${mailField()}
     ${c.best ? `<label class="chk"><input type="checkbox" name="prefOnly"> Only email me for the ★ best sites</label>` : ''}
     <div class="act"><button class="go" type="submit">Start watching</button><button type="button" data-cancel>Cancel</button></div>
     <p class="msg">You'll get an email when any site there is open for that many nights in a row between those dates. Openings at a ★ best site are headlined at the top of the email.</p></form>`;
@@ -918,7 +918,7 @@ function drawCamps() {
     h += `<div class="crow"><div class="ch"><b>${esc(c.name)}</b><span>${w.length ? `<span class="pill watch">Watching</span> ` : ''}${monitored(c) ? `<span class="pill on">Auto-check</span>` : `<span class="pill">Book manually</span>`}</span></div>
       <div class="cm">${esc(c.stop)} · ${esc(srcName(c))} · ${c.url.startsWith('https://') ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">Book ↗</a>` : c.url.startsWith('tel:') ? `<a href="${esc(c.url)}">Call</a>` : ''} · In ${c.plans.map(k => `<button class="lnk" data-goplan="${esc(k)}">${esc((D.plans.find(p => p.key === k) || { name: k }).name)}</button>`).join(', ')}</div>
       ${c.best ? c.best.map(b => `<div class="best"><span class="star">★ Best sites</span> ${esc(b.sites)} <span class="why">· ${esc(b.why)}</span></div>`).join('') : monitored(c) ? `<div class="best none">No standout site numbers in camper reviews; any open site will alert.</div>` : ''}
-      ${monitored(c) && ready && canWrite && db ? (openForm === c.id ? campForm(c) : `<div style="margin-top:8px"><button class="wbtn" data-openwatch="${esc(c.id)}">Watch dates</button></div>`) : ''}</div>`;
+      ${watchable(c) && canWatch() ? (openForm === c.id ? campForm(c) : `<div style="margin-top:8px"><button class="wbtn" data-openwatch="${esc(c.id)}">Watch dates</button></div>`) : ''}</div>`;
   }
   vCamps.innerHTML = (window.VLNW ? window.VLNW.tog() : '') + h + (window.VLOverland ? window.VLOverland.panel() : '');
 }
@@ -942,13 +942,13 @@ function tripForm() {
     <label>Trip<select name="plan" id="tPlan">${D.plans.map(p => `<option value="${esc(p.key)}"${p.key === tripPlan ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>
     <label>Earliest start date<input type="date" name="from" min="${today()}" value="${f}" required></label>
     <label>Latest start date<input type="date" name="to" min="${today()}" value="${TD.from && TD.from >= today() ? f : addDays(f, 14)}" required></label>
-    <label>Email the alert to<input type="email" name="email" value="${esc(email0)}" placeholder="you@example.com" required></label>
+    ${mailField()}
     <label class="chk"><input type="checkbox" name="prefOnly"> Only email me for the ★ best sites</label>
     <div class="act"><button class="go" type="submit">Save favorite</button></div>
     <p class="msg">Each stop is checked for its own nights. Example: if the trip could start any day from May 1 to May 15, Stop 2 (nights 3–5) is checked for May 3–6 through May 17–20. You get an email naming the stop, the campground and the dates that are open; when one of the ★ best sites (from camper reviews, see the Campsites tab) opens, the email leads with it.</p></form>`;
 }
 function itemHtml(x, i) {
-  const al = alerts[x.id], off = x.on === false;
+  const al = alerts[x.id] || (x.last_checked || x.last_notified ? { checked: x.last_checked, last: x.last_notified, text: x.last_text || '' } : null), off = x.on === false;
   let body = '';
   if (x.kind === 'trip') {
     const p = PLAN[x.plan], legs = D.trips[x.plan] || [];
@@ -967,8 +967,60 @@ function itemHtml(x, i) {
     <div class="last${al && al.pref ? ' hot' : ''}">${al && al.last ? `Last alert ${esc(new Date(al.last).toLocaleString())}: ${esc(al.text || '')}` : al && al.checked ? `Last checked ${esc(new Date(al.checked).toLocaleString())}: nothing open yet.` : 'Not checked yet.'}${expired ? ' · These dates have passed.' : off ? ' · Paused.' : ''}</div>
     ${canWrite ? `<div class="fa"><button data-toggle="${i}">${off ? 'Resume' : 'Pause'}</button><button data-remove="${i}">Remove</button></div>` : ''}</div>`;
 }
+// Watch-list backends: the claude.ai page keeps watches in its own db (checked by the owner's hourly task);
+// the GitHub site keeps them in the signed-in Loops account (Supabase), checked by the alerts workflow.
+const SB = () => (!db && window.VLAuth && window.VLAuth.enabled) ? window.VLAuth : null;
+const sbUser = () => { const A = SB(); try { return A ? A.user() : null; } catch (e) { return null; } };
+const canWatch = () => ready && canWrite && (!!db || !!sbUser());
+const watchable = c => !!c && (SB() ? c.kind === 'rg' : monitored(c));   // the site checker reads Recreation.gov only
+function mailField() {
+  const u = sbUser();
+  if (u) return `<label>Alerts go to<input type="email" name="email" value="${esc(u.email || email0)}" readonly aria-readonly="true"></label>
+    <label class="chk"><input type="checkbox" name="notify" checked> Email me when a site opens</label>`;
+  return `<label>Email the alert to<input type="email" name="email" value="${esc(email0)}" placeholder="you@example.com" required></label>`;
+}
+// Every Recreation.gov check a watch needs: one row per campground with the window of possible first nights.
+function sbChecks(x) {
+  const one = (id, first, last, n, stop) => { const c = CAMP[id]; if (!c || c.kind !== 'rg' || !c.ref) return null; return { ref: id, name: c.name, rec: String(c.ref), url: c.url, stop: stop || c.stop || '', first, last, n, best: (c.best || []).map(b => b.sites) }; };
+  if (x.kind === 'camp') return [one(x.camp, x.from, addDays(x.to, -x.n), x.n)].filter(Boolean);
+  const legs = x.kind === 'trip' ? (D.trips[x.plan] || []) : (x.legs || []);
+  return legs.flatMap(l => (l.camps || []).map(id => one(id, addDays(x.from, l.off), addDays(x.to, l.off), l.n, l.to))).filter(Boolean);
+}
+async function sbSave(next, msg) {
+  const A = SB(); if (!A || !sbUser()) return false;
+  if (busy) return false; busy = true;
+  try {
+    const was = new Map(items.map(x => [x.id, x])), keep = new Set(next.map(x => x.id)), out = [];
+    for (const x of items) if (!keep.has(x.id) && x._row) await A.deleteWatch(x._row);
+    for (const x of next) {
+      const old = was.get(x.id);
+      if (old && old._row && old.on === x.on) { out.push(x); continue; }
+      const checks = x.checks || sbChecks(x);
+      if (!checks.length) throw Object.assign(new Error('nothing to check'), { code: 'no_checks' });
+      const best = [...new Set(checks.flatMap(k => k.best))];
+      const r = await A.saveWatch({ ...x, checks, recgov_id: checks.length === 1 ? checks[0].rec : null, url: checks.length === 1 ? checks[0].url : null, preferred_sites: best.slice(0, 40), email: sbUser().email });
+      out.push({ ...x, ...(r || {}), id: x.id, checks });
+    }
+    items = out; busy = false; render(); return true;
+  } catch (err) {
+    busy = false;
+    if (msg) { msg.textContent = err && err.code === 'no_checks' ? 'Nothing here can be checked automatically on this site (only Recreation.gov campgrounds can).' : 'Could not save. Check your connection and try again.'; msg.classList.add('err'); }
+    else render();
+    return false;
+  }
+}
+async function sbLoad() {
+  const A = SB(); if (!A) return;
+  const u = sbUser(); if (!u) { items = []; return render(); }
+  email0 = u.email || email0;
+  try { items = (await A.listWatches()).map(r => ({ ...r, id: r.id || r._row })); } catch (e) { items = []; }
+  render();
+}
+window.addEventListener('vl-auth', () => { if (!db) sbLoad(); });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-vlsignin]')) { const b = document.getElementById('vlAcct'); if (b) b.click(); } });
 function accessNote() {
   if (!ready) return `<div class="notice">${esc(loadNote)}</div>`;
+  if (!db && SB()) return sbUser() ? '' : `<div class="notice">Sign in to get availability emails: watch campgrounds or whole trips and get an email when a site opens on Recreation.gov. <button class="lnk" data-vlsignin>Sign in</button></div>`;
   if (!db) return `<div class="notice">Watching dates needs the Claude version of this page, signed in. On other copies (like the GitHub site) you can browse the campgrounds and booking links here.</div>`;
   if (!canWrite) return `<div class="notice">You can browse, but saving watches needs Contributor access to this page. Ask the owner to share it with you as a Contributor.</div>`;
   return '';
@@ -989,7 +1041,7 @@ document.addEventListener('click', e => {
     Object.assign(R, JSON.parse(JSON.stringify(tr.R))); rbMsg = ''; rbCopy = ''; syncMine(); saveR();
     const fav = op.dataset.mtfav != null && !tripWatched(tr);
     if (op.dataset.mtfav != null && tripWatched(tr)) { setView('favs'); return; }
-    const can = ready && db && canWrite; rbForm = fav && can; rbFormName = rbForm ? tr.name : ''; rbMsg = fav ? (can ? '' : 'Watching campsites needs the shared alert list; see the note below.') : `Opened “${tr.name}”.`;
+    const can = canWatch(); rbForm = fav && can; rbFormName = rbForm ? tr.name : ''; rbMsg = fav ? (can ? '' : 'Watching campsites needs the shared alert list; see the note below.') : `Opened “${tr.name}”.`;
     setView('route');
     const f = fav && document.getElementById('rbForm');
     if (f) f.scrollIntoView({ block: 'center' }); else window.scrollTo(0, (document.getElementById('views') || document.body).getBoundingClientRect().top + scrollY - 10);
@@ -1000,11 +1052,12 @@ document.addEventListener('click', e => {
 });
 function drawFavs() {
   let h = `<h2>Favorites and alerts</h2><p class="lead">Save a whole trip with a window of possible start dates, pick single campgrounds from the Campsites tab, or watch a route you made in Build a route. About once an hour, while the owner's computer and Chrome are on, a check looks for open sites and emails the address on each watch (sent from the owner's Gmail). Book quickly: open sites go fast.</p>`;
+  if (SB()) h = h.replace(/About once an hour, while the owner's computer and Chrome are on, a check looks for open sites and emails the address on each watch \(sent from the owner's Gmail\)\./, 'About once an hour a checker looks for open sites on Recreation.gov and emails the address on your Loops account.');
   h += accessNote();
-  if (ready && db && canWrite) h += `<h3 style="margin:10px 0 0">Watch a whole trip</h3>` + tripForm();
+  if (canWatch()) h += `<h3 style="margin:10px 0 0">Watch a whole trip</h3>` + tripForm();
   h += myTripsHtml('favs');
   h += `<h3 style="margin:22px 0 8px">Your watches</h3>`;
-  h += items.length ? items.map(itemHtml).join('') : `<p class="lead">${ready && db ? 'Nothing saved yet.' : ''}</p>`;
+  h += items.length ? items.map(itemHtml).join('') : `<p class="lead">${canWatch() ? 'Nothing saved yet.' : ''}</p>`;
   vFavs.innerHTML = h;
   if (openForm === 'trip') { openForm = null; const s = document.getElementById('tPlan'); s && s.focus(); }
 }
@@ -1025,6 +1078,7 @@ vFavs.addEventListener('click', async e => {
 });
 
 async function save(next, msg) {
+  if (!db) return sbSave(next, msg);
   if (busy) return false; busy = true;
   try { await db.doc('favorites/' + uid).set({ items: next, updated: new Date().toISOString() }); items = next; return true; }
   catch (err) {
@@ -1036,6 +1090,7 @@ async function save(next, msg) {
 async function addItem(x, msg) {
   if (items.length >= 40) { msg.textContent = 'You can keep up to 40 watches; remove one first.'; msg.classList.add('err'); return false; }
   x.id = Math.random().toString(36).slice(2, 10); x.on = true; x.created = new Date().toISOString();
+  if (SB()) { const f = msg && msg.closest && msg.closest('form'), cb = f && f.querySelector('[name=notify]'); x.notify = cb ? cb.checked : true; }
   email0 = x.email;
   return save([...items, x], msg);
 }
@@ -1610,7 +1665,7 @@ function routeForm(P) {
     <label style="grid-column:1/-1">Name<input name="name" maxlength="90" value="${esc(nm.slice(0, 90))}" required></label>
     <label>Earliest start date<input type="date" name="from" min="${today()}" value="${f}" required></label>
     <label>Latest start date<input type="date" name="to" min="${today()}" value="${TD.from && TD.from >= today() ? f : addDays(f, 14)}" required></label>
-    <label>Email the alert to<input type="email" name="email" value="${esc(email0)}" placeholder="you@example.com" required></label>
+    ${mailField()}
     <label class="chk"><input type="checkbox" name="prefOnly"> Only email me for the ★ best sites</label>
     <div class="act"><button class="go" type="submit">Save to favorites</button><button type="button" data-rbcancel>Cancel</button></div>
     <p class="msg">Each stop is checked for its own nights, for every start day in the window. The watch shows up in ★ Favorites and alerts.</p></form>`;
@@ -1658,11 +1713,11 @@ function drawRoute() {
     if (P.back) h += `<li><div class="rbleg${P.back.m > MAXH ? ' long' : ''}">${START.home ? 'Home' : 'Back to ' + esc(START.name)} from ${esc(RB.names[P.back.from])}: ${startExact() ? 'about' : 'roughly'} ${hrs(P.back.m)} · ${P.back.mi} mi${P.back.m > MAXH ? ` · over your ${hrTxt(DP.max)} limit` : ''} · <a href="${gdir(P.back.from, 0)}" target="_blank" rel="noopener">Directions ↗</a></div></li>`;
     h += `</ol>`;
     const wl = gwhole([0, ...P.seq, ...(P.back ? [0] : [])]);
-    h += `<div class="rbact">${wl.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">${wl.length > 1 ? `Google Maps, part ${i + 1} ↗` : 'Whole route in Google Maps ↗'}</a>`).join('')}<button data-rbcopy>Copy itinerary</button><button class="go" data-rbsave>Save trip</button>${ready && db && canWrite ? `<button data-rbwatch>Watch this route for open campsites</button>` : ''}</div>`;
+    h += `<div class="rbact">${wl.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">${wl.length > 1 ? `Google Maps, part ${i + 1} ↗` : 'Whole route in Google Maps ↗'}</a>`).join('')}<button data-rbcopy>Copy itinerary</button><button class="go" data-rbsave>Save trip</button>${canWatch() ? `<button data-rbwatch>Watch this route for open campsites</button>` : ''}</div>`;
     if (rbSave) { const dn = 'Trip to ' + P.stops.map(o => RB.names[o.s].split(' / ')[0]).slice(0, 3).join(', ') + (P.stops.length > 3 ? '…' : ''); h += `<form class="wform" id="rbSaveForm"><label style="grid-column:1/-1">Trip name<input name="tname" maxlength="80" value="${esc(dn)}" required></label><div class="act"><button class="go" type="submit">Save to My trips</button><button type="button" data-rbsavecancel>Cancel</button></div><p class="msg">Saved in this browser. Saving again with the same name replaces it.</p></form>`; }
     if (rbCopy) h += `<p class="cm">${esc(rbCopy)}</p>${rbCopy.startsWith('Copying') ? `<textarea class="rbtext" id="rbText" readonly>${esc(routeText(P))}</textarea>` : ''}`;
     if (rbForm) h += routeForm(P);
-    else if (!(ready && db && canWrite)) h += accessNote();
+    else if (!canWatch()) h += accessNote();
   }
   h += `</div></div>`;
   if (RBGL && !rbUseGL()) { try { RBGL.remove(); } catch (e) {} RBGL = null; }
@@ -1724,8 +1779,8 @@ vRoute.addEventListener('submit', async e => {
     const i = MT.findIndex(x => x.name.toLowerCase() === name.toLowerCase()); if (i >= 0) { tr.id = MT[i].id; MT[i] = tr; } else MT.unshift(tr);
     saveMT(); rbSave = false; rbMsg = `Saved “${name}” to My trips. Tap ☆ Favorite on it to watch its campsites.`; drawRoute(); vRoute.scrollIntoView({ block: 'start' }); return;
   }
-  const legs = P.stops.map(o => ({ to: RB.names[o.s], off: o.off, n: o.n, camps: o.camps.filter(id => monitored(CAMP[id])) }));
-  const bad = !legs.some(l => l.camps.length) ? 'None of these campgrounds can be checked automatically (only Recreation.gov and ReserveCalifornia can).' : v.from < today() ? 'The earliest start is in the past.' : v.to < v.from ? 'The latest start has to be on or after the earliest.' : nightsBetween(v.from, v.to) > 60 ? 'Keep the window to 60 days or less.' : !okMail(v.email) ? 'Enter a valid email address.' : '';
+  const legs = P.stops.map(o => ({ to: RB.names[o.s], off: o.off, n: o.n, camps: o.camps.filter(id => watchable(CAMP[id])) }));
+  const bad = !legs.some(l => l.camps.length) ? (SB() ? 'None of these campgrounds can be checked automatically here (only Recreation.gov campgrounds can).' : 'None of these campgrounds can be checked automatically (only Recreation.gov and ReserveCalifornia can).') : v.from < today() ? 'The earliest start is in the past.' : v.to < v.from ? 'The latest start has to be on or after the earliest.' : nightsBetween(v.from, v.to) > 60 ? 'Keep the window to 60 days or less.' : !okMail(v.email) ? 'Enter a valid email address.' : '';
   if (bad) { msg.textContent = bad; msg.classList.add('err'); return; }
   if (await addItem({ kind: 'route', name: String(v.name || '').trim().slice(0, 90) || 'My route', legs, from: v.from, to: v.to, email: v.email.trim(), prefOnly: !!v.prefOnly }, msg)) { rbForm = false; rbFormName = ''; rbMsg = 'Saved. You can see it under ★ Favorites and alerts.'; drawRoute(); }
 });
