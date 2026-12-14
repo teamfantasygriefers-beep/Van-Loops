@@ -2321,6 +2321,8 @@ input,select,textarea{color-scheme:dark}
 #nwmap{height:420px;border-radius:12px;border:1px solid var(--line);margin:10px 0}
 .nwrow{padding:9px 2px;border-bottom:1px solid var(--line)}.nwrow b{font-size:15px}.nwrow .m{font-size:13px;color:var(--soft);margin-top:2px}.nwrow .a{font-size:13px;margin-top:3px}.nwrow .a a{margin-right:10px}
 .nwam{font-size:12px;padding:1px 6px;border-radius:6px;background:rgba(243,230,192,.1);margin-right:4px;white-space:nowrap}
+.nwb{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin:0 5px 3px 0;text-decoration:none}.nwb-l{background:#eab04a;color:#1b130c}.nwb-t{background:rgba(234,176,74,.18);color:#f3d08a;border:1px solid #eab04a}.nwb-f{background:rgba(127,179,110,.2);color:#bfe3b2}.nwb-n{background:rgba(90,169,214,.18);color:#bfe1f3}
+.nwrow.top{border-left:3px solid #eab04a;padding-left:9px}.nwtips{margin:5px 0 2px;padding-left:18px;font-size:13.5px}.nwtips li{margin:2px 0}.nwtips .m{color:var(--soft);font-size:12px}.nwmore summary{cursor:pointer;font-size:12.5px;color:var(--amb)}
 .maplibregl-popup-content .nwp h4{margin:0 0 3px}.maplibregl-popup-content .nwp .m{font-size:12.5px;opacity:.85}
 </style>
 <script>
@@ -2330,7 +2332,7 @@ input,select,textarea{color-scheme:dark}
   const KIND = { F: ['Federal', '#7fb36e'], S: ['State park', '#5aa9d6'], L: ['County or city', '#c9a0e0'], P: ['Private or RV park', '#f4b63f'], U: ['Other', '#cdb98c'] };
   const AM = { w: 'Water', t: 'Toilets', s: 'Showers', d: 'Dump station', e: 'Hookups', r: 'Reservations', v: 'RV park', '0': 'Free' };
   const ST = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
-  const NW = { idx: null, cache: {}, on: false, st: null, kinds: new Set('FSLPU'), am: new Set(), q: '', shown: 150, map: null };
+  const NW = { idx: null, cache: {}, on: false, st: null, kinds: new Set('FSLPU'), am: new Set(), q: '', shown: 150, map: null, sort: 'best', top: false };
   try { const s = JSON.parse(localStorage.getItem('vl_nw') || '{}'); if (s.st) NW.st = s.st; } catch (e) {}
   const save = () => { try { localStorage.setItem('vl_nw', JSON.stringify({ st: NW.st })); } catch (e) {} };
   const idx = () => NW.idx || (NW.idx = fetch('data/camps/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null));
@@ -2338,13 +2340,23 @@ input,select,textarea{color-scheme:dark}
   const statesAt = async (lon, lat, pad = 0.4) => { const ix = await idx(); if (!ix) return []; return Object.keys(ix).filter(k => k !== '_meta' && ix[k].bb && lon >= ix[k].bb[0] - pad && lon <= ix[k].bb[2] + pad && lat >= ix[k].bb[1] - pad && lat <= ix[k].bb[3] + pad); };
   const mi = (a, b, c, d) => Math.hypot((c - a) * 69.17 * Math.cos(b * Math.PI / 180), (d - b) * 69.0);
   const ams = f => [...f].filter(c => AM[c]).map(c => `<span class="nwam">${AM[c]}</span>`).join('');
+  const TOP = r => (r[10] || 0) >= 35 || (r[11] || '').includes('L');
+  const badges = r => { const b = r[11] || '', out = [];
+    if (b.includes('L')) out.push(r[14] ? `<a class="nwb nwb-l" href="camp/${esc(r[14])}/">★ On a Loops trip${b.includes('B') ? ' · best sites known' : ''}</a>` : `<span class="nwb nwb-l">★ On a Loops trip</span>`);
+    else if (TOP(r)) out.push(`<span class="nwb nwb-t">Top pick</span>`);
+    if (b.includes('F')) out.push(`<span class="nwb nwb-f">Forum favorite</span>`);
+    if (r[13]) out.push(`<span class="nwb nwb-n">${b.includes('N') ? 'By' : 'Near'} ${esc(r[13])}</span>`);
+    return out.join(''); };
+  const tips = (r, n = 1) => { const t = r[12] || []; if (!t.length) return '';
+    const one = x => `<li>${esc(x[0])} <span class="m">(<a href="${esc(x[3])}" target="_blank" rel="noopener nofollow">${esc(x[2])}</a>${x[1] ? ', ' + x[1] : ''})</span></li>`;
+    return `<ul class="nwtips">${t.slice(0, n).map(one).join('')}</ul>` + (t.length > n ? `<details class="nwmore"><summary>${t.length - n} more from the forums</summary><ul class="nwtips">${t.slice(n).map(one).join('')}</ul></details>` : ''); };
   const links = r => { const [n, lat, lon, k, f, url] = r, out = [];
     if (url) out.push(`<a href="${esc(url)}" target="_blank" rel="noopener nofollow">Website ↗</a>`);
     if (k === 'F') out.push(`<a href="https://www.recreation.gov/search?q=${encodeURIComponent(n)}" target="_blank" rel="noopener">Recreation.gov ↗</a>`);
     out.push(`<a href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" target="_blank" rel="noopener">Map ↗</a>`);
     out.push(`<a href="https://www.openstreetmap.org/${({ n: 'node', w: 'way', r: 'relation' })[r[8][0]]}/${r[8].slice(1)}" target="_blank" rel="noopener">Details ↗</a>`);
     return out.join(' '); };
-  const popup = r => `<div class="nwp"><h4>${esc(r[0])}</h4><div class="m"><i class="k" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${KIND[r[3]][1]}"></i> ${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[6] ? ` · RVs to ${r[6]} ft` : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div><div style="margin:4px 0">${ams(r[4])}</div><div>${links(r)}</div></div>`;
+  const popup = r => `<div class="nwp"><h4>${esc(r[0])}</h4><div class="m"><i class="k" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${KIND[r[3]][1]}"></i> ${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[6] ? ` · RVs to ${r[6]} ft` : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div><div style="margin:4px 0">${badges(r)}</div><div style="margin:4px 0">${ams(r[4])}</div>${tips(r, 1)}<div>${links(r)}</div></div>`;
   window.VLNWPopup = popup;
 
   // ---- Campsites tab: "All US campgrounds" browser
@@ -2354,7 +2366,9 @@ input,select,textarea{color-scheme:dark}
   function drawNW() {
     box().innerHTML = tog() + `<h2>All US campgrounds</h2><p class="lead" id="nwlead">Campgrounds and RV parks across the country from OpenStreetMap, the free map anyone can edit.</p>
       <div class="nwctl"><label>State <select id="nwst">${Object.entries(ST).map(([k, v]) => `<option value="${k}"${k === NW.st ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
-      <input type="search" id="nwq" placeholder="Search by name or operator" value="${esc(NW.q)}" aria-label="Search campgrounds"></div>
+      <input type="search" id="nwq" placeholder="Search by name or operator" value="${esc(NW.q)}" aria-label="Search campgrounds">
+      <label>Sort <select id="nwsort"><option value="best"${NW.sort === 'best' ? ' selected' : ''}>Best first</option><option value="az"${NW.sort === 'az' ? ' selected' : ''}>A to Z</option></select></label>
+      <label><input type="checkbox" id="nwtop"${NW.top ? ' checked' : ''}> Top picks only</label></div>
       <div class="nwk" role="group" aria-label="Who runs it">${Object.entries(KIND).map(([k, [l, c]]) => `<button data-nwk="${k}" aria-pressed="${NW.kinds.has(k)}"><i style="background:${c}"></i>${l}</button>`).join('')}</div>
       <div class="nwctl" role="group" aria-label="Must have">${['w', 's', 'd', 'e', 'r', '0'].map(c => `<label><input type="checkbox" data-nwa="${c}"${NW.am.has(c) ? ' checked' : ''}> ${AM[c]}</label>`).join('')}</div>
       <div id="nwmap" role="region" aria-label="Map of campgrounds"></div><div id="nwlist"><p class="soft">Loading…</p></div>`;
@@ -2365,18 +2379,20 @@ input,select,textarea{color-scheme:dark}
     if (!NW.st) { NW.st = 'CA'; try { const ll = (window.VLStart && window.VLStart()) || D.homeLL; const s = await statesAt(ll[0], ll[1], 0); if (s.length) NW.st = s[0]; } catch (e) {} }
     const sel = document.getElementById('nwst'); if (sel) sel.value = NW.st;
     const rows = await load(NW.st), q = NW.q.toLowerCase();
-    const list = rows.filter(r => NW.kinds.has(r[3]) && [...NW.am].every(c => r[4].includes(c)) && (!q || (r[0] + ' ' + r[9]).toLowerCase().includes(q)));
-    list.sort((a, b) => (/^[a-z]/i.test(a[0]) ? 0 : 1) - (/^[a-z]/i.test(b[0]) ? 0 : 1) || a[0].localeCompare(b[0]));
+    let list = rows.filter(r => NW.kinds.has(r[3]) && [...NW.am].every(c => r[4].includes(c)) && (!q || (r[0] + ' ' + r[9]).toLowerCase().includes(q)));
+    if (NW.top) list = list.filter(TOP);
+    const az = (a, b) => (/^[a-z]/i.test(a[0]) ? 0 : 1) - (/^[a-z]/i.test(b[0]) ? 0 : 1) || a[0].localeCompare(b[0]);
+    list.sort(NW.sort === 'best' ? (a, b) => (b[10] || 0) - (a[10] || 0) || az(a, b) : az);
     const ix = await idx(), lead = document.getElementById('nwlead');
     if (lead && ix && ix._meta) lead.innerHTML = `${ix._meta.total.toLocaleString()} campgrounds and RV parks across the US from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (updated ${esc(ix._meta.fetched)}). Details vary: big public campgrounds are usually well described, small ones may only have a name. Check the official site before you go.`;
     const el = document.getElementById('nwlist'); if (!el) return;
     if (!ix || !ix[NW.st]) { el.innerHTML = `<p class="soft">We're still collecting campgrounds for ${ST[NW.st]} (the nationwide list fills in over the next day). Try another state, or check back soon.</p>`; nwMap([]); return; }
-    el.innerHTML = `<p class="soft">${list.length.toLocaleString()} of ${rows.length.toLocaleString()} in ${ST[NW.st]}${list.length > NW.shown ? `, showing the first ${NW.shown}` : ''}.</p>` + list.slice(0, NW.shown).map(r => `<div class="nwrow"><b>${esc(r[0])}</b><div class="m"><i class="k" style="background:${KIND[r[3]][1]}"></i>${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[6] ? ` · RVs to ${r[6]} ft` : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div>${r[4] ? `<div class="a">${ams(r[4])}</div>` : ''}<div class="a">${links(r)}</div></div>`).join('') + (list.length > NW.shown ? `<p><button class="wbtn" data-nwmore>Show more</button></p>` : '');
+    el.innerHTML = `<p class="soft">${list.length.toLocaleString()} of ${rows.length.toLocaleString()} in ${ST[NW.st]} (${rows.filter(TOP).length} top picks)${list.length > NW.shown ? `, showing the first ${NW.shown}` : ''}.</p>` + list.slice(0, NW.shown).map(r => `<div class="nwrow${TOP(r) ? ' top' : ''}"><b>${esc(r[0])}</b>${badges(r) ? `<div class="a">${badges(r)}</div>` : ''}<div class="m"><i class="k" style="background:${KIND[r[3]][1]}"></i>${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[6] ? ` · RVs to ${r[6]} ft` : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div>${r[4] ? `<div class="a">${ams(r[4])}</div>` : ''}${tips(r, 1)}<div class="a">${links(r)}</div></div>`).join('') + (list.length > NW.shown ? `<p><button class="wbtn" data-nwmore>Show more</button></p>` : '');
     nwMap(list);
   }
   function nwMap(list) {
     const div = document.getElementById('nwmap'); if (!div || !window.maplibregl) return;
-    const data = { type: 'FeatureCollection', features: list.map((r, i) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r[2], r[1]] }, properties: { i, k: r[3] } })) };
+    const data = { type: 'FeatureCollection', features: list.map((r, i) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r[2], r[1]] }, properties: { i, k: r[3], t: TOP(r) ? 1 : 0 } })) };
     if (NW.map && NW.map.getContainer() !== div) { try { NW.map.remove(); } catch (e) {} NW.map = null; }
     const fit = () => { if (!list.length) return; const b = new maplibregl.LngLatBounds([list[0][2], list[0][1]], [list[0][2], list[0][1]]); list.forEach(r => b.extend([r[2], r[1]])); NW.map.fitBounds(b, { padding: 30, duration: 0, maxZoom: 9 }); };
     NW.list = list;
@@ -2389,7 +2405,7 @@ input,select,textarea{color-scheme:dark}
       NW.map.addSource('nw', { type: 'geojson', data, cluster: true, clusterRadius: 32, clusterMaxZoom: 9 });
       NW.map.addLayer({ id: 'nw-cl', type: 'circle', source: 'nw', filter: ['has', 'point_count'], paint: { 'circle-radius': ['step', ['get', 'point_count'], 12, 25, 16, 100, 21], 'circle-color': '#2f5a3a', 'circle-stroke-color': '#f3e6c0', 'circle-stroke-width': 2 } });
       NW.map.addLayer({ id: 'nw-cl-n', type: 'symbol', source: 'nw', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Open Sans Bold'], 'text-size': 12 }, paint: { 'text-color': '#f3e6c0' } });
-      NW.map.addLayer({ id: 'nw-pt', type: 'circle', source: 'nw', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': 6.5, 'circle-color': ['match', ['get', 'k'], 'F', KIND.F[1], 'S', KIND.S[1], 'L', KIND.L[1], 'P', KIND.P[1], KIND.U[1]], 'circle-stroke-color': '#1b130c', 'circle-stroke-width': 1.5 } });
+      NW.map.addLayer({ id: 'nw-pt', type: 'circle', source: 'nw', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': ['case', ['==', ['get', 't'], 1], 9, 6], 'circle-color': ['match', ['get', 'k'], 'F', KIND.F[1], 'S', KIND.S[1], 'L', KIND.L[1], 'P', KIND.P[1], KIND.U[1]], 'circle-stroke-color': ['case', ['==', ['get', 't'], 1], '#ffd36b', '#1b130c'], 'circle-stroke-width': ['case', ['==', ['get', 't'], 1], 3, 1.5] } });
       NW.map.on('click', 'nw-cl', e => { const f = e.features[0]; Promise.resolve(NW.map.getSource('nw').getClusterExpansionZoom(f.properties.cluster_id)).then(z => NW.map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3 })); });
       NW.map.on('click', 'nw-pt', e => { const r = NW.list[e.features[0].properties.i]; new maplibregl.Popup({ maxWidth: '300px' }).setLngLat([r[2], r[1]]).setHTML(popup(r)).addTo(NW.map); });
       for (const id of ['nw-cl', 'nw-pt']) { NW.map.on('mouseenter', id, () => NW.map.getCanvas().style.cursor = 'pointer'); NW.map.on('mouseleave', id, () => NW.map.getCanvas().style.cursor = ''); }
@@ -2403,6 +2419,8 @@ input,select,textarea{color-scheme:dark}
     if (t.dataset.nwmore != null) { NW.shown += 300; return nwRender(); }
   });
   document.addEventListener('change', e => {
+    if (e.target.id === 'nwsort') { NW.sort = e.target.value; return nwRender(); }
+    if (e.target.id === 'nwtop') { NW.top = e.target.checked; NW.shown = 150; return nwRender(); }
     if (e.target.id === 'nwst') { NW.st = e.target.value; NW.shown = 150; save(); return nwRender(); }
     if (e.target.dataset && e.target.dataset.nwa) { const c = e.target.dataset.nwa; e.target.checked ? NW.am.add(c) : NW.am.delete(c); return nwRender(); }
   });
@@ -2415,16 +2433,16 @@ input,select,textarea{color-scheme:dark}
     const ll = (p.stopsLL || [])[L]; if (!ll) return;
     const sts = await statesAt(ll[0], ll[1]); const rows = (await Promise.all(sts.map(load))).flat();
     const near = rows.filter(r => mi(ll[0], ll[1], r[2], r[1]) < 20);
-    const data = { type: 'FeatureCollection', features: near.map(r => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r[2], r[1]] }, properties: { k: r[3], h: popup(r), n: r[0] } })) };
+    const data = { type: 'FeatureCollection', features: near.map(r => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r[2], r[1]] }, properties: { k: r[3], h: popup(r), n: r[0], t: TOP(r) ? 1 : 0 } })) };
     if (!m.getSource('nwn')) {
       m.addSource('nwn', { type: 'geojson', data });
-      m.addLayer({ id: 'nwn', type: 'circle', source: 'nwn', minzoom: 7, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 3.5, 12, 6.5], 'circle-color': ['match', ['get', 'k'], 'F', KIND.F[1], 'S', KIND.S[1], 'L', KIND.L[1], 'P', KIND.P[1], KIND.U[1]], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.2, 'circle-opacity': 0.9 } }, m.getLayer('np') ? 'np' : undefined);
+      m.addLayer({ id: 'nwn', type: 'circle', source: 'nwn', minzoom: 7, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, ['case', ['==', ['get', 't'], 1], 5.5, 3.5], 12, ['case', ['==', ['get', 't'], 1], 9, 6.5]], 'circle-color': ['match', ['get', 'k'], 'F', KIND.F[1], 'S', KIND.S[1], 'L', KIND.L[1], 'P', KIND.P[1], KIND.U[1]], 'circle-stroke-color': ['case', ['==', ['get', 't'], 1], '#ffd36b', '#fff'], 'circle-stroke-width': ['case', ['==', ['get', 't'], 1], 2.4, 1.2], 'circle-opacity': 0.92 } }, m.getLayer('np') ? 'np' : undefined);
       m.addLayer({ id: 'nwn-lab', type: 'symbol', source: 'nwn', minzoom: 10.5, layout: { 'text-field': ['get', 'n'], 'text-font': ['Open Sans Semibold'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.3 } });
       m.on('click', 'nwn', e => { e.originalEvent && (e.originalEvent._nw = 1); new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(e.features[0].geometry.coordinates).setHTML(e.features[0].properties.h).addTo(m); });
       m.on('mouseenter', 'nwn', () => m.getCanvas().style.cursor = 'pointer'); m.on('mouseleave', 'nwn', () => m.getCanvas().style.cursor = '');
     } else m.getSource('nwn').setData(data);
   };
-  const leg = document.querySelector('.mapleg ul'); if (leg) leg.insertAdjacentHTML('beforeend', `<li><i style="background:#5aa9d6;border:1px solid #fff"></i>Other campgrounds within 20 mi (zoom in)</li>`);
+  const leg = document.querySelector('.mapleg ul'); if (leg) leg.insertAdjacentHTML('beforeend', `<li><i style="background:#5aa9d6;border:1px solid #fff"></i>Other campgrounds within 20 mi (zoom in); gold ring = top pick</li>`);
 })();
 </script>
 
