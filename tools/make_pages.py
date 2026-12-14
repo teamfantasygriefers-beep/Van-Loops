@@ -25,8 +25,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 def page(path, title, desc, body, depth, ld=None):
     up = "../" * depth
     nav = (f'<header class="top"><a class="brand" href="{up}">{NAME}</a><nav aria-label="Main"><a href="{up}">Planner</a>'
-           f'<a href="{up}trips/">Trips</a><a href="{up}camps/">Campgrounds</a><a href="{up}about/">About</a></nav></header>')
-    foot = (f'<footer><nav aria-label="Site"><a href="{up}about/">About</a> · <a href="{up}privacy/">Privacy</a> · '
+           f'<a href="{up}trips/">Trips</a><a href="{up}camps/">Campgrounds</a><a href="{up}help/">Help</a><a href="{up}about/">About</a></nav></header>')
+    foot = (f'<footer><nav aria-label="Site"><a href="{up}help/">Help</a> · <a href="{up}about/">About</a> · <a href="{up}privacy/">Privacy</a> · '
             f'<a href="{up}terms/">Terms</a> · <a href="{up}credits/">Credits</a></nav>'
             f'<p>Campground details change. Check the official booking site before you go.</p></footer>')
     doc = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -55,7 +55,8 @@ figure{margin:12px 0}figure img{width:100%;max-height:420px;object-fit:cover;bor
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.grid .card{margin:0}
 footer{max-width:920px;margin:30px auto;padding:16px 20px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-align:center}
-@media(max-width:600px){h1{font-size:28px}main{padding:14px}}"""
+details.card summary{cursor:pointer}details.card p{margin:8px 0 0}
+@media(max-width:600px){h1{font-size:28px}main{padding:14px}.top{gap:10px;padding:10px 14px}.brand{font-size:24px}.top nav{gap:11px;font-size:14.5px}}"""
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 open(os.path.join(OUT, "assets", "pages.css"), "w").write(CSS)
 
@@ -228,6 +229,17 @@ page("credits/", f"Credits and sources | {NAME}", f"Data, maps and photo credits
 <li>Restaurant picks: our own research plus MICHELIN Guide and critics' lists, linked to the original pages. Restaurant names and guide marks belong to their owners.</li></ul>
 <h2>Photos</h2><p>Photos come from Wikimedia Commons, used under the license listed for each one.</p>
 <table><thead><tr><th>Subject</th><th>Author</th><th>License</th><th>Source</th></tr></thead><tbody>{''.join(rows)}</tbody></table>""", 1)
+
+
+# ---------- getting-started help / FAQ
+from help_faq import FAQ
+hb = f'<h1>Getting started on the road</h1><p class="lead">Answers to the questions people ask before their first long trip, drawn from thousands of van, RV and overland travelers\' reports.</p><nav class="card" aria-label="Topics">' + " · ".join(f'<a href="#{slug(t)}">{E(t)}</a>' for t, _ in FAQ) + "</nav>"
+ldq = []
+for t, qs in FAQ:
+    hb += f'<h2 id="{slug(t)}">{E(t)}</h2>' + "".join(f'<details class="card"><summary><b>{E(q)}</b></summary><p>{E(a)}</p></details>' for q, a in qs)
+    ldq += [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qs]
+hb += f'<p class="soft">Still stuck? <a href="{CONTACT}">Ask us</a>.</p>'
+page("help/", f"Getting started: road trip and camping FAQ | {NAME}", "How far to drive each day, booking sold-out campgrounds, free camping, water and dumps, safety, kids and more.", hb, 1, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ldq})
 
 # ---------- sitemap + robots
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
