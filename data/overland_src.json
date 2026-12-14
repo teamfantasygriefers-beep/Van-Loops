@@ -1,0 +1,4275 @@
+[
+ {
+  "id": "mojave-road",
+  "name": "Mojave Road",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "~140 mi, 2–3 days from the Colorado River near the Avi Casino to Afton Canyon. Late fall–March; Soda Lake can be impassable when wet. No services; carry fuel, water and spares.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/117960/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/59171/"
+   ],
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/243357/"
+   ],
+   [
+    "Expedition Portal",
+    2022,
+    "https://forum.expeditionportal.com/threads/231320/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Mojave Road, Mojave National Preserve, California"
+ },
+ {
+  "id": "hole-in-the-wall-area-mojave-preserve",
+  "name": "Hole-in-the-Wall area, Mojave Preserve",
+  "kind": "camp",
+  "tag": "2WD",
+  "region": "CA",
+  "notes": "Developed NPS campground reached on paved Black Canyon Rd; common base for Mojave Road runs and the Rings Loop hike.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/216403/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/167174/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/123616/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/121104/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Hole-in-the-Wall Campground, Mojave National Preserve"
+ },
+ {
+  "id": "caruthers-canyon-camp",
+  "name": "Caruthers Canyon camp",
+  "kind": "camp",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Primitive camp in the New York Mountains off the Mojave Road; freezes at night in spring.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/156341/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/80524/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Caruthers Canyon, New York Mountains, California"
+ },
+ {
+  "id": "kelso-dunes",
+  "name": "Kelso Dunes",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "CA",
+  "notes": "Graded road to the dunes trailhead; easy first camp in the preserve.",
+  "sources": [
+   [
+    "ProMaster Forum",
+    2022,
+    "https://www.promasterforum.com/threads/97994/"
+   ],
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1944137/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/101157/"
+   ],
+   [
+    "Expedition Portal",
+    2006,
+    "https://forum.expeditionportal.com/threads/2906/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Kelso Dunes, Mojave National Preserve"
+ },
+ {
+  "id": "afton-canyon",
+  "name": "Afton Canyon",
+  "kind": "area",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "West end of the Mojave Road; Mojave River crossings and trains in the canyon; mosquitoes at the campground.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/243357/"
+   ],
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1951338/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/156341/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/142112/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Afton Canyon Campground, California"
+ },
+ {
+  "id": "death-valley-titus-canyon",
+  "name": "Death Valley: Titus Canyon",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "One-way, east to west from near Beatty past Leadfield ghost town. Often closed after storms; check NPS road status.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/154565/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/158024/"
+   ],
+   [
+    "Expedition Portal",
+    2023,
+    "https://forum.expeditionportal.com/threads/237601/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/213488/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Titus Canyon Road, Death Valley National Park"
+ },
+ {
+  "id": "death-valley-racetrack-road",
+  "name": "Death Valley: Racetrack Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Long, tire-eating washboard to Teakettle Junction and the moving rocks; two spares recommended. Not for a 2WD van.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/154565/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/59171/"
+   ],
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/14775/"
+   ],
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/243425/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Racetrack Playa, Death Valley National Park"
+ },
+ {
+  "id": "death-valley-lippincott-road",
+  "name": "Death Valley: Lippincott Road",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Narrow, ledgy, washed-out grade between the Racetrack and Saline Valley; warning sign at the top.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/154565/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/59171/"
+   ],
+   [
+    "Van Living Forum",
+    2018,
+    "https://www.vanlivingforum.com/threads/29567/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/172040/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Lippincott Mine, Death Valley National Park"
+ },
+ {
+  "id": "saline-valley-warm-springs",
+  "name": "Saline Valley Warm Springs",
+  "kind": "camp",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Volunteer-kept springs with free camping, burros and military jet flyovers. ~50 mi of washboard from pavement; North/South Pass can snow in. Best Nov and Mar–Apr.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/154565/"
+   ],
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/9258/"
+   ],
+   [
+    "ProMaster Forum",
+    2023,
+    "https://www.promasterforum.com/threads/101509/"
+   ],
+   [
+    "Expedition Portal",
+    2023,
+    "https://forum.expeditionportal.com/threads/237601/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Saline Valley Warm Springs, Death Valley National Park"
+ },
+ {
+  "id": "steel-pass-dedeckera-canyon",
+  "name": "Steel Pass & Dedeckera Canyon",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "CA",
+  "notes": "Eureka Dunes to Saline Valley through a tight canyon with ledges; don't go alone.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/154565/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/122931/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/108362/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/78204/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Steel Pass, Death Valley National Park"
+ },
+ {
+  "id": "eureka-dunes",
+  "name": "Eureka Dunes",
+  "kind": "camp",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Dry camp at the foot of ~700 ft dunes; worst washboard in the park on the way; windy in spring.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/154565/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/224082/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/208030/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/167697/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Eureka Dunes, Death Valley National Park"
+ },
+ {
+  "id": "death-valley-hunter-mountain-lee-flat",
+  "name": "Death Valley: Hunter Mountain & Lee Flat",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Joshua tree flats and pinyon; snow can block Hunter Mountain in winter; nights near 20°F.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/34726/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/152642/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/138943/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/151859/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Hunter Mountain, Death Valley National Park"
+ },
+ {
+  "id": "death-valley-butte-valley-mengel-pass-goler-wash",
+  "name": "Death Valley: Butte Valley, Mengel Pass & Goler Wash",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Warm Springs Canyon into Butte Valley cabins, then a rocky step over Mengel Pass to Goler Wash. Trucks have high-centered here.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/213785/"
+   ],
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/193189/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/171278/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/167020/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Mengel Pass, Death Valley National Park"
+ },
+ {
+  "id": "death-valley-echo-canyon",
+  "name": "Death Valley: Echo Canyon",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Mild to the Eye of the Needle and the Inyo Mine; rougher beyond.",
+  "sources": [
+   [
+    "ProMaster Forum",
+    2019,
+    "https://www.promasterforum.com/threads/86803/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/167020/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/122931/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/57223/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Echo Canyon, Death Valley National Park"
+ },
+ {
+  "id": "death-valley-marble-canyon",
+  "name": "Death Valley: Marble Canyon",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Drive to road's end and continue on foot through the narrows.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/34726/"
+   ],
+   [
+    "iRV2",
+    2023,
+    "https://www.irv2.com/forums/threads/2027981/"
+   ],
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/2000282/"
+   ],
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1979657/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Marble Canyon, Death Valley National Park"
+ },
+ {
+  "id": "death-valley-cottonwood-canyon",
+  "name": "Death Valley: Cottonwood Canyon",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Sandy wash road from Stovepipe Wells; spring wildflowers.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/125414/"
+   ],
+   [
+    "iRV2",
+    2018,
+    "https://www.irv2.com/forums/threads/1838048/"
+   ],
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/194537/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/160448/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Cottonwood Canyon Road, Death Valley National Park"
+ },
+ {
+  "id": "homestake-dry-camp",
+  "name": "Homestake Dry Camp",
+  "kind": "camp",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Primitive camp near the Racetrack; very cold nights in late fall.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/87884/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/67605/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Homestake Dry Camp, Death Valley National Park"
+ },
+ {
+  "id": "mesquite-spring-campground",
+  "name": "Mesquite Spring Campground",
+  "kind": "camp",
+  "tag": "2WD",
+  "region": "CA",
+  "notes": "Paved-access NPS campground in the north end; base for Ubehebe and the Racetrack.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/154565/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/94016/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/86305/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/51558/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Mesquite Spring Campground, Death Valley National Park"
+ },
+ {
+  "id": "ballarat-panamint-valley",
+  "name": "Ballarat & Panamint Valley",
+  "kind": "area",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Ghost town base camp for Panamint Valley canyon runs; fuel in Trona or Panamint Springs.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/60039/"
+   ],
+   [
+    "Expedition Portal",
+    2023,
+    "https://forum.expeditionportal.com/threads/239381/"
+   ],
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/2019241/"
+   ],
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/1989060/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Ballarat, California"
+ },
+ {
+  "id": "inyo-salt-tram-cerro-gordo",
+  "name": "Inyo Salt Tram & Cerro Gordo",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Steep scree road from Lone Pine side to the salt tram summit cabin; Cerro Gordo town needs advance reservations. Cold and windy in fall.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/132867/"
+   ],
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/34726/"
+   ],
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/9258/"
+   ],
+   [
+    "ProMaster Forum",
+    2021,
+    "https://www.promasterforum.com/threads/96945/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Cerro Gordo, Inyo County, California"
+ },
+ {
+  "id": "alabama-hills",
+  "name": "Alabama Hills",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "CA",
+  "notes": "BLM dispersed camping below Mt Whitney on graded roads; now designated sites and a camping permit in parts.",
+  "sources": [
+   [
+    "iRV2",
+    2025,
+    "https://www.irv2.com/forums/threads/2090408/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2058694/"
+   ],
+   [
+    "iRV2",
+    2023,
+    "https://www.irv2.com/forums/threads/2030967/"
+   ],
+   [
+    "ProMaster Forum",
+    2022,
+    "https://www.promasterforum.com/threads/100286/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Alabama Hills, Lone Pine, California"
+ },
+ {
+  "id": "coyote-flat",
+  "name": "Coyote Flat",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "High plateau above Bishop with lakes and dispersed camps; rough climb, summer only.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/208435/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/161498/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/152285/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/130403/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Coyote Flat, Inyo National Forest"
+ },
+ {
+  "id": "white-mountains-bristlecone-forest",
+  "name": "White Mountains & Bristlecone Forest",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "CA",
+  "notes": "Paved to Schulman Grove, graded dirt to Patriarch Grove; high and cold, snow closes it in winter.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2025,
+    "https://forum.expeditionportal.com/threads/246960/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2064132/"
+   ],
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1908749/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/209772/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Ancient Bristlecone Pine Forest, California"
+ },
+ {
+  "id": "papoose-flat",
+  "name": "Papoose Flat",
+  "kind": "area",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Granite domes camp in the Inyo Mountains east of Big Pine.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/199775/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/129020/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/134049/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/77777/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Papoose Flat, Inyo Mountains, California"
+ },
+ {
+  "id": "anza-borrego-backcountry",
+  "name": "Anza-Borrego backcountry",
+  "kind": "area",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Free dispersed camping park-wide; washes are sandy (air down). Best Nov–Apr.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/25252/"
+   ],
+   [
+    "Expedition Portal",
+    2026,
+    "https://forum.expeditionportal.com/threads/250189/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2052977/"
+   ],
+   [
+    "ProMaster Forum",
+    2022,
+    "https://www.promasterforum.com/threads/97994/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Anza-Borrego Desert State Park, California"
+ },
+ {
+  "id": "coyote-canyon-anza-borrego",
+  "name": "Coyote Canyon (Anza-Borrego)",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Upper canyon opens Oct 1; lower canyon closed in summer for bighorn and after storms; water crossings.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/33167/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/136704/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/117352/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Coyote Canyon, Anza-Borrego Desert State Park"
+ },
+ {
+  "id": "sheep-canyon-anza-borrego",
+  "name": "Sheep Canyon (Anza-Borrego)",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Camp area up Coyote Canyon's side; rattlesnakes in warm months.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/25252/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/136704/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/43057/"
+   ],
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/24022/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Sheep Canyon, Anza-Borrego Desert State Park"
+ },
+ {
+  "id": "ocotillo-wells-svra",
+  "name": "Ocotillo Wells SVRA",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "OHV area with open camping next to Anza-Borrego.",
+  "sources": [
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2052977/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/212704/"
+   ],
+   [
+    "Van Living Forum",
+    2013,
+    "https://www.vanlivingforum.com/threads/4163/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/92108/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Ocotillo Wells State Vehicular Recreation Area"
+ },
+ {
+  "id": "bradshaw-trail",
+  "name": "Bradshaw Trail",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "~65 mi of historic stage road from the Chocolate Mountains toward Blythe; sandy washes; winter only.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/137012/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/71713/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/52134/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/52814/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Bradshaw Trail, Riverside County, California"
+ },
+ {
+  "id": "old-dale-road-joshua-tree",
+  "name": "Old Dale Road (Joshua Tree)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Dirt road into the park from the north past old mines; sandy in spots.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/173052/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/156104/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/150738/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/96684/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Old Dale Road, Joshua Tree National Park"
+ },
+ {
+  "id": "berdoo-canyon-geology-tour-road",
+  "name": "Berdoo Canyon & Geology Tour Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Geology Tour Rd is HC; Berdoo Canyon is rough and washed out at times.",
+  "sources": [
+   [
+    "Van Living Forum",
+    2021,
+    "https://www.vanlivingforum.com/threads/44467/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/205997/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/173052/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/150738/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Geology Tour Road, Joshua Tree National Park"
+ },
+ {
+  "id": "truckhaven-hills",
+  "name": "Truckhaven Hills",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "OHV riding area west of the Salton Sea; best late fall.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/65589/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/212704/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/55570/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Truckhaven, Salton Sea, California"
+ },
+ {
+  "id": "glamis-dunes",
+  "name": "Glamis Dunes",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Big sand dunes OHV area; permit required; crowded on holiday weekends.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/137012/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/212704/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/208626/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Glamis, Imperial Sand Dunes, California"
+ },
+ {
+  "id": "johnson-valley-ohv",
+  "name": "Johnson Valley OHV",
+  "kind": "area",
+  "tag": "hard 4x4",
+  "region": "CA",
+  "notes": "King of the Hammers terrain; mix of easy desert roads and hard rock lines.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/62575/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Johnson Valley OHV Area, California"
+ },
+ {
+  "id": "bonanza-trail-bickel-camp",
+  "name": "Bonanza Trail & Bickel Camp",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "El Paso Mountains mining-history route past a preserved prospector's homestead.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/80270/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/80920/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Bickel Camp, El Paso Mountains, California"
+ },
+ {
+  "id": "calico-odessa-bismarck-canyons",
+  "name": "Calico: Odessa & Bismarck Canyons",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Narrow, off-camber canyon trails near Calico; skid plates take hits.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/117961/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/38305/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Odessa Canyon, Calico Mountains, California"
+ },
+ {
+  "id": "cajon-pass-forest-roads-3n16",
+  "name": "Cajon Pass forest roads (3N16)",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Forest roads 3N16 and nearby from Cajon Pass toward Big Bear; stay on 3N16, Holcomb Creek is harder.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/62575/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "3N16, San Bernardino National Forest"
+ },
+ {
+  "id": "hwy-173-dirt-state-highway",
+  "name": "Hwy 173 dirt state highway",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Unpaved stretch of state highway near Lake Arrowhead; Deep Creek hikes.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/54952/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "California State Route 173, Lake Arrowhead"
+ },
+ {
+  "id": "pismo-oceano-dunes",
+  "name": "Pismo / Oceano Dunes",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Beach driving and camping on the sand; air down; vehicle access rules have changed—check the park.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/73106/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2056456/"
+   ],
+   [
+    "iRV2",
+    2023,
+    "https://www.irv2.com/forums/threads/2021119/"
+   ],
+   [
+    "iRV2",
+    2023,
+    "https://www.irv2.com/forums/threads/2023664/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Oceano Dunes State Vehicular Recreation Area"
+ },
+ {
+  "id": "samoa-dunes",
+  "name": "Samoa Dunes",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Rare place to drive on the beach in NorCal.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/152830/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Samoa Dunes Recreation Area, Eureka, California"
+ },
+ {
+  "id": "lost-coast-usal-road",
+  "name": "Lost Coast: Usal Road",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "County Rd 431 from Hwy 1 to Usal Beach (~6 mi) and on to Shelter Cove (~20 mi). Closed when muddy; soft beach sand; rowdy on holiday weekends.",
+  "sources": [
+   [
+    "iRV2",
+    2026,
+    "https://www.irv2.com/forums/threads/2188412/"
+   ],
+   [
+    "Expedition Portal",
+    2026,
+    "https://forum.expeditionportal.com/threads/250714/"
+   ],
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/245205/"
+   ],
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/245388/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Usal Road, Mendocino County, California"
+ },
+ {
+  "id": "lost-coast-mattole-road-king-range",
+  "name": "Lost Coast: Mattole Road & King Range",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "CA",
+  "notes": "Paved but narrow, steep loop from Ferndale through Petrolia; Mattole Beach BLM camp. Not for big rigs.",
+  "sources": [
+   [
+    "iRV2",
+    2026,
+    "https://www.irv2.com/forums/threads/2188161/"
+   ],
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/245388/"
+   ],
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1903939/"
+   ],
+   [
+    "iRV2",
+    2019,
+    "https://www.irv2.com/forums/threads/1880856/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Mattole Road, Petrolia, California"
+ },
+ {
+  "id": "shelter-cove-road",
+  "name": "Shelter Cove Road",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "CA",
+  "notes": "Paved, very steep (12–15% grades) and twisty; fine in a van, miserable in an RV.",
+  "sources": [
+   [
+    "iRV2",
+    2023,
+    "https://www.irv2.com/forums/threads/2030526/"
+   ],
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1970089/"
+   ],
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1974379/"
+   ],
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1925596/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Shelter Cove Road, Humboldt County, California"
+ },
+ {
+  "id": "cow-mountain-ohv",
+  "name": "Cow Mountain OHV",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "BLM OHV area east of Ukiah; family trail runs.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/39776/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Cow Mountain Recreation Area, Ukiah, California"
+ },
+ {
+  "id": "california-backcountry-discovery-trail-mendocino-six-rivers",
+  "name": "California Backcountry Discovery Trail (Mendocino/Six Rivers)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "~200 mi of NF dirt with camps along the way; roughest near Hull Mountain and behind Ruth Lake. Get both NF maps.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/183487/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/88980/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Hull Mountain, Mendocino National Forest"
+ },
+ {
+  "id": "plumas-nf-backcountry-discovery-trail",
+  "name": "Plumas NF Backcountry Discovery Trail",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Staged NF dirt route through the northern Sierra.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/183487/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Plumas National Forest, California"
+ },
+ {
+  "id": "los-burros-road-big-sur",
+  "name": "Los Burros Road (Big Sur)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Dirt road off Hwy 1 to free, no-reservation camps above the coast.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/44511/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Los Burros Road, Big Sur, California"
+ },
+ {
+  "id": "ellis-peak-barker-pass",
+  "name": "Ellis Peak & Barker Pass",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Scenic dirt with many unsigned forks; links to the Rubicon staging area.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/83187/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Ellis Peak, Lake Tahoe"
+ },
+ {
+  "id": "rubicon-trail",
+  "name": "Rubicon Trail",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "CA",
+  "notes": "Classic hard-core trail from Loon Lake to Lake Tahoe; multi-day, lockers recommended.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/124631/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/117316/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/83187/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/77922/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Rubicon Trail, El Dorado County, California"
+ },
+ {
+  "id": "fordyce-creek-trail",
+  "name": "Fordyce Creek Trail",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "CA",
+  "notes": "Hard-core trail near Truckee; run it with the August Sierra Trek group first.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/164900/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Fordyce Creek, Nevada County, California"
+ },
+ {
+  "id": "dusy-ershim-trail",
+  "name": "Dusy-Ershim Trail",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "CA",
+  "notes": "Week-long wilderness corridor, no recovery services. Experts only.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/124631/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/117316/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Dusy-Ershim Trail, Sierra National Forest"
+ },
+ {
+  "id": "hume-lake-sequoia-nf-roads",
+  "name": "Hume Lake & Sequoia NF roads",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "CA",
+  "notes": "Paved access lakes and forest roads near Kings Canyon; SoCal heat escape.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/63127/"
+   ],
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1975315/"
+   ],
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/17087/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Hume Lake, Sequoia National Forest"
+ },
+ {
+  "id": "steens-mountain-loop",
+  "name": "Steens Mountain Loop",
+  "kind": "route",
+  "tag": "HC",
+  "region": "OR",
+  "notes": "Highest maintained dirt road in Oregon; usually open July–Oct. Page Springs has bad mosquitoes in early summer; Jackman Park is quieter.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/200340/"
+   ],
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/188837/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/63327/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/222092/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Steens Mountain Loop Road, Oregon"
+ },
+ {
+  "id": "alvord-desert",
+  "name": "Alvord Desert",
+  "kind": "area",
+  "tag": "HC",
+  "region": "OR",
+  "notes": "Dry lakebed camping below Steens; drive the playa only when dry. Fuel and milkshakes in Fields.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/188837/"
+   ],
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/1994621/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/222092/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/211932/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Alvord Desert, Oregon"
+ },
+ {
+  "id": "owyhee-canyonlands",
+  "name": "Owyhee Canyonlands",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "OR",
+  "notes": "Remote canyon country; roads become impassable when wet; no services.",
+  "sources": [
+   [
+    "ProMaster Forum",
+    2026,
+    "https://www.promasterforum.com/threads/110001/"
+   ],
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/243056/"
+   ],
+   [
+    "Expedition Portal",
+    2023,
+    "https://forum.expeditionportal.com/threads/238874/"
+   ],
+   [
+    "Expedition Portal",
+    2022,
+    "https://forum.expeditionportal.com/threads/234566/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Owyhee River, Malheur County, Oregon"
+ },
+ {
+  "id": "oregon-backcountry-discovery-route",
+  "name": "Oregon Backcountry Discovery Route",
+  "kind": "route",
+  "tag": "HC",
+  "region": "OR",
+  "notes": "Four-section north–south route; June best, cold by October.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/5261/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/160103/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/136888/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/146811/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Oregon Backcountry Discovery Route"
+ },
+ {
+  "id": "painted-hills-john-day",
+  "name": "Painted Hills & John Day",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "OR",
+  "notes": "Short boardwalks and fossil hikes; side tracks lead to quiet camps.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/128134/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/222283/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/229272/"
+   ],
+   [
+    "iRV2",
+    2019,
+    "https://www.irv2.com/forums/threads/1898923/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Painted Hills, John Day Fossil Beds National Monument"
+ },
+ {
+  "id": "lake-county-high-desert-loop",
+  "name": "Lake County high-desert loop",
+  "kind": "route",
+  "tag": "HC",
+  "region": "OR",
+  "notes": "Dry lake beds, forested ranges and old logging roads to secluded camps.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/128761/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Lake County, Oregon"
+ },
+ {
+  "id": "washington-bdr",
+  "name": "Washington BDR",
+  "kind": "route",
+  "tag": "HC",
+  "region": "WA",
+  "notes": "Border-to-border Forest Service roads through central Washington; snow into early summer.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/208766/"
+   ],
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/197940/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/161612/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/166690/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Washington Backcountry Discovery Route"
+ },
+ {
+  "id": "black-rock-desert",
+  "name": "Black Rock Desert",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NV",
+  "notes": "Playa camping and hot springs north of Gerlach; parts are now wilderness; drive the playa only when dry.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/82808/"
+   ],
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/29509/"
+   ],
+   [
+    "ProMaster Forum",
+    2022,
+    "https://www.promasterforum.com/threads/100711/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/173033/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Black Rock Desert, Nevada"
+ },
+ {
+  "id": "rocky-gap-road",
+  "name": "Rocky Gap Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "NV",
+  "notes": "Rock garden over the Spring Mountains ~2 hrs from Las Vegas; worsens every year.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/90446/"
+   ],
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1951544/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Rocky Gap Road, Red Rock Canyon, Nevada"
+ },
+ {
+  "id": "gold-butte",
+  "name": "Gold Butte",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NV",
+  "notes": "Remote red-rock monument with rock art; long dirt access; no services.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/228384/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/169049/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/96485/"
+   ],
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/27581/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Gold Butte National Monument, Nevada"
+ },
+ {
+  "id": "logandale-trails",
+  "name": "Logandale Trails",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "NV",
+  "notes": "Red sandstone OHV trail system near Overton.",
+  "sources": [
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1946549/"
+   ],
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1920971/"
+   ],
+   [
+    "iRV2",
+    2018,
+    "https://www.irv2.com/forums/threads/1845037/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Logandale Trails, Nevada"
+ },
+ {
+  "id": "delamar-ghost-town",
+  "name": "Delamar ghost town",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NV",
+  "notes": "Large ghost town worth half a day; dry-lake views and wild horses on the way.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/111637/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/132818/"
+   ],
+   [
+    "Expedition Portal",
+    2006,
+    "https://forum.expeditionportal.com/threads/1746/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Delamar, Lincoln County, Nevada"
+ },
+ {
+  "id": "great-basin-hot-springs-circuit",
+  "name": "Great Basin hot-springs circuit",
+  "kind": "route",
+  "tag": "HC",
+  "region": "NV",
+  "notes": "Winter loop of remote hot springs across the Great Basin.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/29509/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/163253/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Gerlach, Nevada"
+ },
+ {
+  "id": "valley-of-fire",
+  "name": "Valley of Fire",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "NV",
+  "notes": "Paved park with two campgrounds; graded side roads only.",
+  "sources": [
+   [
+    "iRV2",
+    2026,
+    "https://www.irv2.com/forums/threads/2221613/"
+   ],
+   [
+    "iRV2",
+    2025,
+    "https://www.irv2.com/forums/threads/2094735/"
+   ],
+   [
+    "ProMaster Forum",
+    2025,
+    "https://www.promasterforum.com/threads/109731/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2072527/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Valley of Fire State Park, Nevada"
+ },
+ {
+  "id": "pinto-basin-joshua-tree-backcountry-camps",
+  "name": "Pinto Basin / Joshua Tree backcountry camps",
+  "kind": "area",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Backcountry board camping off dirt roads in the park's east side.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/165769/"
+   ],
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/14109/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Pinto Basin, Joshua Tree National Park"
+ },
+ {
+  "id": "mt-lemmon-control-road",
+  "name": "Mt Lemmon Control Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Back road up the Catalinas from Oracle; seasonal closure mid-Dec to Mar 1 (longer after big snow).",
+  "sources": [
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/40978/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/115219/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/71143/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Mount Lemmon Control Road, Oracle, Arizona"
+ },
+ {
+  "id": "crown-king-senator-highway",
+  "name": "Crown King & Senator Highway",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Rough mountain road to a historic mining town; the Backway from Lake Pleasant is harder.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2026,
+    "https://forum.expeditionportal.com/threads/252664/"
+   ],
+   [
+    "Van Living Forum",
+    2017,
+    "https://www.vanlivingforum.com/threads/27028/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/142659/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/72092/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Crown King, Arizona"
+ },
+ {
+  "id": "apache-trail-sr-88",
+  "name": "Apache Trail (SR 88)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Dirt state highway past Fish Creek Hill; sections closed after fire and floods—check ADOT.",
+  "sources": [
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1960502/"
+   ],
+   [
+    "Van Living Forum",
+    2019,
+    "https://www.vanlivingforum.com/threads/34752/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/206091/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/125943/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Apache Trail, Arizona"
+ },
+ {
+  "id": "schnebly-hill-road",
+  "name": "Schnebly Hill Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Rough rocky road from Sedona up to I-17; slow but scenic.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/158767/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/143324/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/83520/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/46802/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Schnebly Hill Road, Sedona, Arizona"
+ },
+ {
+  "id": "four-peaks",
+  "name": "Four Peaks",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "AZ",
+  "notes": "Tonto NF roads with views; annual cleanup by Copperstate 4 Wheelers.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/62201/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/45772/"
+   ],
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/5730/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Four Peaks, Tonto National Forest"
+ },
+ {
+  "id": "chiricahua-mountains",
+  "name": "Chiricahua Mountains",
+  "kind": "area",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Pinery Canyon and Onion Saddle roads (seasonal); forest camps.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/18259/"
+   ],
+   [
+    "Expedition Portal",
+    2025,
+    "https://forum.expeditionportal.com/threads/247175/"
+   ],
+   [
+    "Van Living Forum",
+    2021,
+    "https://www.vanlivingforum.com/threads/42811/"
+   ],
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1950074/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Chiricahua Mountains, Arizona"
+ },
+ {
+  "id": "canyon-de-chelly-canyon-floor",
+  "name": "Canyon de Chelly canyon floor",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "AZ",
+  "notes": "Canyon-floor driving only with an authorized Navajo guide; water crossings.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/14643/"
+   ],
+   [
+    "Expedition Portal",
+    2026,
+    "https://forum.expeditionportal.com/threads/250207/"
+   ],
+   [
+    "iRV2",
+    2025,
+    "https://www.irv2.com/forums/threads/2079667/"
+   ],
+   [
+    "iRV2",
+    2023,
+    "https://www.irv2.com/forums/threads/2023755/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Canyon de Chelly National Monument"
+ },
+ {
+  "id": "grand-canyon-tuweep-toroweap",
+  "name": "Grand Canyon: Tuweep / Toroweap",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "~60 mi of dirt from Fredonia/Colorado City; last miles rocky. Permit for the small campground; impassable when wet.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/55200/"
+   ],
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/196372/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/115531/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/99048/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Toroweep Overlook, Grand Canyon National Park"
+ },
+ {
+  "id": "grand-canyon-point-sublime",
+  "name": "Grand Canyon: Point Sublime",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "North Rim dirt road to a remote overlook; open mid-May–Oct.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/68258/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/145434/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/115531/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/116962/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Point Sublime, Grand Canyon National Park"
+ },
+ {
+  "id": "twin-point-arizona-strip",
+  "name": "Twin Point (Arizona Strip)",
+  "kind": "camp",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Remote overlook camp on the Arizona Strip; quick but far-feeling overnight.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/68258/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/86319/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/60286/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/45177/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Twin Point, Grand Canyon-Parashant National Monument"
+ },
+ {
+  "id": "arizona-great-western-trail",
+  "name": "Arizona Great Western Trail",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Statewide multi-use dirt route; quality varies by section.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/59361/"
+   ],
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/30114/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Great Western Trail, Arizona"
+ },
+ {
+  "id": "gila-mogollon-backcountry",
+  "name": "Gila & Mogollon backcountry",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NM",
+  "notes": "Huge forest with hot springs and dispersed camping; slow, winding roads.",
+  "sources": [
+   [
+    "iRV2",
+    2026,
+    "https://www.irv2.com/forums/threads/2208047/"
+   ],
+   [
+    "Expedition Portal",
+    2025,
+    "https://forum.expeditionportal.com/threads/249115/"
+   ],
+   [
+    "Expedition Portal",
+    2025,
+    "https://forum.expeditionportal.com/threads/250074/"
+   ],
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/244921/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Gila National Forest, New Mexico"
+ },
+ {
+  "id": "new-mexico-bdr",
+  "name": "New Mexico BDR",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "NM",
+  "notes": "Border-to-border New Mexico route.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/195353/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/170143/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/173886/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "New Mexico Backcountry Discovery Route"
+ },
+ {
+  "id": "white-rim-road",
+  "name": "White Rim Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "~100 mi loop below Island in the Sky; overnight camp permits book out months ahead (White Crack, Airport, Murphy). Shafer or Mineral switchbacks can close after snow or mud.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/174519/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/153606/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/153608/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/153742/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "White Rim Road, Canyonlands National Park"
+ },
+ {
+  "id": "shafer-trail",
+  "name": "Shafer Trail",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Exposed switchbacks from Island in the Sky down to Potash Rd and the White Rim.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/74592/"
+   ],
+   [
+    "ProMaster Forum",
+    2024,
+    "https://www.promasterforum.com/threads/105137/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/223594/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/210041/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Shafer Trail, Canyonlands National Park"
+ },
+ {
+  "id": "mineral-bottom-road",
+  "name": "Mineral Bottom Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Switchbacks to the Green River; alternate White Rim entrance.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/153608/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/78943/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/58001/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/69095/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Mineral Bottom Road, Utah"
+ },
+ {
+  "id": "lockhart-basin",
+  "name": "Lockhart Basin",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "UT",
+  "notes": "Rough link between Moab and the Needles area; done with toddlers aboard by slow-going families.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/153606/"
+   ],
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/19280/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2060211/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/142152/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Lockhart Basin Road, Utah"
+ },
+ {
+  "id": "chicken-corners",
+  "name": "Chicken Corners",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Kane Creek road to a narrow ledge above the Colorado; mild but exposed.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/68258/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/167302/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/168917/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/86319/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Chicken Corners, Moab, Utah"
+ },
+ {
+  "id": "elephant-hill-needles-4x4-roads",
+  "name": "Elephant Hill & Needles 4x4 roads",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "UT",
+  "notes": "Steep slickrock steps and switchbacks; permits required; Bobby's Hole can be impassable.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/19280/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/164800/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/138690/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/148937/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Elephant Hill, Canyonlands National Park"
+ },
+ {
+  "id": "beef-basin",
+  "name": "Beef Basin",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "UT",
+  "notes": "Remote ruins and camps south of the Needles; access from Elk Ridge.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/19280/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/214398/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/141590/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/148937/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Beef Basin, San Juan County, Utah"
+ },
+ {
+  "id": "maze-district-flint-trail",
+  "name": "Maze District & Flint Trail",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "UT",
+  "notes": "Most remote park district; Flint Trail switchbacks to the Land of Standing Rocks and Doll House. Permit required; plan a week.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/153742/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/125987/"
+   ],
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/32498/"
+   ],
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/14777/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Flint Trail, Canyonlands National Park"
+ },
+ {
+  "id": "top-of-the-world-trail-moab",
+  "name": "Top of the World Trail (Moab)",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "UT",
+  "notes": "Technical climb to a cliff-edge view; only with time and experience.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/125414/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Top of the World, Moab, Utah"
+ },
+ {
+  "id": "behind-the-rocks-moab",
+  "name": "Behind the Rocks (Moab)",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "UT",
+  "notes": "Roll-cage territory.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/9600/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Behind the Rocks, Moab, Utah"
+ },
+ {
+  "id": "gemini-bridges",
+  "name": "Gemini Bridges",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Popular mild Moab road to twin natural bridges.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/26543/"
+   ],
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/33979/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Gemini Bridges, Moab, Utah"
+ },
+ {
+  "id": "long-canyon-moab",
+  "name": "Long Canyon (Moab)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Canyon road from Potash to Dead Horse with a giant boulder passage.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/204649/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/159083/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/145309/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/67193/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Long Canyon Road, Moab, Utah"
+ },
+ {
+  "id": "onion-creek",
+  "name": "Onion Creek",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Red-rock creek road with many crossings; flash-flood prone.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/213756/"
+   ],
+   [
+    "iRV2",
+    2019,
+    "https://www.irv2.com/forums/threads/1882472/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/96909/"
+   ],
+   [
+    "Expedition Portal",
+    2006,
+    "https://forum.expeditionportal.com/threads/653/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Onion Creek Road, Moab, Utah"
+ },
+ {
+  "id": "kokopelli-s-trail",
+  "name": "Kokopelli's Trail",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "UT",
+  "notes": "Fruita to Moab mixed dirt route; camp areas along the way.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2023,
+    "https://forum.expeditionportal.com/threads/241125/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/213756/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/215911/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/137269/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Kokopelli's Trail, Utah"
+ },
+ {
+  "id": "hwy-313-dispersed-camping",
+  "name": "Hwy 313 dispersed camping",
+  "kind": "camp",
+  "tag": "2WD",
+  "region": "UT",
+  "notes": "Designated dispersed sites with big views 20 min north of Moab.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/212965/"
+   ],
+   [
+    "iRV2",
+    2018,
+    "https://www.irv2.com/forums/threads/1827342/"
+   ],
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/4959/"
+   ],
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/5409/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Utah State Route 313, Moab"
+ },
+ {
+  "id": "valley-of-the-gods",
+  "name": "Valley of the Gods",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "UT",
+  "notes": "Graded 17-mi loop among buttes with free dispersed camping; impassable when wet.",
+  "sources": [
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2073927/"
+   ],
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/244332/"
+   ],
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/1997091/"
+   ],
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1905830/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Valley of the Gods, Utah"
+ },
+ {
+  "id": "moki-dugway",
+  "name": "Moki Dugway",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "UT",
+  "notes": "Graded gravel switchbacks on UT-261; fine for vans, not for long trailers.",
+  "sources": [
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2067077/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2073927/"
+   ],
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1977038/"
+   ],
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1976549/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Moki Dugway, Utah"
+ },
+ {
+  "id": "goosenecks-area",
+  "name": "Goosenecks area",
+  "kind": "camp",
+  "tag": "2WD",
+  "region": "UT",
+  "notes": "Rim-edge camping above the San Juan River.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/9600/"
+   ],
+   [
+    "iRV2",
+    2025,
+    "https://www.irv2.com/forums/threads/2085840/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2073927/"
+   ],
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/2005996/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Goosenecks State Park, Utah"
+ },
+ {
+  "id": "hole-in-the-rock-road",
+  "name": "Hole-in-the-Rock Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Washboard road to slot canyons and dispersed camps; last miles need 4x4.",
+  "sources": [
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2073721/"
+   ],
+   [
+    "ProMaster Forum",
+    2022,
+    "https://www.promasterforum.com/threads/98834/"
+   ],
+   [
+    "Expedition Portal",
+    2022,
+    "https://forum.expeditionportal.com/threads/230372/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/228384/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Hole in the Rock Road, Escalante, Utah"
+ },
+ {
+  "id": "burr-trail",
+  "name": "Burr Trail",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "UT",
+  "notes": "Paved to Capitol Reef boundary, then graded switchbacks; Wolverine loop side trip.",
+  "sources": [
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1932294/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/210041/"
+   ],
+   [
+    "iRV2",
+    2019,
+    "https://www.irv2.com/forums/threads/1891618/"
+   ],
+   [
+    "iRV2",
+    2018,
+    "https://www.irv2.com/forums/threads/1827686/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Burr Trail Road, Boulder, Utah"
+ },
+ {
+  "id": "cottonwood-canyon-road-gsenm",
+  "name": "Cottonwood Canyon Road (GSENM)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Clay road from US-89 to Kodachrome; impassable when wet.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/125414/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/62816/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/46427/"
+   ],
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/9389/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Cottonwood Canyon Road, Grand Staircase-Escalante"
+ },
+ {
+  "id": "cathedral-valley-loop",
+  "name": "Cathedral Valley Loop",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Two river fords or long washes; primitive campground; check the ford depth.",
+  "sources": [
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1905298/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/214895/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/204853/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/171390/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Cathedral Valley, Capitol Reef National Park"
+ },
+ {
+  "id": "notom-bullfrog-road",
+  "name": "Notom-Bullfrog Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Along the Waterpocket Fold; links to the Burr Trail switchbacks.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/191152/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/144789/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Notom-Bullfrog Road, Utah"
+ },
+ {
+  "id": "smoky-mountain-road",
+  "name": "Smoky Mountain Road",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "UT",
+  "notes": "Remote Kaiparowits route between Big Water and Escalante.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/25111/"
+   ],
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/6046/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Smoky Mountain Road, Kane County, Utah"
+ },
+ {
+  "id": "white-pocket",
+  "name": "White Pocket",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "AZ",
+  "notes": "Deep sand access; slickrock wonderland; no permit needed.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/76587/"
+   ],
+   [
+    "iRV2",
+    2025,
+    "https://www.irv2.com/forums/threads/2075731/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/210041/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/121057/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "White Pocket, Vermilion Cliffs National Monument"
+ },
+ {
+  "id": "san-rafael-swell",
+  "name": "San Rafael Swell",
+  "kind": "area",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Free dispersed camping, Buckhorn Wash and Wedge Overlook on graded roads; Behind the Reef and Eva Conover are 4x4.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/137983/"
+   ],
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/32498/"
+   ],
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/14775/"
+   ],
+   [
+    "Expedition Portal",
+    2006,
+    "https://forum.expeditionportal.com/threads/2444/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "San Rafael Swell, Utah"
+ },
+ {
+  "id": "behind-the-reef-road",
+  "name": "Behind the Reef Road",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "UT",
+  "notes": "Narrow, bouldery after winter rockfall; old uranium mines.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/14777/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/171390/"
+   ],
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/9639/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Behind the Reef Road, San Rafael Swell"
+ },
+ {
+  "id": "robbers-roost",
+  "name": "Robbers Roost",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "UT",
+  "notes": "Remote canyon country east of Hanksville; long sandy roads.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/137983/"
+   ],
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1943851/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/149925/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/99600/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Robbers Roost, Utah"
+ },
+ {
+  "id": "skyline-drive-manti-la-sal",
+  "name": "Skyline Drive (Manti-La Sal)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "High ridge road along the Wasatch Plateau; open mid-summer.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/76499/"
+   ],
+   [
+    "Expedition Portal",
+    2006,
+    "https://forum.expeditionportal.com/threads/2444/"
+   ],
+   [
+    "ProMaster Forum",
+    2026,
+    "https://www.promasterforum.com/threads/110495/"
+   ],
+   [
+    "Expedition Portal",
+    2025,
+    "https://forum.expeditionportal.com/threads/249768/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Skyline Drive, Manti-La Sal National Forest"
+ },
+ {
+  "id": "se-utah-rock-art-loop",
+  "name": "SE Utah rock-art loop",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Comb Ridge, Butler Wash and Bears Ears ruins on dirt roads.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/43609/"
+   ],
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/14643/"
+   ],
+   [
+    "ProMaster Forum",
+    2024,
+    "https://www.promasterforum.com/threads/105137/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/227370/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Comb Ridge, Utah"
+ },
+ {
+  "id": "alpine-loop-san-juans",
+  "name": "Alpine Loop (San Juans)",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CO",
+  "notes": "Engineer and Cinnamon passes between Lake City, Ouray and Silverton; open July–Sept.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/112165/"
+   ],
+   [
+    "iRV2",
+    2023,
+    "https://www.irv2.com/forums/threads/2048920/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/225602/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/217922/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Alpine Loop, Colorado"
+ },
+ {
+  "id": "ophir-pass",
+  "name": "Ophir Pass",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "Shelf road between Silverton and Telluride; easiest San Juan pass.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2026,
+    "https://forum.expeditionportal.com/threads/252285/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/146529/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/147471/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/148696/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Ophir Pass, Colorado"
+ },
+ {
+  "id": "imogene-pass",
+  "name": "Imogene Pass",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CO",
+  "notes": "Ouray to Telluride over 13,000 ft past Tomboy mine.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/197286/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/174772/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/146529/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/124515/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Imogene Pass, Colorado"
+ },
+ {
+  "id": "black-bear-pass",
+  "name": "Black Bear Pass",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "CO",
+  "notes": "One-way down to Telluride via the tight switchbacks; serious exposure.",
+  "sources": [
+   [
+    "ProMaster Forum",
+    2025,
+    "https://www.promasterforum.com/threads/108979/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2061553/"
+   ],
+   [
+    "ProMaster Forum",
+    2023,
+    "https://www.promasterforum.com/threads/102496/"
+   ],
+   [
+    "ProMaster Forum",
+    2022,
+    "https://www.promasterforum.com/threads/99460/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Black Bear Pass, Colorado"
+ },
+ {
+  "id": "last-dollar-road",
+  "name": "Last Dollar Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "Aspen road above Telluride with free dispersed camping; slick when wet.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/194816/"
+   ],
+   [
+    "Expedition Portal",
+    2026,
+    "https://forum.expeditionportal.com/threads/252285/"
+   ],
+   [
+    "iRV2",
+    2025,
+    "https://www.irv2.com/forums/threads/2091707/"
+   ],
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/2012051/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Last Dollar Road, Telluride, Colorado"
+ },
+ {
+  "id": "stony-pass-cunningham-gulch",
+  "name": "Stony Pass & Cunningham Gulch",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CO",
+  "notes": "Silverton to the Rio Grande headwaters; camps beside the upper Rio Grande.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/45445/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/226896/"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/129059/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Stony Pass, Colorado"
+ },
+ {
+  "id": "poughkeepsie-gulch",
+  "name": "Poughkeepsie Gulch",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "CO",
+  "notes": "Hard San Juan trail near Ouray.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/148696/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/64638/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Poughkeepsie Gulch, Colorado"
+ },
+ {
+  "id": "mosquito-pass",
+  "name": "Mosquito Pass",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CO",
+  "notes": "Highest pass road in North America (13,185 ft) between Alma and Leadville.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/115067/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/207387/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/82248/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/65803/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Mosquito Pass, Colorado"
+ },
+ {
+  "id": "medano-pass",
+  "name": "Medano Pass",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CO",
+  "notes": "Sandy road with creek crossings over to Great Sand Dunes; air down.",
+  "sources": [
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/2005653/"
+   ],
+   [
+    "Expedition Portal",
+    2022,
+    "https://forum.expeditionportal.com/threads/235296/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/218953/"
+   ],
+   [
+    "iRV2",
+    2019,
+    "https://www.irv2.com/forums/threads/1875546/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Medano Pass, Great Sand Dunes National Park"
+ },
+ {
+  "id": "schofield-pass",
+  "name": "Schofield Pass",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "CO",
+  "notes": "Crystal Mill side; the Devil's Punchbowl section has been deadly.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/184022/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/83963/"
+   ],
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/32720/"
+   ],
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/18327/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Schofield Pass, Colorado"
+ },
+ {
+  "id": "taylor-park",
+  "name": "Taylor Park",
+  "kind": "area",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "Dispersed camping, trails and fishing in the Gunnison NF.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/45445/"
+   ],
+   [
+    "iRV2",
+    2025,
+    "https://www.irv2.com/forums/threads/2089873/"
+   ],
+   [
+    "iRV2",
+    2023,
+    "https://www.irv2.com/forums/threads/2039360/"
+   ],
+   [
+    "Expedition Portal",
+    2023,
+    "https://forum.expeditionportal.com/threads/242453/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Taylor Park Reservoir, Colorado"
+ },
+ {
+  "id": "hermosa-creek-bolam-pass",
+  "name": "Hermosa Creek & Bolam Pass",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "Durango-area forest road; afternoon monsoon storms in July–Aug.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/50707/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Bolam Pass, Colorado"
+ },
+ {
+  "id": "colorado-bdr",
+  "name": "Colorado BDR",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CO",
+  "notes": "New Mexico to Wyoming through Colorado's high country.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/203842/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Colorado Backcountry Discovery Route"
+ },
+ {
+  "id": "gravelly-range-road",
+  "name": "Gravelly Range Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "MT",
+  "notes": "~100 mi along the range spine past Black Butte; camping throughout.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/129302/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Gravelly Range Road, Montana"
+ },
+ {
+  "id": "beartooth-plateau-roads",
+  "name": "Beartooth Plateau roads",
+  "kind": "area",
+  "tag": "HC",
+  "region": "MT",
+  "notes": "Lakes and dispersed camps off the highway; snow into July.",
+  "sources": [
+   [
+    "iRV2",
+    2026,
+    "https://www.irv2.com/forums/threads/2184890/"
+   ],
+   [
+    "ProMaster Forum",
+    2025,
+    "https://www.promasterforum.com/threads/108979/"
+   ],
+   [
+    "iRV2",
+    2025,
+    "https://www.irv2.com/forums/threads/2081439/"
+   ],
+   [
+    "iRV2",
+    2025,
+    "https://www.irv2.com/forums/threads/2087907/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Beartooth Highway, Montana"
+ },
+ {
+  "id": "magruder-corridor",
+  "name": "Magruder Corridor",
+  "kind": "route",
+  "tag": "HC",
+  "region": "ID",
+  "notes": "~100 mi wilderness corridor between Elk City and Darby; summer only.",
+  "sources": [
+   [
+    "ProMaster Forum",
+    2026,
+    "https://www.promasterforum.com/threads/111176/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/113524/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/51871/"
+   ],
+   [
+    "Expedition Portal",
+    2005,
+    "https://forum.expeditionportal.com/threads/592/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Magruder Corridor Road, Idaho"
+ },
+ {
+  "id": "lolo-motorway",
+  "name": "Lolo Motorway",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "ID",
+  "notes": "Historic ridge road along the Lewis & Clark route; permit/season limits.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/51871/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Lolo Motorway, Idaho"
+ },
+ {
+  "id": "st-anthony-sand-dunes",
+  "name": "St. Anthony Sand Dunes",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "ID",
+  "notes": "Large dune OHV area near Rexburg.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/111578/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "St. Anthony Sand Dunes, Idaho"
+ },
+ {
+  "id": "bighorn-mountains-forest-roads",
+  "name": "Bighorn Mountains forest roads",
+  "kind": "area",
+  "tag": "HC",
+  "region": "WY",
+  "notes": "Dispersed camping on forest roads off US-14/16.",
+  "sources": [
+   [
+    "iRV2",
+    2025,
+    "https://www.irv2.com/forums/threads/2093013/"
+   ],
+   [
+    "ProMaster Forum",
+    2024,
+    "https://www.promasterforum.com/threads/105738/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2051333/"
+   ],
+   [
+    "iRV2",
+    2023,
+    "https://www.irv2.com/forums/threads/2031786/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Bighorn National Forest, Wyoming"
+ },
+ {
+  "id": "big-bend-river-road",
+  "name": "Big Bend: River Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "TX",
+  "notes": "~50 mi primitive road along the Rio Grande; backcountry permit for road camps.",
+  "sources": [
+   [
+    "iRV2",
+    2019,
+    "https://www.irv2.com/forums/threads/1895758/"
+   ],
+   [
+    "iRV2",
+    2019,
+    "https://www.irv2.com/forums/threads/1879890/"
+   ],
+   [
+    "iRV2",
+    2018,
+    "https://www.irv2.com/forums/threads/1820403/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/184440/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "River Road, Big Bend National Park"
+ },
+ {
+  "id": "big-bend-old-ore-road",
+  "name": "Big Bend: Old Ore Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "TX",
+  "notes": "Rough road to remote camps on the park's east side.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/223522/"
+   ],
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1937025/"
+   ],
+   [
+    "Expedition Portal",
+    2020,
+    "https://forum.expeditionportal.com/threads/220542/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/153956/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Old Ore Road, Big Bend National Park"
+ },
+ {
+  "id": "big-bend-black-gap-road",
+  "name": "Big Bend: Black Gap Road",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "TX",
+  "notes": "Unmaintained, with a steep pour-off climb.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/12545/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/223522/"
+   ],
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/189812/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/120410/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Black Gap Road, Big Bend National Park"
+ },
+ {
+  "id": "big-bend-ranch-state-park",
+  "name": "Big Bend Ranch State Park",
+  "kind": "area",
+  "tag": "HC",
+  "region": "TX",
+  "notes": "Remote state park with backcountry vehicle camps.",
+  "sources": [
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2057939/"
+   ],
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2057497/"
+   ],
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/1990506/"
+   ],
+   [
+    "iRV2",
+    2020,
+    "https://www.irv2.com/forums/threads/1928993/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Big Bend Ranch State Park, Texas"
+ },
+ {
+  "id": "k-trail-ouachitas",
+  "name": "K-Trail (Ouachitas)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "OK",
+  "notes": "Bumpy legal forest route, part of the Trans-Ouachita.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/58446/"
+   ],
+   [
+    "iRV2",
+    2017,
+    "https://www.irv2.com/forums/threads/1804350/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/158974/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/145713/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "K-Trail, Ouachita National Forest, Oklahoma"
+ },
+ {
+  "id": "ouachita-nf-forest-roads",
+  "name": "Ouachita NF forest roads",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "AR",
+  "notes": "Gentle forest roads and family camps near Sims.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/58446/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/52646/"
+   ],
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/158974/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/145713/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Ouachita National Forest, Arkansas"
+ },
+ {
+  "id": "georgia-traverse",
+  "name": "Georgia Traverse",
+  "kind": "route",
+  "tag": "HC",
+  "region": "GA",
+  "notes": "Easy north Georgia forest route; small creek crossing.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/244149/"
+   ],
+   [
+    "Expedition Portal",
+    2023,
+    "https://forum.expeditionportal.com/threads/240801/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/204539/"
+   ],
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/196920/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Georgia Traverse, Chattahoochee National Forest"
+ },
+ {
+  "id": "big-frog-loop",
+  "name": "Big Frog loop",
+  "kind": "route",
+  "tag": "HC",
+  "region": "TN",
+  "notes": "Forest roads around the Big Frog area.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2024,
+    "https://forum.expeditionportal.com/threads/244149/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Big Frog Wilderness, Tennessee"
+ },
+ {
+  "id": "uwharrie-nf",
+  "name": "Uwharrie NF",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NC",
+  "notes": "OHV trails and a trailer-friendly horse camp.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/188077/"
+   ],
+   [
+    "iRV2",
+    2023,
+    "https://www.irv2.com/forums/threads/2041532/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/172552/"
+   ],
+   [
+    "Expedition Portal",
+    2015,
+    "https://forum.expeditionportal.com/threads/142044/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Uwharrie National Forest, North Carolina"
+ },
+ {
+  "id": "blue-ridge-parkway-spur-road-camps",
+  "name": "Blue Ridge Parkway spur-road camps",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NC",
+  "notes": "Wild camps on forest spur roads off the parkway (not on it).",
+  "sources": [
+   [
+    "Expedition Portal",
+    2014,
+    "https://forum.expeditionportal.com/threads/121033/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Linville Falls, North Carolina"
+ },
+ {
+  "id": "george-washington-jefferson-nf-dispersed",
+  "name": "George Washington & Jefferson NF dispersed",
+  "kind": "area",
+  "tag": "HC",
+  "region": "VA",
+  "notes": "Dispersed camping off forest roads unless posted; 2–2.5 hr from DC.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/threads/161085/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/82239/"
+   ],
+   [
+    "Expedition Portal",
+    2012,
+    "https://forum.expeditionportal.com/threads/76499/"
+   ],
+   [
+    "Van Living Forum",
+    2020,
+    "https://www.vanlivingforum.com/threads/39471/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "George Washington National Forest, Virginia"
+ },
+ {
+  "id": "upper-peninsula-overland",
+  "name": "Upper Peninsula overland",
+  "kind": "area",
+  "tag": "HC",
+  "region": "MI",
+  "notes": "Two-tracks to Lake Superior camps; Copper Harbor and the Porcupines.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/58553/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/47739/"
+   ],
+   [
+    "ProMaster Forum",
+    2025,
+    "https://www.promasterforum.com/threads/108616/"
+   ],
+   [
+    "iRV2",
+    2021,
+    "https://www.irv2.com/forums/threads/1977633/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Keweenaw Peninsula, Michigan"
+ },
+ {
+  "id": "north-maine-woods",
+  "name": "North Maine Woods",
+  "kind": "area",
+  "tag": "HC",
+  "region": "ME",
+  "notes": "Private logging roads with gate fees; yield to log trucks; blaze orange in hunting season.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2022,
+    "https://forum.expeditionportal.com/threads/234135/"
+   ],
+   [
+    "Expedition Portal",
+    2022,
+    "https://forum.expeditionportal.com/threads/230511/"
+   ],
+   [
+    "iRV2",
+    2019,
+    "https://www.irv2.com/forums/threads/1891012/"
+   ],
+   [
+    "Expedition Portal",
+    2019,
+    "https://forum.expeditionportal.com/threads/207877/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "North Maine Woods, Maine"
+ },
+ {
+  "id": "white-mountain-nf-roads",
+  "name": "White Mountain NF roads",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NH",
+  "notes": "Forest roads and dispersed areas; get the latest forest map.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/114343/"
+   ],
+   [
+    "iRV2",
+    2018,
+    "https://www.irv2.com/forums/threads/1838973/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "White Mountain National Forest, New Hampshire"
+ },
+ {
+  "id": "trans-america-trail",
+  "name": "Trans-America Trail",
+  "kind": "route",
+  "tag": "HC",
+  "region": "TN",
+  "notes": "Dual-sport route Tennessee to Oregon; most of it drivable in a 4x4.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/63924/"
+   ],
+   [
+    "Expedition Portal",
+    2006,
+    "https://forum.expeditionportal.com/threads/804/"
+   ],
+   [
+    "Expedition Portal",
+    2021,
+    "https://forum.expeditionportal.com/threads/228917/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/167720/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Tellico Plains, Tennessee"
+ },
+ {
+  "id": "continental-divide-route",
+  "name": "Continental Divide route",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CO",
+  "notes": "Multi-week dirt route along the divide from Montana to the Mexican border.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/18259/"
+   ],
+   [
+    "Expedition Portal",
+    2008,
+    "https://forum.expeditionportal.com/threads/16537/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/threads/183196/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/115177/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Continental Divide, Colorado"
+ },
+ {
+  "id": "dalton-highway",
+  "name": "Dalton Highway",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AK",
+  "notes": "Gravel haul road to Deadhorse; big trucks, flying rocks, few services.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2005,
+    "https://forum.expeditionportal.com/threads/353/"
+   ],
+   [
+    "Expedition Portal",
+    2026,
+    "https://forum.expeditionportal.com/threads/251785/"
+   ],
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/2000088/"
+   ],
+   [
+    "Van Living Forum",
+    2018,
+    "https://www.vanlivingforum.com/threads/29983/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Dalton Highway, Alaska"
+ },
+ {
+  "id": "denali-highway",
+  "name": "Denali Highway",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "AK",
+  "notes": "Mostly gravel, 135 mi, summer only; camp anywhere along it.",
+  "sources": [
+   [
+    "iRV2",
+    2024,
+    "https://www.irv2.com/forums/threads/2061025/"
+   ],
+   [
+    "Expedition Portal",
+    2013,
+    "https://forum.expeditionportal.com/threads/112599/"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/threads/62214/"
+   ],
+   [
+    "Expedition Portal",
+    2010,
+    "https://forum.expeditionportal.com/threads/43743/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Denali Highway, Alaska"
+ },
+ {
+  "id": "dempster-highway",
+  "name": "Dempster Highway",
+  "kind": "route",
+  "tag": "HC",
+  "region": "YT",
+  "notes": "Gravel to Inuvik/Tuktoyaktuk; two spares.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2005,
+    "https://forum.expeditionportal.com/threads/353/"
+   ],
+   [
+    "ProMaster Forum",
+    2024,
+    "https://www.promasterforum.com/threads/104655/"
+   ],
+   [
+    "ProMaster Forum",
+    2019,
+    "https://www.promasterforum.com/threads/88469/"
+   ],
+   [
+    "Expedition Portal",
+    2009,
+    "https://forum.expeditionportal.com/threads/24651/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Dempster Highway, Yukon"
+ },
+ {
+  "id": "top-of-the-world-highway",
+  "name": "Top of the World Highway",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "YT",
+  "notes": "Gravel link Dawson City–Chicken, AK; summer border hours.",
+  "sources": [
+   [
+    "iRV2",
+    2022,
+    "https://www.irv2.com/forums/threads/2003544/"
+   ],
+   [
+    "iRV2",
+    2019,
+    "https://www.irv2.com/forums/threads/1859908/"
+   ],
+   [
+    "iRV2",
+    2018,
+    "https://www.irv2.com/forums/threads/1842104/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Top of the World Highway, Yukon"
+ }
+]

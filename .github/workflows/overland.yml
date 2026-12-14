@@ -1,0 +1,34 @@
+name: overland-geocode
+on:
+  push:
+    paths: ['data/overland_src.json', 'tools/overland_geocode.py', '.github/workflows/overland.yml']
+  workflow_dispatch:
+    inputs:
+      retry_approx:
+        description: 'Retry approximate (fallback) items'
+        type: boolean
+        default: false
+concurrency:
+  group: camps-data
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Geocode
+        run: python3 tools/overland_geocode.py ${{ inputs.retry_approx && '--retry-approx' || '' }}
+      - name: Commit
+        run: |
+          git config user.name "loops-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/overland.json data/overland_geo.json
+          git diff --cached --quiet && exit 0
+          git commit -m "overland: geocode $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
