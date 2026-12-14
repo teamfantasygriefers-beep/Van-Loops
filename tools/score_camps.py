@@ -7,7 +7,7 @@ national_parks.json. Adds to each campground record:
   national park), r[12] up to 3 forum tips [text, year, forum, url], r[13] nearest national park name (if <= 40 mi),
   r[14] Loops camp page slug (if on a trip)
 Run: python tools/score_camps.py  (also run by the nationwide refresh workflow after each fetch)."""
-import json, math, os, re
+import difflib, json, math, os, re
 
 DATA = "data"
 REGION = {"CA": "California", "WA": "Pacific Northwest", "OR": "Pacific Northwest", "NV": "Great Basin", "AZ": "Desert Southwest", "NM": "Desert Southwest", "UT": "Utah", "HI": "Hawaii"}
@@ -58,7 +58,8 @@ def merge_ridb(st, rows):
             if d > 2.5: continue
             rc = core(r[0])
             same = fc and rc and (fc == rc or (len(fc) > 4 and (fc in rc or rc in fc)))
-            if (same and d < bd) or (d < 0.25 and d < bd and not best): best, bd = r, d
+            close = fc and rc and r[3] != "P" and difflib.SequenceMatcher(None, fc.replace(" ", ""), rc.replace(" ", "")).ratio() >= 0.8
+            if (same and d < bd) or (close and d < 0.5 and d < bd and not best): best, bd = r, d
         if best is None:
             best = [name, lat, lon, "F", "", url, mx, str(n or ""), "R" + str(fid), ag]; rows.append(best)
         else:
@@ -84,10 +85,10 @@ def main():
         if os.path.exists(p):
             for r in json.load(open(p)): spots.setdefault(core(r[0]), []).append((r[2], r[1]))
     ambiguous = {k for k, v in spots.items() if len(v) > 1 and any(mi(a[0], a[1], b[0], b[1]) > 10 for a in v for b in v)}
-    for st in [k for k in idx if len(k) == 2]:
+    ridb_states = [f[:2] for f in os.listdir(f"{DATA}/ridb") if re.fullmatch(r"[A-Z]{2}\.json", f)] if os.path.isdir(f"{DATA}/ridb") else []
+    for st in sorted({k for k in idx if len(k) == 2} | {k for k in ridb_states if k.isupper() and len(k) == 2}):
         p = f"{DATA}/camps/{st}.json"
-        if not os.path.exists(p): continue
-        rows = [r for r in json.load(open(p)) if not str(r[8]).startswith("R")]     # drop last run's Recreation.gov-only rows
+        rows = [r for r in json.load(open(p)) if not str(r[8]).startswith("R")] if os.path.exists(p) else []   # drop last run's Recreation.gov-only rows
         for r in rows: r[:] = r[:10]
         rid = merge_ridb(st, rows)
         regs = [REGION.get(st, "")] + EXTRA.get(st, [])
@@ -129,7 +130,10 @@ def main():
             r += [max(0, min(100, round(s))), badges, tips, npn, slug] + rid.get(id(r), [None, None, None, None])
         json.dump(rows, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
         top = sum(1 for r in rows if r[10] >= 35)
-        idx[st]["top"] = top
+        e = idx.setdefault(st, {})                 # a state with only Recreation.gov data so far has no "at": the OpenStreetMap fetch still treats it as missing
+        e.update(n=len(rows), top=top, kinds={k: sum(1 for r in rows if r[3] == k) for k in "FSLPU"},
+                 bb=[min(r[2] for r in rows), min(r[1] for r in rows), max(r[2] for r in rows), max(r[1] for r in rows)] if rows else None)
+        if "_meta" in idx: idx["_meta"]["total"] = sum(v["n"] for k, v in idx.items() if len(k) == 2)
         print(st, len(rows), "top picks", top, "forum-matched", sum(1 for r in rows if r[12]), "on trips", sum(1 for r in rows if "L" in r[11]))
     json.dump(idx, open(f"{DATA}/camps/index.json", "w"), indent=1)
 
