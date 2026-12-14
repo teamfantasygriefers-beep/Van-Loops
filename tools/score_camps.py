@@ -91,7 +91,7 @@ def main():
                     tips = [[b[1][:280], b[2], b[3], b[4]] for b in uniq[:3]]
             # 3. near a national park
             near = min(nps, key=lambda n: mi(lon, lat, n[1], n[2])); d = mi(lon, lat, near[1], near[2])
-            npn = near[0] if d <= 40 else ""
+            npn = near[0] if d <= 25 else ""
             if d <= 15: s += 10; badges += "N"
             elif d <= 40: s += 5
             # 4. public land and a well-described listing
