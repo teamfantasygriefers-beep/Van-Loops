@@ -879,6 +879,7 @@ function campForm(c) {
     <p class="msg">You'll get an email when any site there is open for that many nights in a row between those dates. Openings at a ★ best site are headlined at the top of the email.</p></form>`;
 }
 function drawCamps() {
+  if (window.VLNW && window.VLNW.draw()) return;
   const list = D.camps.filter(c => area === 'all' || c.area === area);
   let h = `<h2>Campsites by area</h2><p class="lead">Every campground on the trips, grouped by area. Pick dates to watch one: about once an hour, while the checker can run, it looks for open sites on Recreation.gov and ReserveCalifornia and emails you when something frees up. County and out-of-state systems can't be checked automatically, so those show a booking link only.</p>`;
   h += accessNote();
@@ -892,7 +893,7 @@ function drawCamps() {
       ${c.best ? c.best.map(b => `<div class="best"><span class="star">★ Best sites</span> ${esc(b.sites)} <span class="why">· ${esc(b.why)}</span></div>`).join('') : monitored(c) ? `<div class="best none">No standout site numbers in camper reviews; any open site will alert.</div>` : ''}
       ${monitored(c) && ready && canWrite && db ? (openForm === c.id ? campForm(c) : `<div style="margin-top:8px"><button class="wbtn" data-openwatch="${esc(c.id)}">Watch dates</button></div>`) : ''}</div>`;
   }
-  vCamps.innerHTML = h;
+  vCamps.innerHTML = (window.VLNW ? window.VLNW.tog() : '') + h;
 }
 vCamps.addEventListener('click', e => {
   const a = e.target.closest('[data-area]'); if (a) { area = a.dataset.area; return drawCamps(); }
