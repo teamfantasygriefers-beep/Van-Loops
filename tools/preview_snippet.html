@@ -129,25 +129,69 @@ function geom(c) {
   const cabGlass = (ws, hx, hy, roof, back) => `M${back} ${roof + 11}L${ws + 7} ${roof + 11}L${hx - 3} ${hy - 1}L${back} ${hy - 1}Z`;
   const b = c.base;
   if (b === 'transit' || b === 'sprinter' || b === 'promaster' || b === 'classb') {
-    const x0 = 62, x1 = 358;
-    const rh = b === 'classb' ? 146 : b === 'transit' ? (c.roof === 'high' ? 141 : c.roof === 'mid' ? 131 : 118) : b === 'sprinter' ? 140 : 136;
-    const roof = GY - rh - lift;
-    const ws = b === 'sprinter' || b === 'classb' ? x1 - 92 : b === 'promaster' ? x1 - 66 : x1 - 80;
-    const hx = b === 'sprinter' || b === 'classb' ? x1 - 30 : b === 'promaster' ? x1 - 20 : x1 - 34;
-    const hy = roof + (bot - roof) * (b === 'sprinter' || b === 'classb' ? 0.55 : b === 'promaster' ? 0.5 : 0.5);
-    const nose = b === 'promaster' ? 4 : 10;
-    g.clip = van(x0, x1, roof, ws, hx, hy, nose);
+    // Proportions from real 148"/144"/159" wheelbase vans at about 1.25 px per inch; the vehicle faces right.
+    const x0 = 62, x1 = 358, up = lift + (R - 16), Y = h => +(GY - h - up).toFixed(1);
+    const k = b === 'classb' ? 'sprinter' : b;
+    const dk = '#2a2d30', crease = 'rgba(0,0,0,.16)', lite = '#fff6d6';
+    let P = {};
+    if (k === 'transit') {
+      const rh = c.roof === 'high' ? 138 : c.roof === 'mid' ? 127 : 106, raised = rh > 110;
+      P = { rh, top: [x1 - 84, 103], base: [x1 - 46, 70], wf: x1 - 50, wr: x0 + 64, bp: x1 - 120, gTop: 99, belt: 72, slide: 66, roofEnd: raised ? x1 - 124 : x1 - 94 };
+      P.path = `M${x0} ${bot - 6}L${x0} ${Y(rh) + 10}Q${x0} ${Y(rh)} ${x0 + 10} ${Y(rh)}` +
+        (raised ? `L${x1 - 124} ${Y(rh)}Q${x1 - 98} ${Y(rh)} ${x1 - 90} ${Y(108)}Q${x1 - 87} ${Y(104.5)} ${x1 - 84} ${Y(103)}`
+                : `L${x1 - 96} ${Y(rh)}Q${x1 - 88} ${Y(rh)} ${x1 - 84} ${Y(103)}`) +
+        `L${x1 - 46} ${Y(70)}Q${x1 - 30} ${Y(66)} ${x1 - 10} ${Y(62)}Q${x1 - 2} ${Y(60)} ${x1 - 1} ${Y(50)}L${x1} ${bot - 6}Q${x1} ${bot} ${x1 - 6} ${bot}L${x0 + 6} ${bot}Q${x0} ${bot} ${x0} ${bot - 6}Z`;
+      P.trim = `<path d="M${x1 - 2} ${Y(58)}Q${x1 - 60} ${Y(60)} ${x0 + 4} ${Y(63)}" fill="none" stroke="${crease}" stroke-width="1.6"/>` +
+        `<path d="M${x1 - 30} ${bot}L${x1 - 30} ${Y(28)}Q${x1 - 30} ${Y(33)} ${x1 - 24} ${Y(33)}L${x1 - 2} ${Y(34)}Q${x1 + 1} ${Y(34)} ${x1 + 1} ${Y(29)}L${x1 + 1} ${bot - 3}Q${x1 + 1} ${bot} ${x1 - 3} ${bot}Z" fill="${dk}"/>` +
+        `<path d="M${x1 - 1} ${Y(59)}L${x1 - 27} ${Y(64.5)}Q${x1 - 28} ${Y(58)} ${x1 - 22} ${Y(56)}L${x1 - 2} ${Y(51)}Z" fill="${lite}" stroke="#7d7560" stroke-width=".9"/>` +
+        `<rect x="${x1 - 8}" y="${Y(44)}" width="7" height="5" rx="1.5" fill="#d8dadc" stroke="#7d7560" stroke-width=".6"/>` +
+        `<rect x="${x0 - 2}" y="${Y(84)}" width="6" height="34" rx="2" fill="#c2302b"/><rect x="${x0 - 2}" y="${Y(70)}" width="6" height="7" fill="#f0f0f0" opacity=".85"/>` +
+        `<path d="M${x0 - 3} ${bot}L${x0 - 3} ${Y(29)}Q${x0 - 3} ${Y(32)} ${x0} ${Y(32)}L${x0 + 30} ${Y(32)}L${x0 + 30} ${bot}Z" fill="${dk}"/>` +
+        `<path d="M${x1 - 49} ${Y(73)}L${x1 - 44} ${Y(76)}" stroke="${dk}" stroke-width="3"/><rect x="${x1 - 47}" y="${Y(90)}" width="8" height="17" rx="2.5" fill="${dk}"/>`;
+    } else if (k === 'sprinter') {
+      const rh = 136;
+      P = { rh, top: [x1 - 100, 110], base: [x1 - 50, 74], wf: x1 - 50, wr: x0 + 58, bp: x1 - 126, gTop: 105, belt: 75, slide: 70, roofEnd: x1 - 130 };
+      P.path = `M${x0} ${bot - 6}L${x0} ${Y(rh) + 12}Q${x0} ${Y(rh)} ${x0 + 12} ${Y(rh)}L${x1 - 134} ${Y(rh)}Q${x1 - 112} ${Y(rh)} ${x1 - 106} ${Y(124)}L${x1 - 101} ${Y(112)}Q${x1 - 100} ${Y(110)} ${x1 - 98} ${Y(109)}` +
+        `L${x1 - 50} ${Y(74)}Q${x1 - 26} ${Y(67)} ${x1 - 9} ${Y(60)}Q${x1} ${Y(56)} ${x1} ${Y(44)}L${x1} ${bot - 6}Q${x1} ${bot} ${x1 - 6} ${bot}L${x0 + 6} ${bot}Q${x0} ${bot} ${x0} ${bot - 6}Z`;
+      P.trim = `<path d="M${x1 - 70} ${Y(54)}Q${x1 - 150} ${Y(51)} ${x0 + 96} ${Y(51)}Q${x0 + 74} ${Y(52)} ${x0 + 60} ${Y(60)}Q${x0 + 40} ${Y(62)} ${x0 + 4} ${Y(60)}" fill="none" stroke="${crease}" stroke-width="1.8"/>` +
+        `<path d="M${x1 - 98} ${Y(109)}Q${x1 - 140} ${Y(111)} ${x1 - 134} ${Y(111)}" fill="none" stroke="${crease}" stroke-width="1.2"/>` +
+        `<path d="M${x1 - 26} ${bot}L${x1 - 26} ${Y(26)}Q${x1 - 26} ${Y(31)} ${x1 - 20} ${Y(31)}L${x1 - 1} ${Y(32)}Q${x1 + 1} ${Y(32)} ${x1 + 1} ${Y(28)}L${x1 + 1} ${bot - 3}Q${x1 + 1} ${bot} ${x1 - 3} ${bot}Z" fill="${dk}"/>` +
+        `<path d="M${x1 - 1} ${Y(55)}L${x1 - 36} ${Y(66)}Q${x1 - 38} ${Y(60)} ${x1 - 31} ${Y(58)}L${x1 - 3} ${Y(47)}Z" fill="${lite}" stroke="#7d7560" stroke-width=".9"/>` +
+        `<rect x="${x0 - 2}" y="${Y(60)}" width="6" height="30" rx="2" fill="#c2302b"/>` +
+        `<path d="M${x0 - 3} ${bot}L${x0 - 3} ${Y(26)}L${x0 + 26} ${Y(26)}L${x0 + 26} ${bot}Z" fill="${dk}"/>` +
+        `<path d="M${x1 - 53} ${Y(77)}L${x1 - 47} ${Y(80)}" stroke="${dk}" stroke-width="3"/><rect x="${x1 - 51}" y="${Y(95)}" width="8" height="18" rx="3" fill="${dk}"/>`;
+    } else { // promaster
+      const rh = 126;
+      P = { rh, top: [x1 - 72, 120], base: [x1 - 30, 78], wf: x1 - 44, wr: x0 + 60, bp: x1 - 106, gTop: 115, belt: 80, slide: 74, roofEnd: x1 - 82 };
+      P.path = `M${x0} ${bot - 4}L${x0} ${Y(rh) + 5}Q${x0} ${Y(rh)} ${x0 + 5} ${Y(rh)}L${x1 - 84} ${Y(rh)}Q${x1 - 75} ${Y(rh)} ${x1 - 72} ${Y(120)}` +
+        `L${x1 - 30} ${Y(78)}L${x1 - 7} ${Y(73)}Q${x1 - 1} ${Y(72)} ${x1 - 1} ${Y(65)}L${x1} ${bot - 4}Q${x1} ${bot} ${x1 - 4} ${bot}L${x0 + 4} ${bot}Q${x0} ${bot} ${x0} ${bot - 4}Z`;
+      P.trim = `<path d="M${x1 - 2} ${Y(56)}L${x0 + 2} ${Y(56)}" fill="none" stroke="${crease}" stroke-width="1.6"/>` +
+        `<path d="M${x1 - 22} ${bot}L${x1 - 22} ${Y(40)}Q${x1 - 22} ${Y(47)} ${x1 - 15} ${Y(47)}L${x1 + 1} ${Y(51)}L${x1 + 1} ${bot - 3}Q${x1 + 1} ${bot} ${x1 - 3} ${bot}Z" fill="${dk}"/>` +
+        `<path d="M${x1 - 1} ${Y(71)}L${x1 - 21} ${Y(74)}L${x1 - 20} ${Y(60)}L${x1 - 1} ${Y(56)}Z" fill="${lite}" stroke="#7d7560" stroke-width=".9"/>` +
+        `<rect x="${x0 - 2}" y="${Y(100)}" width="6" height="44" rx="2" fill="#c2302b"/>` +
+        `<path d="M${x0 - 3} ${bot}L${x0 - 3} ${Y(30)}L${x0 + 28} ${Y(30)}L${x0 + 28} ${bot}Z" fill="${dk}"/>` +
+        `<path d="M${x1 - 33} ${Y(83)}L${x1 - 27} ${Y(86)}" stroke="${dk}" stroke-width="3"/><rect x="${x1 - 36}" y="${Y(108)}" width="9" height="26" rx="3" fill="${dk}"/>`;
+    }
+    const roof = Y(P.rh), [tx, th] = P.top, [bx, bh] = P.base;
+    const wsx = h => +(tx + (bx - tx) * (th - h) / (th - bh)).toFixed(1); // windshield x at height h
+    g.clip = P.path;
     g.parts = `<path d="${g.clip}" fill="${c.color}"/>`;
-    if (b === 'classb') g.parts += `<path d="M${x0 + 4} ${roof + 2}Q${x0 + 8} ${roof - 10} ${x0 + 34} ${roof - 11}L${ws - 18} ${roof - 11}Q${ws + 6} ${roof - 10} ${ws + 10} ${roof + 3}Z" fill="${shade(c.color, .12)}"/>`;
-    const back = ws - 30;
-    g.glass = `<path d="${cabGlass(ws, hx, hy, roof, back)}"/>` + `<path d="M${back - 2} ${roof + 9}L${back - 2} ${bot - 6}" class="seam"/><path d="M${ws - 82} ${roof + 9}L${ws - 82} ${bot - 6}" class="seam"/>`;
-    g.roofs = [[x0 + 8, ws + 4, roof - (b === 'classb' ? 11 : 0)]];
-    g.rear = x0; g.front = x1; g.beltY = hy + 8; g.hood = [hx, hy, x1];
-    g.win = { x1: x0 + 26, x2: back - 14, y: roof + 13, h: Math.min(30, (hy - roof) - 12) };
-    g.sticker = [x0 + 20, bot - 26];
-    const rw = b === 'promaster' ? x0 + 70 : x0 + 64, fw = b === 'promaster' ? x1 - 48 : x1 - 60;
-    g.wheels = [rw, fw];
-    g.lights = [[x1 - 9, hy + 12], [x0 + 1, roof + 22]];
+    if (b === 'classb') g.parts += `<path d="M${x0 + 2} ${roof + 3}Q${x0 + 6} ${roof - 10} ${x0 + 30} ${roof - 11}L${P.roofEnd - 14} ${roof - 11}Q${P.roofEnd + 10} ${roof - 10} ${P.roofEnd + 16} ${roof + 4}Z" fill="${shade(c.color, .12)}"/>`;
+    const gt = P.gTop - 1, gb = P.belt + 1, bp = P.bp, sd = bp - P.slide;
+    // front door glass with a quarter vent, then door seams, the sliding-door track and handles
+    g.glass = `<path d="M${bp} ${Y(gt)}L${wsx(gt) - 3} ${Y(gt)}L${wsx(gb) - 3} ${Y(gb)}L${bp} ${Y(gb)}Z"/>` +
+      `<path d="M${bp - 2} ${Y(P.top[1])}L${bp - 2} ${bot - 4}" class="seam"/><path d="M${sd} ${Y(P.top[1])}L${sd} ${bot - 4}" class="seam"/>` +
+      `<path d="M${wsx(gb) - 4} ${Y(gb - 1)}L${wsx(gb) - 6} ${Y(gb - 1)}Q${P.wf + 20} ${Y(gb - 2)} ${P.wf + 22} ${bot - 6}" class="seam"/>` +
+      `<path d="M${sd} ${Y(P.belt - 2)}L${x0 + 6} ${Y(P.belt - 2)}" class="seam"/>`;
+    g.detail = P.trim + `<rect x="${bp + 8}" y="${Y(P.belt - 8)}" width="10" height="3" rx="1.5" fill="#2a2d30"/><rect x="${sd + 8}" y="${Y(P.belt - 8)}" width="10" height="3" rx="1.5" fill="#2a2d30"/>`;
+    g.detail += `<path d="M${bp + 12} ${Y(gb) - 3}L${bp + 26} ${Y(gt) + 3}M${bp + 20} ${Y(gb) - 3}L${bp + 30} ${Y(gt) + 10}" stroke="rgba(255,255,255,.22)" stroke-width="2.5"/>`;
+    g.ownTrim = true;
+    g.roofs = [[x0 + 8, P.roofEnd, roof - (b === 'classb' ? 11 : 0)]];
+    g.rear = x0; g.front = x1; g.beltY = Y(P.belt - 14); g.hood = [bx, Y(bh)];
+    g.win = { x1: x0 + 22, x2: sd - 10, y: Y(gt), h: Math.min(30, Y(gb) - Y(gt)) };
+    g.sticker = [x0 + 44, bot - 30];
+    g.wheels = [P.wr, P.wf];
+    g.lights = [[x1 - 9, Y(56)], [x0 + 1, Y(80)]];
   } else if (b === 'classc') {
     const x0 = 22, x1 = 396, cabR = GY - 118 - lift, boxT = GY - 170 - lift, cabX = x1 - 108;
     const ws = x1 - 76, hx = x1 - 32, hy = cabR + (bot - cabR) * 0.48;
@@ -261,12 +305,13 @@ function sideSVG(cfg, opt) {
     const xs = n === 1 ? [w.x2 - ww] : [w.x1, w.x2 - ww];
     xs.forEach(x => { s += `<rect x="${x}" y="${w.y}" width="${ww}" height="${w.h}" rx="5" fill="${glassC}"/><path d="M${x + 6} ${w.y + w.h - 6}L${x + 16} ${w.y + 5}" stroke="rgba(255,255,255,.22)" stroke-width="3"/>`; });
   }
+  if (g.detail) s += g.detail;
   // windshield glint
-  if (g.hood) s += `<path d="M${g.hood[0] - 14} ${g.hood[1] - 8}L${g.hood[0] - 26} ${(roofT ? roofT[2] : g.hood[1] - 30) + 16}" stroke="rgba(255,255,255,.25)" stroke-width="3"/>`;
+  if (g.hood && !g.ownTrim) s += `<path d="M${g.hood[0] - 14} ${g.hood[1] - 8}L${g.hood[0] - 26} ${(roofT ? roofT[2] : g.hood[1] - 30) + 16}" stroke="rgba(255,255,255,.25)" stroke-width="3"/>`;
   // bumpers, lights, mirror, door handle
-  s += `<rect x="${g.front - 10}" y="${g.bot - 12}" width="14" height="12" rx="3" fill="#2a2d30"/><rect x="${g.rear - 4}" y="${g.bot - 12}" width="14" height="12" rx="3" fill="#2a2d30"/>`;
-  if (g.lights) s += `<rect x="${g.lights[0][0]}" y="${g.lights[0][1]}" width="9" height="7" rx="2" fill="#fff6d6" stroke="#9a8f6a" stroke-width=".8"/><rect x="${g.lights[1][0]}" y="${g.lights[1][1]}" width="5" height="14" rx="1.5" fill="#c2302b"/>`;
-  if (g.hood) s += `<path d="M${g.hood[0] - 8} ${g.hood[1] - 4}l-7 0l0 9l6 0z" fill="#2a2d30"/>`;
+  if (!g.ownTrim) s += `<rect x="${g.front - 10}" y="${g.bot - 12}" width="14" height="12" rx="3" fill="#2a2d30"/><rect x="${g.rear - 4}" y="${g.bot - 12}" width="14" height="12" rx="3" fill="#2a2d30"/>`;
+  if (g.lights && !g.ownTrim) s += `<rect x="${g.lights[0][0]}" y="${g.lights[0][1]}" width="9" height="7" rx="2" fill="#fff6d6" stroke="#9a8f6a" stroke-width=".8"/><rect x="${g.lights[1][0]}" y="${g.lights[1][1]}" width="5" height="14" rx="1.5" fill="#c2302b"/>`;
+  if (g.hood && !g.ownTrim) s += `<path d="M${g.hood[0] - 8} ${g.hood[1] - 4}l-7 0l0 9l6 0z" fill="#2a2d30"/>`;
   if (g.camper) s += g.camper;
   s += sticker(c.sticker, g.sticker[0], g.sticker[1]);
   s += '</g>';
