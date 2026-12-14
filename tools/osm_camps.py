@@ -64,34 +64,43 @@ def rec(e):
 
 def fetch(st):
     q = f'[out:json][timeout:240];area["ISO3166-2"="US-{st}"]["admin_level"="4"]->.a;(nwr["tourism"="camp_site"](area.a);nwr["tourism"="caravan_site"](area.a););out center tags;'
-    for i in range(8):
+    for i in range(4):
         ep = EPS[i % len(EPS)]
         try:
             req = urllib.request.Request(ep, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=300) as r: return json.load(r)["elements"]
         except Exception as ex:
-            print(f"  {st} try {i + 1} on {ep}: {ex}", flush=True); time.sleep(20 * (i + 1))
+            print(f"  {st} try {i + 1} on {ep}: {ex}", flush=True); time.sleep(45 * (i + 1))
     raise RuntimeError("Overpass failed for " + st)
 
 def main():
+    """Fetch only states that are missing or older than 30 days; a failed state is skipped and retried next run."""
     os.makedirs(OUT, exist_ok=True)
-    idx = {}
-    for st in STATES:
-        els = fetch(st)
+    ip = f"{OUT}/index.json"
+    idx = json.load(open(ip)) if os.path.exists(ip) else {}
+    today = time.strftime("%Y-%m-%d"); stale = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 30 * 86400))
+    todo = [st for st in STATES if st not in idx or idx[st].get("at", "") < stale]
+    print("to fetch:", " ".join(todo) or "nothing", flush=True)
+    budget = time.time() + 75 * 60
+    for st in todo:
+        if time.time() > budget: print("time budget used; the rest next run"); break
+        try: els = fetch(st)
+        except Exception as ex: print("SKIP", st, ex, flush=True); continue
         rows = [r for r in (rec(e) for e in els) if r and not ("b" in r[4])]
         seen, out = set(), []
-        for r in sorted(rows, key=lambda r: (r[0], r[1])):          # drop duplicates (same name within ~300 m)
+        for r in sorted(rows, key=lambda r: (r[0], r[1])):          # drop duplicates (same name within ~1 km)
             key = (r[0].lower(), round(r[1], 2), round(r[2], 2))
             if key in seen: continue
             seen.add(key); out.append(r)
         json.dump(out, open(f"{OUT}/{st}.json", "w"), ensure_ascii=False, separators=(",", ":"))
-        idx[st] = {"n": len(out), "kinds": {k: sum(1 for r in out if r[3] == k) for k in "FSLPU"},
+        idx[st] = {"n": len(out), "at": today, "kinds": {k: sum(1 for r in out if r[3] == k) for k in "FSLPU"},
                    "bb": [min(r[2] for r in out), min(r[1] for r in out), max(r[2] for r in out), max(r[1] for r in out)] if out else None}
         print(st, len(els), "->", len(out), idx[st]["kinds"], flush=True)
+        idx["_meta"] = {"source": "OpenStreetMap contributors (ODbL), via Overpass API", "fetched": today, "states": sum(1 for k in idx if k in STATES),
+                        "total": sum(v["n"] for k, v in idx.items() if k in STATES)}
+        json.dump(idx, open(ip, "w"), indent=1)
         time.sleep(4)
-    idx["_meta"] = {"source": "OpenStreetMap contributors (ODbL), via Overpass API", "fetched": time.strftime("%Y-%m-%d"), "total": sum(v["n"] for k, v in idx.items() if k != "_meta")}
-    json.dump(idx, open(f"{OUT}/index.json", "w"), indent=1)
-    print("total", idx["_meta"]["total"])
+    print("states done:", sum(1 for k in idx if k in STATES), "of", len(STATES))
 
 if __name__ == "__main__":
     main()
