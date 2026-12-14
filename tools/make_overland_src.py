@@ -11,7 +11,7 @@ def slug(s): return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')[:60]
 out = []; seen = set()
 for line in open(items_f, encoding='utf-8'):
     if not line.strip() or line.startswith('#'): continue
-    name, kind, tag, st, q, notes, rx = line.rstrip('\n').split('|', 6)
+    name, kind, tag, st, q, near, notes, rx = line.rstrip('\n').split('|', 7)
     r = re.compile(rx, re.I)
     src = []
     for b in bul:
@@ -30,7 +30,8 @@ for line in open(items_f, encoding='utf-8'):
     if sid in seen: continue
     seen.add(sid)
     out.append({'id': sid, 'name': name, 'kind': kind, 'tag': tag, 'region': st,
-                'notes': notes, 'sources': S, 'nsrc': len(ids), 'geocode_query': q})
+                'notes': notes, 'sources': S, 'nsrc': len(ids), 'geocode_query': q,
+                'near': [float(x) for x in near.split(',')] if near.strip() else None})
 json.dump(out, open(out_f, 'w'), indent=1, ensure_ascii=False)
 print(len(out), 'items;', sum(1 for o in out if not o['sources']), 'without sources')
 for o in out:

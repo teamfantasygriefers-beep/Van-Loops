@@ -1,150 +1,150 @@
-# name|kind|tag|state|geocode query|notes|source regex
-Mojave Road|route|4x4|CA|Mojave Road, Mojave National Preserve, California|~140 mi, 2–3 days from the Colorado River near the Avi Casino to Afton Canyon. Late fall–March; Soda Lake can be impassable when wet. No services; carry fuel, water and spares.|Mojave Road
-Hole-in-the-Wall area, Mojave Preserve|camp|2WD|CA|Hole-in-the-Wall Campground, Mojave National Preserve|Developed NPS campground reached on paved Black Canyon Rd; common base for Mojave Road runs and the Rings Loop hike.|Hole.in.the.Wall
-Caruthers Canyon camp|camp|HC|CA|Caruthers Canyon, New York Mountains, California|Primitive camp in the New York Mountains off the Mojave Road; freezes at night in spring.|Car+uthers Canyon
-Kelso Dunes|area|2WD|CA|Kelso Dunes, Mojave National Preserve|Graded road to the dunes trailhead; easy first camp in the preserve.|Kelso Dunes
-Afton Canyon|area|HC|CA|Afton Canyon Campground, California|West end of the Mojave Road; Mojave River crossings and trains in the canyon; mosquitoes at the campground.|Afton Canyon
-Death Valley: Titus Canyon|route|HC|CA|Titus Canyon Road, Death Valley National Park|One-way, east to west from near Beatty past Leadfield ghost town. Often closed after storms; check NPS road status.|Titus Canyon
-Death Valley: Racetrack Road|route|HC|CA|Racetrack Playa, Death Valley National Park|Long, tire-eating washboard to Teakettle Junction and the moving rocks; two spares recommended. Not for a 2WD van.|Racetrack|Teakettle
-Death Valley: Lippincott Road|route|4x4|CA|Lippincott Mine, Death Valley National Park|Narrow, ledgy, washed-out grade between the Racetrack and Saline Valley; warning sign at the top.|Lippincott
-Saline Valley Warm Springs|camp|HC|CA|Saline Valley Warm Springs, Death Valley National Park|Volunteer-kept springs with free camping, burros and military jet flyovers. ~50 mi of washboard from pavement; North/South Pass can snow in. Best Nov and Mar–Apr.|Saline Valley
-Steel Pass & Dedeckera Canyon|route|hard 4x4|CA|Steel Pass, Death Valley National Park|Eureka Dunes to Saline Valley through a tight canyon with ledges; don't go alone.|Steel Pass|Dedeckera
-Eureka Dunes|camp|HC|CA|Eureka Dunes, Death Valley National Park|Dry camp at the foot of ~700 ft dunes; worst washboard in the park on the way; windy in spring.|Eureka Dunes
-Death Valley: Hunter Mountain & Lee Flat|route|HC|CA|Hunter Mountain, Death Valley National Park|Joshua tree flats and pinyon; snow can block Hunter Mountain in winter; nights near 20°F.|Hunter Mountain|Lee Flat
-Death Valley: Butte Valley, Mengel Pass & Goler Wash|route|4x4|CA|Mengel Pass, Death Valley National Park|Warm Springs Canyon into Butte Valley cabins, then a rocky step over Mengel Pass to Goler Wash. Trucks have high-centered here.|Mengel|Butte Valley|Goler
-Death Valley: Echo Canyon|route|HC|CA|Echo Canyon, Death Valley National Park|Mild to the Eye of the Needle and the Inyo Mine; rougher beyond.|Echo Canyon
-Death Valley: Marble Canyon|route|HC|CA|Marble Canyon, Death Valley National Park|Drive to road's end and continue on foot through the narrows.|Marble Canyon
-Death Valley: Cottonwood Canyon|route|HC|CA|Cottonwood Canyon Road, Death Valley National Park|Sandy wash road from Stovepipe Wells; spring wildflowers.|Cottonwood Canyon(?! Road \()
-Homestake Dry Camp|camp|HC|CA|Homestake Dry Camp, Death Valley National Park|Primitive camp near the Racetrack; very cold nights in late fall.|Homestake
-Mesquite Spring Campground|camp|2WD|CA|Mesquite Spring Campground, Death Valley National Park|Paved-access NPS campground in the north end; base for Ubehebe and the Racetrack.|Mesquite Spring
-Ballarat & Panamint Valley|area|HC|CA|Ballarat, California|Ghost town base camp for Panamint Valley canyon runs; fuel in Trona or Panamint Springs.|Ballarat|Panamint Valley
-Inyo Salt Tram & Cerro Gordo|route|4x4|CA|Cerro Gordo, Inyo County, California|Steep scree road from Lone Pine side to the salt tram summit cabin; Cerro Gordo town needs advance reservations. Cold and windy in fall.|Salt Tram|Cerro Gordo
-Alabama Hills|area|2WD|CA|Alabama Hills, Lone Pine, California|BLM dispersed camping below Mt Whitney on graded roads; now designated sites and a camping permit in parts.|Alabama Hills
-Coyote Flat|area|4x4|CA|Coyote Flat, Inyo National Forest|High plateau above Bishop with lakes and dispersed camps; rough climb, summer only.|Coyote Flat
-White Mountains & Bristlecone Forest|area|2WD|CA|Ancient Bristlecone Pine Forest, California|Paved to Schulman Grove, graded dirt to Patriarch Grove; high and cold, snow closes it in winter.|Bristlecone|Patriarch Grove
-Papoose Flat|area|HC|CA|Papoose Flat, Inyo Mountains, California|Granite domes camp in the Inyo Mountains east of Big Pine.|Papoose
-Anza-Borrego backcountry|area|HC|CA|Anza-Borrego Desert State Park, California|Free dispersed camping park-wide; washes are sandy (air down). Best Nov–Apr.|Anza.Borrego
-Coyote Canyon (Anza-Borrego)|route|4x4|CA|Coyote Canyon, Anza-Borrego Desert State Park|Upper canyon opens Oct 1; lower canyon closed in summer for bighorn and after storms; water crossings.|Coyote Canyon
-Sheep Canyon (Anza-Borrego)|route|4x4|CA|Sheep Canyon, Anza-Borrego Desert State Park|Camp area up Coyote Canyon's side; rattlesnakes in warm months.|Sheep Canyon
-Ocotillo Wells SVRA|area|4x4|CA|Ocotillo Wells State Vehicular Recreation Area|OHV area with open camping next to Anza-Borrego.|Ocotillo Wells
-Bradshaw Trail|route|HC|CA|Bradshaw Trail, Riverside County, California|~65 mi of historic stage road from the Chocolate Mountains toward Blythe; sandy washes; winter only.|Bradshaw Trail
-Old Dale Road (Joshua Tree)|route|HC|CA|Old Dale Road, Joshua Tree National Park|Dirt road into the park from the north past old mines; sandy in spots.|Old Dale
-Berdoo Canyon & Geology Tour Road|route|HC|CA|Geology Tour Road, Joshua Tree National Park|Geology Tour Rd is HC; Berdoo Canyon is rough and washed out at times.|Berdoo|Geology Tour
-Truckhaven Hills|area|4x4|CA|Truckhaven, Salton Sea, California|OHV riding area west of the Salton Sea; best late fall.|Truckhaven
-Glamis Dunes|area|4x4|CA|Glamis, Imperial Sand Dunes, California|Big sand dunes OHV area; permit required; crowded on holiday weekends.|Glamis
-Johnson Valley OHV|area|hard 4x4|CA|Johnson Valley OHV Area, California|King of the Hammers terrain; mix of easy desert roads and hard rock lines.|Johnson Valley
-Bonanza Trail & Bickel Camp|route|HC|CA|Bickel Camp, El Paso Mountains, California|El Paso Mountains mining-history route past a preserved prospector's homestead.|Bickel|Bonanza Trail
-Calico: Odessa & Bismarck Canyons|route|4x4|CA|Odessa Canyon, Calico Mountains, California|Narrow, off-camber canyon trails near Calico; skid plates take hits.|Odessa Canyon|Bismarck Canyon
-Cajon Pass forest roads (3N16)|route|4x4|CA|3N16, San Bernardino National Forest|Forest roads 3N16 and nearby from Cajon Pass toward Big Bear; stay on 3N16, Holcomb Creek is harder.|3N16|3N93|Holcomb Creek
-Hwy 173 dirt state highway|route|HC|CA|California State Route 173, Lake Arrowhead|Unpaved stretch of state highway near Lake Arrowhead; Deep Creek hikes.|Hwy 173
-Pismo / Oceano Dunes|area|4x4|CA|Oceano Dunes State Vehicular Recreation Area|Beach driving and camping on the sand; air down; vehicle access rules have changed—check the park.|Pismo|Oceano Dunes
-Samoa Dunes|area|4x4|CA|Samoa Dunes Recreation Area, Eureka, California|Rare place to drive on the beach in NorCal.|Samoa Dunes
-Lost Coast: Usal Road|route|4x4|CA|Usal Road, Mendocino County, California|County Rd 431 from Hwy 1 to Usal Beach (~6 mi) and on to Shelter Cove (~20 mi). Closed when muddy; soft beach sand; rowdy on holiday weekends.|Usal
-Lost Coast: Mattole Road & King Range|route|2WD|CA|Mattole Road, Petrolia, California|Paved but narrow, steep loop from Ferndale through Petrolia; Mattole Beach BLM camp. Not for big rigs.|Mattole|King Range|Petrolia
-Shelter Cove Road|route|2WD|CA|Shelter Cove Road, Humboldt County, California|Paved, very steep (12–15% grades) and twisty; fine in a van, miserable in an RV.|Shelter Cove
-Cow Mountain OHV|area|4x4|CA|Cow Mountain Recreation Area, Ukiah, California|BLM OHV area east of Ukiah; family trail runs.|Cow Mountain
-California Backcountry Discovery Trail (Mendocino/Six Rivers)|route|HC|CA|Hull Mountain, Mendocino National Forest|~200 mi of NF dirt with camps along the way; roughest near Hull Mountain and behind Ruth Lake. Get both NF maps.|Backcountry Discovery Trail|Hull Mountain|Ruth Lake
-Plumas NF Backcountry Discovery Trail|route|HC|CA|Plumas National Forest, California|Staged NF dirt route through the northern Sierra.|Plumas NF Backcountry
-Los Burros Road (Big Sur)|route|HC|CA|Los Burros Road, Big Sur, California|Dirt road off Hwy 1 to free, no-reservation camps above the coast.|Los Burros
-Ellis Peak & Barker Pass|route|HC|CA|Ellis Peak, Lake Tahoe|Scenic dirt with many unsigned forks; links to the Rubicon staging area.|Ellis Peak|Barker Pass
-Rubicon Trail|route|hard 4x4|CA|Rubicon Trail, El Dorado County, California|Classic hard-core trail from Loon Lake to Lake Tahoe; multi-day, lockers recommended.|Rubicon
-Fordyce Creek Trail|route|hard 4x4|CA|Fordyce Creek, Nevada County, California|Hard-core trail near Truckee; run it with the August Sierra Trek group first.|Fordyce
-Dusy-Ershim Trail|route|hard 4x4|CA|Dusy-Ershim Trail, Sierra National Forest|Week-long wilderness corridor, no recovery services. Experts only.|Dusy
-Hume Lake & Sequoia NF roads|area|2WD|CA|Hume Lake, Sequoia National Forest|Paved access lakes and forest roads near Kings Canyon; SoCal heat escape.|Hume Lake
-Steens Mountain Loop|route|HC|OR|Steens Mountain Loop Road, Oregon|Highest maintained dirt road in Oregon; usually open July–Oct. Page Springs has bad mosquitoes in early summer; Jackman Park is quieter.|Steens
-Alvord Desert|area|HC|OR|Alvord Desert, Oregon|Dry lakebed camping below Steens; drive the playa only when dry. Fuel and milkshakes in Fields.|Alvord
-Owyhee Canyonlands|area|4x4|OR|Owyhee River, Malheur County, Oregon|Remote canyon country; roads become impassable when wet; no services.|Owyhee
-Oregon Backcountry Discovery Route|route|HC|OR|Oregon Backcountry Discovery Route|Four-section north–south route; June best, cold by October.|Oregon Back ?Country Discovery|ORBDR
-Painted Hills & John Day|area|2WD|OR|Painted Hills, John Day Fossil Beds National Monument|Short boardwalks and fossil hikes; side tracks lead to quiet camps.|Painted Hills
-Lake County high-desert loop|route|HC|OR|Lake County, Oregon|Dry lake beds, forested ranges and old logging roads to secluded camps.|Lake County, OR
-Washington BDR|route|HC|WA|Washington Backcountry Discovery Route|Border-to-border Forest Service roads through central Washington; snow into early summer.|WABDR|Washington Backcountry
-Black Rock Desert|area|HC|NV|Black Rock Desert, Nevada|Playa camping and hot springs north of Gerlach; parts are now wilderness; drive the playa only when dry.|Black Rock (Desert|hot)
-Rocky Gap Road|route|HC|NV|Rocky Gap Road, Red Rock Canyon, Nevada|Rock garden over the Spring Mountains ~2 hrs from Las Vegas; worsens every year.|Rocky Gap
-Gold Butte|area|HC|NV|Gold Butte National Monument, Nevada|Remote red-rock monument with rock art; long dirt access; no services.|Gold Butte
-Logandale Trails|area|4x4|NV|Logandale Trails, Nevada|Red sandstone OHV trail system near Overton.|Logandale
-Delamar ghost town|area|HC|NV|Delamar, Lincoln County, Nevada|Large ghost town worth half a day; dry-lake views and wild horses on the way.|Delamar
-Great Basin hot-springs circuit|route|HC|NV|Gerlach, Nevada|Winter loop of remote hot springs across the Great Basin.|hot.springs tour|Great Basin to the Black Rock
-Valley of Fire|area|2WD|NV|Valley of Fire State Park, Nevada|Paved park with two campgrounds; graded side roads only.|Valley of Fire
-Pinto Basin / Joshua Tree backcountry camps|area|HC|CA|Pinto Basin, Joshua Tree National Park|Backcountry board camping off dirt roads in the park's east side.|Pinto Basin
-Mt Lemmon Control Road|route|HC|AZ|Mount Lemmon Control Road, Oracle, Arizona|Back road up the Catalinas from Oracle; seasonal closure mid-Dec to Mar 1 (longer after big snow).|Control Road|Mt Lemmon|Mount Lemmon
-Crown King & Senator Highway|route|HC|AZ|Crown King, Arizona|Rough mountain road to a historic mining town; the Backway from Lake Pleasant is harder.|Crown King|Senator Highway
-Apache Trail (SR 88)|route|HC|AZ|Apache Trail, Arizona|Dirt state highway past Fish Creek Hill; sections closed after fire and floods—check ADOT.|Apache Trail
-Schnebly Hill Road|route|HC|AZ|Schnebly Hill Road, Sedona, Arizona|Rough rocky road from Sedona up to I-17; slow but scenic.|Schnebly
-Four Peaks|area|4x4|AZ|Four Peaks, Tonto National Forest|Tonto NF roads with views; annual cleanup by Copperstate 4 Wheelers.|Four Peaks
-Chiricahua Mountains|area|HC|AZ|Chiricahua Mountains, Arizona|Pinery Canyon and Onion Saddle roads (seasonal); forest camps.|Chiricahua
-Canyon de Chelly canyon floor|route|4x4|AZ|Canyon de Chelly National Monument|Canyon-floor driving only with an authorized Navajo guide; water crossings.|Canyon de Chelly
-Grand Canyon: Tuweep / Toroweap|route|HC|AZ|Toroweep Overlook, Grand Canyon National Park|~60 mi of dirt from Fredonia/Colorado City; last miles rocky. Permit for the small campground; impassable when wet.|Toroweep|Tuweep
-Grand Canyon: Point Sublime|route|HC|AZ|Point Sublime, Grand Canyon National Park|North Rim dirt road to a remote overlook; open mid-May–Oct.|Point Sublime
-Twin Point (Arizona Strip)|camp|HC|AZ|Twin Point, Grand Canyon-Parashant National Monument|Remote overlook camp on the Arizona Strip; quick but far-feeling overnight.|Twin Point
-Arizona Great Western Trail|route|HC|AZ|Great Western Trail, Arizona|Statewide multi-use dirt route; quality varies by section.|Great Western Trail
-Gila & Mogollon backcountry|area|HC|NM|Gila National Forest, New Mexico|Huge forest with hot springs and dispersed camping; slow, winding roads.|Gila (NF|National Forest|Wilderness|Cliff|Hot)|Mogollon
-New Mexico BDR|route|4x4|NM|New Mexico Backcountry Discovery Route|Border-to-border New Mexico route.|NMBDR
-White Rim Road|route|HC|UT|White Rim Road, Canyonlands National Park|~100 mi loop below Island in the Sky; overnight camp permits book out months ahead (White Crack, Airport, Murphy). Shafer or Mineral switchbacks can close after snow or mud.|White Rim
-Shafer Trail|route|HC|UT|Shafer Trail, Canyonlands National Park|Exposed switchbacks from Island in the Sky down to Potash Rd and the White Rim.|Shafer
-Mineral Bottom Road|route|HC|UT|Mineral Bottom Road, Utah|Switchbacks to the Green River; alternate White Rim entrance.|Mineral Bottom
-Lockhart Basin|route|4x4|UT|Lockhart Basin Road, Utah|Rough link between Moab and the Needles area; done with toddlers aboard by slow-going families.|Lockhart
-Chicken Corners|route|HC|UT|Chicken Corners, Moab, Utah|Kane Creek road to a narrow ledge above the Colorado; mild but exposed.|Chicken Corners
-Elephant Hill & Needles 4x4 roads|route|hard 4x4|UT|Elephant Hill, Canyonlands National Park|Steep slickrock steps and switchbacks; permits required; Bobby's Hole can be impassable.|Elephant Hill|Bobby.s Hole
-Beef Basin|area|4x4|UT|Beef Basin, San Juan County, Utah|Remote ruins and camps south of the Needles; access from Elk Ridge.|Beef Basin
-Maze District & Flint Trail|route|4x4|UT|Flint Trail, Canyonlands National Park|Most remote park district; Flint Trail switchbacks to the Land of Standing Rocks and Doll House. Permit required; plan a week.|\bMaze\b|Flint Trail|Doll ?House|Hans Flat
-Top of the World Trail (Moab)|route|hard 4x4|UT|Top of the World, Moab, Utah|Technical climb to a cliff-edge view; only with time and experience.|Top of the World Trail|Top of the World near Moab
-Behind the Rocks (Moab)|route|hard 4x4|UT|Behind the Rocks, Moab, Utah|Roll-cage territory.|Behind the Rocks
-Gemini Bridges|route|HC|UT|Gemini Bridges, Moab, Utah|Popular mild Moab road to twin natural bridges.|Gemini Bridges
-Long Canyon (Moab)|route|HC|UT|Long Canyon Road, Moab, Utah|Canyon road from Potash to Dead Horse with a giant boulder passage.|Long Canyon
-Onion Creek|route|HC|UT|Onion Creek Road, Moab, Utah|Red-rock creek road with many crossings; flash-flood prone.|Onion Creek
-Kokopelli's Trail|route|4x4|UT|Kokopelli's Trail, Utah|Fruita to Moab mixed dirt route; camp areas along the way.|Kokopelli
-Hwy 313 dispersed camping|camp|2WD|UT|Utah State Route 313, Moab|Designated dispersed sites with big views 20 min north of Moab.|Hwy 313|UT-?313|SR.?313
-Valley of the Gods|route|2WD|UT|Valley of the Gods, Utah|Graded 17-mi loop among buttes with free dispersed camping; impassable when wet.|Valley of the Gods
-Moki Dugway|route|2WD|UT|Moki Dugway, Utah|Graded gravel switchbacks on UT-261; fine for vans, not for long trailers.|Moki Dugway
-Goosenecks area|camp|2WD|UT|Goosenecks State Park, Utah|Rim-edge camping above the San Juan River.|Goosenecks
-Hole-in-the-Rock Road|route|HC|UT|Hole in the Rock Road, Escalante, Utah|Washboard road to slot canyons and dispersed camps; last miles need 4x4.|Hole.in.the.Rock
-Burr Trail|route|2WD|UT|Burr Trail Road, Boulder, Utah|Paved to Capitol Reef boundary, then graded switchbacks; Wolverine loop side trip.|Burr Trail
-Cottonwood Canyon Road (GSENM)|route|HC|UT|Cottonwood Canyon Road, Grand Staircase-Escalante|Clay road from US-89 to Kodachrome; impassable when wet.|Cottonwood Canyon Road
-Cathedral Valley Loop|route|HC|UT|Cathedral Valley, Capitol Reef National Park|Two river fords or long washes; primitive campground; check the ford depth.|Cathedral Valley
-Notom-Bullfrog Road|route|HC|UT|Notom-Bullfrog Road, Utah|Along the Waterpocket Fold; links to the Burr Trail switchbacks.|Notom
-Smoky Mountain Road|route|4x4|UT|Smoky Mountain Road, Kane County, Utah|Remote Kaiparowits route between Big Water and Escalante.|Smoky Mountain Road
-White Pocket|area|4x4|AZ|White Pocket, Vermilion Cliffs National Monument|Deep sand access; slickrock wonderland; no permit needed.|White Pocket
-San Rafael Swell|area|HC|UT|San Rafael Swell, Utah|Free dispersed camping, Buckhorn Wash and Wedge Overlook on graded roads; Behind the Reef and Eva Conover are 4x4.|San Rafael|\bthe Swell\b
-Behind the Reef Road|route|4x4|UT|Behind the Reef Road, San Rafael Swell|Narrow, bouldery after winter rockfall; old uranium mines.|Behind the Reef
-Robbers Roost|area|4x4|UT|Robbers Roost, Utah|Remote canyon country east of Hanksville; long sandy roads.|Robbers Roost|\bthe Roost\b
-Skyline Drive (Manti-La Sal)|route|HC|UT|Skyline Drive, Manti-La Sal National Forest|High ridge road along the Wasatch Plateau; open mid-summer.|Skyline Drive
-SE Utah rock-art loop|route|HC|UT|Comb Ridge, Utah|Comb Ridge, Butler Wash and Bears Ears ruins on dirt roads.|Butler Wash|Wolfman|Comb Ridge
-Alpine Loop (San Juans)|route|4x4|CO|Alpine Loop, Colorado|Engineer and Cinnamon passes between Lake City, Ouray and Silverton; open July–Sept.|Alpine Loop|Engineer Pass|Cinnamon Pass
-Ophir Pass|route|HC|CO|Ophir Pass, Colorado|Shelf road between Silverton and Telluride; easiest San Juan pass.|Ophir Pass
-Imogene Pass|route|4x4|CO|Imogene Pass, Colorado|Ouray to Telluride over 13,000 ft past Tomboy mine.|Imogene
-Black Bear Pass|route|hard 4x4|CO|Black Bear Pass, Colorado|One-way down to Telluride via the tight switchbacks; serious exposure.|Black Bear
-Last Dollar Road|route|HC|CO|Last Dollar Road, Telluride, Colorado|Aspen road above Telluride with free dispersed camping; slick when wet.|Last Dollar
-Stony Pass & Cunningham Gulch|route|4x4|CO|Stony Pass, Colorado|Silverton to the Rio Grande headwaters; camps beside the upper Rio Grande.|Stony Pass
-Poughkeepsie Gulch|route|hard 4x4|CO|Poughkeepsie Gulch, Colorado|Hard San Juan trail near Ouray.|Poughkeepsie
-Mosquito Pass|route|4x4|CO|Mosquito Pass, Colorado|Highest pass road in North America (13,185 ft) between Alma and Leadville.|Mosquito Pass
-Medano Pass|route|4x4|CO|Medano Pass, Great Sand Dunes National Park|Sandy road with creek crossings over to Great Sand Dunes; air down.|Medano
-Schofield Pass|route|hard 4x4|CO|Schofield Pass, Colorado|Crystal Mill side; the Devil's Punchbowl section has been deadly.|Schofield
-Taylor Park|area|HC|CO|Taylor Park Reservoir, Colorado|Dispersed camping, trails and fishing in the Gunnison NF.|Taylor Park
-Hermosa Creek & Bolam Pass|route|HC|CO|Bolam Pass, Colorado|Durango-area forest road; afternoon monsoon storms in July–Aug.|Bolam|Hermosa Creek
-Colorado BDR|route|4x4|CO|Colorado Backcountry Discovery Route|New Mexico to Wyoming through Colorado's high country.|COBDR
-Gravelly Range Road|route|HC|MT|Gravelly Range Road, Montana|~100 mi along the range spine past Black Butte; camping throughout.|Gravelly
-Beartooth Plateau roads|area|HC|MT|Beartooth Highway, Montana|Lakes and dispersed camps off the highway; snow into July.|Beartooth
-Magruder Corridor|route|HC|ID|Magruder Corridor Road, Idaho|~100 mi wilderness corridor between Elk City and Darby; summer only.|Magruder
-Lolo Motorway|route|4x4|ID|Lolo Motorway, Idaho|Historic ridge road along the Lewis & Clark route; permit/season limits.|Lolo Motorway
-St. Anthony Sand Dunes|area|4x4|ID|St. Anthony Sand Dunes, Idaho|Large dune OHV area near Rexburg.|St. Anthony
-Bighorn Mountains forest roads|area|HC|WY|Bighorn National Forest, Wyoming|Dispersed camping on forest roads off US-14/16.|Bighorn National Forest|Bighorns
-Big Bend: River Road|route|HC|TX|River Road, Big Bend National Park|~50 mi primitive road along the Rio Grande; backcountry permit for road camps.|River Road.{0,120}(Big Bend|Rio Grande)|Big Bend.{0,250}River Road
-Big Bend: Old Ore Road|route|HC|TX|Old Ore Road, Big Bend National Park|Rough road to remote camps on the park's east side.|Old Ore
-Big Bend: Black Gap Road|route|4x4|TX|Black Gap Road, Big Bend National Park|Unmaintained, with a steep pour-off climb.|Black Gap
-Big Bend Ranch State Park|area|HC|TX|Big Bend Ranch State Park, Texas|Remote state park with backcountry vehicle camps.|Big Bend Ranch
-K-Trail (Ouachitas)|route|HC|OK|K-Trail, Ouachita National Forest, Oklahoma|Bumpy legal forest route, part of the Trans-Ouachita.|K-Trail|Trans-Ouachita
-Ouachita NF forest roads|area|2WD|AR|Ouachita National Forest, Arkansas|Gentle forest roads and family camps near Sims.|Ouachita NF forest roads|Ouachitas
-Georgia Traverse|route|HC|GA|Georgia Traverse, Chattahoochee National Forest|Easy north Georgia forest route; small creek crossing.|Georgia Traverse
-Big Frog loop|route|HC|TN|Big Frog Wilderness, Tennessee|Forest roads around the Big Frog area.|Big Frog
-Uwharrie NF|area|HC|NC|Uwharrie National Forest, North Carolina|OHV trails and a trailer-friendly horse camp.|Uwharrie
-Blue Ridge Parkway spur-road camps|area|HC|NC|Linville Falls, North Carolina|Wild camps on forest spur roads off the parkway (not on it).|spur roads off the Blue Ridge|NC 105
-George Washington & Jefferson NF dispersed|area|HC|VA|George Washington National Forest, Virginia|Dispersed camping off forest roads unless posted; 2–2.5 hr from DC.|George Washington and Jefferson|GW NF|Big Levels
-Upper Peninsula overland|area|HC|MI|Keweenaw Peninsula, Michigan|Two-tracks to Lake Superior camps; Copper Harbor and the Porcupines.|U.P. Overland|Keweenaw
-North Maine Woods|area|HC|ME|North Maine Woods, Maine|Private logging roads with gate fees; yield to log trucks; blaze orange in hunting season.|North Maine Woods
-White Mountain NF roads|area|HC|NH|White Mountain National Forest, New Hampshire|Forest roads and dispersed areas; get the latest forest map.|White Mountain NF
-Trans-America Trail|route|HC|TN|Tellico Plains, Tennessee|Dual-sport route Tennessee to Oregon; most of it drivable in a 4x4.|Trans.?Am(erica)? Trail
-Continental Divide route|route|4x4|CO|Continental Divide, Colorado|Multi-week dirt route along the divide from Montana to the Mexican border.|Continental Divide (trip|run|route|Trail|Ride)
-Dalton Highway|route|HC|AK|Dalton Highway, Alaska|Gravel haul road to Deadhorse; big trucks, flying rocks, few services.|Dalton Highway|\bthe Dalton\b|Haul Road
-Denali Highway|route|2WD|AK|Denali Highway, Alaska|Mostly gravel, 135 mi, summer only; camp anywhere along it.|Denali Highway
-Dempster Highway|route|HC|YT|Dempster Highway, Yukon|Gravel to Inuvik/Tuktoyaktuk; two spares.|Dempster
-Top of the World Highway|route|2WD|YT|Top of the World Highway, Yukon|Gravel link Dawson City–Chicken, AK; summer border hours.|Top of the World Highway
+# name|kind|tag|state|geocode query|near lon,lat|notes|source regex
+Mojave Road|route|4x4|CA|Mojave Road, Mojave National Preserve, California|-115.40,35.05|~140 mi, 2–3 days from the Colorado River near the Avi Casino to Afton Canyon. Late fall–March; Soda Lake can be impassable when wet. No services; carry fuel, water and spares.|Mojave Road
+Hole-in-the-Wall area, Mojave Preserve|camp|2WD|CA|Hole-in-the-Wall Campground, Mojave National Preserve|-115.40,35.04|Developed NPS campground reached on paved Black Canyon Rd; common base for Mojave Road runs and the Rings Loop hike.|Hole.in.the.Wall
+Caruthers Canyon camp|camp|HC|CA|Caruthers Canyon, New York Mountains, California|-115.30,35.24|Primitive camp in the New York Mountains off the Mojave Road; freezes at night in spring.|Car+uthers Canyon
+Kelso Dunes|area|2WD|CA|Kelso Dunes, Mojave National Preserve|-115.72,34.91|Graded road to the dunes trailhead; easy first camp in the preserve.|Kelso Dunes
+Afton Canyon|area|HC|CA|Afton Canyon Campground, California|-116.38,35.04|West end of the Mojave Road; Mojave River crossings and trains in the canyon; mosquitoes at the campground.|Afton Canyon
+Death Valley: Titus Canyon|route|HC|CA|Titus Canyon Road, Death Valley National Park|-117.05,36.82|One-way, east to west from near Beatty past Leadfield ghost town. Often closed after storms; check NPS road status.|Titus Canyon
+Death Valley: Racetrack Road|route|HC|CA|Racetrack Playa, Death Valley National Park|-117.56,36.68|Long, tire-eating washboard to Teakettle Junction and the moving rocks; two spares recommended. Not for a 2WD van.|Racetrack|Teakettle
+Death Valley: Lippincott Road|route|4x4|CA|Lippincott Mine, Death Valley National Park|-117.62,36.70|Narrow, ledgy, washed-out grade between the Racetrack and Saline Valley; warning sign at the top.|Lippincott
+Saline Valley Warm Springs|camp|HC|CA|Saline Valley Warm Springs, Death Valley National Park|-117.77,36.80|Volunteer-kept springs with free camping, burros and military jet flyovers. ~50 mi of washboard from pavement; North/South Pass can snow in. Best Nov and Mar–Apr.|Saline Valley
+Steel Pass & Dedeckera Canyon|route|hard 4x4|CA|Steel Pass, Death Valley National Park|-117.66,37.02|Eureka Dunes to Saline Valley through a tight canyon with ledges; don't go alone.|Steel Pass|Dedeckera
+Eureka Dunes|camp|HC|CA|Eureka Dunes, Death Valley National Park|-117.68,37.10|Dry camp at the foot of ~700 ft dunes; worst washboard in the park on the way; windy in spring.|Eureka Dunes
+Death Valley: Hunter Mountain & Lee Flat|route|HC|CA|Hunter Mountain, Death Valley National Park|-117.52,36.55|Joshua tree flats and pinyon; snow can block Hunter Mountain in winter; nights near 20°F.|Hunter Mountain|Lee Flat
+Death Valley: Butte Valley, Mengel Pass & Goler Wash|route|4x4|CA|Mengel Pass, Death Valley National Park|-117.08,35.95|Warm Springs Canyon into Butte Valley cabins, then a rocky step over Mengel Pass to Goler Wash. Trucks have high-centered here.|Mengel|Butte Valley|Goler
+Death Valley: Echo Canyon|route|HC|CA|Echo Canyon, Death Valley National Park|-116.75,36.47|Mild to the Eye of the Needle and the Inyo Mine; rougher beyond.|Echo Canyon
+Death Valley: Marble Canyon|route|HC|CA|Marble Canyon, Death Valley National Park|-117.28,36.63|Drive to road's end and continue on foot through the narrows.|Marble Canyon
+Death Valley: Cottonwood Canyon|route|HC|CA|Cottonwood Canyon Road, Death Valley National Park|-117.20,36.62|Sandy wash road from Stovepipe Wells; spring wildflowers.|Cottonwood Canyon(?! Road \()
+Homestake Dry Camp|camp|HC|CA|Homestake Dry Camp, Death Valley National Park|-117.57,36.64|Primitive camp near the Racetrack; very cold nights in late fall.|Homestake
+Mesquite Spring Campground|camp|2WD|CA|Mesquite Spring Campground, Death Valley National Park|-117.37,36.96|Paved-access NPS campground in the north end; base for Ubehebe and the Racetrack.|Mesquite Spring
+Ballarat & Panamint Valley|area|HC|CA|Ballarat, California|-117.23,36.05|Ghost town base camp for Panamint Valley canyon runs; fuel in Trona or Panamint Springs.|Ballarat|Panamint Valley
+Inyo Salt Tram & Cerro Gordo|route|4x4|CA|Cerro Gordo, Inyo County, California|-117.80,36.54|Steep scree road from Lone Pine side to the salt tram summit cabin; Cerro Gordo town needs advance reservations. Cold and windy in fall.|Salt Tram|Cerro Gordo
+Alabama Hills|area|2WD|CA|Alabama Hills, Lone Pine, California|-118.13,36.61|BLM dispersed camping below Mt Whitney on graded roads; now designated sites and a camping permit in parts.|Alabama Hills
+Coyote Flat|area|4x4|CA|Coyote Flat, Inyo National Forest|-118.43,37.20|High plateau above Bishop with lakes and dispersed camps; rough climb, summer only.|Coyote Flat
+White Mountains & Bristlecone Forest|area|2WD|CA|Ancient Bristlecone Pine Forest, California|-118.17,37.39|Paved to Schulman Grove, graded dirt to Patriarch Grove; high and cold, snow closes it in winter.|Bristlecone|Patriarch Grove
+Papoose Flat|area|HC|CA|Papoose Flat, Inyo Mountains, California|-118.11,37.02|Granite domes camp in the Inyo Mountains east of Big Pine.|Papoose
+Anza-Borrego backcountry|area|HC|CA|Anza-Borrego Desert State Park, California|-116.35,33.20|Free dispersed camping park-wide; washes are sandy (air down). Best Nov–Apr.|Anza.Borrego
+Coyote Canyon (Anza-Borrego)|route|4x4|CA|Coyote Canyon, Anza-Borrego Desert State Park|-116.45,33.37|Upper canyon opens Oct 1; lower canyon closed in summer for bighorn and after storms; water crossings.|Coyote Canyon
+Sheep Canyon (Anza-Borrego)|route|4x4|CA|Sheep Canyon, Anza-Borrego Desert State Park|-116.47,33.39|Camp area up Coyote Canyon's side; rattlesnakes in warm months.|Sheep Canyon
+Ocotillo Wells SVRA|area|4x4|CA|Ocotillo Wells State Vehicular Recreation Area|-116.11,33.16|OHV area with open camping next to Anza-Borrego.|Ocotillo Wells
+Bradshaw Trail|route|HC|CA|Bradshaw Trail, Riverside County, California|-115.40,33.55|~65 mi of historic stage road from the Chocolate Mountains toward Blythe; sandy washes; winter only.|Bradshaw Trail
+Old Dale Road (Joshua Tree)|route|HC|CA|Old Dale Road, Joshua Tree National Park|-115.70,34.03|Dirt road into the park from the north past old mines; sandy in spots.|Old Dale
+Berdoo Canyon & Geology Tour Road|route|HC|CA|Geology Tour Road, Joshua Tree National Park|-116.07,33.92|Geology Tour Rd is HC; Berdoo Canyon is rough and washed out at times.|Berdoo|Geology Tour
+Truckhaven Hills|area|4x4|CA|Truckhaven, Salton Sea, California|-116.05,33.30|OHV riding area west of the Salton Sea; best late fall.|Truckhaven
+Glamis Dunes|area|4x4|CA|Glamis, Imperial Sand Dunes, California|-115.07,32.99|Big sand dunes OHV area; permit required; crowded on holiday weekends.|Glamis
+Johnson Valley OHV|area|hard 4x4|CA|Johnson Valley OHV Area, California|-116.60,34.40|King of the Hammers terrain; mix of easy desert roads and hard rock lines.|Johnson Valley
+Bonanza Trail & Bickel Camp|route|HC|CA|Bickel Camp, El Paso Mountains, California|-117.89,35.44|El Paso Mountains mining-history route past a preserved prospector's homestead.|Bickel|Bonanza Trail
+Calico: Odessa & Bismarck Canyons|route|4x4|CA|Odessa Canyon, Calico Mountains, California|-116.85,34.97|Narrow, off-camber canyon trails near Calico; skid plates take hits.|Odessa Canyon|Bismarck Canyon
+Cajon Pass forest roads (3N16)|route|4x4|CA|3N16, San Bernardino National Forest|-117.05,34.32|Forest roads 3N16 and nearby from Cajon Pass toward Big Bear; stay on 3N16, Holcomb Creek is harder.|3N16|3N93|Holcomb Creek
+Hwy 173 dirt state highway|route|HC|CA|California State Route 173, Lake Arrowhead|-117.20,34.30|Unpaved stretch of state highway near Lake Arrowhead; Deep Creek hikes.|Hwy 173
+Pismo / Oceano Dunes|area|4x4|CA|Oceano Dunes State Vehicular Recreation Area|-120.62,35.06|Beach driving and camping on the sand; air down; vehicle access rules have changed—check the park.|Pismo|Oceano Dunes
+Samoa Dunes|area|4x4|CA|Samoa Dunes Recreation Area, Eureka, California|-124.20,40.77|Rare place to drive on the beach in NorCal.|Samoa Dunes
+Lost Coast: Usal Road|route|4x4|CA|Usal Road, Mendocino County, California|-123.83,39.83|County Rd 431 from Hwy 1 to Usal Beach (~6 mi) and on to Shelter Cove (~20 mi). Closed when muddy; soft beach sand; rowdy on holiday weekends.|Usal
+Lost Coast: Mattole Road & King Range|route|2WD|CA|Mattole Road, Petrolia, California|-124.29,40.31|Paved but narrow, steep loop from Ferndale through Petrolia; Mattole Beach BLM camp. Not for big rigs.|Mattole|King Range|Petrolia
+Shelter Cove Road|route|2WD|CA|Shelter Cove Road, Humboldt County, California|-124.00,40.05|Paved, very steep (12–15% grades) and twisty; fine in a van, miserable in an RV.|Shelter Cove
+Cow Mountain OHV|area|4x4|CA|Cow Mountain Recreation Area, Ukiah, California|-123.10,39.12|BLM OHV area east of Ukiah; family trail runs.|Cow Mountain
+California Backcountry Discovery Trail (Mendocino/Six Rivers)|route|HC|CA|Hull Mountain, Mendocino National Forest|-123.00,39.50|~200 mi of NF dirt with camps along the way; roughest near Hull Mountain and behind Ruth Lake. Get both NF maps.|Backcountry Discovery Trail|Hull Mountain|Ruth Lake
+Plumas NF Backcountry Discovery Trail|route|HC|CA|Plumas National Forest, California|-120.80,39.95|Staged NF dirt route through the northern Sierra.|Plumas NF Backcountry
+Los Burros Road (Big Sur)|route|HC|CA|Los Burros Road, Big Sur, California|-121.40,35.88|Dirt road off Hwy 1 to free, no-reservation camps above the coast.|Los Burros
+Ellis Peak & Barker Pass|route|HC|CA|Ellis Peak, Lake Tahoe|-120.18,39.08|Scenic dirt with many unsigned forks; links to the Rubicon staging area.|Ellis Peak|Barker Pass
+Rubicon Trail|route|hard 4x4|CA|Rubicon Trail, El Dorado County, California|-120.30,39.00|Classic hard-core trail from Loon Lake to Lake Tahoe; multi-day, lockers recommended.|Rubicon
+Fordyce Creek Trail|route|hard 4x4|CA|Fordyce Creek, Nevada County, California|-120.53,39.38|Hard-core trail near Truckee; run it with the August Sierra Trek group first.|Fordyce
+Dusy-Ershim Trail|route|hard 4x4|CA|Dusy-Ershim Trail, Sierra National Forest|-119.05,37.15|Week-long wilderness corridor, no recovery services. Experts only.|Dusy
+Hume Lake & Sequoia NF roads|area|2WD|CA|Hume Lake, Sequoia National Forest|-118.91,36.79|Paved access lakes and forest roads near Kings Canyon; SoCal heat escape.|Hume Lake
+Steens Mountain Loop|route|HC|OR|Steens Mountain Loop Road, Oregon|-118.70,42.65|Highest maintained dirt road in Oregon; usually open July–Oct. Page Springs has bad mosquitoes in early summer; Jackman Park is quieter.|Steens
+Alvord Desert|area|HC|OR|Alvord Desert, Oregon|-118.52,42.48|Dry lakebed camping below Steens; drive the playa only when dry. Fuel and milkshakes in Fields.|Alvord
+Owyhee Canyonlands|area|4x4|OR|Owyhee River, Malheur County, Oregon|-117.40,42.80|Remote canyon country; roads become impassable when wet; no services.|Owyhee
+Oregon Backcountry Discovery Route|route|HC|OR|Oregon Backcountry Discovery Route|-120.90,43.60|Four-section north–south route; June best, cold by October.|Oregon Back ?Country Discovery|ORBDR
+Painted Hills & John Day|area|2WD|OR|Painted Hills, John Day Fossil Beds National Monument|-120.27,44.66|Short boardwalks and fossil hikes; side tracks lead to quiet camps.|Painted Hills
+Lake County high-desert loop|route|HC|OR|Lake County, Oregon|-120.40,42.60|Dry lake beds, forested ranges and old logging roads to secluded camps.|Lake County, OR
+Washington BDR|route|HC|WA|Washington Backcountry Discovery Route|-120.50,47.40|Border-to-border Forest Service roads through central Washington; snow into early summer.|WABDR|Washington Backcountry
+Black Rock Desert|area|HC|NV|Black Rock Desert, Nevada|-119.00,40.95|Playa camping and hot springs north of Gerlach; parts are now wilderness; drive the playa only when dry.|Black Rock (Desert|hot)
+Rocky Gap Road|route|HC|NV|Rocky Gap Road, Red Rock Canyon, Nevada|-115.55,36.14|Rock garden over the Spring Mountains ~2 hrs from Las Vegas; worsens every year.|Rocky Gap
+Gold Butte|area|HC|NV|Gold Butte National Monument, Nevada|-114.20,36.27|Remote red-rock monument with rock art; long dirt access; no services.|Gold Butte
+Logandale Trails|area|4x4|NV|Logandale Trails, Nevada|-114.50,36.62|Red sandstone OHV trail system near Overton.|Logandale
+Delamar ghost town|area|HC|NV|Delamar, Lincoln County, Nevada|-114.77,37.46|Large ghost town worth half a day; dry-lake views and wild horses on the way.|Delamar
+Great Basin hot-springs circuit|route|HC|NV|Gerlach, Nevada|-119.36,40.65|Winter loop of remote hot springs across the Great Basin.|hot.springs tour|Great Basin to the Black Rock
+Valley of Fire|area|2WD|NV|Valley of Fire State Park, Nevada|-114.53,36.45|Paved park with two campgrounds; graded side roads only.|Valley of Fire
+Pinto Basin / Joshua Tree backcountry camps|area|HC|CA|Pinto Basin, Joshua Tree National Park|-115.75,33.85|Backcountry board camping off dirt roads in the park's east side.|Pinto Basin
+Mt Lemmon Control Road|route|HC|AZ|Mount Lemmon Control Road, Oracle, Arizona|-110.75,32.50|Back road up the Catalinas from Oracle; seasonal closure mid-Dec to Mar 1 (longer after big snow).|Control Road|Mt Lemmon|Mount Lemmon
+Crown King & Senator Highway|route|HC|AZ|Crown King, Arizona|-112.34,34.21|Rough mountain road to a historic mining town; the Backway from Lake Pleasant is harder.|Crown King|Senator Highway
+Apache Trail (SR 88)|route|HC|AZ|Apache Trail, Arizona|-111.37,33.57|Dirt state highway past Fish Creek Hill; sections closed after fire and floods—check ADOT.|Apache Trail
+Schnebly Hill Road|route|HC|AZ|Schnebly Hill Road, Sedona, Arizona|-111.71,34.88|Rough rocky road from Sedona up to I-17; slow but scenic.|Schnebly
+Four Peaks|area|4x4|AZ|Four Peaks, Tonto National Forest|-111.33,33.68|Tonto NF roads with views; annual cleanup by Copperstate 4 Wheelers.|Four Peaks
+Chiricahua Mountains|area|HC|AZ|Chiricahua Mountains, Arizona|-109.28,31.90|Pinery Canyon and Onion Saddle roads (seasonal); forest camps.|Chiricahua
+Canyon de Chelly canyon floor|route|4x4|AZ|Canyon de Chelly National Monument|-109.45,36.14|Canyon-floor driving only with an authorized Navajo guide; water crossings.|Canyon de Chelly
+Grand Canyon: Tuweep / Toroweap|route|HC|AZ|Toroweep Overlook, Grand Canyon National Park|-113.06,36.21|~60 mi of dirt from Fredonia/Colorado City; last miles rocky. Permit for the small campground; impassable when wet.|Toroweep|Tuweep
+Grand Canyon: Point Sublime|route|HC|AZ|Point Sublime, Grand Canyon National Park|-112.24,36.20|North Rim dirt road to a remote overlook; open mid-May–Oct.|Point Sublime
+Twin Point (Arizona Strip)|camp|HC|AZ|Twin Point, Grand Canyon-Parashant National Monument|-113.65,36.25|Remote overlook camp on the Arizona Strip; quick but far-feeling overnight.|Twin Point
+Arizona Great Western Trail|route|HC|AZ|Great Western Trail, Arizona|-111.90,34.60|Statewide multi-use dirt route; quality varies by section.|Great Western Trail
+Gila & Mogollon backcountry|area|HC|NM|Gila National Forest, New Mexico|-108.30,33.20|Huge forest with hot springs and dispersed camping; slow, winding roads.|Gila (NF|National Forest|Wilderness|Cliff|Hot)|Mogollon
+New Mexico BDR|route|4x4|NM|New Mexico Backcountry Discovery Route|-106.10,34.40|Border-to-border New Mexico route.|NMBDR
+White Rim Road|route|HC|UT|White Rim Road, Canyonlands National Park|-109.90,38.40|~100 mi loop below Island in the Sky; overnight camp permits book out months ahead (White Crack, Airport, Murphy). Shafer or Mineral switchbacks can close after snow or mud.|White Rim
+Shafer Trail|route|HC|UT|Shafer Trail, Canyonlands National Park|-109.81,38.47|Exposed switchbacks from Island in the Sky down to Potash Rd and the White Rim.|Shafer
+Mineral Bottom Road|route|HC|UT|Mineral Bottom Road, Utah|-110.03,38.53|Switchbacks to the Green River; alternate White Rim entrance.|Mineral Bottom
+Lockhart Basin|route|4x4|UT|Lockhart Basin Road, Utah|-109.63,38.35|Rough link between Moab and the Needles area; done with toddlers aboard by slow-going families.|Lockhart
+Chicken Corners|route|HC|UT|Chicken Corners, Moab, Utah|-109.66,38.41|Kane Creek road to a narrow ledge above the Colorado; mild but exposed.|Chicken Corners
+Elephant Hill & Needles 4x4 roads|route|hard 4x4|UT|Elephant Hill, Canyonlands National Park|-109.83,38.14|Steep slickrock steps and switchbacks; permits required; Bobby's Hole can be impassable.|Elephant Hill|Bobby.s Hole
+Beef Basin|area|4x4|UT|Beef Basin, San Juan County, Utah|-109.92,37.97|Remote ruins and camps south of the Needles; access from Elk Ridge.|Beef Basin
+Maze District & Flint Trail|route|4x4|UT|Flint Trail, Canyonlands National Park|-110.15,38.17|Most remote park district; Flint Trail switchbacks to the Land of Standing Rocks and Doll House. Permit required; plan a week.|\bMaze\b|Flint Trail|Doll ?House|Hans Flat
+Top of the World Trail (Moab)|route|hard 4x4|UT|Top of the World, Moab, Utah|-109.28,38.75|Technical climb to a cliff-edge view; only with time and experience.|Top of the World Trail|Top of the World near Moab
+Behind the Rocks (Moab)|route|hard 4x4|UT|Behind the Rocks, Moab, Utah|-109.53,38.50|Roll-cage territory.|Behind the Rocks
+Gemini Bridges|route|HC|UT|Gemini Bridges, Moab, Utah|-109.70,38.58|Popular mild Moab road to twin natural bridges.|Gemini Bridges
+Long Canyon (Moab)|route|HC|UT|Long Canyon Road, Moab, Utah|-109.66,38.56|Canyon road from Potash to Dead Horse with a giant boulder passage.|Long Canyon
+Onion Creek|route|HC|UT|Onion Creek Road, Moab, Utah|-109.29,38.70|Red-rock creek road with many crossings; flash-flood prone.|Onion Creek
+Kokopelli's Trail|route|4x4|UT|Kokopelli's Trail, Utah|-109.20,38.90|Fruita to Moab mixed dirt route; camp areas along the way.|Kokopelli
+Hwy 313 dispersed camping|camp|2WD|UT|Utah State Route 313, Moab|-109.72,38.62|Designated dispersed sites with big views 20 min north of Moab.|Hwy 313|UT-?313|SR.?313
+Valley of the Gods|route|2WD|UT|Valley of the Gods, Utah|-109.85,37.25|Graded 17-mi loop among buttes with free dispersed camping; impassable when wet.|Valley of the Gods
+Moki Dugway|route|2WD|UT|Moki Dugway, Utah|-109.94,37.27|Graded gravel switchbacks on UT-261; fine for vans, not for long trailers.|Moki Dugway
+Goosenecks area|camp|2WD|UT|Goosenecks State Park, Utah|-109.93,37.17|Rim-edge camping above the San Juan River.|Goosenecks
+Hole-in-the-Rock Road|route|HC|UT|Hole in the Rock Road, Escalante, Utah|-111.20,37.45|Washboard road to slot canyons and dispersed camps; last miles need 4x4.|Hole.in.the.Rock
+Burr Trail|route|2WD|UT|Burr Trail Road, Boulder, Utah|-111.15,37.85|Paved to Capitol Reef boundary, then graded switchbacks; Wolverine loop side trip.|Burr Trail
+Cottonwood Canyon Road (GSENM)|route|HC|UT|Cottonwood Canyon Road, Grand Staircase-Escalante|-111.85,37.30|Clay road from US-89 to Kodachrome; impassable when wet.|Cottonwood Canyon Road
+Cathedral Valley Loop|route|HC|UT|Cathedral Valley, Capitol Reef National Park|-111.35,38.47|Two river fords or long washes; primitive campground; check the ford depth.|Cathedral Valley
+Notom-Bullfrog Road|route|HC|UT|Notom-Bullfrog Road, Utah|-111.07,37.98|Along the Waterpocket Fold; links to the Burr Trail switchbacks.|Notom
+Smoky Mountain Road|route|4x4|UT|Smoky Mountain Road, Kane County, Utah|-111.55,37.25|Remote Kaiparowits route between Big Water and Escalante.|Smoky Mountain Road
+White Pocket|area|4x4|AZ|White Pocket, Vermilion Cliffs National Monument|-111.88,36.96|Deep sand access; slickrock wonderland; no permit needed.|White Pocket
+San Rafael Swell|area|HC|UT|San Rafael Swell, Utah|-110.80,38.95|Free dispersed camping, Buckhorn Wash and Wedge Overlook on graded roads; Behind the Reef and Eva Conover are 4x4.|San Rafael|\bthe Swell\b
+Behind the Reef Road|route|4x4|UT|Behind the Reef Road, San Rafael Swell|-110.73,38.62|Narrow, bouldery after winter rockfall; old uranium mines.|Behind the Reef
+Robbers Roost|area|4x4|UT|Robbers Roost, Utah|-110.42,38.37|Remote canyon country east of Hanksville; long sandy roads.|Robbers Roost|\bthe Roost\b
+Skyline Drive (Manti-La Sal)|route|HC|UT|Skyline Drive, Manti-La Sal National Forest|-111.50,39.40|High ridge road along the Wasatch Plateau; open mid-summer.|Skyline Drive
+SE Utah rock-art loop|route|HC|UT|Comb Ridge, Utah|-109.67,37.55|Comb Ridge, Butler Wash and Bears Ears ruins on dirt roads.|Butler Wash|Wolfman|Comb Ridge
+Alpine Loop (San Juans)|route|4x4|CO|Alpine Loop, Colorado|-107.55,37.98|Engineer and Cinnamon passes between Lake City, Ouray and Silverton; open July–Sept.|Alpine Loop|Engineer Pass|Cinnamon Pass
+Ophir Pass|route|HC|CO|Ophir Pass, Colorado|-107.78,37.85|Shelf road between Silverton and Telluride; easiest San Juan pass.|Ophir Pass
+Imogene Pass|route|4x4|CO|Imogene Pass, Colorado|-107.73,37.93|Ouray to Telluride over 13,000 ft past Tomboy mine.|Imogene
+Black Bear Pass|route|hard 4x4|CO|Black Bear Pass, Colorado|-107.74,37.90|One-way down to Telluride via the tight switchbacks; serious exposure.|Black Bear
+Last Dollar Road|route|HC|CO|Last Dollar Road, Telluride, Colorado|-107.88,37.98|Aspen road above Telluride with free dispersed camping; slick when wet.|Last Dollar
+Stony Pass & Cunningham Gulch|route|4x4|CO|Stony Pass, Colorado|-107.55,37.80|Silverton to the Rio Grande headwaters; camps beside the upper Rio Grande.|Stony Pass
+Poughkeepsie Gulch|route|hard 4x4|CO|Poughkeepsie Gulch, Colorado|-107.63,37.93|Hard San Juan trail near Ouray.|Poughkeepsie
+Mosquito Pass|route|4x4|CO|Mosquito Pass, Colorado|-106.19,39.28|Highest pass road in North America (13,185 ft) between Alma and Leadville.|Mosquito Pass
+Medano Pass|route|4x4|CO|Medano Pass, Great Sand Dunes National Park|-105.37,37.86|Sandy road with creek crossings over to Great Sand Dunes; air down.|Medano
+Schofield Pass|route|hard 4x4|CO|Schofield Pass, Colorado|-107.05,39.02|Crystal Mill side; the Devil's Punchbowl section has been deadly.|Schofield
+Taylor Park|area|HC|CO|Taylor Park Reservoir, Colorado|-106.58,38.84|Dispersed camping, trails and fishing in the Gunnison NF.|Taylor Park
+Hermosa Creek & Bolam Pass|route|HC|CO|Bolam Pass, Colorado|-107.89,37.72|Durango-area forest road; afternoon monsoon storms in July–Aug.|Bolam|Hermosa Creek
+Colorado BDR|route|4x4|CO|Colorado Backcountry Discovery Route|-106.50,39.00|New Mexico to Wyoming through Colorado's high country.|COBDR
+Gravelly Range Road|route|HC|MT|Gravelly Range Road, Montana|-111.76,45.10|~100 mi along the range spine past Black Butte; camping throughout.|Gravelly
+Beartooth Plateau roads|area|HC|MT|Beartooth Highway, Montana|-109.45,44.95|Lakes and dispersed camps off the highway; snow into July.|Beartooth
+Magruder Corridor|route|HC|ID|Magruder Corridor Road, Idaho|-114.80,45.68|~100 mi wilderness corridor between Elk City and Darby; summer only.|Magruder
+Lolo Motorway|route|4x4|ID|Lolo Motorway, Idaho|-115.40,46.45|Historic ridge road along the Lewis & Clark route; permit/season limits.|Lolo Motorway
+St. Anthony Sand Dunes|area|4x4|ID|St. Anthony Sand Dunes, Idaho|-111.87,43.98|Large dune OHV area near Rexburg.|St. Anthony
+Bighorn Mountains forest roads|area|HC|WY|Bighorn National Forest, Wyoming|-107.30,44.55|Dispersed camping on forest roads off US-14/16.|Bighorn National Forest|Bighorns
+Big Bend: River Road|route|HC|TX|River Road, Big Bend National Park|-103.35,29.15|~50 mi primitive road along the Rio Grande; backcountry permit for road camps.|River Road.{0,120}(Big Bend|Rio Grande)|Big Bend.{0,250}River Road
+Big Bend: Old Ore Road|route|HC|TX|Old Ore Road, Big Bend National Park|-103.05,29.35|Rough road to remote camps on the park's east side.|Old Ore
+Big Bend: Black Gap Road|route|4x4|TX|Black Gap Road, Big Bend National Park|-102.98,29.12|Unmaintained, with a steep pour-off climb.|Black Gap
+Big Bend Ranch State Park|area|HC|TX|Big Bend Ranch State Park, Texas|-104.07,29.53|Remote state park with backcountry vehicle camps.|Big Bend Ranch
+K-Trail (Ouachitas)|route|HC|OK|K-Trail, Ouachita National Forest, Oklahoma|-95.00,34.61|Bumpy legal forest route, part of the Trans-Ouachita.|K-Trail|Trans-Ouachita
+Ouachita NF forest roads|area|2WD|AR|Ouachita National Forest, Arkansas|-93.82,34.70|Gentle forest roads and family camps near Sims.|Ouachita NF forest roads|Ouachitas
+Georgia Traverse|route|HC|GA|Georgia Traverse, Chattahoochee National Forest|-84.00,34.70|Easy north Georgia forest route; small creek crossing.|Georgia Traverse
+Big Frog loop|route|HC|TN|Big Frog Wilderness, Tennessee|-84.52,35.02|Forest roads around the Big Frog area.|Big Frog
+Uwharrie NF|area|HC|NC|Uwharrie National Forest, North Carolina|-80.04,35.43|OHV trails and a trailer-friendly horse camp.|Uwharrie
+Blue Ridge Parkway spur-road camps|area|HC|NC|Linville Falls, North Carolina|-81.93,35.95|Wild camps on forest spur roads off the parkway (not on it).|spur roads off the Blue Ridge|NC 105
+George Washington & Jefferson NF dispersed|area|HC|VA|George Washington National Forest, Virginia|-79.20,37.78|Dispersed camping off forest roads unless posted; 2–2.5 hr from DC.|George Washington and Jefferson|GW NF|Big Levels
+Upper Peninsula overland|area|HC|MI|Keweenaw Peninsula, Michigan|-88.56,47.12|Two-tracks to Lake Superior camps; Copper Harbor and the Porcupines.|U.P. Overland|Keweenaw
+North Maine Woods|area|HC|ME|North Maine Woods, Maine|-69.60,46.40|Private logging roads with gate fees; yield to log trucks; blaze orange in hunting season.|North Maine Woods
+White Mountain NF roads|area|HC|NH|White Mountain National Forest, New Hampshire|-71.52,44.11|Forest roads and dispersed areas; get the latest forest map.|White Mountain NF
+Trans-America Trail|route|HC|TN|Tellico Plains, Tennessee|-84.29,35.36|Dual-sport route Tennessee to Oregon; most of it drivable in a 4x4.|Trans.?Am(erica)? Trail
+Continental Divide route|route|4x4|CO|Continental Divide, Colorado|-106.40,38.60|Multi-week dirt route along the divide from Montana to the Mexican border.|Continental Divide (trip|run|route|Trail|Ride)
+Dalton Highway|route|HC|AK|Dalton Highway, Alaska|-149.72,65.88|Gravel haul road to Deadhorse; big trucks, flying rocks, few services.|Dalton Highway|\bthe Dalton\b|Haul Road
+Denali Highway|route|2WD|AK|Denali Highway, Alaska|-148.94,63.39|Mostly gravel, 135 mi, summer only; camp anywhere along it.|Denali Highway
+Dempster Highway|route|HC|YT|Dempster Highway, Yukon|-136.72,66.37|Gravel to Inuvik/Tuktoyaktuk; two spares.|Dempster
+Top of the World Highway|route|2WD|YT|Top of the World Highway, Yukon|-139.46,64.07|Gravel link Dawson City–Chicken, AK; summer border hours.|Top of the World Highway

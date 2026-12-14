@@ -29,7 +29,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Mojave Road, Mojave National Preserve, California"
+  "geocode_query": "Mojave Road, Mojave National Preserve, California",
+  "near": [
+   -115.4,
+   35.05
+  ]
  },
  {
   "id": "hole-in-the-wall-area-mojave-preserve",
@@ -61,7 +65,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Hole-in-the-Wall Campground, Mojave National Preserve"
+  "geocode_query": "Hole-in-the-Wall Campground, Mojave National Preserve",
+  "near": [
+   -115.4,
+   35.04
+  ]
  },
  {
   "id": "caruthers-canyon-camp",
@@ -83,7 +91,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Caruthers Canyon, New York Mountains, California"
+  "geocode_query": "Caruthers Canyon, New York Mountains, California",
+  "near": [
+   -115.3,
+   35.24
+  ]
  },
  {
   "id": "kelso-dunes",
@@ -115,7 +127,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Kelso Dunes, Mojave National Preserve"
+  "geocode_query": "Kelso Dunes, Mojave National Preserve",
+  "near": [
+   -115.72,
+   34.91
+  ]
  },
  {
   "id": "afton-canyon",
@@ -147,7 +163,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Afton Canyon Campground, California"
+  "geocode_query": "Afton Canyon Campground, California",
+  "near": [
+   -116.38,
+   35.04
+  ]
  },
  {
   "id": "death-valley-titus-canyon",
@@ -179,7 +199,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Titus Canyon Road, Death Valley National Park"
+  "geocode_query": "Titus Canyon Road, Death Valley National Park",
+  "near": [
+   -117.05,
+   36.82
+  ]
  },
  {
   "id": "death-valley-racetrack-road",
@@ -211,7 +235,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Racetrack Playa, Death Valley National Park"
+  "geocode_query": "Racetrack Playa, Death Valley National Park",
+  "near": [
+   -117.56,
+   36.68
+  ]
  },
  {
   "id": "death-valley-lippincott-road",
@@ -243,7 +271,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Lippincott Mine, Death Valley National Park"
+  "geocode_query": "Lippincott Mine, Death Valley National Park",
+  "near": [
+   -117.62,
+   36.7
+  ]
  },
  {
   "id": "saline-valley-warm-springs",
@@ -275,7 +307,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Saline Valley Warm Springs, Death Valley National Park"
+  "geocode_query": "Saline Valley Warm Springs, Death Valley National Park",
+  "near": [
+   -117.77,
+   36.8
+  ]
  },
  {
   "id": "steel-pass-dedeckera-canyon",
@@ -307,7 +343,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Steel Pass, Death Valley National Park"
+  "geocode_query": "Steel Pass, Death Valley National Park",
+  "near": [
+   -117.66,
+   37.02
+  ]
  },
  {
   "id": "eureka-dunes",
@@ -339,7 +379,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Eureka Dunes, Death Valley National Park"
+  "geocode_query": "Eureka Dunes, Death Valley National Park",
+  "near": [
+   -117.68,
+   37.1
+  ]
  },
  {
   "id": "death-valley-hunter-mountain-lee-flat",
@@ -371,7 +415,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Hunter Mountain, Death Valley National Park"
+  "geocode_query": "Hunter Mountain, Death Valley National Park",
+  "near": [
+   -117.52,
+   36.55
+  ]
  },
  {
   "id": "death-valley-butte-valley-mengel-pass-goler-wash",
@@ -403,7 +451,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Mengel Pass, Death Valley National Park"
+  "geocode_query": "Mengel Pass, Death Valley National Park",
+  "near": [
+   -117.08,
+   35.95
+  ]
  },
  {
   "id": "death-valley-echo-canyon",
@@ -435,7 +487,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Echo Canyon, Death Valley National Park"
+  "geocode_query": "Echo Canyon, Death Valley National Park",
+  "near": [
+   -116.75,
+   36.47
+  ]
  },
  {
   "id": "death-valley-marble-canyon",
@@ -467,7 +523,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Marble Canyon, Death Valley National Park"
+  "geocode_query": "Marble Canyon, Death Valley National Park",
+  "near": [
+   -117.28,
+   36.63
+  ]
  },
  {
   "id": "death-valley-cottonwood-canyon",
@@ -499,7 +559,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Cottonwood Canyon Road, Death Valley National Park"
+  "geocode_query": "Cottonwood Canyon Road, Death Valley National Park",
+  "near": [
+   -117.2,
+   36.62
+  ]
  },
  {
   "id": "homestake-dry-camp",
@@ -521,7 +585,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Homestake Dry Camp, Death Valley National Park"
+  "geocode_query": "Homestake Dry Camp, Death Valley National Park",
+  "near": [
+   -117.57,
+   36.64
+  ]
  },
  {
   "id": "mesquite-spring-campground",
@@ -553,7 +621,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Mesquite Spring Campground, Death Valley National Park"
+  "geocode_query": "Mesquite Spring Campground, Death Valley National Park",
+  "near": [
+   -117.37,
+   36.96
+  ]
  },
  {
   "id": "ballarat-panamint-valley",
@@ -585,7 +657,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Ballarat, California"
+  "geocode_query": "Ballarat, California",
+  "near": [
+   -117.23,
+   36.05
+  ]
  },
  {
   "id": "inyo-salt-tram-cerro-gordo",
@@ -617,7 +693,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Cerro Gordo, Inyo County, California"
+  "geocode_query": "Cerro Gordo, Inyo County, California",
+  "near": [
+   -117.8,
+   36.54
+  ]
  },
  {
   "id": "alabama-hills",
@@ -649,7 +729,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Alabama Hills, Lone Pine, California"
+  "geocode_query": "Alabama Hills, Lone Pine, California",
+  "near": [
+   -118.13,
+   36.61
+  ]
  },
  {
   "id": "coyote-flat",
@@ -681,7 +765,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Coyote Flat, Inyo National Forest"
+  "geocode_query": "Coyote Flat, Inyo National Forest",
+  "near": [
+   -118.43,
+   37.2
+  ]
  },
  {
   "id": "white-mountains-bristlecone-forest",
@@ -713,7 +801,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Ancient Bristlecone Pine Forest, California"
+  "geocode_query": "Ancient Bristlecone Pine Forest, California",
+  "near": [
+   -118.17,
+   37.39
+  ]
  },
  {
   "id": "papoose-flat",
@@ -745,7 +837,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Papoose Flat, Inyo Mountains, California"
+  "geocode_query": "Papoose Flat, Inyo Mountains, California",
+  "near": [
+   -118.11,
+   37.02
+  ]
  },
  {
   "id": "anza-borrego-backcountry",
@@ -777,7 +873,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Anza-Borrego Desert State Park, California"
+  "geocode_query": "Anza-Borrego Desert State Park, California",
+  "near": [
+   -116.35,
+   33.2
+  ]
  },
  {
   "id": "coyote-canyon-anza-borrego",
@@ -804,7 +904,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Coyote Canyon, Anza-Borrego Desert State Park"
+  "geocode_query": "Coyote Canyon, Anza-Borrego Desert State Park",
+  "near": [
+   -116.45,
+   33.37
+  ]
  },
  {
   "id": "sheep-canyon-anza-borrego",
@@ -836,7 +940,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Sheep Canyon, Anza-Borrego Desert State Park"
+  "geocode_query": "Sheep Canyon, Anza-Borrego Desert State Park",
+  "near": [
+   -116.47,
+   33.39
+  ]
  },
  {
   "id": "ocotillo-wells-svra",
@@ -868,7 +976,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Ocotillo Wells State Vehicular Recreation Area"
+  "geocode_query": "Ocotillo Wells State Vehicular Recreation Area",
+  "near": [
+   -116.11,
+   33.16
+  ]
  },
  {
   "id": "bradshaw-trail",
@@ -900,7 +1012,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Bradshaw Trail, Riverside County, California"
+  "geocode_query": "Bradshaw Trail, Riverside County, California",
+  "near": [
+   -115.4,
+   33.55
+  ]
  },
  {
   "id": "old-dale-road-joshua-tree",
@@ -932,7 +1048,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Old Dale Road, Joshua Tree National Park"
+  "geocode_query": "Old Dale Road, Joshua Tree National Park",
+  "near": [
+   -115.7,
+   34.03
+  ]
  },
  {
   "id": "berdoo-canyon-geology-tour-road",
@@ -964,7 +1084,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Geology Tour Road, Joshua Tree National Park"
+  "geocode_query": "Geology Tour Road, Joshua Tree National Park",
+  "near": [
+   -116.07,
+   33.92
+  ]
  },
  {
   "id": "truckhaven-hills",
@@ -991,7 +1115,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Truckhaven, Salton Sea, California"
+  "geocode_query": "Truckhaven, Salton Sea, California",
+  "near": [
+   -116.05,
+   33.3
+  ]
  },
  {
   "id": "glamis-dunes",
@@ -1018,7 +1146,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Glamis, Imperial Sand Dunes, California"
+  "geocode_query": "Glamis, Imperial Sand Dunes, California",
+  "near": [
+   -115.07,
+   32.99
+  ]
  },
  {
   "id": "johnson-valley-ohv",
@@ -1035,7 +1167,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Johnson Valley OHV Area, California"
+  "geocode_query": "Johnson Valley OHV Area, California",
+  "near": [
+   -116.6,
+   34.4
+  ]
  },
  {
   "id": "bonanza-trail-bickel-camp",
@@ -1057,7 +1193,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Bickel Camp, El Paso Mountains, California"
+  "geocode_query": "Bickel Camp, El Paso Mountains, California",
+  "near": [
+   -117.89,
+   35.44
+  ]
  },
  {
   "id": "calico-odessa-bismarck-canyons",
@@ -1079,7 +1219,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Odessa Canyon, Calico Mountains, California"
+  "geocode_query": "Odessa Canyon, Calico Mountains, California",
+  "near": [
+   -116.85,
+   34.97
+  ]
  },
  {
   "id": "cajon-pass-forest-roads-3n16",
@@ -1096,7 +1240,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "3N16, San Bernardino National Forest"
+  "geocode_query": "3N16, San Bernardino National Forest",
+  "near": [
+   -117.05,
+   34.32
+  ]
  },
  {
   "id": "hwy-173-dirt-state-highway",
@@ -1113,7 +1261,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "California State Route 173, Lake Arrowhead"
+  "geocode_query": "California State Route 173, Lake Arrowhead",
+  "near": [
+   -117.2,
+   34.3
+  ]
  },
  {
   "id": "pismo-oceano-dunes",
@@ -1145,7 +1297,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Oceano Dunes State Vehicular Recreation Area"
+  "geocode_query": "Oceano Dunes State Vehicular Recreation Area",
+  "near": [
+   -120.62,
+   35.06
+  ]
  },
  {
   "id": "samoa-dunes",
@@ -1162,7 +1318,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Samoa Dunes Recreation Area, Eureka, California"
+  "geocode_query": "Samoa Dunes Recreation Area, Eureka, California",
+  "near": [
+   -124.2,
+   40.77
+  ]
  },
  {
   "id": "lost-coast-usal-road",
@@ -1194,7 +1354,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Usal Road, Mendocino County, California"
+  "geocode_query": "Usal Road, Mendocino County, California",
+  "near": [
+   -123.83,
+   39.83
+  ]
  },
  {
   "id": "lost-coast-mattole-road-king-range",
@@ -1226,7 +1390,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Mattole Road, Petrolia, California"
+  "geocode_query": "Mattole Road, Petrolia, California",
+  "near": [
+   -124.29,
+   40.31
+  ]
  },
  {
   "id": "shelter-cove-road",
@@ -1258,7 +1426,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Shelter Cove Road, Humboldt County, California"
+  "geocode_query": "Shelter Cove Road, Humboldt County, California",
+  "near": [
+   -124.0,
+   40.05
+  ]
  },
  {
   "id": "cow-mountain-ohv",
@@ -1275,7 +1447,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Cow Mountain Recreation Area, Ukiah, California"
+  "geocode_query": "Cow Mountain Recreation Area, Ukiah, California",
+  "near": [
+   -123.1,
+   39.12
+  ]
  },
  {
   "id": "california-backcountry-discovery-trail-mendocino-six-rivers",
@@ -1297,7 +1473,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Hull Mountain, Mendocino National Forest"
+  "geocode_query": "Hull Mountain, Mendocino National Forest",
+  "near": [
+   -123.0,
+   39.5
+  ]
  },
  {
   "id": "plumas-nf-backcountry-discovery-trail",
@@ -1314,7 +1494,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Plumas National Forest, California"
+  "geocode_query": "Plumas National Forest, California",
+  "near": [
+   -120.8,
+   39.95
+  ]
  },
  {
   "id": "los-burros-road-big-sur",
@@ -1331,7 +1515,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Los Burros Road, Big Sur, California"
+  "geocode_query": "Los Burros Road, Big Sur, California",
+  "near": [
+   -121.4,
+   35.88
+  ]
  },
  {
   "id": "ellis-peak-barker-pass",
@@ -1348,7 +1536,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Ellis Peak, Lake Tahoe"
+  "geocode_query": "Ellis Peak, Lake Tahoe",
+  "near": [
+   -120.18,
+   39.08
+  ]
  },
  {
   "id": "rubicon-trail",
@@ -1380,7 +1572,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Rubicon Trail, El Dorado County, California"
+  "geocode_query": "Rubicon Trail, El Dorado County, California",
+  "near": [
+   -120.3,
+   39.0
+  ]
  },
  {
   "id": "fordyce-creek-trail",
@@ -1397,7 +1593,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Fordyce Creek, Nevada County, California"
+  "geocode_query": "Fordyce Creek, Nevada County, California",
+  "near": [
+   -120.53,
+   39.38
+  ]
  },
  {
   "id": "dusy-ershim-trail",
@@ -1419,7 +1619,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Dusy-Ershim Trail, Sierra National Forest"
+  "geocode_query": "Dusy-Ershim Trail, Sierra National Forest",
+  "near": [
+   -119.05,
+   37.15
+  ]
  },
  {
   "id": "hume-lake-sequoia-nf-roads",
@@ -1446,7 +1650,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Hume Lake, Sequoia National Forest"
+  "geocode_query": "Hume Lake, Sequoia National Forest",
+  "near": [
+   -118.91,
+   36.79
+  ]
  },
  {
   "id": "steens-mountain-loop",
@@ -1478,7 +1686,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Steens Mountain Loop Road, Oregon"
+  "geocode_query": "Steens Mountain Loop Road, Oregon",
+  "near": [
+   -118.7,
+   42.65
+  ]
  },
  {
   "id": "alvord-desert",
@@ -1510,7 +1722,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Alvord Desert, Oregon"
+  "geocode_query": "Alvord Desert, Oregon",
+  "near": [
+   -118.52,
+   42.48
+  ]
  },
  {
   "id": "owyhee-canyonlands",
@@ -1542,7 +1758,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Owyhee River, Malheur County, Oregon"
+  "geocode_query": "Owyhee River, Malheur County, Oregon",
+  "near": [
+   -117.4,
+   42.8
+  ]
  },
  {
   "id": "oregon-backcountry-discovery-route",
@@ -1574,7 +1794,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Oregon Backcountry Discovery Route"
+  "geocode_query": "Oregon Backcountry Discovery Route",
+  "near": [
+   -120.9,
+   43.6
+  ]
  },
  {
   "id": "painted-hills-john-day",
@@ -1606,7 +1830,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Painted Hills, John Day Fossil Beds National Monument"
+  "geocode_query": "Painted Hills, John Day Fossil Beds National Monument",
+  "near": [
+   -120.27,
+   44.66
+  ]
  },
  {
   "id": "lake-county-high-desert-loop",
@@ -1623,7 +1851,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Lake County, Oregon"
+  "geocode_query": "Lake County, Oregon",
+  "near": [
+   -120.4,
+   42.6
+  ]
  },
  {
   "id": "washington-bdr",
@@ -1655,7 +1887,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Washington Backcountry Discovery Route"
+  "geocode_query": "Washington Backcountry Discovery Route",
+  "near": [
+   -120.5,
+   47.4
+  ]
  },
  {
   "id": "black-rock-desert",
@@ -1687,7 +1923,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Black Rock Desert, Nevada"
+  "geocode_query": "Black Rock Desert, Nevada",
+  "near": [
+   -119.0,
+   40.95
+  ]
  },
  {
   "id": "rocky-gap-road",
@@ -1709,7 +1949,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Rocky Gap Road, Red Rock Canyon, Nevada"
+  "geocode_query": "Rocky Gap Road, Red Rock Canyon, Nevada",
+  "near": [
+   -115.55,
+   36.14
+  ]
  },
  {
   "id": "gold-butte",
@@ -1741,7 +1985,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Gold Butte National Monument, Nevada"
+  "geocode_query": "Gold Butte National Monument, Nevada",
+  "near": [
+   -114.2,
+   36.27
+  ]
  },
  {
   "id": "logandale-trails",
@@ -1768,7 +2016,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Logandale Trails, Nevada"
+  "geocode_query": "Logandale Trails, Nevada",
+  "near": [
+   -114.5,
+   36.62
+  ]
  },
  {
   "id": "delamar-ghost-town",
@@ -1795,7 +2047,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Delamar, Lincoln County, Nevada"
+  "geocode_query": "Delamar, Lincoln County, Nevada",
+  "near": [
+   -114.77,
+   37.46
+  ]
  },
  {
   "id": "great-basin-hot-springs-circuit",
@@ -1817,7 +2073,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Gerlach, Nevada"
+  "geocode_query": "Gerlach, Nevada",
+  "near": [
+   -119.36,
+   40.65
+  ]
  },
  {
   "id": "valley-of-fire",
@@ -1849,7 +2109,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Valley of Fire State Park, Nevada"
+  "geocode_query": "Valley of Fire State Park, Nevada",
+  "near": [
+   -114.53,
+   36.45
+  ]
  },
  {
   "id": "pinto-basin-joshua-tree-backcountry-camps",
@@ -1871,7 +2135,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Pinto Basin, Joshua Tree National Park"
+  "geocode_query": "Pinto Basin, Joshua Tree National Park",
+  "near": [
+   -115.75,
+   33.85
+  ]
  },
  {
   "id": "mt-lemmon-control-road",
@@ -1898,7 +2166,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Mount Lemmon Control Road, Oracle, Arizona"
+  "geocode_query": "Mount Lemmon Control Road, Oracle, Arizona",
+  "near": [
+   -110.75,
+   32.5
+  ]
  },
  {
   "id": "crown-king-senator-highway",
@@ -1930,7 +2202,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Crown King, Arizona"
+  "geocode_query": "Crown King, Arizona",
+  "near": [
+   -112.34,
+   34.21
+  ]
  },
  {
   "id": "apache-trail-sr-88",
@@ -1962,7 +2238,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Apache Trail, Arizona"
+  "geocode_query": "Apache Trail, Arizona",
+  "near": [
+   -111.37,
+   33.57
+  ]
  },
  {
   "id": "schnebly-hill-road",
@@ -1994,7 +2274,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Schnebly Hill Road, Sedona, Arizona"
+  "geocode_query": "Schnebly Hill Road, Sedona, Arizona",
+  "near": [
+   -111.71,
+   34.88
+  ]
  },
  {
   "id": "four-peaks",
@@ -2021,7 +2305,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Four Peaks, Tonto National Forest"
+  "geocode_query": "Four Peaks, Tonto National Forest",
+  "near": [
+   -111.33,
+   33.68
+  ]
  },
  {
   "id": "chiricahua-mountains",
@@ -2053,7 +2341,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Chiricahua Mountains, Arizona"
+  "geocode_query": "Chiricahua Mountains, Arizona",
+  "near": [
+   -109.28,
+   31.9
+  ]
  },
  {
   "id": "canyon-de-chelly-canyon-floor",
@@ -2085,7 +2377,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Canyon de Chelly National Monument"
+  "geocode_query": "Canyon de Chelly National Monument",
+  "near": [
+   -109.45,
+   36.14
+  ]
  },
  {
   "id": "grand-canyon-tuweep-toroweap",
@@ -2117,7 +2413,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Toroweep Overlook, Grand Canyon National Park"
+  "geocode_query": "Toroweep Overlook, Grand Canyon National Park",
+  "near": [
+   -113.06,
+   36.21
+  ]
  },
  {
   "id": "grand-canyon-point-sublime",
@@ -2149,7 +2449,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Point Sublime, Grand Canyon National Park"
+  "geocode_query": "Point Sublime, Grand Canyon National Park",
+  "near": [
+   -112.24,
+   36.2
+  ]
  },
  {
   "id": "twin-point-arizona-strip",
@@ -2181,7 +2485,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Twin Point, Grand Canyon-Parashant National Monument"
+  "geocode_query": "Twin Point, Grand Canyon-Parashant National Monument",
+  "near": [
+   -113.65,
+   36.25
+  ]
  },
  {
   "id": "arizona-great-western-trail",
@@ -2203,7 +2511,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Great Western Trail, Arizona"
+  "geocode_query": "Great Western Trail, Arizona",
+  "near": [
+   -111.9,
+   34.6
+  ]
  },
  {
   "id": "gila-mogollon-backcountry",
@@ -2235,7 +2547,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Gila National Forest, New Mexico"
+  "geocode_query": "Gila National Forest, New Mexico",
+  "near": [
+   -108.3,
+   33.2
+  ]
  },
  {
   "id": "new-mexico-bdr",
@@ -2262,7 +2578,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "New Mexico Backcountry Discovery Route"
+  "geocode_query": "New Mexico Backcountry Discovery Route",
+  "near": [
+   -106.1,
+   34.4
+  ]
  },
  {
   "id": "white-rim-road",
@@ -2294,7 +2614,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "White Rim Road, Canyonlands National Park"
+  "geocode_query": "White Rim Road, Canyonlands National Park",
+  "near": [
+   -109.9,
+   38.4
+  ]
  },
  {
   "id": "shafer-trail",
@@ -2326,7 +2650,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Shafer Trail, Canyonlands National Park"
+  "geocode_query": "Shafer Trail, Canyonlands National Park",
+  "near": [
+   -109.81,
+   38.47
+  ]
  },
  {
   "id": "mineral-bottom-road",
@@ -2358,7 +2686,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Mineral Bottom Road, Utah"
+  "geocode_query": "Mineral Bottom Road, Utah",
+  "near": [
+   -110.03,
+   38.53
+  ]
  },
  {
   "id": "lockhart-basin",
@@ -2390,7 +2722,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Lockhart Basin Road, Utah"
+  "geocode_query": "Lockhart Basin Road, Utah",
+  "near": [
+   -109.63,
+   38.35
+  ]
  },
  {
   "id": "chicken-corners",
@@ -2422,7 +2758,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Chicken Corners, Moab, Utah"
+  "geocode_query": "Chicken Corners, Moab, Utah",
+  "near": [
+   -109.66,
+   38.41
+  ]
  },
  {
   "id": "elephant-hill-needles-4x4-roads",
@@ -2454,7 +2794,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Elephant Hill, Canyonlands National Park"
+  "geocode_query": "Elephant Hill, Canyonlands National Park",
+  "near": [
+   -109.83,
+   38.14
+  ]
  },
  {
   "id": "beef-basin",
@@ -2486,7 +2830,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Beef Basin, San Juan County, Utah"
+  "geocode_query": "Beef Basin, San Juan County, Utah",
+  "near": [
+   -109.92,
+   37.97
+  ]
  },
  {
   "id": "maze-district-flint-trail",
@@ -2518,7 +2866,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Flint Trail, Canyonlands National Park"
+  "geocode_query": "Flint Trail, Canyonlands National Park",
+  "near": [
+   -110.15,
+   38.17
+  ]
  },
  {
   "id": "top-of-the-world-trail-moab",
@@ -2535,7 +2887,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Top of the World, Moab, Utah"
+  "geocode_query": "Top of the World, Moab, Utah",
+  "near": [
+   -109.28,
+   38.75
+  ]
  },
  {
   "id": "behind-the-rocks-moab",
@@ -2552,7 +2908,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Behind the Rocks, Moab, Utah"
+  "geocode_query": "Behind the Rocks, Moab, Utah",
+  "near": [
+   -109.53,
+   38.5
+  ]
  },
  {
   "id": "gemini-bridges",
@@ -2574,7 +2934,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Gemini Bridges, Moab, Utah"
+  "geocode_query": "Gemini Bridges, Moab, Utah",
+  "near": [
+   -109.7,
+   38.58
+  ]
  },
  {
   "id": "long-canyon-moab",
@@ -2606,7 +2970,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Long Canyon Road, Moab, Utah"
+  "geocode_query": "Long Canyon Road, Moab, Utah",
+  "near": [
+   -109.66,
+   38.56
+  ]
  },
  {
   "id": "onion-creek",
@@ -2638,7 +3006,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Onion Creek Road, Moab, Utah"
+  "geocode_query": "Onion Creek Road, Moab, Utah",
+  "near": [
+   -109.29,
+   38.7
+  ]
  },
  {
   "id": "kokopelli-s-trail",
@@ -2670,7 +3042,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Kokopelli's Trail, Utah"
+  "geocode_query": "Kokopelli's Trail, Utah",
+  "near": [
+   -109.2,
+   38.9
+  ]
  },
  {
   "id": "hwy-313-dispersed-camping",
@@ -2702,7 +3078,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Utah State Route 313, Moab"
+  "geocode_query": "Utah State Route 313, Moab",
+  "near": [
+   -109.72,
+   38.62
+  ]
  },
  {
   "id": "valley-of-the-gods",
@@ -2734,7 +3114,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Valley of the Gods, Utah"
+  "geocode_query": "Valley of the Gods, Utah",
+  "near": [
+   -109.85,
+   37.25
+  ]
  },
  {
   "id": "moki-dugway",
@@ -2766,7 +3150,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Moki Dugway, Utah"
+  "geocode_query": "Moki Dugway, Utah",
+  "near": [
+   -109.94,
+   37.27
+  ]
  },
  {
   "id": "goosenecks-area",
@@ -2798,7 +3186,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Goosenecks State Park, Utah"
+  "geocode_query": "Goosenecks State Park, Utah",
+  "near": [
+   -109.93,
+   37.17
+  ]
  },
  {
   "id": "hole-in-the-rock-road",
@@ -2830,7 +3222,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Hole in the Rock Road, Escalante, Utah"
+  "geocode_query": "Hole in the Rock Road, Escalante, Utah",
+  "near": [
+   -111.2,
+   37.45
+  ]
  },
  {
   "id": "burr-trail",
@@ -2862,7 +3258,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Burr Trail Road, Boulder, Utah"
+  "geocode_query": "Burr Trail Road, Boulder, Utah",
+  "near": [
+   -111.15,
+   37.85
+  ]
  },
  {
   "id": "cottonwood-canyon-road-gsenm",
@@ -2894,7 +3294,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Cottonwood Canyon Road, Grand Staircase-Escalante"
+  "geocode_query": "Cottonwood Canyon Road, Grand Staircase-Escalante",
+  "near": [
+   -111.85,
+   37.3
+  ]
  },
  {
   "id": "cathedral-valley-loop",
@@ -2926,7 +3330,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Cathedral Valley, Capitol Reef National Park"
+  "geocode_query": "Cathedral Valley, Capitol Reef National Park",
+  "near": [
+   -111.35,
+   38.47
+  ]
  },
  {
   "id": "notom-bullfrog-road",
@@ -2948,7 +3356,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Notom-Bullfrog Road, Utah"
+  "geocode_query": "Notom-Bullfrog Road, Utah",
+  "near": [
+   -111.07,
+   37.98
+  ]
  },
  {
   "id": "smoky-mountain-road",
@@ -2970,7 +3382,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Smoky Mountain Road, Kane County, Utah"
+  "geocode_query": "Smoky Mountain Road, Kane County, Utah",
+  "near": [
+   -111.55,
+   37.25
+  ]
  },
  {
   "id": "white-pocket",
@@ -3002,7 +3418,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "White Pocket, Vermilion Cliffs National Monument"
+  "geocode_query": "White Pocket, Vermilion Cliffs National Monument",
+  "near": [
+   -111.88,
+   36.96
+  ]
  },
  {
   "id": "san-rafael-swell",
@@ -3034,7 +3454,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "San Rafael Swell, Utah"
+  "geocode_query": "San Rafael Swell, Utah",
+  "near": [
+   -110.8,
+   38.95
+  ]
  },
  {
   "id": "behind-the-reef-road",
@@ -3061,7 +3485,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Behind the Reef Road, San Rafael Swell"
+  "geocode_query": "Behind the Reef Road, San Rafael Swell",
+  "near": [
+   -110.73,
+   38.62
+  ]
  },
  {
   "id": "robbers-roost",
@@ -3093,7 +3521,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Robbers Roost, Utah"
+  "geocode_query": "Robbers Roost, Utah",
+  "near": [
+   -110.42,
+   38.37
+  ]
  },
  {
   "id": "skyline-drive-manti-la-sal",
@@ -3125,7 +3557,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Skyline Drive, Manti-La Sal National Forest"
+  "geocode_query": "Skyline Drive, Manti-La Sal National Forest",
+  "near": [
+   -111.5,
+   39.4
+  ]
  },
  {
   "id": "se-utah-rock-art-loop",
@@ -3157,7 +3593,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Comb Ridge, Utah"
+  "geocode_query": "Comb Ridge, Utah",
+  "near": [
+   -109.67,
+   37.55
+  ]
  },
  {
   "id": "alpine-loop-san-juans",
@@ -3189,7 +3629,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Alpine Loop, Colorado"
+  "geocode_query": "Alpine Loop, Colorado",
+  "near": [
+   -107.55,
+   37.98
+  ]
  },
  {
   "id": "ophir-pass",
@@ -3221,7 +3665,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Ophir Pass, Colorado"
+  "geocode_query": "Ophir Pass, Colorado",
+  "near": [
+   -107.78,
+   37.85
+  ]
  },
  {
   "id": "imogene-pass",
@@ -3253,7 +3701,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Imogene Pass, Colorado"
+  "geocode_query": "Imogene Pass, Colorado",
+  "near": [
+   -107.73,
+   37.93
+  ]
  },
  {
   "id": "black-bear-pass",
@@ -3285,7 +3737,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Black Bear Pass, Colorado"
+  "geocode_query": "Black Bear Pass, Colorado",
+  "near": [
+   -107.74,
+   37.9
+  ]
  },
  {
   "id": "last-dollar-road",
@@ -3317,7 +3773,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Last Dollar Road, Telluride, Colorado"
+  "geocode_query": "Last Dollar Road, Telluride, Colorado",
+  "near": [
+   -107.88,
+   37.98
+  ]
  },
  {
   "id": "stony-pass-cunningham-gulch",
@@ -3344,7 +3804,11 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Stony Pass, Colorado"
+  "geocode_query": "Stony Pass, Colorado",
+  "near": [
+   -107.55,
+   37.8
+  ]
  },
  {
   "id": "poughkeepsie-gulch",
@@ -3366,7 +3830,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "Poughkeepsie Gulch, Colorado"
+  "geocode_query": "Poughkeepsie Gulch, Colorado",
+  "near": [
+   -107.63,
+   37.93
+  ]
  },
  {
   "id": "mosquito-pass",
@@ -3398,7 +3866,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Mosquito Pass, Colorado"
+  "geocode_query": "Mosquito Pass, Colorado",
+  "near": [
+   -106.19,
+   39.28
+  ]
  },
  {
   "id": "medano-pass",
@@ -3430,7 +3902,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Medano Pass, Great Sand Dunes National Park"
+  "geocode_query": "Medano Pass, Great Sand Dunes National Park",
+  "near": [
+   -105.37,
+   37.86
+  ]
  },
  {
   "id": "schofield-pass",
@@ -3462,7 +3938,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Schofield Pass, Colorado"
+  "geocode_query": "Schofield Pass, Colorado",
+  "near": [
+   -107.05,
+   39.02
+  ]
  },
  {
   "id": "taylor-park",
@@ -3494,7 +3974,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Taylor Park Reservoir, Colorado"
+  "geocode_query": "Taylor Park Reservoir, Colorado",
+  "near": [
+   -106.58,
+   38.84
+  ]
  },
  {
   "id": "hermosa-creek-bolam-pass",
@@ -3511,7 +3995,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Bolam Pass, Colorado"
+  "geocode_query": "Bolam Pass, Colorado",
+  "near": [
+   -107.89,
+   37.72
+  ]
  },
  {
   "id": "colorado-bdr",
@@ -3528,7 +4016,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Colorado Backcountry Discovery Route"
+  "geocode_query": "Colorado Backcountry Discovery Route",
+  "near": [
+   -106.5,
+   39.0
+  ]
  },
  {
   "id": "gravelly-range-road",
@@ -3545,7 +4037,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Gravelly Range Road, Montana"
+  "geocode_query": "Gravelly Range Road, Montana",
+  "near": [
+   -111.76,
+   45.1
+  ]
  },
  {
   "id": "beartooth-plateau-roads",
@@ -3577,7 +4073,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Beartooth Highway, Montana"
+  "geocode_query": "Beartooth Highway, Montana",
+  "near": [
+   -109.45,
+   44.95
+  ]
  },
  {
   "id": "magruder-corridor",
@@ -3609,7 +4109,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Magruder Corridor Road, Idaho"
+  "geocode_query": "Magruder Corridor Road, Idaho",
+  "near": [
+   -114.8,
+   45.68
+  ]
  },
  {
   "id": "lolo-motorway",
@@ -3626,7 +4130,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Lolo Motorway, Idaho"
+  "geocode_query": "Lolo Motorway, Idaho",
+  "near": [
+   -115.4,
+   46.45
+  ]
  },
  {
   "id": "st-anthony-sand-dunes",
@@ -3643,7 +4151,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "St. Anthony Sand Dunes, Idaho"
+  "geocode_query": "St. Anthony Sand Dunes, Idaho",
+  "near": [
+   -111.87,
+   43.98
+  ]
  },
  {
   "id": "bighorn-mountains-forest-roads",
@@ -3675,7 +4187,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Bighorn National Forest, Wyoming"
+  "geocode_query": "Bighorn National Forest, Wyoming",
+  "near": [
+   -107.3,
+   44.55
+  ]
  },
  {
   "id": "big-bend-river-road",
@@ -3707,7 +4223,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "River Road, Big Bend National Park"
+  "geocode_query": "River Road, Big Bend National Park",
+  "near": [
+   -103.35,
+   29.15
+  ]
  },
  {
   "id": "big-bend-old-ore-road",
@@ -3739,7 +4259,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Old Ore Road, Big Bend National Park"
+  "geocode_query": "Old Ore Road, Big Bend National Park",
+  "near": [
+   -103.05,
+   29.35
+  ]
  },
  {
   "id": "big-bend-black-gap-road",
@@ -3771,7 +4295,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Black Gap Road, Big Bend National Park"
+  "geocode_query": "Black Gap Road, Big Bend National Park",
+  "near": [
+   -102.98,
+   29.12
+  ]
  },
  {
   "id": "big-bend-ranch-state-park",
@@ -3803,7 +4331,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Big Bend Ranch State Park, Texas"
+  "geocode_query": "Big Bend Ranch State Park, Texas",
+  "near": [
+   -104.07,
+   29.53
+  ]
  },
  {
   "id": "k-trail-ouachitas",
@@ -3835,7 +4367,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "K-Trail, Ouachita National Forest, Oklahoma"
+  "geocode_query": "K-Trail, Ouachita National Forest, Oklahoma",
+  "near": [
+   -95.0,
+   34.61
+  ]
  },
  {
   "id": "ouachita-nf-forest-roads",
@@ -3867,7 +4403,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Ouachita National Forest, Arkansas"
+  "geocode_query": "Ouachita National Forest, Arkansas",
+  "near": [
+   -93.82,
+   34.7
+  ]
  },
  {
   "id": "georgia-traverse",
@@ -3899,7 +4439,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Georgia Traverse, Chattahoochee National Forest"
+  "geocode_query": "Georgia Traverse, Chattahoochee National Forest",
+  "near": [
+   -84.0,
+   34.7
+  ]
  },
  {
   "id": "big-frog-loop",
@@ -3916,7 +4460,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Big Frog Wilderness, Tennessee"
+  "geocode_query": "Big Frog Wilderness, Tennessee",
+  "near": [
+   -84.52,
+   35.02
+  ]
  },
  {
   "id": "uwharrie-nf",
@@ -3948,7 +4496,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Uwharrie National Forest, North Carolina"
+  "geocode_query": "Uwharrie National Forest, North Carolina",
+  "near": [
+   -80.04,
+   35.43
+  ]
  },
  {
   "id": "blue-ridge-parkway-spur-road-camps",
@@ -3965,7 +4517,11 @@
    ]
   ],
   "nsrc": 1,
-  "geocode_query": "Linville Falls, North Carolina"
+  "geocode_query": "Linville Falls, North Carolina",
+  "near": [
+   -81.93,
+   35.95
+  ]
  },
  {
   "id": "george-washington-jefferson-nf-dispersed",
@@ -3997,7 +4553,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "George Washington National Forest, Virginia"
+  "geocode_query": "George Washington National Forest, Virginia",
+  "near": [
+   -79.2,
+   37.78
+  ]
  },
  {
   "id": "upper-peninsula-overland",
@@ -4029,7 +4589,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Keweenaw Peninsula, Michigan"
+  "geocode_query": "Keweenaw Peninsula, Michigan",
+  "near": [
+   -88.56,
+   47.12
+  ]
  },
  {
   "id": "north-maine-woods",
@@ -4061,7 +4625,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "North Maine Woods, Maine"
+  "geocode_query": "North Maine Woods, Maine",
+  "near": [
+   -69.6,
+   46.4
+  ]
  },
  {
   "id": "white-mountain-nf-roads",
@@ -4083,7 +4651,11 @@
    ]
   ],
   "nsrc": 2,
-  "geocode_query": "White Mountain National Forest, New Hampshire"
+  "geocode_query": "White Mountain National Forest, New Hampshire",
+  "near": [
+   -71.52,
+   44.11
+  ]
  },
  {
   "id": "trans-america-trail",
@@ -4115,7 +4687,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Tellico Plains, Tennessee"
+  "geocode_query": "Tellico Plains, Tennessee",
+  "near": [
+   -84.29,
+   35.36
+  ]
  },
  {
   "id": "continental-divide-route",
@@ -4147,7 +4723,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Continental Divide, Colorado"
+  "geocode_query": "Continental Divide, Colorado",
+  "near": [
+   -106.4,
+   38.6
+  ]
  },
  {
   "id": "dalton-highway",
@@ -4179,7 +4759,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Dalton Highway, Alaska"
+  "geocode_query": "Dalton Highway, Alaska",
+  "near": [
+   -149.72,
+   65.88
+  ]
  },
  {
   "id": "denali-highway",
@@ -4211,7 +4795,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Denali Highway, Alaska"
+  "geocode_query": "Denali Highway, Alaska",
+  "near": [
+   -148.94,
+   63.39
+  ]
  },
  {
   "id": "dempster-highway",
@@ -4243,7 +4831,11 @@
    ]
   ],
   "nsrc": 4,
-  "geocode_query": "Dempster Highway, Yukon"
+  "geocode_query": "Dempster Highway, Yukon",
+  "near": [
+   -136.72,
+   66.37
+  ]
  },
  {
   "id": "top-of-the-world-highway",
@@ -4270,6 +4862,10 @@
    ]
   ],
   "nsrc": 3,
-  "geocode_query": "Top of the World Highway, Yukon"
+  "geocode_query": "Top of the World Highway, Yukon",
+  "near": [
+   -139.46,
+   64.07
+  ]
  }
 ]

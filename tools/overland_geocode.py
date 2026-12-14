@@ -47,30 +47,47 @@ def geom_of(hit):
         tot = sum(len(p) for p in parts) or 1
         return [simplify(p, max(2, int(300 * len(p) / tot))) for p in parts][:40]
     return None
+def km(a, b, c, d):
+    import math
+    x = (c - a) * math.cos(math.radians((b + d) / 2)); y = d - b
+    return 111.2 * math.hypot(x, y)
+def key(it):
+    return it['geocode_query'] + ('@%.2f,%.2f' % tuple(it['near']) if it.get('near') else '')
 def lookup(it):
-    st = it['region']; q = it['geocode_query']
+    st = it['region']; q = it['geocode_query']; near = it.get('near')
     cc = 'ca' if st == 'YT' else 'us'
-    tries = [q]
     parts = [p.strip() for p in q.split(',')]
-    if len(parts) > 2: tries.append(parts[0] + ', ' + parts[-1])
+    base = {'format': 'jsonv2', 'limit': 5, 'addressdetails': 1, 'countrycodes': cc,
+            'polygon_geojson': 1 if it['kind'] == 'route' else 0, 'polygon_threshold': 0.001}
+    tries = []
+    if near:
+        vb = '%f,%f,%f,%f' % (near[0] - 0.45, near[1] + 0.45, near[0] + 0.45, near[1] - 0.45)
+        tries.append(dict(base, q=parts[0], viewbox=vb, bounded=1))
+        if len(parts) > 1: tries.append(dict(base, q=q, viewbox=vb, bounded=1))
+    else:
+        tries.append(dict(base, q=q))
+        if len(parts) > 2: tries.append(dict(base, q=parts[0] + ', ' + parts[-1]))
     for t in tries:
-        res = get({'q': t, 'format': 'jsonv2', 'limit': 5, 'addressdetails': 1, 'countrycodes': cc,
-                   'polygon_geojson': 1 if it['kind'] == 'route' else 0, 'polygon_threshold': 0.001})
+        res = get(t)
         if res is None: return None  # network failure: don't cache
         for h in res:
-            if in_state(h, st):
-                return {'lon': round(float(h['lon']), 4), 'lat': round(float(h['lat']), 4), 'approx': False,
-                        'match': h.get('display_name', '')[:140], 'osm': (h.get('osm_type') or '')[:1] + str(h.get('osm_id') or ''),
-                        'geom': geom_of(h) if it['kind'] == 'route' else None, 'q': t}
+            lon, lat = float(h['lon']), float(h['lat'])
+            if not in_state(h, st) and not near: continue
+            if near and km(near[0], near[1], lon, lat) > 60: continue
+            return {'lon': round(lon, 4), 'lat': round(lat, 4), 'approx': False, 'how': 'nominatim',
+                    'match': h.get('display_name', '')[:140], 'osm': (h.get('osm_type') or '')[:1] + str(h.get('osm_id') or ''),
+                    'geom': geom_of(h) if it['kind'] == 'route' else None, 'q': t['q']}
+    if near:  # curated coordinates (hand-checked against maps), no line geometry
+        return {'lon': near[0], 'lat': near[1], 'approx': False, 'how': 'curated', 'match': '', 'osm': '', 'geom': None, 'q': q}
     lon, lat = CENTER.get(st, (-98.5, 39.8))
-    return {'lon': lon, 'lat': lat, 'approx': True, 'match': '', 'osm': '', 'geom': None, 'q': q}
+    return {'lon': lon, 'lat': lat, 'approx': True, 'how': 'state', 'match': '', 'osm': '', 'geom': None, 'q': q}
 def main():
     src = json.load(open(SRC))
     geo = json.load(open(GEO)) if os.path.exists(GEO) else {}
     force = '--retry-approx' in sys.argv
     new = 0
     for it in src:
-        k = it['geocode_query']
+        k = key(it)
         if k in geo and not (force and geo[k].get('approx')): continue
         r = lookup(it)
         if r is None: print('FAILED', k); continue
@@ -80,7 +97,7 @@ def main():
     json.dump(geo, open(GEO, 'w'), indent=0)
     out = []
     for it in src:
-        g = geo.get(it['geocode_query'])
+        g = geo.get(key(it))
         if not g: continue
         o = {k: it[k] for k in ('id', 'name', 'kind', 'tag', 'region', 'notes', 'sources')}
         o.update(lon=g['lon'], lat=g['lat'], approx=g['approx'])
