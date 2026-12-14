@@ -1,0 +1,122 @@
+<style>
+.ovl{margin:6px 0 14px}.ovl h3{margin:0 0 4px}.ovl .soft{color:var(--soft)}
+.ovlveh{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.ovlveh button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+.ovlveh button[aria-pressed=true]{background:var(--amb);color:#1b130c;border-color:var(--amb)}
+.ovlctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}.ovlctl select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
+.ovlctl label{display:inline-flex;gap:5px;align-items:center;font-size:14px}
+.ovlrow{padding:9px 2px;border-bottom:1px solid var(--line)}.ovlrow b{font-size:15px}.ovlrow .m{font-size:13px;color:var(--soft);margin-top:2px}.ovlrow .n{font-size:13.5px;margin-top:4px}.ovlrow .a{font-size:12.5px;margin-top:4px}.ovlrow .a a,.ovlrow .a button{margin-right:10px}
+.ovlrow.no{opacity:.55}.ovlrow .a button{background:none;border:0;color:var(--amb);font:inherit;font-weight:700;cursor:pointer;padding:0}
+.ovlt{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:999px;margin-right:6px;color:#1b130c;vertical-align:1px}
+.ovlkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;margin:4px 0}.ovlkey i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:5px;vertical-align:3px}
+.maplibregl-popup-content .ovlp h4{margin:0 0 3px}.maplibregl-popup-content .ovlp .m{font-size:12.5px;opacity:.85}.maplibregl-popup-content .ovlp p{margin:5px 0;font-size:13px}.maplibregl-popup-content .ovlp a{margin-right:8px;font-size:12.5px}
+</style>
+<script>
+// Overland layer: forum-sourced backroads, 4x4 routes and dispersed areas (data/overland.json, geocoded by a GitHub Action).
+(() => {
+  const VL = window.VL, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // difficulty tags from the forum re-pass, easiest first
+  const TAG = { '2WD': [1, '2WD OK', '#7fb36e'], HC: [2, 'High clearance', '#eab04a'], '4x4': [3, '4x4', '#e07b39'], 'hard 4x4': [4, 'Hard 4x4', '#d9534f'] };
+  const VEH = { 1: '2WD van', 2: 'High clearance', 3: '4x4' };
+  const KINDS = { route: 'Route', area: 'Area', camp: 'Camp' };
+  const ST = { AK: 'Alaska', AR: 'Arkansas', AZ: 'Arizona', CA: 'California', CO: 'Colorado', GA: 'Georgia', ID: 'Idaho', ME: 'Maine', MI: 'Michigan', MT: 'Montana', NC: 'North Carolina', NH: 'New Hampshire', NM: 'New Mexico', NV: 'Nevada', OK: 'Oklahoma', OR: 'Oregon', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VA: 'Virginia', WA: 'Washington', WY: 'Wyoming', YT: 'Yukon' };
+  const O = { data: null, p: null, veh: 1, st: '', kind: '', only: false, sort: 'near', onMap: true, maps: new WeakSet() };
+  try { const v = +localStorage.getItem('vl_vehicle'); if (v >= 1 && v <= 3) O.veh = v; const m = localStorage.getItem('vl_ovl_map'); if (m === '0') O.onMap = false; } catch (e) {}
+  const lvl = t => (TAG[t] || TAG.HC)[0];
+  const canDo = t => lvl(t) <= O.veh;               // hard 4x4 (4) is never "yours" without a built rig
+  const load = () => O.p || (O.p = fetch('data/overland.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => []).then(d => (O.data = d)));
+  const mi = (a, b, c, d) => { const R = 3958.8, r = Math.PI / 180, x = (c - a) * r * Math.cos((b + d) / 2 * r), y = (d - b) * r; return R * Math.hypot(x, y); };
+  const here = () => { try { const [P, L] = VL.cur(), p = VL.D.plans[P]; return (p.stopsLL || [])[L] || null; } catch (e) { return null; } };
+  const chip = t => `<span class="ovlt" style="background:${(TAG[t] || TAG.HC)[2]}">${(TAG[t] || TAG.HC)[1]}</span>`;
+  const srcs = o => (o.sources || []).map(([f, y, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f)}${y ? ' ' + y : ''}</a>`).join('');
+  const fitTxt = o => canDo(o.tag) ? `Fits your ${VEH[O.veh].toLowerCase()}` : (o.tag === 'hard 4x4' ? 'Built rigs and experienced drivers only' : `Needs ${TAG[o.tag][1].toLowerCase()}`);
+  const popup = o => `<div class="ovlp"><h4>${esc(o.name)}</h4><div class="m">${chip(o.tag)}${KINDS[o.kind] || ''} · ${ST[o.region] || o.region}</div><p>${esc(o.notes)}</p><p class="m"><b>${fitTxt(o)}</b>. Conditions change; check with the land agency before you go.</p><div>${srcs(o)}</div></div>`;
+
+  // ---- Trip map layer
+  const features = () => {
+    const f = [];
+    (O.data || []).forEach((o, i) => {
+      if (o.approx) return;
+      const p = { i, t: o.tag, ok: canDo(o.tag) ? 1 : 0, n: o.name };
+      if (o.geom) o.geom.forEach(line => line.length > 1 && f.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: line }, properties: p }));
+      f.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [o.lon, o.lat] }, properties: p });
+    });
+    return { type: 'FeatureCollection', features: f };
+  };
+  const color = ['match', ['get', 't'], '2WD', TAG['2WD'][2], 'HC', TAG.HC[2], '4x4', TAG['4x4'][2], TAG['hard 4x4'][2]];
+  const addLayers = m => {
+    if (!m.getSource || m.getSource('ovl')) return;
+    m.addSource('ovl', { type: 'geojson', data: features() });
+    const before = m.getLayer('nwn') ? 'nwn' : (m.getLayer('np') ? 'np' : undefined);
+    m.addLayer({ id: 'ovl-line', type: 'line', source: 'ovl', minzoom: 5, filter: ['==', ['geometry-type'], 'LineString'], layout: { 'line-cap': 'round', 'line-join': 'round', visibility: O.onMap ? 'visible' : 'none' }, paint: { 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.5, 11, 4], 'line-dasharray': [2, 1.2], 'line-opacity': ['case', ['==', ['get', 'ok'], 1], 0.95, 0.35] } }, before);
+    m.addLayer({ id: 'ovl-pt', type: 'circle', source: 'ovl', minzoom: 5, filter: ['==', ['geometry-type'], 'Point'], layout: { visibility: O.onMap ? 'visible' : 'none' }, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 4, 11, 8], 'circle-color': color, 'circle-stroke-color': '#1b130c', 'circle-stroke-width': 1.5, 'circle-opacity': ['case', ['==', ['get', 'ok'], 1], 0.95, 0.35], 'circle-stroke-opacity': ['case', ['==', ['get', 'ok'], 1], 1, 0.35] } }, before);
+    m.addLayer({ id: 'ovl-lab', type: 'symbol', source: 'ovl', minzoom: 9, filter: ['==', ['geometry-type'], 'Point'], layout: { visibility: O.onMap ? 'visible' : 'none', 'text-field': ['get', 'n'], 'text-font': ['Open Sans Semibold'], 'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.3 } });
+    ['ovl-pt', 'ovl-line'].forEach(id => {
+      m.on('click', id, e => { e.originalEvent && (e.originalEvent._nw = 1); const o = O.data[e.features[0].properties.i]; new maplibregl.Popup({ maxWidth: '320px' }).setLngLat(e.lngLat).setHTML(popup(o)).addTo(m); });
+      m.on('mouseenter', id, () => m.getCanvas().style.cursor = 'pointer'); m.on('mouseleave', id, () => m.getCanvas().style.cursor = '');
+    });
+  };
+  const refreshMap = () => {
+    const m = VL.gl && VL.gl(); if (!m || !m.getSource || !O.data) return;
+    if (!m.getSource('ovl')) return addLayers(m);
+    m.getSource('ovl').setData(features());
+    ['ovl-line', 'ovl-pt', 'ovl-lab'].forEach(id => m.getLayer(id) && m.setLayoutProperty(id, 'visibility', O.onMap ? 'visible' : 'none'));
+  };
+  const mountMap = async () => {
+    const m = VL.gl && VL.gl(); if (!m || !m.getSource) return;
+    await load();
+    if (!O.maps.has(m)) { O.maps.add(m); m.on('style.load', () => addLayers(m)); }  // satellite/topo switches drop custom layers
+    if (m.isStyleLoaded && !m.isStyleLoaded()) m.once('idle', () => addLayers(m)); else addLayers(m);
+  };
+  const flyTo = i => {
+    const o = O.data[i], m = VL.gl && VL.gl(); if (!m) return;
+    if (!O.onMap) { O.onMap = true; save(); refreshMap(); render(); }
+    m.flyTo({ center: [o.lon, o.lat], zoom: o.kind === 'route' ? 9 : 10 });
+    m.once('moveend', () => new maplibregl.Popup({ maxWidth: '320px' }).setLngLat([o.lon, o.lat]).setHTML(popup(o)).addTo(m));
+    const el = m.getContainer(); el && el.scrollIntoView && el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  // ---- Panel
+  const save = () => { try { localStorage.setItem('vl_vehicle', String(O.veh)); localStorage.setItem('vl_ovl_map', O.onMap ? '1' : '0'); } catch (e) {} };
+  const list = () => {
+    let l = (O.data || []).map((o, i) => [o, i]).filter(([o]) => (!O.st || o.region === O.st) && (!O.kind || o.kind === O.kind) && (!O.only || canDo(o.tag)));
+    const h = here();
+    if (O.sort === 'near' && h) l.forEach(x => x.d = mi(h[0], h[1], x[0].lon, x[0].lat)), l.sort((a, b) => a.d - b.d);
+    else if (O.sort === 'easy') l.sort((a, b) => lvl(a[0].tag) - lvl(b[0].tag) || a[0].name.localeCompare(b[0].name));
+    else l.sort((a, b) => a[0].region.localeCompare(b[0].region) || a[0].name.localeCompare(b[0].name));
+    return l;
+  };
+  function render() {
+    const el = document.getElementById('ovlp'); if (!el) return;
+    if (!O.data) { el.innerHTML = '<p class="soft">Loading overland routes…</p>'; load().then(render); return; }
+    if (!O.data.length) { el.innerHTML = '<p class="soft">Overland routes are still being mapped. Check back soon.</p>'; return; }
+    const sts = [...new Set(O.data.map(o => o.region))].sort((a, b) => (ST[a] || a).localeCompare(ST[b] || b));
+    const l = list(), h = here(), nOk = O.data.filter(o => canDo(o.tag)).length;
+    el.innerHTML = `
+      <div class="ovlveh" role="group" aria-label="Your vehicle">${Object.entries(VEH).map(([k, v]) => `<button data-ovlveh="${k}" aria-pressed="${+k === O.veh}">${v}</button>`).join('')}</div>
+      <p class="soft" style="margin:2px 0 6px">${nOk} of ${O.data.length} fit a ${VEH[O.veh].toLowerCase()}. Ratings come from forum trip reports (Expedition Portal and others). Roads change after storms, so check with the ranger district before you go.</p>
+      <div class="ovlkey">${Object.values(TAG).map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
+      <div class="ovlctl">
+        <select data-ovlst aria-label="State"><option value="">All states</option>${sts.map(s => `<option value="${s}"${s === O.st ? ' selected' : ''}>${ST[s] || s}</option>`).join('')}</select>
+        <select data-ovlkind aria-label="Type"><option value="">Routes, areas and camps</option>${Object.entries(KINDS).map(([k, v]) => `<option value="${k}"${k === O.kind ? ' selected' : ''}>${v}s only</option>`).join('')}</select>
+        <select data-ovlsort aria-label="Sort">${h ? `<option value="near"${O.sort === 'near' ? ' selected' : ''}>Nearest to this stop</option>` : ''}<option value="easy"${O.sort === 'easy' ? ' selected' : ''}>Easiest first</option><option value="state"${O.sort === 'state' ? ' selected' : ''}>By state</option></select>
+        <label><input type="checkbox" data-ovlonly${O.only ? ' checked' : ''}> Only what my vehicle can do</label>
+        <label><input type="checkbox" data-ovlmap${O.onMap ? ' checked' : ''}> Show on trip map</label>
+      </div>
+      ${l.map(([o, i]) => { const d = h && O.sort === 'near' ? mi(h[0], h[1], o.lon, o.lat) : null; return `<div class="ovlrow${canDo(o.tag) ? '' : ' no'}"><b>${esc(o.name)}</b><div class="m">${chip(o.tag)}${KINDS[o.kind] || ''} · ${ST[o.region] || o.region}${d != null && !o.approx ? ` · ${Math.round(d).toLocaleString()} mi away` : ''}${o.approx ? ' · approximate location' : ''} · ${fitTxt(o)}</div><div class="n">${esc(o.notes)}</div><div class="a">${o.approx ? '' : `<button data-ovlgo="${i}">Show on map</button>`}${srcs(o)}</div></div>`; }).join('') || '<p class="soft">Nothing matches those filters.</p>'}`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-ovlveh],[data-ovlgo]'); if (!b) return;
+    if (b.dataset.ovlveh) { O.veh = +b.dataset.ovlveh; save(); render(); refreshMap(); }
+    else flyTo(+b.dataset.ovlgo);
+  });
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.matches('[data-ovlst]')) O.st = t.value; else if (t.matches('[data-ovlkind]')) O.kind = t.value; else if (t.matches('[data-ovlsort]')) O.sort = t.value;
+    else if (t.matches('[data-ovlonly]')) O.only = t.checked; else if (t.matches('[data-ovlmap]')) { O.onMap = t.checked; save(); refreshMap(); } else return;
+    render();
+  });
+  const panel = () => { setTimeout(render, 0); return `<section class="ovl" id="ovlsec"><h3>Overland and backroads</h3><p class="soft" style="margin:0">Dirt roads, 4x4 routes and dispersed camping areas that forum travelers rated by vehicle.</p><div id="ovlp"><p class="soft">Loading overland routes…</p></div></section>`; };
+  window.VLOverland = { panel, mountMap, render, vehicle: () => O.veh, canDo, data: () => load() };
+  const leg = document.querySelector('.mapleg ul'); if (leg) leg.insertAdjacentHTML('beforeend', `<li><i style="background:linear-gradient(90deg,#7fb36e,#eab04a,#e07b39,#d9534f)"></i>Overland routes and areas (dashed; faded = beyond your vehicle)</li>`);
+})();
+</script>
