@@ -2,7 +2,7 @@ name: Access roads (2WD / high clearance / 4x4)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 9 12 * *"   # monthly: each state's roads refetched after 30 days; forum notes re-read every run
+    - cron: "53 3,9,15,21 * * *"   # every 6 h; each state is refetched only when older than 30 days, so runs are cheap once caught up
   push:
     paths: [tools/access_roads.py, .github/workflows/access-roads.yml]
 permissions:
