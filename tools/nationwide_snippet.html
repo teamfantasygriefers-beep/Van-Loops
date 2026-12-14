@@ -10,6 +10,7 @@
 .nwrow{padding:9px 2px;border-bottom:1px solid var(--line)}.nwrow b{font-size:15px}.nwrow .m{font-size:13px;color:var(--soft);margin-top:2px}.nwrow .a{font-size:13px;margin-top:3px}.nwrow .a a{margin-right:10px}
 .nwam{font-size:12px;padding:1px 6px;border-radius:6px;background:rgba(243,230,192,.1);margin-right:4px;white-space:nowrap}
 .nwb{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin:0 5px 3px 0;text-decoration:none}.nwb-l{background:#eab04a;color:#1b130c}.nwb-t{background:rgba(234,176,74,.18);color:#f3d08a;border:1px solid #eab04a}.nwb-f{background:rgba(127,179,110,.2);color:#bfe3b2}.nwb-n{background:rgba(90,169,214,.18);color:#bfe1f3}
+.nwfit{font-size:12.5px;font-weight:700}.nwfit.ok{color:#9fe08f}.nwfit.no{color:#f2a38a}
 .nwrow.top{border-left:3px solid #eab04a;padding-left:9px}.nwtips{margin:5px 0 2px;padding-left:18px;font-size:13.5px}.nwtips li{margin:2px 0}.nwtips .m{color:var(--soft);font-size:12px}.nwmore summary{cursor:pointer;font-size:12.5px;color:var(--amb)}
 .maplibregl-popup-content .nwp h4{margin:0 0 3px}.maplibregl-popup-content .nwp .m{font-size:12.5px;opacity:.85}
 </style>
@@ -20,14 +21,21 @@
   const KIND = { F: ['Federal', '#7fb36e'], S: ['State park', '#5aa9d6'], L: ['County or city', '#c9a0e0'], P: ['Private or RV park', '#f4b63f'], U: ['Other', '#cdb98c'] };
   const AM = { w: 'Water', t: 'Toilets', s: 'Showers', d: 'Dump station', e: 'Hookups', r: 'Reservations', v: 'RV park', '0': 'Free' };
   const ST = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
-  const NW = { idx: null, cache: {}, on: false, st: null, kinds: new Set('FSLPU'), am: new Set(), q: '', shown: 150, map: null, sort: 'best', top: false };
-  try { const s = JSON.parse(localStorage.getItem('vl_nw') || '{}'); if (s.st) NW.st = s.st; } catch (e) {}
-  const save = () => { try { localStorage.setItem('vl_nw', JSON.stringify({ st: NW.st })); } catch (e) {} };
+  const NW = { idx: null, cache: {}, on: false, st: null, kinds: new Set('FSLPU'), am: new Set(), q: '', shown: 150, map: null, sort: 'best', top: false, rig: 20, fit: false };
+  try { const s = JSON.parse(localStorage.getItem('vl_nw') || '{}'); if (s.st) NW.st = s.st; if (s.rig) NW.rig = +s.rig; } catch (e) {}
+  const save = () => { try { localStorage.setItem('vl_nw', JSON.stringify({ st: NW.st, rig: NW.rig })); } catch (e) {} };
   const idx = () => NW.idx || (NW.idx = fetch('data/camps/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null));
   const load = st => NW.cache[st] || (NW.cache[st] = fetch(`data/camps/${st}.json`).then(r => r.ok ? r.json() : []).catch(() => []));
   const statesAt = async (lon, lat, pad = 0.4) => { const ix = await idx(); if (!ix) return []; return Object.keys(ix).filter(k => k !== '_meta' && ix[k].bb && lon >= ix[k].bb[0] - pad && lon <= ix[k].bb[2] + pad && lat >= ix[k].bb[1] - pad && lat <= ix[k].bb[3] + pad); };
   const mi = (a, b, c, d) => Math.hypot((c - a) * 69.17 * Math.cos(b * Math.PI / 180), (d - b) * 69.0);
   const ams = f => [...f].filter(c => AM[c]).map(c => `<span class="nwam">${AM[c]}</span>`).join('');
+  const LOW = [0, 20, 25, 30, 35, 40];
+  const fitN = r => { const h = r[17]; if (!h) return null; let n = 0; h.forEach((c, i) => { if (LOW[i] >= NW.rig || (LOW[i] < NW.rig && (i + 1 < LOW.length ? LOW[i + 1] : 99) >= NW.rig && i > 0)) n += c; }); return n; };
+  const maxLen = r => r[16] || r[6] || null;
+  const fits = r => { const m = maxLen(r); return m ? m >= NW.rig : null; };
+  const fitLine = r => { const m = maxLen(r), n = fitN(r), tot = r[18];
+    if (!m) return '';
+    return `<span class="nwfit ${m >= NW.rig ? 'ok' : 'no'}">${m >= NW.rig ? `Fits a ${NW.rig} ft rig` : `Too short for a ${NW.rig} ft rig`}${n != null && tot ? ` at about ${n} of ${tot} sites` : ''} · longest site ${m} ft</span>`; };
   const TOP = r => (r[10] || 0) >= 35 || (r[11] || '').includes('L');
   const badges = r => { const b = r[11] || '', out = [];
     if (b.includes('L')) out.push(r[14] ? `<a class="nwb nwb-l" href="camp/${esc(r[14])}/">★ On a Loops trip${b.includes('B') ? ' · best sites known' : ''}</a>` : `<span class="nwb nwb-l">★ On a Loops trip</span>`);
@@ -39,12 +47,13 @@
     const one = x => `<li>${esc(x[0])} <span class="m">(<a href="${esc(x[3])}" target="_blank" rel="noopener nofollow">${esc(x[2])}</a>${x[1] ? ', ' + x[1] : ''})</span></li>`;
     return `<ul class="nwtips">${t.slice(0, n).map(one).join('')}</ul>` + (t.length > n ? `<details class="nwmore"><summary>${t.length - n} more from the forums</summary><ul class="nwtips">${t.slice(n).map(one).join('')}</ul></details>` : ''); };
   const links = r => { const [n, lat, lon, k, f, url] = r, out = [];
-    if (url) out.push(`<a href="${esc(url)}" target="_blank" rel="noopener nofollow">Website ↗</a>`);
-    if (k === 'F') out.push(`<a href="https://www.recreation.gov/search?q=${encodeURIComponent(n)}" target="_blank" rel="noopener">Recreation.gov ↗</a>`);
+    if (url && !/recreation\.gov\/camping/.test(url)) out.push(`<a href="${esc(url)}" target="_blank" rel="noopener nofollow">Website ↗</a>`);
+    if (r[15]) out.unshift(`<a href="https://www.recreation.gov/camping/campgrounds/${encodeURIComponent(r[15])}" target="_blank" rel="noopener"><b>Book on Recreation.gov ↗</b></a>`);
+    else if (k === 'F') out.push(`<a href="https://www.recreation.gov/search?q=${encodeURIComponent(n)}" target="_blank" rel="noopener">Recreation.gov ↗</a>`);
     out.push(`<a href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" target="_blank" rel="noopener">Map ↗</a>`);
-    out.push(`<a href="https://www.openstreetmap.org/${({ n: 'node', w: 'way', r: 'relation' })[r[8][0]]}/${r[8].slice(1)}" target="_blank" rel="noopener">Details ↗</a>`);
+    if (r[8] && 'nwr'.includes(r[8][0])) out.push(`<a href="https://www.openstreetmap.org/${({ n: 'node', w: 'way', r: 'relation' })[r[8][0]]}/${r[8].slice(1)}" target="_blank" rel="noopener">Details ↗</a>`);
     return out.join(' '); };
-  const popup = r => `<div class="nwp"><h4>${esc(r[0])}</h4><div class="m"><i class="k" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${KIND[r[3]][1]}"></i> ${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[6] ? ` · RVs to ${r[6]} ft` : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div><div style="margin:4px 0">${badges(r)}</div><div style="margin:4px 0">${ams(r[4])}</div>${tips(r, 1)}<div>${links(r)}</div></div>`;
+  const popup = r => `<div class="nwp"><h4>${esc(r[0])}</h4><div class="m"><i class="k" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${KIND[r[3]][1]}"></i> ${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div><div style="margin:4px 0">${badges(r)}</div><div style="margin:4px 0">${fitLine(r)}</div><div style="margin:4px 0">${ams(r[4])}</div>${tips(r, 1)}<div>${links(r)}</div></div>`;
   window.VLNWPopup = popup;
 
   // ---- Campsites tab: "All US campgrounds" browser
@@ -56,7 +65,8 @@
       <div class="nwctl"><label>State <select id="nwst">${Object.entries(ST).map(([k, v]) => `<option value="${k}"${k === NW.st ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
       <input type="search" id="nwq" placeholder="Search by name or operator" value="${esc(NW.q)}" aria-label="Search campgrounds">
       <label>Sort <select id="nwsort"><option value="best"${NW.sort === 'best' ? ' selected' : ''}>Best first</option><option value="az"${NW.sort === 'az' ? ' selected' : ''}>A to Z</option></select></label>
-      <label><input type="checkbox" id="nwtop"${NW.top ? ' checked' : ''}> Top picks only</label></div>
+      <label><input type="checkbox" id="nwtop"${NW.top ? ' checked' : ''}> Top picks only</label>
+      <label>My rig <input type="number" id="nwrig" min="10" max="60" step="1" value="${NW.rig}" style="width:4.2em" aria-label="Rig length in feet"> ft</label><label><input type="checkbox" id="nwfit"${NW.fit ? ' checked' : ''}> Fits my rig</label></div>
       <div class="nwk" role="group" aria-label="Who runs it">${Object.entries(KIND).map(([k, [l, c]]) => `<button data-nwk="${k}" aria-pressed="${NW.kinds.has(k)}"><i style="background:${c}"></i>${l}</button>`).join('')}</div>
       <div class="nwctl" role="group" aria-label="Must have">${['w', 's', 'd', 'e', 'r', '0'].map(c => `<label><input type="checkbox" data-nwa="${c}"${NW.am.has(c) ? ' checked' : ''}> ${AM[c]}</label>`).join('')}</div>
       <div id="nwmap" role="region" aria-label="Map of campgrounds"></div><div id="nwlist"><p class="soft">Loading…</p></div>`;
@@ -69,13 +79,14 @@
     const rows = await load(NW.st), q = NW.q.toLowerCase();
     let list = rows.filter(r => NW.kinds.has(r[3]) && [...NW.am].every(c => r[4].includes(c)) && (!q || (r[0] + ' ' + r[9]).toLowerCase().includes(q)));
     if (NW.top) list = list.filter(TOP);
+    if (NW.fit) list = list.filter(r => fits(r) === true);
     const az = (a, b) => (/^[a-z]/i.test(a[0]) ? 0 : 1) - (/^[a-z]/i.test(b[0]) ? 0 : 1) || a[0].localeCompare(b[0]);
     list.sort(NW.sort === 'best' ? (a, b) => (b[10] || 0) - (a[10] || 0) || az(a, b) : az);
     const ix = await idx(), lead = document.getElementById('nwlead');
     if (lead && ix && ix._meta) lead.innerHTML = `${ix._meta.total.toLocaleString()} campgrounds and RV parks across the US from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (updated ${esc(ix._meta.fetched)}). Details vary: big public campgrounds are usually well described, small ones may only have a name. Check the official site before you go.`;
     const el = document.getElementById('nwlist'); if (!el) return;
     if (!ix || !ix[NW.st]) { el.innerHTML = `<p class="soft">We're still collecting campgrounds for ${ST[NW.st]} (the nationwide list fills in over the next day). Try another state, or check back soon.</p>`; nwMap([]); return; }
-    el.innerHTML = `<p class="soft">${list.length.toLocaleString()} of ${rows.length.toLocaleString()} in ${ST[NW.st]} (${rows.filter(TOP).length} top picks)${list.length > NW.shown ? `, showing the first ${NW.shown}` : ''}.</p>` + list.slice(0, NW.shown).map(r => `<div class="nwrow${TOP(r) ? ' top' : ''}"><b>${esc(r[0])}</b>${badges(r) ? `<div class="a">${badges(r)}</div>` : ''}<div class="m"><i class="k" style="background:${KIND[r[3]][1]}"></i>${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[6] ? ` · RVs to ${r[6]} ft` : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div>${r[4] ? `<div class="a">${ams(r[4])}</div>` : ''}${tips(r, 1)}<div class="a">${links(r)}</div></div>`).join('') + (list.length > NW.shown ? `<p><button class="wbtn" data-nwmore>Show more</button></p>` : '');
+    el.innerHTML = `<p class="soft">${list.length.toLocaleString()} of ${rows.length.toLocaleString()} in ${ST[NW.st]} (${rows.filter(TOP).length} top picks)${list.length > NW.shown ? `, showing the first ${NW.shown}` : ''}.</p>` + list.slice(0, NW.shown).map(r => `<div class="nwrow${TOP(r) ? ' top' : ''}"><b>${esc(r[0])}</b>${badges(r) ? `<div class="a">${badges(r)}</div>` : ''}<div class="m"><i class="k" style="background:${KIND[r[3]][1]}"></i>${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div>${fitLine(r) ? `<div class="a">${fitLine(r)}</div>` : ''}${r[4] ? `<div class="a">${ams(r[4])}</div>` : ''}${tips(r, 1)}<div class="a">${links(r)}</div></div>`).join('') + (list.length > NW.shown ? `<p><button class="wbtn" data-nwmore>Show more</button></p>` : '');
     nwMap(list);
   }
   function nwMap(list) {
@@ -107,6 +118,8 @@
     if (t.dataset.nwmore != null) { NW.shown += 300; return nwRender(); }
   });
   document.addEventListener('change', e => {
+    if (e.target.id === 'nwfit') { NW.fit = e.target.checked; NW.shown = 150; return nwRender(); }
+    if (e.target.id === 'nwrig') { NW.rig = Math.max(10, Math.min(60, +e.target.value || 20)); save(); return nwRender(); }
     if (e.target.id === 'nwsort') { NW.sort = e.target.value; return nwRender(); }
     if (e.target.id === 'nwtop') { NW.top = e.target.checked; NW.shown = 150; return nwRender(); }
     if (e.target.id === 'nwst') { NW.st = e.target.value; NW.shown = 150; save(); return nwRender(); }
