@@ -49,6 +49,9 @@
   function open() { lastFocus = document.activeElement; draw(); sheet.classList.add('open'); const f = sheet.querySelector('button.sso, button.out'); if (f) f.focus(); }
   function close() { sheet.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
 
+  // Only offer the sign-in buttons that are switched on in Supabase (Authentication → Providers)
+  const PROV = {};
+  (function () { const C = window.LOOPS_SUPABASE; if (!C || !C.url) return; fetch(C.url + '/auth/v1/settings', { headers: { apikey: C.key } }).then(r => r.json()).then(s => { Object.assign(PROV, (s && s.external) || {}); if (sheet.classList.contains('open') && !(window.VLAuth && window.VLAuth.user())) draw(); }).catch(() => {}); })();
   function draw(msg, err) {
     const A = window.VLAuth, u = A && A.user();
     if (u) {
@@ -61,10 +64,10 @@
       body.innerHTML = `<h3 id="vlSheetT">Sign in to Loops</h3>
         <p class="sub">Your trips sync across devices, and campsite alerts follow you. Free, no password needed.</p>
         <div class="row">
-          <button class="sso" type="button" data-sso="google">${G} Continue with Google</button>
-          <button class="sso" type="button" data-sso="github">${GH} Continue with GitHub</button>
+          ${PROV.google ? `<button class="sso" type="button" data-sso="google">${G} Continue with Google</button>` : ''}
+          ${PROV.github ? `<button class="sso" type="button" data-sso="github">${GH} Continue with GitHub</button>` : ''}
         </div>
-        <div class="or">or get a sign-in link by email</div>
+        <div class="or">${PROV.google || PROV.github ? 'or get a sign-in link by email' : 'Get a sign-in link by email'}</div>
         <form class="row" data-email novalidate>
           <input type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required>
           <button class="go" type="submit">Email me a link</button>

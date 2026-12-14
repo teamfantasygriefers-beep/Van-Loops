@@ -1888,6 +1888,7 @@ function mergeMT(rem) {
   if (fresh.length) window.VLSyncMT();
   render();
 }
+window.VLSetMT = arr => { if (!Array.isArray(arr)) return; MT = arr.filter(t => t && t.id && t.R); try { localStorage.setItem('vl_mytrips', JSON.stringify(MT)); } catch (e) {} render(); };
 // ---- fire, closure and campfire alerts for each stop
 const ROADS = { CA: ['Caltrans QuickMap', 'https://quickmap.dot.ca.gov/'], NV: ['NVroads', 'https://www.nvroads.com/'], OR: ['TripCheck', 'https://www.tripcheck.com/'], WA: ['WSDOT travel map', 'https://wsdot.com/travel/real-time/map/'], ID: ['Idaho 511', 'https://511.idaho.gov/'], UT: ['UDOT Traffic', 'https://udottraffic.utah.gov/'], AZ: ['AZ511', 'https://www.az511.gov/'], CO: ['COtrip', 'https://www.cotrip.org/'], WY: ['WYDOT road info', 'https://www.wyoroad.info/'], MT: ['Montana 511', 'https://www.511mt.net/'], NM: ['NMRoads', 'https://nmroads.com/'], AK: ['Alaska 511', 'https://511.alaska.gov/'], BC: ['DriveBC', 'https://www.drivebc.ca/'], AB: ['Alberta 511', 'https://511.alberta.ca/'], YT: ['Yukon 511', 'https://511yukon.ca/'] };
 const RMCC = ['Rocky Mountain fire restrictions', 'https://gacc.nifc.gov/rmcc/fire_restrictions.php'];
@@ -2650,7 +2651,8 @@ input,select,textarea{color-scheme:dark}
 
 <script>window.LOOPS_SUPABASE = { url: 'https://fjkhizwixkxrczdmjltn.supabase.co', key: 'sb_publishable_pLFxCYhM5xBmDQ2zy7tkMw_qn1_uVgq' };
 if (window.LOOPS_SUPABASE && window.VLAuth) {}
-window.VLAfterSync = trips => { try { localStorage.setItem('vl_mytrips', JSON.stringify(trips)); } catch (e) {} if (window.VL && VL.redraw) VL.redraw(); };</script>
+window.VLAfterSync = trips => { if (window.VLSetMT) window.VLSetMT(trips); };
+window.VLSyncMT = () => { const A = window.VLAuth; if (A && A.enabled && A.user()) try { A.pushTrips(); } catch (e) {} };</script>
 <script type="module" src="supabase/auth.js"></script>
 <!--ACCOUNT-->
 <!-- Loops account button + sign-in sheet. Hidden entirely unless window.LOOPS_SUPABASE is set.
@@ -2703,6 +2705,9 @@ window.VLAfterSync = trips => { try { localStorage.setItem('vl_mytrips', JSON.st
   function open() { lastFocus = document.activeElement; draw(); sheet.classList.add('open'); const f = sheet.querySelector('button.sso, button.out'); if (f) f.focus(); }
   function close() { sheet.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
 
+  // Only offer the sign-in buttons that are switched on in Supabase (Authentication → Providers)
+  const PROV = {};
+  (function () { const C = window.LOOPS_SUPABASE; if (!C || !C.url) return; fetch(C.url + '/auth/v1/settings', { headers: { apikey: C.key } }).then(r => r.json()).then(s => { Object.assign(PROV, (s && s.external) || {}); if (sheet.classList.contains('open') && !(window.VLAuth && window.VLAuth.user())) draw(); }).catch(() => {}); })();
   function draw(msg, err) {
     const A = window.VLAuth, u = A && A.user();
     if (u) {
@@ -2715,10 +2720,10 @@ window.VLAfterSync = trips => { try { localStorage.setItem('vl_mytrips', JSON.st
       body.innerHTML = `<h3 id="vlSheetT">Sign in to Loops</h3>
         <p class="sub">Your trips sync across devices, and campsite alerts follow you. Free, no password needed.</p>
         <div class="row">
-          <button class="sso" type="button" data-sso="google">${G} Continue with Google</button>
-          <button class="sso" type="button" data-sso="github">${GH} Continue with GitHub</button>
+          ${PROV.google ? `<button class="sso" type="button" data-sso="google">${G} Continue with Google</button>` : ''}
+          ${PROV.github ? `<button class="sso" type="button" data-sso="github">${GH} Continue with GitHub</button>` : ''}
         </div>
-        <div class="or">or get a sign-in link by email</div>
+        <div class="or">${PROV.google || PROV.github ? 'or get a sign-in link by email' : 'Get a sign-in link by email'}</div>
         <form class="row" data-email novalidate>
           <input type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required>
           <button class="go" type="submit">Email me a link</button>

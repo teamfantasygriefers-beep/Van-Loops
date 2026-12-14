@@ -187,10 +187,11 @@ page("privacy/", f"Privacy | {NAME}", f"How {NAME} handles your information.",
      f"""<h1>Privacy</h1><p class="soft">Last updated {TODAY}</p>
 <p>{NAME} is built to work without an account. This page explains what is stored and where.</p>
 <h2>Stored on your device</h2><p>Your trip settings, saved trips, itinerary edits, food and hike preferences and starting point are kept in your browser's local storage. They stay on your device. Clearing your browser data removes them.</p>
+<h2>Optional account</h2><p>You can sign in with Google, GitHub or an emailed link to sync your trips across devices. Signing in stores your email address, your saved trips, favorite campgrounds, campsite watches and a few settings (rig length, starting point, food and hike preferences) in our database, hosted by Supabase in the United States. Each account can only read its own data; a trip is visible to others only if you share its link. To delete your account and everything in it, <a href="{CONTACT}">contact us</a>.</p>
 <h2>Availability alerts</h2><p>If you set an alert, we store the email address you enter, the campgrounds and the dates. We use them only to check availability and email you about it. Every alert email will have a link to stop alerts, and you can ask us to delete your information at any time.</p>
 <h2>Services the page connects to</h2><p>To draw maps, photos and routes, your browser loads content from other services, which see your IP address the way any website does:</p>
 <ul><li>Map imagery and topo maps: Esri (ArcGIS)</li><li>Map library: jsDelivr</li><li>Fonts: Google Fonts</li><li>Photos: Wikimedia Commons</li>
-<li>Routes and place search when you build a route or set a starting point: OSRM (project-osrm.org) and Nominatim (OpenStreetMap)</li></ul>
+<li>Sign-in and sync, only if you create an account: Supabase</li><li>Routes and place search when you build a route or set a starting point: OSRM (project-osrm.org) and Nominatim (OpenStreetMap)</li></ul>
 <p>Links to booking sites, forums, Wikipedia and restaurants take you to those sites, under their own privacy policies.</p>
 <h2>No selling, no ad tracking</h2><p>We don't sell personal information and don't use advertising trackers. If we add analytics, we'll use a privacy-friendly tool without cross-site tracking and update this page.</p>
 <h2>Children</h2><p>{NAME} is meant for adults planning trips and doesn't knowingly collect information from children under 13.</p>

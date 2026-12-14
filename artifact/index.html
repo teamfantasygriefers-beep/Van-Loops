@@ -1841,6 +1841,7 @@ function mergeMT(rem) {
   if (fresh.length) window.VLSyncMT();
   render();
 }
+window.VLSetMT = arr => { if (!Array.isArray(arr)) return; MT = arr.filter(t => t && t.id && t.R); try { localStorage.setItem('vl_mytrips', JSON.stringify(MT)); } catch (e) {} render(); };
 // ---- fire, closure and campfire alerts for each stop
 const ROADS = { CA: ['Caltrans QuickMap', 'https://quickmap.dot.ca.gov/'], NV: ['NVroads', 'https://www.nvroads.com/'], OR: ['TripCheck', 'https://www.tripcheck.com/'], WA: ['WSDOT travel map', 'https://wsdot.com/travel/real-time/map/'], ID: ['Idaho 511', 'https://511.idaho.gov/'], UT: ['UDOT Traffic', 'https://udottraffic.utah.gov/'], AZ: ['AZ511', 'https://www.az511.gov/'], CO: ['COtrip', 'https://www.cotrip.org/'], WY: ['WYDOT road info', 'https://www.wyoroad.info/'], MT: ['Montana 511', 'https://www.511mt.net/'], NM: ['NMRoads', 'https://nmroads.com/'], AK: ['Alaska 511', 'https://511.alaska.gov/'], BC: ['DriveBC', 'https://www.drivebc.ca/'], AB: ['Alberta 511', 'https://511.alberta.ca/'], YT: ['Yukon 511', 'https://511yukon.ca/'] };
 const RMCC = ['Rocky Mountain fire restrictions', 'https://gacc.nifc.gov/rmcc/fire_restrictions.php'];
