@@ -600,6 +600,7 @@ body[data-view=camps] .plans,body[data-view=favs] .plans,body[data-view=route] .
 #tripbar .tpall{flex:0 0 auto;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;border:0;background:var(--accent,#e8b54a);color:#2a1d10}
 .tpclose{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;max-width:1840px;margin:4px auto 6px;padding:0 max(2.5vw,16px);box-sizing:border-box;font-size:18px}
 @media(max-width:640px){#tripbar{flex-wrap:wrap}#tripbar .tpnow{order:-1;flex-basis:100%}#tripbar .tpall{flex:1}#tripbar .tpnow b{font-size:15px}}
+.bcalw{margin:8px 0 12px}.bcal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.bcalt{width:100%;border-collapse:collapse;font-size:14px}.bcalt td,.bcalt th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}.bcalt td:first-child{white-space:nowrap;width:7.5em}.bcnt{font-size:12px;color:var(--amb)}.bok{color:#9fe08f}
 </style>
 <script>
 const wayBits = w => String(w || '').split(/;\s*/).map(x => x.trim()).filter(Boolean);
@@ -621,28 +622,53 @@ let TD = { from: '', to: '' }; try { const v = JSON.parse(localStorage.getItem('
 const saveTD = () => { try { localStorage.setItem('vl_dates', JSON.stringify(TD)); } catch (e) {} };
 const addMonths = (d, n) => { const x = new Date(d + 'T12:00:00Z'), day = x.getUTCDate(); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() + n); const last = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate(); x.setUTCDate(Math.min(day, last)); return x.toISOString().slice(0, 10); };
 const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z')) / 864e5);
-function bookRule(url, campText) {
-  const t = String(campText || ''), m = t.match(/(\d+)\s*months?\s*(?:ahead|in advance|out)/i), d = t.match(/(\d+)\s*days?\s*(?:ahead|in advance|out)/i);
+// Booking windows. Sources (Dec 2026): Recreation.gov 6 months rolling (7 AM PT); Yosemite Valley, Wawona and Hodgdon Meadow
+// released 5 months ahead on the 15th, a month-long block at a time (NPS); Tuolumne Meadows half 2 months ahead on the 15th,
+// half 2 weeks rolling; state systems per pacificnorthwestreservations.com, mountainwestreservations.com and outdoorithm.com.
+const STATE_BOOK = { WA: [9, '7 AM Pacific', 'Washington State Parks'], OR: [6, '6 AM Pacific', 'Oregon State Parks'], ID: [9, '', 'Idaho State Parks'],
+  CO: [6, 'midnight Mountain', 'Colorado Parks and Wildlife'], UT: [4, '', 'Utah State Parks'], AZ: [12, '8 AM Arizona', 'Arizona State Parks'], NV: [11, '8 AM Pacific', 'Nevada State Parks'],
+  NM: [6, '', 'New Mexico State Parks'], MT: [3, '', 'Montana State Parks'], CA: [6, '8 AM Pacific', 'ReserveCalifornia'], FL: [10, '8 AM Eastern', 'Florida State Parks (11 months for Florida residents)'],
+  WI: [11, '', 'Wisconsin State Parks'], MO: [12, '7 AM Central', 'Missouri State Parks'], MI: [6, '', 'Michigan State Parks'], OH: [6, '', 'Ohio State Parks'], MD: [6, '', 'Maryland State Parks'],
+  TN: [6, '', 'Tennessee State Parks'], SC: [6, '', 'South Carolina State Parks'], NC: [6, '', 'North Carolina State Parks'] };
+const HOSTSTATE = [[/goingtocamp\.com\/?.*washington|washington\.goingtocamp|parks\.wa\.gov/i, 'WA'], [/oregonstateparks|stateparks\.oregon\.gov/i, 'OR'], [/idahostateparks|parksandrecreation\.idaho/i, 'ID'],
+  [/cpwshop|cpw\.state\.co\.us/i, 'CO'], [/utahstateparks|stateparks\.utah\.gov/i, 'UT'], [/azstateparks/i, 'AZ'], [/parks\.nv\.gov/i, 'NV'], [/emnrd|newmexicostateparks/i, 'NM'],
+  [/stateparks\.mt\.gov|fwp\.mt\.gov/i, 'MT'], [/floridastateparks/i, 'FL'], [/wisconsin|dnr\.wi\.gov/i, 'WI'], [/mostateparks/i, 'MO'], [/michigan\.goingtocamp|midnrreservations/i, 'MI'],
+  [/ohiostateparks|reserveohio/i, 'OH'], [/dnr\.maryland|parkreservations\.maryland/i, 'MD'], [/tnstateparks/i, 'TN'], [/southcarolinaparks/i, 'SC'], [/ncparks/i, 'NC']];
+function bookRule(url, campText, name, st) {
+  const t = String(campText || ''), nm = String(name || ''), m = t.match(/(\d+)\s*months?\s*(?:ahead|in advance|out)/i), d = t.match(/(\d+)\s*days?\s*(?:ahead|in advance|out)/i);
   const u = String(url || '');
-  const site = /recreation\.gov/.test(u) ? { name: 'Recreation.gov', time: '7 AM Pacific' } : /reservecalifornia/.test(u) ? { name: 'ReserveCalifornia', time: '8 AM Pacific' } : /pc\.gc\.ca/.test(u) ? { name: 'Parks Canada', season: 'Parks Canada opens each season’s bookings on set days in January–February' } : null;
+  if (/recreation\.gov/.test(u) || /^F$/.test(st || '')) {
+    if (/\b(upper pines|lower pines|north pines|wawona|hodgdon meadow)\b/i.test(nm + ' ' + t)) return { name: 'Recreation.gov', time: '7 AM Pacific', block15: 5, note: 'Yosemite releases a month-long block (15th to 14th) at a time, 5 months ahead' };
+    if (/tuolumne meadows/i.test(nm + ' ' + t)) return { name: 'Recreation.gov', time: '7 AM Pacific', block15: 2, note: 'half the sites; the other half open 2 weeks ahead on a rolling daily window' };
+  }
+  const site = /recreation\.gov/.test(u) ? { name: 'Recreation.gov', time: '7 AM Pacific' } : /reservecalifornia/.test(u) ? { name: 'ReserveCalifornia', time: '8 AM Pacific' } : /pc\.gc\.ca/.test(u) ? { name: 'Parks Canada', season: 'Parks Canada opens each season’s bookings on set launch days in winter; check the Parks Canada site' } : null;
   if (site && site.season) return site;
   if (m) return Object.assign({ months: +m[1] }, site || {});
   if (d) return Object.assign({ days: +d[1] }, site || {});
   if (site && site.name === 'Recreation.gov') return Object.assign({ months: 6, usual: true }, site);
   if (site && site.name === 'ReserveCalifornia') return Object.assign({ months: 6 }, site);
+  const hs = (HOSTSTATE.find(([rx]) => rx.test(u)) || [])[1] || (st && st.length === 2 ? st : '');
+  if (hs && STATE_BOOK[hs]) { const [mo, time, nmx] = STATE_BOOK[hs]; return { months: mo, time, name: nmx, usual: true }; }
   return null;
 }
-function bookStatus(url, campText, arrive) {
+function openDate(r, arrive) {
+  if (r.block15) { const [y, mo, dd] = arrive.split('-').map(Number); let start = new Date(Date.UTC(y, mo - 1 - (dd < 15 ? 1 : 0), 15)); start.setUTCMonth(start.getUTCMonth() - r.block15); return start.toISOString().slice(0, 10); }
+  return r.months ? addMonths(arrive, -r.months) : addDays(arrive, -r.days);
+}
+function bookStatus(url, campText, arrive, name, st) {
   if (!arrive) return null;
   if (arrive < today()) return { cls: 'past', txt: 'These dates are in the past.' };
-  const r = bookRule(url, campText); if (!r) return { cls: 'unk', txt: 'Check this site’s booking window.' };
+  const r = bookRule(url, campText, name, st); if (!r) return { cls: 'unk', txt: 'Check this site’s booking window.' };
   if (r.season) return { cls: 'unk', txt: r.season + '.' };
-  const open = r.months ? addMonths(arrive, -r.months) : addDays(arrive, -r.days);
-  const win = r.months ? `${r.months} month${r.months > 1 ? 's' : ''}` : `${r.days} days`;
-  if (open <= today()) return { cls: 'open', txt: `Bookable now (${win} window${r.usual ? ', usually' : ''}).`, open };
+  const open = openDate(r, arrive);
+  const win = r.block15 ? `${r.block15} months ahead on the 15th` : r.months ? `${r.months} month${r.months > 1 ? 's' : ''}` : `${r.days} days`;
+  const note = r.note ? ` ${r.note[0].toUpperCase() + r.note.slice(1)}.` : '';
+  if (open <= today()) return { cls: 'open', txt: `Bookable now (${win}${r.block15 ? '' : ' window'}${r.usual ? ', usually' : ''}).${note}`, open, rule: r };
   const n = daysBetween(today(), open);
-  return { cls: 'soon', txt: `Booking opens ${fmt(open)}${r.time ? ' at about ' + r.time : ''}, ${n} day${n > 1 ? 's' : ''} from now (${win} ahead${r.usual ? ', usually' : ''}).`, open };
+  return { cls: 'soon', txt: `Booking opens ${fmt(open)}${r.time ? ' at ' + (r.time.startsWith('midnight') ? r.time : 'about ' + r.time) : ''}, ${n} day${n > 1 ? 's' : ''} from now (${win}${r.block15 ? '' : ' ahead'}${r.usual ? ', usually' : ''}).${note}`, open, rule: r };
 }
+window.VLBookFor = (url, name, kind, st) => { if (!TD.from) return null; const s = bookStatus(url, '', TD.from, name, kind === 'F' ? 'F' : kind === 'S' ? st : ''); return s && s.cls !== 'unk' ? s : null; };
+window.VLTripStart = () => TD.from;
 const fmtShort = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
 // ---- food filter: pick a kind of food; the leg's saved picks filter to it and a Google Maps link finds top-rated spots nearby
 const FOODS = [['all', 'Any food', 'restaurants', 'restaurants'], ['mex', 'Mexican', 'Mexican restaurants', 'Mexican'], ['pizza', 'Pizza and Italian', 'pizza', 'pizza and Italian'], ['asian', 'Asian and Indian', 'Asian restaurants', 'Asian and Indian'], ['bakery', 'Bakeries and coffee', 'bakery cafe', 'bakeries and coffee'], ['american', 'Diners, burgers and BBQ', 'diner burgers BBQ', 'diners, burgers and BBQ'], ['seafood', 'Seafood', 'seafood restaurants', 'seafood'], ['brew', 'Breweries and pubs', 'brewery', 'breweries and pubs']];
@@ -1410,7 +1436,7 @@ window.VLBook = (p, L) => {
   let h = arr ? `<div class="bkd">Your nights here: <b>${esc(fmtShort(arr))} – ${esc(fmtShort(out))}</b> (${n} night${n > 1 ? 's' : ''})${over ? ` · <span class="bkwarn">past your end date of ${esc(fmt(TD.to))}; take a night off somewhere</span>` : ''}</div>` : `<div class="bkd soft">Add your trip dates at the top to see when each campground opens for booking.</div>`;
   if (!g.book || !g.book.length) return h + `<div class="bkc">First-come only; no reservations${arr ? '. Arrive by midday, ideally midweek.' : ''}</div>`;
   h += g.book.map((b, k) => {
-    const c = D.camps.find(x => x.url === b.u), st = bookStatus(b.u, g.camp, arr);
+    const c = D.camps.find(x => x.url === b.u), st = bookStatus(b.u, g.camp, arr, b.l);
     return `<div class="bkc"><a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.l)} ↗</a>${st ? `<div class="bks ${st.cls}">${esc(st.txt)}</div>` : ''}${st && st.cls === 'soon' && window.VLGcal ? window.VLGcal(p, L, k) : ''}${c && c.best ? `<div class="best"><span class="star">★ Best sites</span> ${esc(c.best[0].sites)} <span class="why">· ${esc(c.best[0].why)}</span></div>` : ''}</div>`;
   }).join('');
   if (arr && arr >= today()) h += `<button class="lnk favb" data-favplan="${esc(p.key)}">☆ Email me when sites open for these dates</button>`;
@@ -1640,13 +1666,41 @@ const AL = D.AL || { st: {}, np: {}, ll: {} };
 let toolMsg = null; // {key, html}
 const ymd = d => d.replace(/-/g, '');
 // Pacific clock time on a date -> UTC instant (handles daylight saving)
+// ---- Booking calendar: every campground on the trip in the order its booking opens, for the trip dates at the top
+function bookCal(p) {
+  if (!TD.from) return `<div class="bcal"><p><b>Add your trip dates</b> at the top (When are you going?) to see exactly when each campground opens for booking.</p></div>`;
+  const rows = []; let off = 0;
+  p.legs.forEach((g, L) => {
+    if (L === p.legs.length - 1) return;
+    const n = loopNights(p, L), arr = addDays(TD.from, off), out = addDays(arr, n); off += n;
+    if (!g.book || !g.book.length) { rows.push({ open: '9999', g, arr, out, n, fcfs: true }); return; }
+    g.book.forEach(b => { const st = bookStatus(b.u, g.camp, arr, b.l); const c = D.camps.find(x => x.url === b.u); rows.push({ open: st && st.open || (st && st.cls === 'open' ? '0000' : '9998'), st, b, c, g, arr, out, n }); });
+  });
+  rows.sort((a, b) => a.open < b.open ? -1 : a.open > b.open ? 1 : 0);
+  const li = r => {
+    const when = r.fcfs ? '<b>First come, first served</b>' : !r.st ? 'Check the site' : r.st.cls === 'open' ? '<b class="bok">Bookable now</b>' : r.st.cls === 'soon' ? `<b>${esc(fmtShort(r.st.open))}</b>${r.st.rule && r.st.rule.time ? `<br><span class="soft">${esc(r.st.rule.time)}</span>` : ''}<br><span class="bcnt">in ${daysBetween(today(), r.st.open)} days</span>` : esc(r.st.txt);
+    const best = r.c && r.c.best ? `<div class="soft">★ Ask for: ${esc(r.c.best.map(x => x.sites).join('; '))}</div>` : '';
+    return `<tr><td>${when}</td><td>${r.b ? `<a href="${esc(r.b.u)}" target="_blank" rel="noopener">${esc(r.b.l)} ↗</a>` : esc(r.g.to)}<div class="soft">${esc(r.g.to)} · ${esc(fmtShort(r.arr))} – ${esc(fmtShort(r.out))} (${r.n} night${r.n > 1 ? 's' : ''})</div>${best}${r.st && r.st.rule && r.st.rule.note ? `<div class="soft">${esc(r.st.rule.note)}</div>` : ''}</td></tr>`;
+  };
+  const soon = rows.filter(r => r.st && r.st.cls === 'soon');
+  return `<div class="bcal"><p class="soft">For your trip starting ${esc(fmt(TD.from))}. ${soon.length ? `Next up: <b>${esc(soon[0].b.l)}</b> on ${esc(fmtShort(soon[0].st.open))}.` : 'Everything with reservations can be booked now.'} Popular sites go within minutes, so be signed in and ready a few minutes early.</p>
+    <table class="bcalt"><thead><tr><th>Opens</th><th>Campground</th></tr></thead><tbody>${rows.map(li).join('')}</tbody></table>
+    <p><button class="lnk" data-tcal="${esc(p.key)}">Add all of these to my calendar</button></p></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-tbook]'); if (!b) return;
+  const p = D.plans.find(x => x.key === b.dataset.tbook); if (!p) return;
+  const host = b.closest('.ttools'); let box = host.nextElementSibling;
+  if (box && box.classList.contains('bcalw')) { box.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+  host.insertAdjacentHTML('afterend', `<div class="bcalw">${bookCal(p)}</div>`); b.setAttribute('aria-expanded', 'true');
+});
 function ptUTC(d, hr) {
   const [y, m, dd] = d.split('-').map(Number);
   for (const off of [7, 8]) { const t = new Date(Date.UTC(y, m - 1, dd, hr + off)); const h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hourCycle: 'h23' }).format(t); if (h === hr) return t; }
   return new Date(Date.UTC(y, m - 1, dd, hr + 8));
 }
 const icsT = t => t.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-const hourOf = r => r && r.time ? +(r.time.match(/(\d+)/) || [0, 9])[1] : 0;
+const hourOf = r => { if (!r || !r.time || !/\d/.test(r.time)) return 0; const h = +r.time.match(/(\d+)/)[1]; return h - (/Eastern/.test(r.time) ? 3 : /Central/.test(r.time) ? 2 : /Mountain|Arizona/.test(r.time) ? 1 : 0); };
 // every booking-open reminder and every campground stay for a trip, using the trip dates at the top
 function tripEvents(p) {
   if (!TD.from) return [];
@@ -1657,8 +1711,8 @@ function tripEvents(p) {
     const links = (g.book || []).map(b => b.l + ': ' + b.u).join('\n');
     ev.push({ uid: `${p.key}-${L}-stay`, title: `Camp: ${g.to}`, allDay: [arr, out], desc: `${g.camp || ''}\n${links}`.trim() });
     (g.book || []).forEach((b, k) => {
-      const st = bookStatus(b.u, g.camp, arr); if (!st || st.cls !== 'soon') return;
-      const r = bookRule(b.u, g.camp), hr = hourOf(r);
+      const st = bookStatus(b.u, g.camp, arr, b.l); if (!st || st.cls !== 'soon') return;
+      const r = bookRule(b.u, g.camp, b.l), hr = hourOf(r);
       ev.push({ uid: `${p.key}-${L}-${k}-book`, title: `Book ${b.l} (${g.to})`, at: hr ? ptUTC(st.open, hr) : null, day: st.open, desc: `Booking opens for ${fmtShort(arr)} – ${fmtShort(out)}${r && r.time ? ' at about ' + r.time : ''}. Popular sites go in minutes.\n${b.u}`, url: b.u });
     });
   });
@@ -1718,7 +1772,7 @@ async function saveOffline(p) {
 }
 window.VLTools = p => {
   const m = toolMsg && toolMsg.key === 'p:' + p.key ? `<div class="tmsg" data-tmsg="p:${esc(p.key)}" role="status">${toolMsg.html}</div>` : '';
-  return `<div class="ttools"><button class="lnk itgo" data-itgo="${esc(p.key)}">Plan each day →</button><button class="lnk" data-tcal="${esc(p.key)}">Add booking dates to calendar</button><button class="lnk" data-tshare="${esc(p.key)}">Share this trip</button>${ON_SITE ? `<button class="lnk" data-toff="${esc(p.key)}">${OFF[p.key] ? 'Saved offline ✓ · update' : 'Save for offline'}</button>` : `<a class="lnk" href="${esc(SITE_URL + '#plan-' + p.key.toLowerCase())}" target="_blank" rel="noopener">Use offline in the web app ↗</a>`}</div>${m}`;
+  return `<div class="ttools"><button class="lnk itgo" data-itgo="${esc(p.key)}">Plan each day →</button><button class="lnk" data-tbook="${esc(p.key)}" aria-expanded="false">Booking calendar</button><button class="lnk" data-tcal="${esc(p.key)}">Add booking dates to calendar</button><button class="lnk" data-tshare="${esc(p.key)}">Share this trip</button>${ON_SITE ? `<button class="lnk" data-toff="${esc(p.key)}">${OFF[p.key] ? 'Saved offline ✓ · update' : 'Save for offline'}</button>` : `<a class="lnk" href="${esc(SITE_URL + '#plan-' + p.key.toLowerCase())}" target="_blank" rel="noopener">Use offline in the web app ↗</a>`}</div>${m}`;
 };
 document.addEventListener('click', async e => {
   const t = e.target, c = t.closest('[data-tcal]'), s = t.closest('[data-tshare]'), o = t.closest('[data-toff]'), ms = t.closest('[data-mtshare]');
@@ -2322,7 +2376,7 @@ input,select,textarea{color-scheme:dark}
 .nwrow{padding:9px 2px;border-bottom:1px solid var(--line)}.nwrow b{font-size:15px}.nwrow .m{font-size:13px;color:var(--soft);margin-top:2px}.nwrow .a{font-size:13px;margin-top:3px}.nwrow .a a{margin-right:10px}
 .nwam{font-size:12px;padding:1px 6px;border-radius:6px;background:rgba(243,230,192,.1);margin-right:4px;white-space:nowrap}
 .nwb{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin:0 5px 3px 0;text-decoration:none}.nwb-l{background:#eab04a;color:#1b130c}.nwb-t{background:rgba(234,176,74,.18);color:#f3d08a;border:1px solid #eab04a}.nwb-f{background:rgba(127,179,110,.2);color:#bfe3b2}.nwb-n{background:rgba(90,169,214,.18);color:#bfe1f3}
-.nwfit{font-size:12.5px;font-weight:700}.nwfit.ok{color:#9fe08f}.nwfit.no{color:#f2a38a}
+.nwbk{font-size:12.5px;font-weight:700;color:#f3d08a}.nwbk.open{color:#9fe08f}.nwfit{font-size:12.5px;font-weight:700}.nwfit.ok{color:#9fe08f}.nwfit.no{color:#f2a38a}
 .nwrow.top{border-left:3px solid #eab04a;padding-left:9px}.nwtips{margin:5px 0 2px;padding-left:18px;font-size:13.5px}.nwtips li{margin:2px 0}.nwtips .m{color:var(--soft);font-size:12px}.nwmore summary{cursor:pointer;font-size:12.5px;color:var(--amb)}
 .maplibregl-popup-content .nwp h4{margin:0 0 3px}.maplibregl-popup-content .nwp .m{font-size:12.5px;opacity:.85}
 </style>
@@ -2337,7 +2391,7 @@ input,select,textarea{color-scheme:dark}
   try { const s = JSON.parse(localStorage.getItem('vl_nw') || '{}'); if (s.st) NW.st = s.st; if (s.rig) NW.rig = +s.rig; } catch (e) {}
   const save = () => { try { localStorage.setItem('vl_nw', JSON.stringify({ st: NW.st, rig: NW.rig })); } catch (e) {} };
   const idx = () => NW.idx || (NW.idx = fetch('data/camps/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null));
-  const load = st => NW.cache[st] || (NW.cache[st] = fetch(`data/camps/${st}.json`).then(r => r.ok ? r.json() : []).catch(() => []));
+  const load = st => NW.cache[st] || (NW.cache[st] = fetch(`data/camps/${st}.json`).then(r => r.ok ? r.json() : []).then(rows => { rows.forEach(r => { r.st = st; }); return rows; }).catch(() => []));
   const statesAt = async (lon, lat, pad = 0.4) => { const ix = await idx(); if (!ix) return []; return Object.keys(ix).filter(k => k !== '_meta' && ix[k].bb && lon >= ix[k].bb[0] - pad && lon <= ix[k].bb[2] + pad && lat >= ix[k].bb[1] - pad && lat <= ix[k].bb[3] + pad); };
   const mi = (a, b, c, d) => Math.hypot((c - a) * 69.17 * Math.cos(b * Math.PI / 180), (d - b) * 69.0);
   const ams = f => [...f].filter(c => AM[c]).map(c => `<span class="nwam">${AM[c]}</span>`).join('');
@@ -2348,6 +2402,11 @@ input,select,textarea{color-scheme:dark}
   const fitLine = r => { const m = maxLen(r), n = fitN(r), tot = r[18];
     if (!m) return '';
     return `<span class="nwfit ${m >= NW.rig ? 'ok' : 'no'}">${m >= NW.rig ? `Fits a ${NW.rig} ft rig` : `Too short for a ${NW.rig} ft rig`}${n != null && tot ? ` at about ${n} of ${tot} sites` : ''} · longest site ${m} ft</span>`; };
+  const bookLine = r => { const f = window.VLBookFor; if (!f) return '';
+    const url = r[15] ? `https://www.recreation.gov/camping/campgrounds/${r[15]}` : r[5], b = f(url, r[0], r[3], r.st);
+    if (!b) return '';
+    const d = window.VLTripStart && window.VLTripStart();
+    return `<span class="nwbk ${b.cls}">${b.cls === 'open' ? `Bookable now for ${esc(d)}` : b.cls === 'soon' ? `For ${esc(d)}: booking opens ${esc(b.open)}${b.rule && b.rule.time ? ', ' + esc(b.rule.time) : ''}` : esc(b.txt)}</span>`; };
   const TOP = r => (r[10] || 0) >= 35 || (r[11] || '').includes('L');
   const badges = r => { const b = r[11] || '', out = [];
     if (b.includes('L')) out.push(r[14] ? `<a class="nwb nwb-l" href="camp/${esc(r[14])}/">★ On a Loops trip${b.includes('B') ? ' · best sites known' : ''}</a>` : `<span class="nwb nwb-l">★ On a Loops trip</span>`);
@@ -2365,7 +2424,7 @@ input,select,textarea{color-scheme:dark}
     out.push(`<a href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" target="_blank" rel="noopener">Map ↗</a>`);
     if (r[8] && 'nwr'.includes(r[8][0])) out.push(`<a href="https://www.openstreetmap.org/${({ n: 'node', w: 'way', r: 'relation' })[r[8][0]]}/${r[8].slice(1)}" target="_blank" rel="noopener">Details ↗</a>`);
     return out.join(' '); };
-  const popup = r => `<div class="nwp"><h4>${esc(r[0])}</h4><div class="m"><i class="k" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${KIND[r[3]][1]}"></i> ${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div><div style="margin:4px 0">${badges(r)}</div><div style="margin:4px 0">${fitLine(r)}</div><div style="margin:4px 0">${ams(r[4])}</div>${tips(r, 1)}<div>${links(r)}</div></div>`;
+  const popup = r => `<div class="nwp"><h4>${esc(r[0])}</h4><div class="m"><i class="k" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${KIND[r[3]][1]}"></i> ${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div><div style="margin:4px 0">${badges(r)}</div><div style="margin:4px 0">${fitLine(r)}</div><div style="margin:4px 0">${bookLine(r)}</div><div style="margin:4px 0">${ams(r[4])}</div>${tips(r, 1)}<div>${links(r)}</div></div>`;
   window.VLNWPopup = popup;
 
   // ---- Campsites tab: "All US campgrounds" browser
@@ -2398,7 +2457,7 @@ input,select,textarea{color-scheme:dark}
     if (lead && ix && ix._meta) lead.innerHTML = `${ix._meta.total.toLocaleString()} campgrounds and RV parks across the US from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (updated ${esc(ix._meta.fetched)}). Details vary: big public campgrounds are usually well described, small ones may only have a name. Check the official site before you go.`;
     const el = document.getElementById('nwlist'); if (!el) return;
     if (!ix || !ix[NW.st]) { el.innerHTML = `<p class="soft">We're still collecting campgrounds for ${ST[NW.st]} (the nationwide list fills in over the next day). Try another state, or check back soon.</p>`; nwMap([]); return; }
-    el.innerHTML = `<p class="soft">${list.length.toLocaleString()} of ${rows.length.toLocaleString()} in ${ST[NW.st]} (${rows.filter(TOP).length} top picks)${list.length > NW.shown ? `, showing the first ${NW.shown}` : ''}.</p>` + list.slice(0, NW.shown).map(r => `<div class="nwrow${TOP(r) ? ' top' : ''}"><b>${esc(r[0])}</b>${badges(r) ? `<div class="a">${badges(r)}</div>` : ''}<div class="m"><i class="k" style="background:${KIND[r[3]][1]}"></i>${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div>${fitLine(r) ? `<div class="a">${fitLine(r)}</div>` : ''}${r[4] ? `<div class="a">${ams(r[4])}</div>` : ''}${tips(r, 1)}<div class="a">${links(r)}</div></div>`).join('') + (list.length > NW.shown ? `<p><button class="wbtn" data-nwmore>Show more</button></p>` : '');
+    el.innerHTML = `<p class="soft">${list.length.toLocaleString()} of ${rows.length.toLocaleString()} in ${ST[NW.st]} (${rows.filter(TOP).length} top picks)${list.length > NW.shown ? `, showing the first ${NW.shown}` : ''}.</p>` + list.slice(0, NW.shown).map(r => `<div class="nwrow${TOP(r) ? ' top' : ''}"><b>${esc(r[0])}</b>${badges(r) ? `<div class="a">${badges(r)}</div>` : ''}<div class="m"><i class="k" style="background:${KIND[r[3]][1]}"></i>${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div>${fitLine(r) ? `<div class="a">${fitLine(r)}</div>` : ''}${bookLine(r) ? `<div class="a">${bookLine(r)}</div>` : ''}${r[4] ? `<div class="a">${ams(r[4])}</div>` : ''}${tips(r, 1)}<div class="a">${links(r)}</div></div>`).join('') + (list.length > NW.shown ? `<p><button class="wbtn" data-nwmore>Show more</button></p>` : '');
     nwMap(list);
   }
   function nwMap(list) {
