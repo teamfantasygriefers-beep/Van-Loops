@@ -554,6 +554,7 @@ body[data-view=camps] .plans,body[data-view=favs] .plans,body[data-view=route] .
 .tpclose{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;max-width:1840px;margin:4px auto 6px;padding:0 max(2.5vw,16px);box-sizing:border-box;font-size:18px}
 @media(max-width:640px){#tripbar{flex-wrap:wrap}#tripbar .tpnow{order:-1;flex-basis:100%}#tripbar .tpall{flex:1}#tripbar .tpnow b{font-size:15px}}
 .bcalw{margin:8px 0 12px}.bcal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.bcalt{width:100%;border-collapse:collapse;font-size:14px}.bcalt td,.bcalt th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}.bcalt td:first-child{white-space:nowrap;width:7.5em}.bcnt{font-size:12px;color:var(--amb)}.bok{color:#9fe08f}
+.rbx{margin:6px 0 10px}.rbx input{width:100%;margin-top:4px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}.rbxr{display:block;width:100%;text-align:left;padding:7px 9px;margin-top:4px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.rbxr small{display:block;color:var(--soft)}.rbxr:hover{border-color:var(--amb)}
 </style>
 <script>
 const wayBits = w => String(w || '').split(/;\s*/).map(x => x.trim()).filter(Boolean);
@@ -1001,13 +1002,26 @@ try { const d = JSON.parse(localStorage.getItem('vl_drive') || 'null'); if (d) D
 if (DP.min > DP.max - 0.5) DP.min = Math.max(0, DP.max - 0.5);
 let MAXH = DP.max * 60, MINH = DP.min * 60;
 const hrTxt = v => (Math.round(v * 10) / 10) + ' hr';
-const mat = (i, j) => { const o = (i * NS + j) * 4, s = RB.m; return [RDEC[s[o]] * 64 + RDEC[s[o + 1]], RDEC[s[o + 2]] * 64 + RDEC[s[o + 3]]]; };
+const XM = {};   // drive times for campgrounds added from the nationwide list: "i,j" -> [raw minutes, miles]
+try { Object.assign(XM, JSON.parse(localStorage.getItem('vl_rbxm') || '{}')); } catch (e) {}
+const mat = (i, j) => { if (i >= NS || j >= NS) { const x = XM[i + ',' + j]; if (x) return x; const e = estDrive(RB.ll[i], RB.ll[j]); return [e[0] / PACE, e[1]]; }
+  const o = (i * NS + j) * 4, s = RB.m; return [RDEC[s[o]] * 64 + RDEC[s[o + 1]], RDEC[s[o + 2]] * 64 + RDEC[s[o + 3]]]; };
 const dmin = (i, j) => (i === 0 || j === 0) && i !== j && !START.home ? startLeg(i === 0 ? j : i, i === 0 ? 'to' : 'from')[0] : mat(i, j)[0] * PACE,
   dmi = (i, j) => (i === 0 || j === 0) && i !== j && !START.home ? startLeg(i === 0 ? j : i, i === 0 ? 'to' : 'from')[1] : mat(i, j)[1];
 const KX = Math.cos(38.5 * Math.PI / 180), pxy = (lo, la) => [(lo + 124.7) * KX * 100, (42.2 - la) * 100];
 const SXY = RB.ll.map(p => pxy(p[0], p[1]));
 const STOPI = Object.fromEntries(RB.names.map((n, i) => [n, i]));
 const PATHS = D.paths && D.paths.length ? D.paths : (RB.paths || []);
+// Campgrounds added from the nationwide list become extra stops after the built-in ones (saved in this browser)
+let XS = []; try { XS = (JSON.parse(localStorage.getItem('vl_rbx') || '[]') || []).filter(x => x && x.ref && Array.isArray(x.ll)); } catch (e) {}
+function regX(x) {
+  let nm = String(x.name).slice(0, 80); if (STOPI[nm] != null && STOPI[nm] < NS) nm += ' (added)';
+  const i = RB.names.length; RB.names.push(nm); RB.ll.push([+x.ll[0], +x.ll[1]]); SXY.push(pxy(+x.ll[0], +x.ll[1])); STOPI[nm] = i;
+  CAMP['x:' + x.ref] = { id: 'x:' + x.ref, name: x.name, stop: nm, url: x.url || '', area: 'Added by you', custom: true, kind: x.kind || '' };
+  return i;
+}
+XS.forEach(regX);
+const saveX = () => { try { localStorage.setItem('vl_rbx', JSON.stringify(XS)); localStorage.setItem('vl_rbxm', JSON.stringify(XM)); } catch (e) {} };
 const LIVE = {}, TRIED = {};
 let R = { camps: [], mine: [], nights: {}, loop: true, order: 'best', start: '', area: 'all' }, rbSave = false, rbForm = false, rbCopy = '', rbMsg = '';
 try { const s = JSON.parse(localStorage.getItem('vl_route') || '{}'); if (s && typeof s === 'object') Object.assign(R, s); } catch (e) {}
@@ -1092,7 +1106,7 @@ function geoDirect(a, b) {
 const CHAIN = {};
 function chainFor(a, b) {
   const key = a + ',' + b; if (key in CHAIN) return CHAIN[key];
-  CHAIN[key] = null; if (a === b || ((!a || !b) && !START.home)) return null;
+  CHAIN[key] = null; if (a === b || a >= NS || b >= NS || ((!a || !b) && !START.home)) return null;
   const dist = new Array(NS).fill(Infinity), prev = new Array(NS).fill(-1), done = new Array(NS).fill(false); dist[a] = 0;
   for (;;) { let u = -1, best = Infinity; for (let i = 0; i < NS; i++) if (!done[i] && dist[i] < best && (i === a || i === b || i !== 0)) { best = dist[i]; u = i; } if (u < 0 || u === b) break; done[u] = true;
     for (const w of ADJ[u]) { if (w === 0 && w !== b) continue; const nd = dist[u] + mat(u, w)[0]; if (nd < dist[w]) { dist[w] = nd; prev[w] = u; } } }
@@ -1111,6 +1125,58 @@ function fetchLive(pairs) {
     fetch(`https://router.project-osrm.org/route/v1/driving/${RB.ll[a][0]},${RB.ll[a][1]};${RB.ll[b][0]},${RB.ll[b][1]}?overview=simplified&geometries=geojson`)
       .then(r => r.json()).then(j => { const c = j && j.routes && j.routes[0] && j.routes[0].geometry.coordinates; if (c) { LIVE[a + ',' + b] = c.map(p => pxy(p[0], p[1])); if (view === 'route') drawMapOnly(); } }).catch(() => {});
   });
+}
+// Exact drive times for an added campground: one OSRM table call each way against every stop (and the start)
+function fetchXTable(k) {
+  if (!RB.live) return;
+  const pts = RB.ll.map((p, i) => i === 0 ? START.ll : p).map(p => p[0] + ',' + p[1]).join(';');
+  Promise.all([`sources=${k}`, `destinations=${k}`].map(q => fetch(`https://router.project-osrm.org/table/v1/driving/${pts}?${q}&annotations=duration,distance`).then(r => r.json())))
+    .then(([a, b]) => {
+      if (!a || a.code !== 'Ok' || !b || b.code !== 'Ok') return;
+      const cell = (d, m) => d == null || m == null ? null : [Math.round(d / 60 * 0.75), Math.round(m / 1609.344)];
+      a.durations[0].forEach((d, j) => { const c = cell(d, a.distances[0][j]); if (c && j !== k) XM[k + ',' + j] = c; });
+      b.durations.forEach((r, j) => { const c = cell(r[0], b.distances[j][0]); if (c && j !== k) XM[j + ',' + k] = c; });
+      saveX(); if (typeof view !== 'undefined' && view === 'route') drawRoute();
+    }).catch(() => {});
+}
+// Add a campground from anywhere (nationwide list, map popups): { ref, name, ll:[lon,lat], url, kind }
+window.VLRouteAdd = x => {
+  if (!x || !x.ref || !x.ll) return false;
+  let id = 'x:' + x.ref;
+  if (!CAMP[id]) {
+    if (XS.length >= 40) { rbMsg = 'You can add up to 40 of your own campgrounds. Remove some first.'; return false; }
+    XS.push({ ref: String(x.ref), name: String(x.name || 'Campground'), ll: [+x.ll[0], +x.ll[1]], url: x.url || '', kind: x.kind || '' });
+    const k = regX(XS[XS.length - 1]); saveX(); fetchXTable(k);
+  }
+  if (!R.camps.includes(id)) {
+    if (R.mine.length >= MAXSTOPS) { rbMsg = `Keep it to ${MAXSTOPS} stops or fewer.`; return false; }
+    R.camps.push(id); syncMine(); saveR();
+  }
+  rbMsg = `Added ${CAMP[id].name} to your route.`;
+  return true;
+};
+let rbxT = 0, rbxRes = [];
+document.addEventListener('input', e => {
+  if (e.target.id !== 'rbxq' || !window.VLNWSearch) return;
+  clearTimeout(rbxT); const q = e.target.value.trim();
+  rbxT = setTimeout(async () => {
+    const box = document.getElementById('rbxres'); if (!box) return;
+    if (q.length < 3) { box.innerHTML = ''; return; }
+    const lls = [START.ll].concat(R.mine.map(i => RB.ll[i]));
+    rbxRes = await window.VLNWSearch(q, lls);
+    box.innerHTML = rbxRes.length ? rbxRes.map((r, i) => `<button class="rbxr" data-rbxadd="${i}" role="option"><b>${esc(r.name)}</b><small>${esc(r.where)}${r.top ? ' · top pick' : ''}</small></button>`).join('') : '<div class="soft">No match nearby. Try the All US campgrounds list in Campsites, pick the state, and use ＋ Add to my route.</div>';
+  }, 250);
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-rbxadd]');
+  if (a) { const r = rbxRes[+a.dataset.rbxadd]; if (r && window.VLRouteAdd(r)) { if (R.order === 'best') {} } drawRoute(); return; }
+  const d = e.target.closest && e.target.closest('[data-rbxdel]');
+  if (d) { e.preventDefault(); removeX(d.dataset.rbxdel); rbMsg = 'Removed.'; drawRoute(); }
+});
+function removeX(id) {
+  R.camps = R.camps.filter(c => c !== id); syncMine(); saveR();
+  // keep it registered (indices stay stable) until the page reloads; drop it from the saved list
+  const ref = id.slice(2); XS = XS.filter(x => String(x.ref) !== ref); saveX();
 }
 // ---------- Starting point (shared by Loops and Build a route) ----------
 const HOME_LL = RB.ll[0].slice(), HOME_NAME = 'Milpitas';
@@ -1513,6 +1579,9 @@ function drawRoute() {
   let h = `<h2>Build a route</h2><p class="lead">Tick the campgrounds you want, or click dots on the map. The planner puts the stops in the shortest driving order from your starting point (set it at the top of the page), adds the nights and drive times, and flags any day over 7 hours behind the wheel. Your picks are saved in this browser. Tap <b>Save trip</b> to keep a route in My trips, then ☆ Favorite it to watch every campground on it for open sites.</p>` + myTripsHtml('route');
   h += `<div class="rbwrap"><div class="rbpick"><label style="font-size:13px;font-weight:700">Start from one of the trips<select id="rbFrom"><option value="">Choose a trip to copy…</option>${D.plans.map(p => `<option value="${esc(p.key)}">${esc(p.name)}</option>`).join('')}</select></label>`;
   h += `<div class="afilt" role="group" aria-label="Filter by area"><button data-rbarea="all" aria-pressed="${R.area === 'all'}">All</button>${D.areas.map(a => `<button data-rbarea="${esc(a)}" aria-pressed="${R.area === a}">${esc(a)}</button>`).join('')}</div><div class="rblist">`;
+  const mineX = Object.values(CAMP).filter(c => c.custom && (R.camps.includes(c.id) || XS.some(x => 'x:' + x.ref === c.id)));
+  if (window.VLNWSearch) h += `<div class="rbx"><label for="rbxq" style="font-size:13px;font-weight:700">Add any campground in the US</label><input type="search" id="rbxq" placeholder="Name, like Kirk Creek or Jumbo Rocks" autocomplete="off"><div id="rbxres" role="listbox" aria-label="Campgrounds found"></div></div>`;
+  if (mineX.length) { h += `<div class="carea">Added by you</div>`; mineX.forEach(c => { h += `<label class="rbc"><input type="checkbox" data-rbcamp="${esc(c.id)}"${R.camps.includes(c.id) ? ' checked' : ''}><span><b>${esc(c.name)}</b><small>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">booking ↗</a> · ` : ''}<button class="lnk" data-rbxdel="${esc(c.id)}">remove</button></small></span></label>`; }); }
   let last = '';
   for (const c of list) {
     if (c.area !== last) { h += `<div class="carea">${esc(c.area)}</div>`; last = c.area; }

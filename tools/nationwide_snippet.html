@@ -10,7 +10,7 @@
 .nwrow{padding:9px 2px;border-bottom:1px solid var(--line)}.nwrow b{font-size:15px}.nwrow .m{font-size:13px;color:var(--soft);margin-top:2px}.nwrow .a{font-size:13px;margin-top:3px}.nwrow .a a{margin-right:10px}
 .nwam{font-size:12px;padding:1px 6px;border-radius:6px;background:rgba(243,230,192,.1);margin-right:4px;white-space:nowrap}
 .nwb{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin:0 5px 3px 0;text-decoration:none}.nwb-l{background:#eab04a;color:#1b130c}.nwb-t{background:rgba(234,176,74,.18);color:#f3d08a;border:1px solid #eab04a}.nwb-f{background:rgba(127,179,110,.2);color:#bfe3b2}.nwb-n{background:rgba(90,169,214,.18);color:#bfe1f3}
-.nwbk{font-size:12.5px;font-weight:700;color:#f3d08a}.nwbk.open{color:#9fe08f}.nwfit{font-size:12.5px;font-weight:700}.nwfit.ok{color:#9fe08f}.nwfit.no{color:#f2a38a}
+.nwadd{font-weight:700}.nwbk{font-size:12.5px;font-weight:700;color:#f3d08a}.nwbk.open{color:#9fe08f}.nwfit{font-size:12.5px;font-weight:700}.nwfit.ok{color:#9fe08f}.nwfit.no{color:#f2a38a}
 .nwrow.top{border-left:3px solid #eab04a;padding-left:9px}.nwtips{margin:5px 0 2px;padding-left:18px;font-size:13.5px}.nwtips li{margin:2px 0}.nwtips .m{color:var(--soft);font-size:12px}.nwmore summary{cursor:pointer;font-size:12.5px;color:var(--amb)}
 .maplibregl-popup-content .nwp h4{margin:0 0 3px}.maplibregl-popup-content .nwp .m{font-size:12.5px;opacity:.85}
 </style>
@@ -57,9 +57,18 @@
     else if (k === 'F') out.push(`<a href="https://www.recreation.gov/search?q=${encodeURIComponent(n)}" target="_blank" rel="noopener">Recreation.gov ↗</a>`);
     out.push(`<a href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" target="_blank" rel="noopener">Map ↗</a>`);
     if (r[8] && 'nwr'.includes(r[8][0])) out.push(`<a href="https://www.openstreetmap.org/${({ n: 'node', w: 'way', r: 'relation' })[r[8][0]]}/${r[8].slice(1)}" target="_blank" rel="noopener">Details ↗</a>`);
+    out.push(`<button class="lnk nwadd" data-nwadd="${esc(r[8] || r[0])}" data-nwst="${esc(r.st || '')}">＋ Add to my route</button>`);
     return out.join(' '); };
   const popup = r => `<div class="nwp"><h4>${esc(r[0])}</h4><div class="m"><i class="k" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${KIND[r[3]][1]}"></i> ${KIND[r[3]][0]}${r[9] ? ' · ' + esc(r[9]) : ''}${r[7] ? ` · ${esc(r[7])} sites` : ''}</div><div style="margin:4px 0">${badges(r)}</div><div style="margin:4px 0">${fitLine(r)}</div><div style="margin:4px 0">${bookLine(r)}</div><div style="margin:4px 0">${ams(r[4])}</div>${tips(r, 1)}<div>${links(r)}</div></div>`;
   window.VLNWPopup = popup;
+  const toAdd = r => ({ ref: r[8] || (r.st + ':' + r[0]), name: r[0], ll: [r[2], r[1]], url: r[15] ? `https://www.recreation.gov/camping/campgrounds/${r[15]}` : r[5], kind: r[3], where: `${KIND[r[3]][0]}${r[9] ? ' · ' + r[9] : ''} · ${ST[r.st] || r.st || ''}`, top: TOP(r) });
+  window.VLNWSearch = async (q, lls) => {
+    const ql = q.toLowerCase(), sts = new Set(NW.st ? [NW.st] : []);
+    for (const ll of lls || []) (await statesAt(ll[0], ll[1], 0.6)).forEach(s => sts.add(s));
+    const rows = (await Promise.all([...sts].map(load))).flat();
+    return rows.filter(r => r[0].toLowerCase().includes(ql)).sort((a, b) => (b[0].toLowerCase().startsWith(ql) - a[0].toLowerCase().startsWith(ql)) || (b[10] || 0) - (a[10] || 0)).slice(0, 8).map(toAdd);
+  };
+  NW.add = r => { const ok = window.VLRouteAdd && window.VLRouteAdd(toAdd(r)); return ok; };
 
   // ---- Campsites tab: "All US campgrounds" browser
   const box = () => document.getElementById('vCamps');
@@ -116,7 +125,9 @@
       fit();
     });
   }
-  document.addEventListener('click', e => {
+  document.addEventListener('click', async e => {
+    const ad = e.target.closest && e.target.closest('[data-nwadd]');
+    if (ad) { const rows = await load(ad.dataset.nwst || NW.st), r = rows.find(x => (x[8] || x[0]) === ad.dataset.nwadd); if (r && NW.add(r)) { ad.textContent = '✓ Added to your route'; ad.disabled = true; } return; }
     const t = e.target.closest && e.target.closest('[data-nwon],[data-nwk],[data-nwmore]'); if (!t) return;
     if (t.dataset.nwon != null) { NW.on = t.dataset.nwon === '1'; if (NW.map) { try { NW.map.remove(); } catch (x) {} NW.map = null; } return redrawCamps(); }
     if (t.dataset.nwk) { const k = t.dataset.nwk; NW.kinds.has(k) ? NW.kinds.delete(k) : NW.kinds.add(k); if (!NW.kinds.size) NW.kinds.add(k); t.setAttribute('aria-pressed', NW.kinds.has(k)); return nwRender(); }
