@@ -10,7 +10,7 @@ Each record: [name, lat, lon, kind, flags, url, maxlen_ft, sites, osm_ref, opera
 import json, os, re, sys, time, urllib.parse, urllib.request
 
 STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()
-EPS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+EPS = ["https://overpass.private.coffee/api/interpreter", "https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 UA = "Loops-road-trip-planner/1.0 (https://teamfantasygriefers-beep.github.io/Van-Loops/)"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "data/camps"
 
@@ -64,7 +64,7 @@ def rec(e):
 
 def fetch(st):
     q = f'[out:json][timeout:240];area["ISO3166-2"="US-{st}"]["admin_level"="4"]->.a;(nwr["tourism"="camp_site"](area.a);nwr["tourism"="caravan_site"](area.a););out center tags;'
-    for i in range(6):
+    for i in range(8):
         ep = EPS[i % len(EPS)]
         try:
             req = urllib.request.Request(ep, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": UA})
