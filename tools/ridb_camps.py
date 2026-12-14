@@ -87,6 +87,10 @@ def main():
     orgname.update({o.get("OrgID", "").strip(): (o.get("OrgName") or o.get("OrgAbbrevName") or "").strip() for o in orgs})
     agency = {f.get("FacilityID"): orgname.get((f.get("ParentOrgID") or "").strip(), "") for f in fac if f.get("ParentOrgID")}
     print("orgs:", list(orgname.items())[:8], "sample ParentOrgIDs:", [f.get("ParentOrgID") for f in fac[:8]], flush=True)
+    recorg = {e.get("EntityID"): orgname.get(e.get("OrgID", "").strip(), "") for e in orgent if "rec" in e.get("EntityType", "").lower()}
+    for f in fac:
+        if not agency.get(f.get("FacilityID")) and recorg.get(f.get("ParentRecAreaID")): agency[f["FacilityID"]] = recorg[f["ParentRecAreaID"]]
+    print("entity types:", sorted({e.get("EntityType") for e in orgent}), "agencies found:", sum(1 for v in agency.values() if v), flush=True)
     for e in orgent:
         if e.get("EntityType", "").lower().startswith("facility") and e.get("OrgID") in orgname: agency.setdefault(e.get("EntityID"), orgname[e["OrgID"]])
     maxlen = {}
