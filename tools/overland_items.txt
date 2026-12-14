@@ -36,7 +36,7 @@ Johnson Valley OHV|area|hard 4x4|CA|Johnson Valley OHV Area, California|-116.60,
 Bonanza Trail & Bickel Camp|route|HC|CA|Bickel Camp, El Paso Mountains, California|-117.89,35.44|El Paso Mountains mining-history route past a preserved prospector's homestead.|Bickel|Bonanza Trail
 Calico: Odessa & Bismarck Canyons|route|4x4|CA|Odessa Canyon, Calico Mountains, California|-116.85,34.97|Narrow, off-camber canyon trails near Calico; skid plates take hits.|Odessa Canyon|Bismarck Canyon
 Cajon Pass forest roads (3N16)|route|4x4|CA|3N16, San Bernardino National Forest|-117.05,34.32|Forest roads 3N16 and nearby from Cajon Pass toward Big Bear; stay on 3N16, Holcomb Creek is harder.|3N16|3N93|Holcomb Creek
-Hwy 173 dirt state highway|route|HC|CA|California State Route 173, Lake Arrowhead|-117.20,34.30|Unpaved stretch of state highway near Lake Arrowhead; Deep Creek hikes.|Hwy 173
+Hwy 173 dirt state highway|route|HC|CA|-|-117.20,34.30|Unpaved stretch of state highway near Lake Arrowhead; Deep Creek hikes.|Hwy 173
 Pismo / Oceano Dunes|area|4x4|CA|Oceano Dunes State Vehicular Recreation Area|-120.62,35.06|Beach driving and camping on the sand; air down; vehicle access rules have changed—check the park.|Pismo|Oceano Dunes
 Samoa Dunes|area|4x4|CA|Samoa Dunes Recreation Area, Eureka, California|-124.20,40.77|Rare place to drive on the beach in NorCal.|Samoa Dunes
 Lost Coast: Usal Road|route|4x4|CA|Usal Road, Mendocino County, California|-123.83,39.83|County Rd 431 from Hwy 1 to Usal Beach (~6 mi) and on to Shelter Cove (~20 mi). Closed when muddy; soft beach sand; rowdy on holiday weekends.|Usal

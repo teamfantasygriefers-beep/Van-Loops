@@ -60,6 +60,8 @@ def lookup(it):
     base = {'format': 'jsonv2', 'limit': 5, 'addressdetails': 1, 'countrycodes': cc,
             'polygon_geojson': 1 if it['kind'] == 'route' else 0, 'polygon_threshold': 0.001}
     tries = []
+    if q.strip() == '-' and near:  # '-' = use the curated coordinates as-is
+        return {'lon': near[0], 'lat': near[1], 'approx': False, 'how': 'curated', 'match': '', 'osm': '', 'geom': None, 'q': q}
     if near:
         vb = '%f,%f,%f,%f' % (near[0] - 0.45, near[1] + 0.45, near[0] + 0.45, near[1] - 0.45)
         tries.append(dict(base, q=parts[0], viewbox=vb, bounded=1))
