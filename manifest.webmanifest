@@ -1,6 +1,6 @@
 {
-  "name": "Road Trip Planner",
-  "short_name": "Road Trips",
+  "name": "Loops: road trip and campsite planner",
+  "short_name": "Loops",
   "description": "Van road-trip loops, campsites, booking windows and day-by-day plans.",
   "start_url": "./",
   "scope": "./",

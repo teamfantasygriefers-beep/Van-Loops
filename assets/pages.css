@@ -1,0 +1,14 @@
+:root{--bg:#211810;--card:#32251a;--ink:#f3e6c0;--soft:#cdb98c;--amb:#eab04a;--line:#5d4630;--pine:#2c4733}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif}
+a{color:var(--amb)}h1,h2,h3,.brand{font-family:"Zilla Slab",Georgia,serif}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px;background:var(--pine);border-bottom:3px solid var(--amb)}
+.brand{font-size:28px;font-weight:700;color:var(--ink);text-decoration:none}.top nav{display:flex;gap:16px;flex-wrap:wrap}.top nav a{color:var(--ink);text-decoration:none;font-weight:600}
+main{max-width:920px;margin:0 auto;padding:20px}h1{font-size:34px;line-height:1.15;margin:12px 0 6px}h2{margin:28px 0 8px;font-size:24px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lead{font-size:18px;color:var(--soft)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.best{border-left:5px solid var(--amb)}.cta{display:inline-block;background:var(--amb);color:#211810;font-weight:800;padding:9px 16px;border-radius:8px;text-decoration:none;margin:6px 8px 6px 0}
+.cta.alt{background:transparent;color:var(--amb);border:2px solid var(--amb)}ul{padding-left:20px}li{margin:4px 0}.soft{color:var(--soft);font-size:14px}
+figure{margin:12px 0}figure img{width:100%;max-height:420px;object-fit:cover;border-radius:10px}figcaption{font-size:12px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.grid .card{margin:0}
+footer{max-width:920px;margin:30px auto;padding:16px 20px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-align:center}
+@media(max-width:600px){h1{font-size:28px}main{padding:14px}}

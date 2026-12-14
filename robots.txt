@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://teamfantasygriefers-beep.github.io/Van-Loops/sitemap.xml
