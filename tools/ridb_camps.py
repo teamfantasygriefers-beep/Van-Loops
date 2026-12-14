@@ -84,13 +84,15 @@ def main():
     fac, sites, eq, addr, orgs, orgent = got
     state = {a.get("FacilityID"): a.get("AddressStateCode", "") for a in addr if a.get("AddressStateCode")}
     orgname = {o.get("OrgID"): o.get("OrgName", "") for o in orgs}
-    agency = {f.get("FacilityID"): orgname.get(f.get("ParentOrgID"), "") for f in fac if f.get("ParentOrgID")}
+    orgname.update({o.get("OrgID", "").strip(): (o.get("OrgName") or o.get("OrgAbbrevName") or "").strip() for o in orgs})
+    agency = {f.get("FacilityID"): orgname.get((f.get("ParentOrgID") or "").strip(), "") for f in fac if f.get("ParentOrgID")}
+    print("orgs:", list(orgname.items())[:8], "sample ParentOrgIDs:", [f.get("ParentOrgID") for f in fac[:8]], flush=True)
     for e in orgent:
         if e.get("EntityType", "").lower().startswith("facility") and e.get("OrgID") in orgname: agency.setdefault(e.get("EntityID"), orgname[e["OrgID"]])
     maxlen = {}
     for e in eq:
         ml = num(e.get("MaxLength"))
-        if ml and ml > 0 and not re.search(r"tent", e.get("EquipmentName", ""), re.I): maxlen[e["CampsiteID"]] = max(maxlen.get(e["CampsiteID"], 0), ml)
+        if ml and 0 < ml < 99 and not re.search(r"tent", e.get("EquipmentName", ""), re.I): maxlen[e["CampsiteID"]] = max(maxlen.get(e["CampsiteID"], 0), ml)
     per = {}
     for s in sites:
         if s.get("TypeOfUse", "Overnight") not in ("Overnight", "") or re.search(r"day use|management|boat|horse|walk", s.get("CampsiteType", ""), re.I): continue
@@ -98,6 +100,7 @@ def main():
     out = {}
     for f in fac:
         if "campground" not in f.get("FacilityTypeDescription", "").lower() and not (f.get("FacilityID") in per and "camp" in f.get("FacilityName", "").lower()): continue
+        if re.search(r"ranger station|visitor cent|day use|picnic|trailhead|boat (?:ramp|launch)|cabin|lookout|guard station|yurt|shelter|work center|office", f.get("FacilityName", ""), re.I): continue
         lat, lon = num(f.get("FacilityLatitude")), num(f.get("FacilityLongitude"))
         st = (f.get("State") or state.get(f["FacilityID"], "")).upper()
         if not lat or not lon or st not in STATES: continue
