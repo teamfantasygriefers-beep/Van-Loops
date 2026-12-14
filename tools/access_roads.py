@@ -1,8 +1,8 @@
 """Can a 2WD van get there? Flag nationwide campgrounds whose access road needs high clearance or 4x4.
 
 Runs in GitHub Actions (.github/workflows/access-roads.yml), before tools/score_camps.py, which copies the code into r[19].
-Per state (incremental: missing or older than 30 days; failures skipped; time budget), one Overpass query returns every
-road within 150 m of the state's OSM campgrounds, with geometry. Each campground then gets:
+Per state (incremental: missing or older than 30 days; failures skipped; time budget), small Overpass requests (60
+campgrounds each) return every road within 150 m of each campground (300 m from the centre of area-mapped ones), with geometry. Each campground then gets:
   "2WD"  a paved/graded road (or an ordinary public road) within ~150 m of the campground
   "HC"   only tracks/rough roads nearby, the easiest of them tracktype grade3-4, smoothness bad/very_bad, dirt/sand/rock
   "4x4"  only 4x4 roads nearby: 4wd_only=yes, tracktype grade5, smoothness horrible or worse
@@ -16,6 +16,7 @@ Data © OpenStreetMap contributors, ODbL.
 Test: python tools/access_roads.py --test"""
 import json, math, os, re, sys, time, urllib.parse, urllib.request
 
+sys.dont_write_bytecode = True                           # importing score_camps must not touch the tracked __pycache__
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from score_camps import core, specific, REGION, EXTRA   # same name logic as the ranking
 
@@ -126,24 +127,45 @@ def combine(roads, forum):
     return res
 
 # ---------- Overpass ----------
-def fetch(st, deadline):
-    hw = "track|unclassified|service|residential|living_street|road|tertiary|tertiary_link|secondary|secondary_link|primary|primary_link|trunk|trunk_link|motorway_link"
-    q = (f'[out:json][timeout:600][maxsize:1073741824];area["ISO3166-2"="US-{st}"]["admin_level"="4"]->.a;'
-         f'(nwr["tourism"="camp_site"](area.a);nwr["tourism"="caravan_site"](area.a);)->.c;'
-         f'way(around.c:150)["highway"~"^({hw})$"];out tags geom qt;')
-    for i in range(4):
-        ep = EPS[i % len(EPS)]
+HW = "track|unclassified|service|residential|living_street|road|tertiary|tertiary_link|secondary|secondary_link|primary|primary_link|trunk|trunk_link|motorway_link"
+BATCH = 60
+_ep = [0]                                                  # endpoint that answered last time goes first
+
+def radius(r): return 300 if str(r[8] or "")[:1] in ("w", "r") else 150
+
+def fetch_batch(rows, deadline):
+    """Roads within each campground's radius, for up to BATCH campgrounds, in one small Overpass request."""
+    q = "[out:json][timeout:180];(" + "".join(f'way(around:{radius(r)},{r[1]},{r[2]})["highway"~"^({HW})$"];' for r in rows) + ");out tags geom qt;"
+    for i in range(6):
+        ep = EPS[(_ep[0] + i) % len(EPS)]
         left = deadline - time.time()
-        if left < 120: break                               # never run past the hard deadline (job would be killed, nothing committed)
+        if left < 90: break                                # never run past the hard deadline (job would be killed, nothing committed)
         try:
             req = urllib.request.Request(ep, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=min(600, left - 60)) as r: els = json.load(r)["elements"]
-            for e in els:                                  # keep only the tags we use; round coordinates
+            with urllib.request.urlopen(req, timeout=min(240, left - 30)) as r: els = json.load(r)["elements"]
+            _ep[0] = (_ep[0] + i) % len(EPS)
+            for e in els:                                  # keep only the tags we use
                 e["tags"] = {k: v for k, v in e.get("tags", {}).items() if k in ("highway", "tracktype", "smoothness", "surface", "4wd_only")}
             return [e for e in els if e.get("type") == "way"]
         except Exception as ex:
-            print(f"  {st} try {i + 1} on {ep}: {ex}", flush=True); time.sleep(min(45 * (i + 1), max(0, deadline - time.time() - 120)))
-    raise RuntimeError("Overpass failed for " + st)
+            print(f"    try {i + 1} on {ep.split('/')[2]}: {str(ex)[:80]}", flush=True)
+            time.sleep(min(15 * (i + 1), max(0, deadline - time.time() - 90)))
+    raise RuntimeError("Overpass failed")
+
+def fetch(st, rows, deadline):
+    """All roads near a state's campgrounds (OSM and Recreation.gov rows), batch by batch, nearby camps together."""
+    rows = sorted(rows, key=lambda r: (round(r[1]), r[2]))
+    ways, bad = {}, 0
+    for i in range(0, len(rows), BATCH):
+        try:
+            for w in fetch_batch(rows[i:i + BATCH], deadline): ways[w["id"]] = w
+        except Exception:
+            bad += 1
+            if bad > 2 or time.time() > deadline - 90: raise RuntimeError(f"Overpass failed for {st} ({bad} batches)")
+            continue
+        time.sleep(1)
+    if bad: raise RuntimeError(f"{st}: {bad} batch(es) failed")   # retry the whole state next run rather than store gaps
+    return list(ways.values())
 
 def load(p, d): return json.load(open(p)) if os.path.exists(p) else d
 def dump(o, p): json.dump(o, open(p, "w"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
@@ -163,7 +185,7 @@ def main():
     for st in todo:
         if time.time() > budget: print("time budget used; the rest next run"); break
         rows = json.load(open(f"{DATA}/camps/{st}.json"))
-        try: ways = fetch(st, hard)
+        try: ways = fetch(st, rows, hard)
         except Exception as ex: print("SKIP", st, ex, flush=True); continue
         roads = classify(rows, ways); dump(roads, f"{OUT}/roads/{st}.json")
         idx.setdefault(st, {})["at"] = today
