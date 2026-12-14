@@ -101,7 +101,7 @@ def main():
     today = time.strftime("%Y-%m-%d"); stale = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 30 * 86400))
     todo = [st for st in STATES if st not in idx or idx[st].get("at", "") < stale]
     print("to fetch:", " ".join(todo) or "nothing", flush=True)
-    budget = time.time() + 75 * 60
+    budget = time.time() + 45 * 60
     for st in todo:
         if time.time() > budget: print("time budget used; the rest next run"); break
         try: els = fetch(st)

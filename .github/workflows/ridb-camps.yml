@@ -1,0 +1,30 @@
+name: Federal campgrounds from Recreation.gov (RIDB)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 11 5 * *"   # monthly, 5th at 11:23 UTC
+  push:
+    paths: [tools/ridb_camps.py, tools/score_camps.py, data/kb_bullets.json, .github/workflows/ridb-camps.yml]
+permissions:
+  contents: write
+concurrency: { group: camps-data, cancel-in-progress: false }
+jobs:
+  ridb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/ridb_camps.py
+        env:
+          RIDB_API_KEY: ${{ secrets.RIDB_API_KEY }}
+      - run: python tools/score_camps.py
+      - name: Commit if changed
+        run: |
+          git config user.name "loops-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/camps data/ridb
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Merge federal campgrounds from Recreation.gov and re-score"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

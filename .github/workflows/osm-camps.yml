@@ -4,22 +4,19 @@ on:
   schedule:
     - cron: "41 */6 * * *"   # every 6 h: fetches only missing states, and each state again after 30 days
   push:
-    paths: [tools/osm_camps.py, tools/score_camps.py, tools/ridb_camps.py, data/kb_bullets.json, .github/workflows/osm-camps.yml]
+    paths: [tools/osm_camps.py, .github/workflows/osm-camps.yml]
 permissions:
   contents: write
-concurrency: { group: osm-camps, cancel-in-progress: false }
+concurrency: { group: camps-data, cancel-in-progress: false }
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python tools/osm_camps.py data/camps
-      - run: python tools/ridb_camps.py
-        env:
-          RIDB_API_KEY: ${{ secrets.RIDB_API_KEY }}
       - run: python tools/score_camps.py
       - name: Commit if changed
         run: |
