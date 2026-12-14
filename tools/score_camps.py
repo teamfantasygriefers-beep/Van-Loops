@@ -5,7 +5,8 @@ findings with their region, from the project knowledge base), loops_camps.json (
 national_parks.json. Adds to each campground record:
   r[10] score 0-100, r[11] badges ("L" on a Loops trip, "B" best sites known, "F" forum favorite, "N" near a
   national park), r[12] up to 3 forum tips [text, year, forum, url], r[13] nearest national park name (if <= 40 mi),
-  r[14] Loops camp page slug (if on a trip)
+  r[14] Loops camp page slug (if on a trip), r[15..18] Recreation.gov id / max vehicle ft / fit histogram / sites,
+  r[19] access road code "2WD" / "HC" / "4x4" or None (from data/access/<ST>.json, written by tools/access_roads.py)
 Run: python tools/score_camps.py  (also run by the nationwide refresh workflow after each fetch)."""
 import difflib, json, math, os, re
 
@@ -91,6 +92,8 @@ def main():
         rows = [r for r in json.load(open(p)) if not str(r[8]).startswith("R")] if os.path.exists(p) else []   # drop last run's Recreation.gov-only rows
         for r in rows: r[:] = r[:10]
         rid = merge_ridb(st, rows)
+        ap = f"{DATA}/access/{st}.json"
+        acc = json.load(open(ap)) if os.path.exists(ap) else {}          # {osm_ref or name: [code, source]}
         regs = [REGION.get(st, "")] + EXTRA.get(st, [])
         pool = [b for r in regs if r for sec, bl in byreg.items() if sec.startswith(r) for b in bl]
         low = [(b, b[1].lower()) for b in pool]
@@ -128,6 +131,7 @@ def main():
             if "w" in flags or "t" in flags: s += 2
             if name.startswith("Campsite ("): s -= 10
             r += [max(0, min(100, round(s))), badges, tips, npn, slug] + rid.get(id(r), [None, None, None, None])
+            r.append((acc.get(str(r[8])) or acc.get(r[0]) or [None])[0])   # r[19] access road
         json.dump(rows, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
         top = sum(1 for r in rows if r[10] >= 35)
         e = idx.setdefault(st, {})                 # a state with only Recreation.gov data so far has no "at": the OpenStreetMap fetch still treats it as missing
