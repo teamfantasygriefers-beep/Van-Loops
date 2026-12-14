@@ -8,8 +8,10 @@ on:
         description: 'Retry approximate (fallback) items'
         type: boolean
         default: false
+# Own group: this job only writes data/overland*.json, so it shouldn't wait behind the
+# long camps-data jobs (its commit step rebases and retries if they push meanwhile).
 concurrency:
-  group: camps-data
+  group: overland-data
   cancel-in-progress: false
 permissions:
   contents: write
