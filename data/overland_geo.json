@@ -1,0 +1,3235 @@
+{
+"Mojave Road, Mojave National Preserve, California": {
+"lon": -115.9839,
+"lat": 34.1211,
+"approx": false,
+"match": "Mojave Road, Twentynine Palms, San Bernardino County, California, United States",
+"osm": "w1155049350",
+"geom": [
+[
+[
+-115.9843,
+34.1197
+],
+[
+-115.9839,
+34.1227
+]
+]
+],
+"q": "Mojave Road, California"
+},
+"Hole-in-the-Wall Campground, Mojave National Preserve": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Hole-in-the-Wall Campground, Mojave National Preserve"
+},
+"Caruthers Canyon, New York Mountains, California": {
+"lon": -115.3006,
+"lat": 35.2283,
+"approx": false,
+"match": "Caruthers Canyon Road, San Bernardino County, California, United States",
+"osm": "w1332011218",
+"geom": null,
+"q": "Caruthers Canyon, California"
+},
+"Kelso Dunes, Mojave National Preserve": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Kelso Dunes, Mojave National Preserve"
+},
+"Afton Canyon Campground, California": {
+"lon": -116.3905,
+"lat": 35.0406,
+"approx": false,
+"match": "Afton Canyon Campground, San Bernardino County, California, United States",
+"osm": "w1196103637",
+"geom": null,
+"q": "Afton Canyon Campground, California"
+},
+"Titus Canyon Road, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Titus Canyon Road, Death Valley National Park"
+},
+"Racetrack Playa, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Racetrack Playa, Death Valley National Park"
+},
+"Lippincott Mine, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Lippincott Mine, Death Valley National Park"
+},
+"Saline Valley Warm Springs, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Saline Valley Warm Springs, Death Valley National Park"
+},
+"Steel Pass, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Steel Pass, Death Valley National Park"
+},
+"Eureka Dunes, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Eureka Dunes, Death Valley National Park"
+},
+"Hunter Mountain, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Hunter Mountain, Death Valley National Park"
+},
+"Mengel Pass, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Mengel Pass, Death Valley National Park"
+},
+"Echo Canyon, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Echo Canyon, Death Valley National Park"
+},
+"Marble Canyon, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Marble Canyon, Death Valley National Park"
+},
+"Cottonwood Canyon Road, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Cottonwood Canyon Road, Death Valley National Park"
+},
+"Homestake Dry Camp, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Homestake Dry Camp, Death Valley National Park"
+},
+"Mesquite Spring Campground, Death Valley National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Mesquite Spring Campground, Death Valley National Park"
+},
+"Ballarat, California": {
+"lon": -117.2257,
+"lat": 36.0479,
+"approx": false,
+"match": "Ballarat, Inyo County, California, United States",
+"osm": "n150935444",
+"geom": null,
+"q": "Ballarat, California"
+},
+"Cerro Gordo, Inyo County, California": {
+"lon": -117.795,
+"lat": 36.5377,
+"approx": false,
+"match": "Cerro Gordo, Inyo County, California, United States",
+"osm": "n8853539428",
+"geom": null,
+"q": "Cerro Gordo, Inyo County, California"
+},
+"Alabama Hills, Lone Pine, California": {
+"lon": -118.1259,
+"lat": 36.6309,
+"approx": false,
+"match": "Alabama Hills National Scenic Area, Lone Pine, Inyo County, California, United States",
+"osm": "r13766670",
+"geom": null,
+"q": "Alabama Hills, Lone Pine, California"
+},
+"Coyote Flat, Inyo National Forest": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Coyote Flat, Inyo National Forest"
+},
+"Ancient Bristlecone Pine Forest, California": {
+"lon": -118.1508,
+"lat": 37.4136,
+"approx": false,
+"match": "Ancient Bristlecone Pine Forest, Inyo County, California, United States",
+"osm": "w44389671",
+"geom": null,
+"q": "Ancient Bristlecone Pine Forest, California"
+},
+"Papoose Flat, Inyo Mountains, California": {
+"lon": -118.109,
+"lat": 37.0208,
+"approx": false,
+"match": "Papoose Flat, Inyo County, California, United States",
+"osm": "n2873253734",
+"geom": null,
+"q": "Papoose Flat, California"
+},
+"Anza-Borrego Desert State Park, California": {
+"lon": -116.3019,
+"lat": 33.0955,
+"approx": false,
+"match": "Anza-Borrego Desert State Park, San Diego County, California, 92934, United States",
+"osm": "r184199",
+"geom": null,
+"q": "Anza-Borrego Desert State Park, California"
+},
+"Coyote Canyon, Anza-Borrego Desert State Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Coyote Canyon, Anza-Borrego Desert State Park"
+},
+"Sheep Canyon, Anza-Borrego Desert State Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Sheep Canyon, Anza-Borrego Desert State Park"
+},
+"Ocotillo Wells State Vehicular Recreation Area": {
+"lon": -116.1061,
+"lat": 33.2066,
+"approx": false,
+"match": "Ocotillo Wells State Vehicular Recreation Area, San Diego County, California, United States",
+"osm": "r9249192",
+"geom": null,
+"q": "Ocotillo Wells State Vehicular Recreation Area"
+},
+"Bradshaw Trail, Riverside County, California": {
+"lon": -116.2973,
+"lat": 33.7114,
+"approx": false,
+"match": "Bradshaw Trail, La Quinta, Riverside County, California, 92253, United States",
+"osm": "w221060015",
+"geom": [
+[
+[
+-116.2975,
+33.7132
+],
+[
+-116.2975,
+33.7095
+]
+]
+],
+"q": "Bradshaw Trail, Riverside County, California"
+},
+"Old Dale Road, Joshua Tree National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Old Dale Road, Joshua Tree National Park"
+},
+"Geology Tour Road, Joshua Tree National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Geology Tour Road, Joshua Tree National Park"
+},
+"Truckhaven, Salton Sea, California": {
+"lon": -115.9772,
+"lat": 33.297,
+"approx": false,
+"match": "Truckhaven, Salton City, Imperial County, California, 92275, United States",
+"osm": "n150938401",
+"geom": null,
+"q": "Truckhaven, California"
+},
+"Glamis, Imperial Sand Dunes, California": {
+"lon": -115.0717,
+"lat": 32.9967,
+"approx": false,
+"match": "Glamis, Imperial County, California, United States",
+"osm": "n150936149",
+"geom": null,
+"q": "Glamis, California"
+},
+"Johnson Valley OHV Area, California": {
+"lon": -116.7428,
+"lat": 34.5527,
+"approx": false,
+"match": "Johnson Valley OHV Area, San Bernardino County, California, 92356, United States",
+"osm": "r15008855",
+"geom": null,
+"q": "Johnson Valley OHV Area, California"
+},
+"Bickel Camp, El Paso Mountains, California": {
+"lon": -117.887,
+"lat": 35.4363,
+"approx": false,
+"match": "Bickel Camp, P 30, Kern County, California, United States",
+"osm": "n7251595707",
+"geom": null,
+"q": "Bickel Camp, California"
+},
+"Odessa Canyon, Calico Mountains, California": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Odessa Canyon, Calico Mountains, California"
+},
+"3N16, San Bernardino National Forest": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "3N16, San Bernardino National Forest"
+},
+"California State Route 173, Lake Arrowhead": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "California State Route 173, Lake Arrowhead"
+},
+"Oceano Dunes State Vehicular Recreation Area": {
+"lon": -120.6125,
+"lat": 35.0467,
+"approx": false,
+"match": "Oceano Dunes State Vehicular Recreation Area, Oceano, San Luis Obispo County, California, United States",
+"osm": "r229576",
+"geom": null,
+"q": "Oceano Dunes State Vehicular Recreation Area"
+},
+"Samoa Dunes Recreation Area, Eureka, California": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Samoa Dunes Recreation Area, Eureka, California"
+},
+"Usal Road, Mendocino County, California": {
+"lon": -123.8341,
+"lat": 39.8027,
+"approx": false,
+"match": "Usal Road, Mendocino County, California, United States",
+"osm": "w226206539",
+"geom": [
+[
+[
+-123.8437,
+39.834
+],
+[
+-123.8449,
+39.8321
+],
+[
+-123.8434,
+39.8304
+],
+[
+-123.8472,
+39.8281
+],
+[
+-123.8418,
+39.8226
+],
+[
+-123.8429,
+39.8201
+],
+[
+-123.8384,
+39.8124
+],
+[
+-123.8376,
+39.807
+],
+[
+-123.834,
+39.8024
+],
+[
+-123.8356,
+39.8009
+],
+[
+-123.8351,
+39.799
+],
+[
+-123.8317,
+39.7967
+],
+[
+-123.8289,
+39.788
+],
+[
+-123.8264,
+39.7856
+],
+[
+-123.8337,
+39.7824
+],
+[
+-123.8355,
+39.7767
+],
+[
+-123.8315,
+39.7804
+]
+]
+],
+"q": "Usal Road, Mendocino County, California"
+},
+"Mattole Road, Petrolia, California": {
+"lon": -124.3056,
+"lat": 40.3348,
+"approx": false,
+"match": "Mattole Road, Petrolia, Humboldt County, California, 95558, United States",
+"osm": "w1204061067",
+"geom": [
+[
+[
+-124.2949,
+40.3265
+],
+[
+-124.3008,
+40.3291
+],
+[
+-124.3005,
+40.3316
+],
+[
+-124.3023,
+40.3334
+],
+[
+-124.3192,
+40.342
+]
+]
+],
+"q": "Mattole Road, Petrolia, California"
+},
+"Shelter Cove Road, Humboldt County, California": {
+"lon": -124.0566,
+"lat": 40.0376,
+"approx": false,
+"match": "Shelter Cove Road, Shelter Cove, Humboldt County, California, 95589, United States",
+"osm": "w10274327",
+"geom": [
+[
+[
+-124.0626,
+40.0325
+],
+[
+-124.0655,
+40.0372
+],
+[
+-124.0628,
+40.0405
+],
+[
+-124.061,
+40.0381
+],
+[
+-124.0568,
+40.0378
+],
+[
+-124.0549,
+40.0361
+],
+[
+-124.0499,
+40.0395
+],
+[
+-124.0408,
+40.0379
+]
+]
+],
+"q": "Shelter Cove Road, Humboldt County, California"
+},
+"Cow Mountain Recreation Area, Ukiah, California": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Cow Mountain Recreation Area, Ukiah, California"
+},
+"Hull Mountain, Mendocino National Forest": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Hull Mountain, Mendocino National Forest"
+},
+"Plumas National Forest, California": {
+"lon": -120.4055,
+"lat": 39.8977,
+"approx": false,
+"match": "Plumas National Forest, California, United States",
+"osm": "r972010",
+"geom": null,
+"q": "Plumas National Forest, California"
+},
+"Los Burros Road, Big Sur, California": {
+"lon": -121.4234,
+"lat": 35.8845,
+"approx": false,
+"match": "Los Burros Road, Monterey County, California, United States",
+"osm": "w908492105",
+"geom": [
+[
+[
+-121.4384,
+35.8897
+],
+[
+-121.4351,
+35.8883
+],
+[
+-121.4334,
+35.8903
+],
+[
+-121.433,
+35.8889
+],
+[
+-121.4273,
+35.8894
+],
+[
+-121.4296,
+35.8854
+],
+[
+-121.4285,
+35.8846
+],
+[
+-121.4135,
+35.8845
+],
+[
+-121.4044,
+35.8879
+],
+[
+-121.3984,
+35.887
+],
+[
+-121.3972,
+35.8853
+]
+]
+],
+"q": "Los Burros Road, California"
+},
+"Ellis Peak, Lake Tahoe": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Ellis Peak, Lake Tahoe"
+},
+"Rubicon Trail, El Dorado County, California": {
+"lon": -119.9852,
+"lat": 38.9289,
+"approx": false,
+"match": "Rubicon Trail, Highland Woods, Tahoe Sierra, Tahoe Valley, South Lake Tahoe, El Dorado County, California, 96150, United States",
+"osm": "w10314406",
+"geom": [
+[
+[
+-119.9851,
+38.9304
+],
+[
+-119.9844,
+38.9275
+]
+]
+],
+"q": "Rubicon Trail, El Dorado County, California"
+},
+"Fordyce Creek, Nevada County, California": {
+"lon": -120.4751,
+"lat": 39.3906,
+"approx": false,
+"match": "Fordyce Creek, Nevada County, California, United States",
+"osm": "w92852376",
+"geom": [
+[
+[
+-120.4735,
+39.3907
+],
+[
+-120.4767,
+39.3901
+]
+]
+],
+"q": "Fordyce Creek, Nevada County, California"
+},
+"Dusy-Ershim Trail, Sierra National Forest": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Dusy-Ershim Trail, Sierra National Forest"
+},
+"Hume Lake, Sequoia National Forest": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Hume Lake, Sequoia National Forest"
+},
+"Steens Mountain Loop Road, Oregon": {
+"lon": -118.9142,
+"lat": 42.8255,
+"approx": false,
+"match": "Steens Mountain Loop Road, Frenchglen, Harney County, Oregon, United States",
+"osm": "w291844755",
+"geom": [
+[
+[
+-118.9139,
+42.8255
+],
+[
+-118.9144,
+42.8254
+]
+]
+],
+"q": "Steens Mountain Loop Road, Oregon"
+},
+"Alvord Desert, Oregon": {
+"lon": -118.4651,
+"lat": 42.5377,
+"approx": false,
+"match": "Alvord Desert, Harney County, Oregon, United States",
+"osm": "w183794375",
+"geom": null,
+"q": "Alvord Desert, Oregon"
+},
+"Owyhee River, Malheur County, Oregon": {
+"lon": -117.1495,
+"lat": 43.757,
+"approx": false,
+"match": "Owyhee River, Malheur County, Oregon, United States",
+"osm": "w245662900",
+"geom": null,
+"q": "Owyhee River, Malheur County, Oregon"
+},
+"Oregon Backcountry Discovery Route": {
+"lon": -120.6,
+"lat": 43.9,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Oregon Backcountry Discovery Route"
+},
+"Painted Hills, John Day Fossil Beds National Monument": {
+"lon": -120.6,
+"lat": 43.9,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Painted Hills, John Day Fossil Beds National Monument"
+},
+"Lake County, Oregon": {
+"lon": -120.4528,
+"lat": 42.7703,
+"approx": false,
+"match": "Lake County, Oregon, United States",
+"osm": "r1837120",
+"geom": null,
+"q": "Lake County, Oregon"
+},
+"Washington Backcountry Discovery Route": {
+"lon": -120.5,
+"lat": 47.4,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Washington Backcountry Discovery Route"
+},
+"Black Rock Desert, Nevada": {
+"lon": -118.797,
+"lat": 41.0832,
+"approx": false,
+"match": "Black Rock Desert, Nevada, United States",
+"osm": "r7257575",
+"geom": null,
+"q": "Black Rock Desert, Nevada"
+},
+"Rocky Gap Road, Red Rock Canyon, Nevada": {
+"lon": -115.5251,
+"lat": 36.1451,
+"approx": false,
+"match": "Rocky Gap Road, Clark County, Nevada, United States",
+"osm": "w265866201",
+"geom": [
+[
+[
+-115.4986,
+36.1609
+],
+[
+-115.5112,
+36.1669
+],
+[
+-115.5205,
+36.1587
+],
+[
+-115.5201,
+36.1563
+],
+[
+-115.5225,
+36.154
+],
+[
+-115.5245,
+36.1457
+],
+[
+-115.5277,
+36.1441
+],
+[
+-115.528,
+36.1416
+],
+[
+-115.5321,
+36.1399
+],
+[
+-115.5328,
+36.1349
+],
+[
+-115.5315,
+36.1334
+],
+[
+-115.5329,
+36.133
+],
+[
+-115.5333,
+36.1304
+],
+[
+-115.5389,
+36.1282
+],
+[
+-115.5482,
+36.1275
+]
+]
+],
+"q": "Rocky Gap Road, Nevada"
+},
+"Gold Butte National Monument, Nevada": {
+"lon": -114.1636,
+"lat": 36.4098,
+"approx": false,
+"match": "Gold Butte National Monument, Clark County, Nevada, United States",
+"osm": "r7577134",
+"geom": null,
+"q": "Gold Butte National Monument, Nevada"
+},
+"Logandale Trails, Nevada": {
+"lon": -114.5021,
+"lat": 36.6055,
+"approx": false,
+"match": "Logandale Trails Parking, North Pioneer Road, Logandale, Clark County, Nevada, United States",
+"osm": "n4463458966",
+"geom": null,
+"q": "Logandale Trails, Nevada"
+},
+"Delamar, Lincoln County, Nevada": {
+"lon": -114.77,
+"lat": 37.458,
+"approx": false,
+"match": "Delamar, Lincoln County, Nevada, United States",
+"osm": "n150952992",
+"geom": null,
+"q": "Delamar, Lincoln County, Nevada"
+},
+"Gerlach, Nevada": {
+"lon": -119.3563,
+"lat": 40.6518,
+"approx": false,
+"match": "Gerlach, Washoe County, Nevada, United States",
+"osm": "n150949371",
+"geom": null,
+"q": "Gerlach, Nevada"
+},
+"Valley of Fire State Park, Nevada": {
+"lon": -114.5341,
+"lat": 36.4989,
+"approx": false,
+"match": "Valley of Fire State Park, Moapa Valley, Clark County, Nevada, 89040, United States",
+"osm": "r9080718",
+"geom": null,
+"q": "Valley of Fire State Park, Nevada"
+},
+"Pinto Basin, Joshua Tree National Park": {
+"lon": -119.4,
+"lat": 37.2,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Pinto Basin, Joshua Tree National Park"
+},
+"Mount Lemmon Control Road, Oracle, Arizona": {
+"lon": -111.7,
+"lat": 34.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Mount Lemmon Control Road, Oracle, Arizona"
+},
+"Crown King, Arizona": {
+"lon": -112.3385,
+"lat": 34.2056,
+"approx": false,
+"match": "Crown King, Yavapai County, Arizona, 86343, United States",
+"osm": "n150932447",
+"geom": null,
+"q": "Crown King, Arizona"
+},
+"Apache Trail, Arizona": {
+"lon": -111.7671,
+"lat": 34.8789,
+"approx": false,
+"match": "Apache Trail, Indian Trails, Uptown Sedona, Sedona, Coconino County, Arizona, 86446, United States",
+"osm": "w16860555",
+"geom": [
+[
+[
+-111.7667,
+34.8763
+],
+[
+-111.7675,
+34.8817
+]
+]
+],
+"q": "Apache Trail, Arizona"
+},
+"Schnebly Hill Road, Sedona, Arizona": {
+"lon": -111.7557,
+"lat": 34.8659,
+"approx": false,
+"match": "Schnebly Hill Road, The Gem, Uptown Sedona, Sedona, Coconino County, Arizona, 86336, United States",
+"osm": "w202030846",
+"geom": [
+[
+[
+-111.7487,
+34.866
+],
+[
+-111.7577,
+34.8659
+],
+[
+-111.7613,
+34.8622
+]
+]
+],
+"q": "Schnebly Hill Road, Sedona, Arizona"
+},
+"Four Peaks, Tonto National Forest": {
+"lon": -111.7,
+"lat": 34.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Four Peaks, Tonto National Forest"
+},
+"Chiricahua Mountains, Arizona": {
+"lon": -109.3182,
+"lat": 32.0146,
+"approx": false,
+"match": "Chiricahua Mountains Wilderness, Bonita Canyon Drive, Cochise County, Arizona, United States",
+"osm": "n10732911218",
+"geom": null,
+"q": "Chiricahua Mountains, Arizona"
+},
+"Canyon de Chelly National Monument": {
+"lon": -109.4416,
+"lat": 36.1434,
+"approx": false,
+"match": "Canyon de Chelly National Monument, Apache County, Arizona, United States",
+"osm": "r5813412",
+"geom": null,
+"q": "Canyon de Chelly National Monument"
+},
+"Toroweep Overlook, Grand Canyon National Park": {
+"lon": -111.7,
+"lat": 34.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Toroweep Overlook, Grand Canyon National Park"
+},
+"Point Sublime, Grand Canyon National Park": {
+"lon": -111.7,
+"lat": 34.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Point Sublime, Grand Canyon National Park"
+},
+"Twin Point, Grand Canyon-Parashant National Monument": {
+"lon": -111.7,
+"lat": 34.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Twin Point, Grand Canyon-Parashant National Monument"
+},
+"Great Western Trail, Arizona": {
+"lon": -111.7,
+"lat": 34.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Great Western Trail, Arizona"
+},
+"Gila National Forest, New Mexico": {
+"lon": -108.7209,
+"lat": 33.4971,
+"approx": false,
+"match": "Gila National Forest, New Mexico, United States",
+"osm": "r171010",
+"geom": null,
+"q": "Gila National Forest, New Mexico"
+},
+"New Mexico Backcountry Discovery Route": {
+"lon": -106.1,
+"lat": 34.4,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "New Mexico Backcountry Discovery Route"
+},
+"White Rim Road, Canyonlands National Park": {
+"lon": -111.7,
+"lat": 39.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "White Rim Road, Canyonlands National Park"
+},
+"Shafer Trail, Canyonlands National Park": {
+"lon": -111.7,
+"lat": 39.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Shafer Trail, Canyonlands National Park"
+},
+"Mineral Bottom Road, Utah": {
+"lon": -109.8901,
+"lat": 38.5385,
+"approx": false,
+"match": "Mineral Bottom Road, Grand County, Utah, United States",
+"osm": "w337260482",
+"geom": [
+[
+[
+-109.9963,
+38.5088
+],
+[
+-109.9932,
+38.5079
+],
+[
+-109.9784,
+38.5156
+],
+[
+-109.9288,
+38.5255
+],
+[
+-109.9154,
+38.5341
+],
+[
+-109.9014,
+38.5402
+],
+[
+-109.8916,
+38.5384
+],
+[
+-109.8509,
+38.544
+],
+[
+-109.8383,
+38.5414
+],
+[
+-109.8357,
+38.5421
+],
+[
+-109.8281,
+38.554
+],
+[
+-109.8238,
+38.5578
+],
+[
+-109.8102,
+38.5624
+],
+[
+-109.8084,
+38.567
+],
+[
+-109.8042,
+38.5699
+],
+[
+-109.8015,
+38.5752
+],
+[
+-109.8011,
+38.5833
+]
+]
+],
+"q": "Mineral Bottom Road, Utah"
+},
+"Lockhart Basin Road, Utah": {
+"lon": -109.6319,
+"lat": 38.4702,
+"approx": false,
+"match": "Lockhart Basin Road, San Juan County, Utah, United States",
+"osm": "w635040811",
+"geom": [
+[
+[
+-109.6259,
+38.4793
+],
+[
+-109.627,
+38.476
+],
+[
+-109.6301,
+38.4731
+],
+[
+-109.6292,
+38.472
+],
+[
+-109.6314,
+38.4713
+],
+[
+-109.6293,
+38.4704
+],
+[
+-109.6339,
+38.4685
+],
+[
+-109.6404,
+38.4715
+],
+[
+-109.6491,
+38.4709
+]
+]
+],
+"q": "Lockhart Basin Road, Utah"
+},
+"Chicken Corners, Moab, Utah": {
+"lon": -109.7374,
+"lat": 38.4414,
+"approx": false,
+"match": "Chicken Corners, Chicken Corners Trail, San Juan County, Utah, United States",
+"osm": "n1832245678",
+"geom": null,
+"q": "Chicken Corners, Utah"
+},
+"Elephant Hill, Canyonlands National Park": {
+"lon": -111.7,
+"lat": 39.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Elephant Hill, Canyonlands National Park"
+},
+"Beef Basin, San Juan County, Utah": {
+"lon": -109.9154,
+"lat": 37.9732,
+"approx": false,
+"match": "Beef Basin, San Juan County, Utah, United States",
+"osm": "n3552428495",
+"geom": null,
+"q": "Beef Basin, San Juan County, Utah"
+},
+"Flint Trail, Canyonlands National Park": {
+"lon": -111.7,
+"lat": 39.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Flint Trail, Canyonlands National Park"
+},
+"Top of the World, Moab, Utah": {
+"lon": -111.7934,
+"lat": 40.6002,
+"approx": false,
+"match": "Top of the World, Cottonwood Heights, Salt Lake County, Utah, United States",
+"osm": "w1034606798",
+"geom": null,
+"q": "Top of the World, Utah"
+},
+"Behind the Rocks, Moab, Utah": {
+"lon": -109.5333,
+"lat": 38.5019,
+"approx": false,
+"match": "Behind The Rocks Wilderness Study Area, Moab, Grand County, Utah, United States",
+"osm": "r5868811",
+"geom": null,
+"q": "Behind the Rocks, Moab, Utah"
+},
+"Gemini Bridges, Moab, Utah": {
+"lon": -109.7075,
+"lat": 38.5859,
+"approx": false,
+"match": "Gemini Bridges, Gemini Bridges Trail, Grand County, Utah, United States",
+"osm": "n3444694477",
+"geom": null,
+"q": "Gemini Bridges, Utah"
+},
+"Long Canyon Road, Moab, Utah": {
+"lon": -111.1534,
+"lat": 39.634,
+"approx": false,
+"match": "Long Canyon Road, Clear Creek, Carbon County, Utah, United States",
+"osm": "w10082895",
+"geom": [
+[
+[
+-111.1576,
+39.6266
+],
+[
+-111.1522,
+39.6352
+],
+[
+-111.1536,
+39.6419
+]
+]
+],
+"q": "Long Canyon Road, Utah"
+},
+"Onion Creek Road, Moab, Utah": {
+"lon": -109.2661,
+"lat": 38.6975,
+"approx": false,
+"match": "Onion Creek Road, Grand County, Utah, 84532, United States",
+"osm": "w285829358",
+"geom": [
+[
+[
+-109.2206,
+38.6889
+],
+[
+-109.2336,
+38.6933
+],
+[
+-109.2535,
+38.6967
+],
+[
+-109.258,
+38.699
+],
+[
+-109.2697,
+38.6971
+],
+[
+-109.2802,
+38.6995
+],
+[
+-109.287,
+38.6976
+],
+[
+-109.2928,
+38.704
+],
+[
+-109.3089,
+38.7066
+]
+]
+],
+"q": "Onion Creek Road, Utah"
+},
+"Kokopelli's Trail, Utah": {
+"lon": -111.7,
+"lat": 39.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Kokopelli's Trail, Utah"
+},
+"Utah State Route 313, Moab": {
+"lon": -111.7,
+"lat": 39.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Utah State Route 313, Moab"
+},
+"Valley of the Gods, Utah": {
+"lon": -109.8603,
+"lat": 37.2427,
+"approx": false,
+"match": "Valley of the Gods, San Juan County, Utah, United States",
+"osm": "n1833979254",
+"geom": null,
+"q": "Valley of the Gods, Utah"
+},
+"Moki Dugway, Utah": {
+"lon": -109.9378,
+"lat": 37.2751,
+"approx": false,
+"match": "Moki Dugway, San Juan County, Utah, United States",
+"osm": "n546040289",
+"geom": null,
+"q": "Moki Dugway, Utah"
+},
+"Goosenecks State Park, Utah": {
+"lon": -109.9268,
+"lat": 37.174,
+"approx": false,
+"match": "Goosenecks State Park, San Juan County, Utah, United States",
+"osm": "r5334849",
+"geom": null,
+"q": "Goosenecks State Park, Utah"
+},
+"Hole in the Rock Road, Escalante, Utah": {
+"lon": -111.1921,
+"lat": 37.4466,
+"approx": false,
+"match": "Hole-in-the-Rock Road, Kane County, Utah, United States",
+"osm": "w45729391",
+"geom": [
+[
+[
+-111.5266,
+37.7243
+],
+[
+-111.5152,
+37.7145
+],
+[
+-111.5069,
+37.6989
+],
+[
+-111.4713,
+37.6687
+],
+[
+-111.4619,
+37.6552
+],
+[
+-111.4607,
+37.6501
+],
+[
+-111.4447,
+37.6388
+],
+[
+-111.4437,
+37.6235
+],
+[
+-111.4061,
+37.584
+],
+[
+-111.3973,
+37.5703
+],
+[
+-111.3908,
+37.5676
+],
+[
+-111.3869,
+37.5591
+],
+[
+-111.371,
+37.551
+],
+[
+-111.3602,
+37.5395
+],
+[
+-111.3516,
+37.5342
+],
+[
+-111.3439,
+37.5332
+],
+[
+-111.3166,
+37.5184
+],
+[
+-111.3061,
+37.511
+],
+[
+-111.2843,
+37.5042
+],
+[
+-111.2811,
+37.5011
+],
+[
+-111.2693,
+37.4962
+],
+[
+-111.2618,
+37.4889
+],
+[
+-111.2443,
+37.4839
+],
+[
+-111.2353,
+37.4724
+],
+[
+-111.1929,
+37.4477
+],
+[
+-111.1847,
+37.437
+],
+[
+-111.1666,
+37.4255
+],
+[
+-111.16,
+37.4192
+],
+[
+-111.1526,
+37.4022
+],
+[
+-111.1489,
+37.3974
+],
+[
+-111.1409,
+37.3896
+],
+[
+-111.1321,
+37.3856
+],
+[
+-111.1284,
+37.3723
+],
+[
+-111.1264,
+37.3734
+],
+[
+-111.1238,
+37.3656
+],
+[
+-111.1028,
+37.3567
+],
+[
+-111.1031,
+37.3544
+],
+[
+-111.0999,
+37.351
+],
+[
+-111.1009,
+37.348
+],
+[
+-111.0972,
+37.3432
+],
+[
+-111.0926,
+37.3404
+],
+[
+-111.0739,
+37.3381
+],
+[
+-111.0737,
+37.3365
+],
+[
+-111.072,
+37.3364
+],
+[
+-111.0734,
+37.3351
+],
+[
+-111.0697,
+37.3322
+],
+[
+-111.0571,
+37.3298
+],
+[
+-111.05,
+37.3262
+],
+[
+-111.0443,
+37.3216
+],
+[
+-111.0388,
+37.3126
+],
+[
+-111.0436,
+37.3065
+],
+[
+-111.0387,
+37.3057
+],
+[
+-111.0393,
+37.3027
+],
+[
+-111.0301,
+37.3048
+],
+[
+-111.0309,
+37.3029
+],
+[
+-111.0277,
+37.3044
+],
+[
+-111.0222,
+37.3013
+],
+[
+-111.02,
+37.2841
+],
+[
+-111.0145,
+37.2761
+],
+[
+-111.0088,
+37.2773
+],
+[
+-111.0053,
+37.2758
+],
+[
+-111.0055,
+37.2723
+],
+[
+-111.0036,
+37.2708
+],
+[
+-111.0069,
+37.2671
+],
+[
+-111.005,
+37.2644
+],
+[
+-110.998,
+37.262
+],
+[
+-110.9937,
+37.2574
+],
+[
+-110.9881,
+37.2581
+],
+[
+-110.9788,
+37.2551
+],
+[
+-110.98,
+37.2534
+],
+[
+-110.9722,
+37.252
+],
+[
+-110.9616,
+37.2584
+],
+[
+-110.9591,
+37.2573
+],
+[
+-110.9591,
+37.2539
+],
+[
+-110.9569,
+37.2537
+],
+[
+-110.9525,
+37.2572
+],
+[
+-110.9375,
+37.261
+],
+[
+-110.9204,
+37.2598
+],
+[
+-110.9201,
+37.2611
+],
+[
+-110.9139,
+37.2633
+],
+[
+-110.9049,
+37.2573
+],
+[
+-110.9017,
+37.2568
+]
+]
+],
+"q": "Hole in the Rock Road, Utah"
+},
+"Burr Trail Road, Boulder, Utah": {
+"lon": -111.3116,
+"lat": 37.855,
+"approx": false,
+"match": "Burr Trail Road, Boulder, Garfield County, Utah, United States",
+"osm": "w10105543",
+"geom": [
+[
+[
+-111.2059,
+37.9151
+],
+[
+-111.2093,
+37.9149
+],
+[
+-111.2191,
+37.9216
+],
+[
+-111.2207,
+37.9258
+],
+[
+-111.224,
+37.9288
+],
+[
+-111.2306,
+37.9279
+],
+[
+-111.2338,
+37.9229
+],
+[
+-111.2368,
+37.922
+],
+[
+-111.2426,
+37.9151
+],
+[
+-111.2513,
+37.9107
+],
+[
+-111.2573,
+37.9027
+],
+[
+-111.2659,
+37.8966
+],
+[
+-111.2707,
+37.8855
+],
+[
+-111.2743,
+37.8834
+],
+[
+-111.2795,
+37.8758
+],
+[
+-111.2899,
+37.8716
+],
+[
+-111.3001,
+37.865
+],
+[
+-111.3103,
+37.8561
+],
+[
+-111.3139,
+37.8498
+],
+[
+-111.3116,
+37.854
+],
+[
+-111.3122,
+37.8566
+],
+[
+-111.3214,
+37.8596
+],
+[
+-111.3251,
+37.8667
+],
+[
+-111.3335,
+37.8688
+],
+[
+-111.3395,
+37.8681
+],
+[
+-111.3453,
+37.8615
+],
+[
+-111.3546,
+37.8567
+],
+[
+-111.3558,
+37.8541
+],
+[
+-111.358,
+37.8552
+],
+[
+-111.3728,
+37.8485
+],
+[
+-111.3786,
+37.8553
+],
+[
+-111.3823,
+37.8725
+],
+[
+-111.3896,
+37.8774
+],
+[
+-111.3963,
+37.8857
+],
+[
+-111.4036,
+37.8905
+],
+[
+-111.4102,
+37.9004
+],
+[
+-111.4251,
+37.9013
+]
+]
+],
+"q": "Burr Trail Road, Boulder, Utah"
+},
+"Cottonwood Canyon Road, Grand Staircase-Escalante": {
+"lon": -111.7,
+"lat": 39.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Cottonwood Canyon Road, Grand Staircase-Escalante"
+},
+"Cathedral Valley, Capitol Reef National Park": {
+"lon": -111.7,
+"lat": 39.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Cathedral Valley, Capitol Reef National Park"
+},
+"Notom-Bullfrog Road, Utah": {
+"lon": -111.0731,
+"lat": 37.9811,
+"approx": false,
+"match": "Notom-Bullfrog Road, Garfield County, Utah, United States",
+"osm": "w10103194",
+"geom": [
+[
+[
+-111.0114,
+37.8546
+],
+[
+-111.0206,
+37.8674
+],
+[
+-111.0366,
+37.8975
+],
+[
+-111.0506,
+37.9182
+],
+[
+-111.0566,
+37.9367
+],
+[
+-111.0688,
+37.9658
+],
+[
+-111.0734,
+37.9827
+],
+[
+-111.0824,
+38.0067
+],
+[
+-111.0784,
+38.0105
+],
+[
+-111.078,
+38.0142
+],
+[
+-111.0657,
+38.0213
+],
+[
+-111.0644,
+38.0249
+],
+[
+-111.0663,
+38.0299
+],
+[
+-111.0646,
+38.0313
+],
+[
+-111.0622,
+38.0403
+],
+[
+-111.0651,
+38.072
+],
+[
+-111.07,
+38.0764
+],
+[
+-111.0671,
+38.0807
+],
+[
+-111.0673,
+38.0842
+],
+[
+-111.0627,
+38.0945
+],
+[
+-111.067,
+38.0975
+],
+[
+-111.0694,
+38.1026
+]
+]
+],
+"q": "Notom-Bullfrog Road, Utah"
+},
+"Smoky Mountain Road, Kane County, Utah": {
+"lon": -111.5454,
+"lat": 37.077,
+"approx": false,
+"match": "Smoky Mountain Road, Big Water, Kane County, Utah, United States",
+"osm": "w1359374240",
+"geom": [
+[
+[
+-111.4732,
+37.1428
+],
+[
+-111.4817,
+37.1362
+],
+[
+-111.485,
+37.1306
+],
+[
+-111.495,
+37.1305
+],
+[
+-111.4912,
+37.1176
+],
+[
+-111.4925,
+37.1117
+],
+[
+-111.5035,
+37.0985
+],
+[
+-111.518,
+37.0953
+],
+[
+-111.5225,
+37.0892
+],
+[
+-111.5264,
+37.0869
+],
+[
+-111.5286,
+37.0817
+],
+[
+-111.5478,
+37.0764
+],
+[
+-111.5631,
+37.0748
+],
+[
+-111.5696,
+37.0756
+],
+[
+-111.5826,
+37.0808
+],
+[
+-111.5908,
+37.0771
+],
+[
+-111.6001,
+37.069
+],
+[
+-111.6082,
+37.0674
+],
+[
+-111.6228,
+37.0706
+],
+[
+-111.6398,
+37.0808
+],
+[
+-111.6517,
+37.0809
+]
+]
+],
+"q": "Smoky Mountain Road, Kane County, Utah"
+},
+"White Pocket, Vermilion Cliffs National Monument": {
+"lon": -111.7,
+"lat": 34.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "White Pocket, Vermilion Cliffs National Monument"
+},
+"San Rafael Swell, Utah": {
+"lon": -110.7884,
+"lat": 38.7855,
+"approx": false,
+"match": "San Rafael Swell Recreation Area, Emery County, Utah, United States",
+"osm": "r13852718",
+"geom": null,
+"q": "San Rafael Swell, Utah"
+},
+"Behind the Reef Road, San Rafael Swell": {
+"lon": -111.7,
+"lat": 39.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Behind the Reef Road, San Rafael Swell"
+},
+"Robbers Roost, Utah": {
+"lon": -110.4229,
+"lat": 38.3697,
+"approx": false,
+"match": "Robbers Roost, Oil Well Road/Roost House, Wayne County, Utah, United States",
+"osm": "n3228918467",
+"geom": null,
+"q": "Robbers Roost, Utah"
+},
+"Skyline Drive, Manti-La Sal National Forest": {
+"lon": -111.7,
+"lat": 39.3,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Skyline Drive, Manti-La Sal National Forest"
+},
+"Comb Ridge, Utah": {
+"lon": -109.6702,
+"lat": 37.5902,
+"approx": false,
+"match": "Comb Ridge, San Juan County, Utah, United States",
+"osm": "w353066103",
+"geom": [
+[
+[
+-109.6797,
+37.6152
+],
+[
+-109.6724,
+37.6035
+],
+[
+-109.6684,
+37.5851
+],
+[
+-109.6687,
+37.5794
+],
+[
+-109.6653,
+37.5707
+],
+[
+-109.6623,
+37.5681
+],
+[
+-109.6601,
+37.5699
+]
+]
+],
+"q": "Comb Ridge, Utah"
+},
+"Alpine Loop, Colorado": {
+"lon": -107.708,
+"lat": 38.0803,
+"approx": false,
+"match": "Alpine Loop, Portland, Ouray County, Colorado, United States",
+"osm": "w429705559",
+"geom": [
+[
+[
+-107.7083,
+38.0808
+],
+[
+-107.7082,
+38.0807
+]
+]
+],
+"q": "Alpine Loop, Colorado"
+},
+"Ophir Pass, Colorado": {
+"lon": -107.7795,
+"lat": 37.8508,
+"approx": false,
+"match": "Ophir Pass, San Miguel County, Colorado, United States",
+"osm": "n6784323770",
+"geom": null,
+"q": "Ophir Pass, Colorado"
+},
+"Imogene Pass, Colorado": {
+"lon": -107.7352,
+"lat": 37.9315,
+"approx": false,
+"match": "Imogene Pass, San Miguel County, Colorado, 81231, United States",
+"osm": "n6721178824",
+"geom": null,
+"q": "Imogene Pass, Colorado"
+},
+"Black Bear Pass, Colorado": {
+"lon": -107.743,
+"lat": 37.8992,
+"approx": false,
+"match": "Black Bear Pass, San Juan County, Colorado, United States",
+"osm": "n1397540807",
+"geom": null,
+"q": "Black Bear Pass, Colorado"
+},
+"Last Dollar Road, Telluride, Colorado": {
+"lon": -107.874,
+"lat": 37.951,
+"approx": false,
+"match": "Last Dollar Road, Telluride, San Miguel County, Colorado, United States",
+"osm": "w17145732",
+"geom": [
+[
+[
+-107.8683,
+37.9508
+],
+[
+-107.877,
+37.9513
+],
+[
+-107.8774,
+37.9536
+]
+]
+],
+"q": "Last Dollar Road, Telluride, Colorado"
+},
+"Stony Pass, Colorado": {
+"lon": -105.5,
+"lat": 39.0,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Stony Pass, Colorado"
+},
+"Poughkeepsie Gulch, Colorado": {
+"lon": -107.6266,
+"lat": 37.9295,
+"approx": false,
+"match": "Poughkeepsie Gulch Road, San Juan County, Colorado, United States",
+"osm": "w250363543",
+"geom": [
+[
+[
+-107.6241,
+37.9387
+],
+[
+-107.622,
+37.9334
+],
+[
+-107.6253,
+37.9325
+],
+[
+-107.627,
+37.93
+],
+[
+-107.623,
+37.927
+],
+[
+-107.6236,
+37.9236
+],
+[
+-107.6198,
+37.9206
+]
+]
+],
+"q": "Poughkeepsie Gulch, Colorado"
+},
+"Mosquito Pass, Colorado": {
+"lon": -106.1861,
+"lat": 39.2811,
+"approx": false,
+"match": "Mosquito Pass, Lake County, Colorado, United States",
+"osm": "n2993363135",
+"geom": null,
+"q": "Mosquito Pass, Colorado"
+},
+"Medano Pass, Great Sand Dunes National Park": {
+"lon": -105.5,
+"lat": 39.0,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Medano Pass, Great Sand Dunes National Park"
+},
+"Schofield Pass, Colorado": {
+"lon": -107.0471,
+"lat": 39.0151,
+"approx": false,
+"match": "Schofield Pass, Crystal River Road, Gunnison County, Colorado, United States",
+"osm": "n2399763489",
+"geom": null,
+"q": "Schofield Pass, Colorado"
+},
+"Taylor Park Reservoir, Colorado": {
+"lon": -106.5784,
+"lat": 38.8388,
+"approx": false,
+"match": "Taylor Park Reservoir, Gunnison County, Colorado, United States",
+"osm": "w52029735",
+"geom": null,
+"q": "Taylor Park Reservoir, Colorado"
+},
+"Bolam Pass, Colorado": {
+"lon": -107.893,
+"lat": 37.7176,
+"approx": false,
+"match": "Bolam Pass, San Juan County, Colorado, United States",
+"osm": "n2134410541",
+"geom": null,
+"q": "Bolam Pass, Colorado"
+},
+"Colorado Backcountry Discovery Route": {
+"lon": -105.5,
+"lat": 39.0,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Colorado Backcountry Discovery Route"
+},
+"Gravelly Range Road, Montana": {
+"lon": -111.7597,
+"lat": 45.2274,
+"approx": false,
+"match": "Gravelly Range Road, Varney, Madison County, Montana, United States",
+"osm": "w5759605",
+"geom": [
+[
+[
+-111.7599,
+45.2326
+],
+[
+-111.7596,
+45.228
+],
+[
+-111.7615,
+45.2224
+]
+]
+],
+"q": "Gravelly Range Road, Montana"
+},
+"Beartooth Highway, Montana": {
+"lon": -109.2688,
+"lat": 45.1576,
+"approx": false,
+"match": "Beartooth Highway, Carbon County, Montana, 59068, United States",
+"osm": "w405037730",
+"geom": null,
+"q": "Beartooth Highway, Montana"
+},
+"Magruder Corridor Road, Idaho": {
+"lon": -114.8014,
+"lat": 45.6849,
+"approx": false,
+"match": "Magruder Corridor Road, Idaho County, Idaho, United States",
+"osm": "w13845467",
+"geom": [
+[
+[
+-114.8965,
+45.6306
+],
+[
+-114.8898,
+45.633
+],
+[
+-114.8827,
+45.628
+],
+[
+-114.8758,
+45.6257
+],
+[
+-114.869,
+45.6278
+],
+[
+-114.8672,
+45.6254
+],
+[
+-114.8626,
+45.6255
+],
+[
+-114.8586,
+45.6227
+],
+[
+-114.852,
+45.6258
+],
+[
+-114.8458,
+45.6249
+],
+[
+-114.8443,
+45.6227
+],
+[
+-114.8429,
+45.624
+],
+[
+-114.8438,
+45.6259
+],
+[
+-114.833,
+45.6316
+],
+[
+-114.8199,
+45.6438
+],
+[
+-114.8158,
+45.6535
+],
+[
+-114.8164,
+45.659
+],
+[
+-114.8094,
+45.6647
+],
+[
+-114.8031,
+45.6734
+],
+[
+-114.8044,
+45.6776
+],
+[
+-114.8102,
+45.682
+],
+[
+-114.8029,
+45.6839
+],
+[
+-114.7942,
+45.6897
+],
+[
+-114.7919,
+45.6849
+],
+[
+-114.7938,
+45.6782
+],
+[
+-114.7877,
+45.6792
+],
+[
+-114.7819,
+45.6776
+],
+[
+-114.7812,
+45.6749
+],
+[
+-114.774,
+45.673
+],
+[
+-114.7745,
+45.6824
+],
+[
+-114.7721,
+45.6905
+],
+[
+-114.7731,
+45.6936
+],
+[
+-114.7708,
+45.6949
+],
+[
+-114.7724,
+45.6972
+],
+[
+-114.767,
+45.7003
+],
+[
+-114.771,
+45.7012
+],
+[
+-114.7664,
+45.7027
+],
+[
+-114.7709,
+45.7036
+],
+[
+-114.7719,
+45.7075
+],
+[
+-114.7683,
+45.7078
+],
+[
+-114.7725,
+45.7107
+],
+[
+-114.7736,
+45.7144
+],
+[
+-114.7713,
+45.7167
+],
+[
+-114.7683,
+45.7163
+],
+[
+-114.7702,
+45.7256
+],
+[
+-114.7668,
+45.7309
+],
+[
+-114.7625,
+45.734
+],
+[
+-114.7629,
+45.7378
+],
+[
+-114.7612,
+45.738
+],
+[
+-114.759,
+45.7347
+]
+]
+],
+"q": "Magruder Corridor Road, Idaho"
+},
+"Lolo Motorway, Idaho": {
+"lon": -114.6,
+"lat": 44.4,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Lolo Motorway, Idaho"
+},
+"St. Anthony Sand Dunes, Idaho": {
+"lon": -111.8671,
+"lat": 43.9816,
+"approx": false,
+"match": "Sand Mountain Wilderness Study Area, Fremont County, Idaho, United States",
+"osm": "r6018250",
+"geom": null,
+"q": "St. Anthony Sand Dunes, Idaho"
+},
+"Bighorn National Forest, Wyoming": {
+"lon": -107.1907,
+"lat": 44.4719,
+"approx": false,
+"match": "Bighorn National Forest, Wyoming, United States",
+"osm": "r3621676",
+"geom": null,
+"q": "Bighorn National Forest, Wyoming"
+},
+"River Road, Big Bend National Park": {
+"lon": -99.3,
+"lat": 31.5,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "River Road, Big Bend National Park"
+},
+"Old Ore Road, Big Bend National Park": {
+"lon": -99.3,
+"lat": 31.5,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Old Ore Road, Big Bend National Park"
+},
+"Black Gap Road, Big Bend National Park": {
+"lon": -99.3,
+"lat": 31.5,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Black Gap Road, Big Bend National Park"
+},
+"Big Bend Ranch State Park, Texas": {
+"lon": -104.0657,
+"lat": 29.5317,
+"approx": false,
+"match": "Big Bend Ranch State Park, Presidio County, Texas, United States",
+"osm": "r19860871",
+"geom": null,
+"q": "Big Bend Ranch State Park, Texas"
+},
+"K-Trail, Ouachita National Forest, Oklahoma": {
+"lon": -95.0129,
+"lat": 34.61,
+"approx": false,
+"match": "K Trail, Pushmataha County, Oklahoma, United States",
+"osm": "w14940401",
+"geom": [
+[
+[
+-95.0489,
+34.6002
+],
+[
+-95.0425,
+34.601
+],
+[
+-95.0346,
+34.5991
+],
+[
+-95.0218,
+34.6039
+],
+[
+-95.021,
+34.6074
+],
+[
+-95.0023,
+34.6144
+],
+[
+-94.9715,
+34.6185
+]
+]
+],
+"q": "K-Trail, Oklahoma"
+},
+"Ouachita National Forest, Arkansas": {
+"lon": -93.8202,
+"lat": 34.7048,
+"approx": false,
+"match": "Ouachita National Forest, Arkansas, United States",
+"osm": "r5325314",
+"geom": null,
+"q": "Ouachita National Forest, Arkansas"
+},
+"Georgia Traverse, Chattahoochee National Forest": {
+"lon": -83.4,
+"lat": 32.7,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "Georgia Traverse, Chattahoochee National Forest"
+},
+"Big Frog Wilderness, Tennessee": {
+"lon": -84.5163,
+"lat": 35.0175,
+"approx": false,
+"match": "Big Frog Wilderness, Polk County, East Tennessee, Tennessee, United States",
+"osm": "r14357339",
+"geom": null,
+"q": "Big Frog Wilderness, Tennessee"
+},
+"Uwharrie National Forest, North Carolina": {
+"lon": -80.0369,
+"lat": 35.4323,
+"approx": false,
+"match": "Uwharrie National Forest, Troy, Montgomery County, North Carolina, United States",
+"osm": "r2918413",
+"geom": null,
+"q": "Uwharrie National Forest, North Carolina"
+},
+"Linville Falls, North Carolina": {
+"lon": -81.9269,
+"lat": 35.9497,
+"approx": false,
+"match": "Linville Falls, Burke County, North Carolina, 28647, United States",
+"osm": "n3239843575",
+"geom": null,
+"q": "Linville Falls, North Carolina"
+},
+"George Washington National Forest, Virginia": {
+"lon": -79.1959,
+"lat": 37.7837,
+"approx": false,
+"match": "George Washington National Forest, Virginia, United States",
+"osm": "r3560724",
+"geom": null,
+"q": "George Washington National Forest, Virginia"
+},
+"Keweenaw Peninsula, Michigan": {
+"lon": -88.5625,
+"lat": 47.1197,
+"approx": false,
+"match": "Keweenaw Peninsula, Michigan, United States",
+"osm": "r15530877",
+"geom": null,
+"q": "Keweenaw Peninsula, Michigan"
+},
+"North Maine Woods, Maine": {
+"lon": -69.2,
+"lat": 45.4,
+"approx": true,
+"match": "",
+"osm": "",
+"geom": null,
+"q": "North Maine Woods, Maine"
+},
+"White Mountain National Forest, New Hampshire": {
+"lon": -71.518,
+"lat": 44.1134,
+"approx": false,
+"match": "White Mountain National Forest, New Hampshire, United States",
+"osm": "r331880",
+"geom": null,
+"q": "White Mountain National Forest, New Hampshire"
+},
+"Tellico Plains, Tennessee": {
+"lon": -84.294,
+"lat": 35.3626,
+"approx": false,
+"match": "Tellico Plains, Monroe County, East Tennessee, Tennessee, United States",
+"osm": "r197267",
+"geom": null,
+"q": "Tellico Plains, Tennessee"
+},
+"Continental Divide, Colorado": {
+"lon": -106.3825,
+"lat": 38.6225,
+"approx": false,
+"match": "Continental Divide, Colorado, United States",
+"osm": "w365984653",
+"geom": [
+[
+[
+-106.2469,
+38.4228
+],
+[
+-106.249,
+38.4267
+],
+[
+-106.2496,
+38.4337
+],
+[
+-106.2456,
+38.4392
+],
+[
+-106.2579,
+38.442
+],
+[
+-106.2653,
+38.4415
+],
+[
+-106.2696,
+38.4447
+],
+[
+-106.2715,
+38.447
+],
+[
+-106.2726,
+38.4552
+],
+[
+-106.2805,
+38.4544
+],
+[
+-106.2886,
+38.4617
+],
+[
+-106.2904,
+38.4736
+],
+[
+-106.3039,
+38.4778
+],
+[
+-106.3114,
+38.4949
+],
+[
+-106.3175,
+38.4949
+],
+[
+-106.32,
+38.4976
+],
+[
+-106.327,
+38.4976
+],
+[
+-106.3301,
+38.4938
+],
+[
+-106.3368,
+38.4971
+],
+[
+-106.3391,
+38.5011
+],
+[
+-106.3449,
+38.5049
+],
+[
+-106.3483,
+38.5124
+],
+[
+-106.3427,
+38.5212
+],
+[
+-106.3471,
+38.5286
+],
+[
+-106.3543,
+38.5335
+],
+[
+-106.3537,
+38.5392
+],
+[
+-106.3555,
+38.5426
+],
+[
+-106.3536,
+38.5502
+],
+[
+-106.3468,
+38.5587
+],
+[
+-106.347,
+38.5647
+],
+[
+-106.3447,
+38.5685
+],
+[
+-106.3517,
+38.577
+],
+[
+-106.3517,
+38.5838
+],
+[
+-106.3609,
+38.5943
+],
+[
+-106.3594,
+38.6002
+],
+[
+-106.3644,
+38.6056
+],
+[
+-106.3645,
+38.6152
+],
+[
+-106.3743,
+38.6208
+],
+[
+-106.3801,
+38.6203
+],
+[
+-106.3853,
+38.625
+],
+[
+-106.3851,
+38.6327
+],
+[
+-106.38,
+38.6386
+],
+[
+-106.3857,
+38.6387
+],
+[
+-106.3894,
+38.641
+],
+[
+-106.4012,
+38.6399
+],
+[
+-106.4018,
+38.6459
+],
+[
+-106.4082,
+38.6477
+],
+[
+-106.4176,
+38.6446
+],
+[
+-106.4295,
+38.6514
+],
+[
+-106.429,
+38.6575
+],
+[
+-106.4313,
+38.6667
+],
+[
+-106.4358,
+38.6712
+],
+[
+-106.4382,
+38.6833
+],
+[
+-106.4402,
+38.6868
+],
+[
+-106.4459,
+38.6891
+],
+[
+-106.4515,
+38.6967
+],
+[
+-106.4501,
+38.7027
+],
+[
+-106.4453,
+38.7058
+],
+[
+-106.4433,
+38.7093
+],
+[
+-106.4325,
+38.7088
+],
+[
+-106.4253,
+38.7105
+],
+[
+-106.4228,
+38.7181
+],
+[
+-106.4234,
+38.7208
+],
+[
+-106.4169,
+38.7271
+],
+[
+-106.4168,
+38.7337
+],
+[
+-106.42,
+38.7384
+],
+[
+-106.4181,
+38.7416
+],
+[
+-106.4199,
+38.7515
+],
+[
+-106.415,
+38.7572
+],
+[
+-106.4171,
+38.7646
+],
+[
+-106.4191,
+38.7663
+],
+[
+-106.4153,
+38.7725
+],
+[
+-106.4138,
+38.7789
+],
+[
+-106.4167,
+38.7873
+],
+[
+-106.4128,
+38.7912
+],
+[
+-106.4142,
+38.7988
+],
+[
+-106.4179,
+38.801
+],
+[
+-106.4227,
+38.8084
+],
+[
+-106.415,
+38.8154
+],
+[
+-106.4159,
+38.8243
+],
+[
+-106.4067,
+38.8293
+]
+]
+],
+"q": "Continental Divide, Colorado"
+},
+"Dalton Highway, Alaska": {
+"lon": -149.7219,
+"lat": 65.8759,
+"approx": false,
+"match": "Dalton Highway, Unorganized Borough, Alaska, United States",
+"osm": "w45458428",
+"geom": [
+[
+[
+-149.7185,
+65.8787
+],
+[
+-149.7254,
+65.8731
+]
+]
+],
+"q": "Dalton Highway, Alaska"
+},
+"Denali Highway, Alaska": {
+"lon": -148.9381,
+"lat": 63.3912,
+"approx": false,
+"match": "Denali Highway, Cantwell, Denali Borough, Alaska, 99729, United States",
+"osm": "w8949124",
+"geom": [
+[
+[
+-148.9492,
+63.392
+],
+[
+-148.951,
+63.3907
+],
+[
+-148.9402,
+63.3908
+],
+[
+-148.9228,
+63.3943
+]
+]
+],
+"q": "Denali Highway, Alaska"
+},
+"Dempster Highway, Yukon": {
+"lon": -136.7183,
+"lat": 66.3722,
+"approx": false,
+"match": "Dempster Highway, Eagle Plains, Yukon, Canada",
+"osm": "w1262319281",
+"geom": [
+[
+[
+-136.7227,
+66.3685
+],
+[
+-136.713,
+66.3743
+]
+]
+],
+"q": "Dempster Highway, Yukon"
+},
+"Top of the World Highway, Yukon": {
+"lon": -139.4641,
+"lat": 64.0686,
+"approx": false,
+"match": "Top of the World Highway, Dawson City, Yukon, Y0B 1G0, Canada",
+"osm": "w329184707",
+"geom": [
+[
+[
+-139.4355,
+64.0702
+],
+[
+-139.4369,
+64.0698
+],
+[
+-139.437,
+64.0714
+],
+[
+-139.4478,
+64.0795
+],
+[
+-139.4533,
+64.0797
+],
+[
+-139.4654,
+64.0712
+],
+[
+-139.4585,
+64.0589
+],
+[
+-139.4603,
+64.0552
+],
+[
+-139.4747,
+64.0549
+],
+[
+-139.4823,
+64.0604
+]
+]
+],
+"q": "Top of the World Highway, Yukon"
+}
+}
