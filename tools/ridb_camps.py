@@ -42,8 +42,12 @@ def from_export():
         if not raw: continue
         z = zipfile.ZipFile(io.BytesIO(raw)); names = {n.lower().split("/")[-1]: n for n in z.namelist()}
         def rows(fn):
-            n = names.get(fn.lower())
-            return list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="utf-8-sig", errors="replace"))) if n else []
+            stem = fn.lower().replace(".csv", "")
+            n = names.get(fn.lower()) or next((names[k] for k in names if k.startswith(stem + "_") or k.startswith(stem + ".")), None)
+            if not n: print("missing", fn, flush=True); return []
+            data = list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="utf-8-sig", errors="replace")))
+            print(n, len(data), "rows; columns:", list(data[0].keys())[:24] if data else [], flush=True)
+            return data
         print("export files:", sorted(names)[:30], flush=True)
         return rows("Facilities.csv"), rows("Campsites.csv"), rows("PermittedEquipment.csv"), rows("FacilityAddresses.csv"), rows("Organizations.csv"), rows("OrgEntities.csv")
     return None
@@ -80,9 +84,9 @@ def main():
     fac, sites, eq, addr, orgs, orgent = got
     state = {a.get("FacilityID"): a.get("AddressStateCode", "") for a in addr if a.get("AddressStateCode")}
     orgname = {o.get("OrgID"): o.get("OrgName", "") for o in orgs}
-    agency = {}
+    agency = {f.get("FacilityID"): orgname.get(f.get("ParentOrgID"), "") for f in fac if f.get("ParentOrgID")}
     for e in orgent:
-        if e.get("EntityType", "").lower().startswith("facility") and e.get("OrgID") in orgname: agency[e.get("EntityID")] = orgname[e["OrgID"]]
+        if e.get("EntityType", "").lower().startswith("facility") and e.get("OrgID") in orgname: agency.setdefault(e.get("EntityID"), orgname[e["OrgID"]])
     maxlen = {}
     for e in eq:
         ml = num(e.get("MaxLength"))
@@ -93,7 +97,7 @@ def main():
         per.setdefault(s["FacilityID"], []).append(maxlen.get(s["CampsiteID"]))
     out = {}
     for f in fac:
-        if "camp" not in (f.get("FacilityTypeDescription", "") + " " + f.get("FacilityName", "")).lower(): continue
+        if "campground" not in f.get("FacilityTypeDescription", "").lower() and not (f.get("FacilityID") in per and "camp" in f.get("FacilityName", "").lower()): continue
         lat, lon = num(f.get("FacilityLatitude")), num(f.get("FacilityLongitude"))
         st = (f.get("State") or state.get(f["FacilityID"], "")).upper()
         if not lat or not lon or st not in STATES: continue
