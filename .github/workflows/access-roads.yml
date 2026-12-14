@@ -18,7 +18,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: python tools/access_roads.py --test
       - run: python tools/access_roads.py
-        env: { ACCESS_BUDGET_MIN: "100" }
+        env: { ACCESS_BUDGET_MIN: "90" }
       - run: python tools/score_camps.py
       - name: Commit if changed
         run: |

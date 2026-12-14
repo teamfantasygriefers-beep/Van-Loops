@@ -126,21 +126,23 @@ def combine(roads, forum):
     return res
 
 # ---------- Overpass ----------
-def fetch(st):
+def fetch(st, deadline):
     hw = "track|unclassified|service|residential|living_street|road|tertiary|tertiary_link|secondary|secondary_link|primary|primary_link|trunk|trunk_link|motorway_link"
     q = (f'[out:json][timeout:600][maxsize:1073741824];area["ISO3166-2"="US-{st}"]["admin_level"="4"]->.a;'
          f'(nwr["tourism"="camp_site"](area.a);nwr["tourism"="caravan_site"](area.a);)->.c;'
          f'way(around.c:150)["highway"~"^({hw})$"];out tags geom qt;')
     for i in range(4):
         ep = EPS[i % len(EPS)]
+        left = deadline - time.time()
+        if left < 120: break                               # never run past the hard deadline (job would be killed, nothing committed)
         try:
             req = urllib.request.Request(ep, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=700) as r: els = json.load(r)["elements"]
+            with urllib.request.urlopen(req, timeout=min(600, left - 60)) as r: els = json.load(r)["elements"]
             for e in els:                                  # keep only the tags we use; round coordinates
                 e["tags"] = {k: v for k, v in e.get("tags", {}).items() if k in ("highway", "tracktype", "smoothness", "surface", "4wd_only")}
             return [e for e in els if e.get("type") == "way"]
         except Exception as ex:
-            print(f"  {st} try {i + 1} on {ep}: {ex}", flush=True); time.sleep(45 * (i + 1))
+            print(f"  {st} try {i + 1} on {ep}: {ex}", flush=True); time.sleep(min(45 * (i + 1), max(0, deadline - time.time() - 120)))
     raise RuntimeError("Overpass failed for " + st)
 
 def load(p, d): return json.load(open(p)) if os.path.exists(p) else d
@@ -156,11 +158,12 @@ def main():
     only = os.environ.get("ACCESS_STATES", "").split()
     if only: todo = [s for s in todo if s in only]
     print("roads to fetch:", " ".join(todo) or "nothing", flush=True)
-    budget = time.time() + float(os.environ.get("ACCESS_BUDGET_MIN", "75")) * 60
+    budget = time.time() + float(os.environ.get("ACCESS_BUDGET_MIN", "75")) * 60   # no new state after this
+    hard = budget + 20 * 60                                                            # no request after this
     for st in todo:
         if time.time() > budget: print("time budget used; the rest next run"); break
         rows = json.load(open(f"{DATA}/camps/{st}.json"))
-        try: ways = fetch(st)
+        try: ways = fetch(st, hard)
         except Exception as ex: print("SKIP", st, ex, flush=True); continue
         roads = classify(rows, ways); dump(roads, f"{OUT}/roads/{st}.json")
         idx.setdefault(st, {})["at"] = today
