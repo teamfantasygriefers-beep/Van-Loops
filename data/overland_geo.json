@@ -5002,5 +5002,15 @@
 ]
 ],
 "q": "Top of the World Highway"
+},
+"-@-117.20,34.30": {
+"lon": -117.2,
+"lat": 34.3,
+"approx": false,
+"how": "curated",
+"match": "",
+"osm": "",
+"geom": null,
+"q": "-"
 }
 }
