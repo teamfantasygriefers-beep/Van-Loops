@@ -18,7 +18,7 @@
   const TAG = { '2WD': [1, '2WD OK', '#7fb36e'], HC: [2, 'High clearance', '#eab04a'], '4x4': [3, '4x4', '#e07b39'], 'hard 4x4': [4, 'Hard 4x4', '#d9534f'] };
   const VEH = { 1: '2WD van', 2: 'High clearance', 3: '4x4' };
   const KINDS = { route: 'Route', area: 'Area', camp: 'Camp' };
-  const ST = { AK: 'Alaska', AR: 'Arkansas', AZ: 'Arizona', CA: 'California', CO: 'Colorado', GA: 'Georgia', ID: 'Idaho', ME: 'Maine', MI: 'Michigan', MT: 'Montana', NC: 'North Carolina', NH: 'New Hampshire', NM: 'New Mexico', NV: 'Nevada', OK: 'Oklahoma', OR: 'Oregon', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VA: 'Virginia', WA: 'Washington', WY: 'Wyoming', YT: 'Yukon' };
+  const ST = { AK: 'Alaska', AR: 'Arkansas', AZ: 'Arizona', CA: 'California', CO: 'Colorado', GA: 'Georgia', ID: 'Idaho', ME: 'Maine', MI: 'Michigan', MT: 'Montana', NC: 'North Carolina', NH: 'New Hampshire', NM: 'New Mexico', NV: 'Nevada', OK: 'Oklahoma', OR: 'Oregon', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VA: 'Virginia', WA: 'Washington', WY: 'Wyoming', YT: 'Yukon', BC: 'British Columbia', KY: 'Kentucky', PA: 'Pennsylvania', WV: 'West Virginia', SD: 'South Dakota', FL: 'Florida', MN: 'Minnesota', WI: 'Wisconsin', VT: 'Vermont', NY: 'New York' };
   const O = { data: null, p: null, veh: 1, st: '', kind: '', only: false, sort: 'near', onMap: true, maps: new WeakSet() };
   try { const v = +localStorage.getItem('vl_vehicle'); if (v >= 1 && v <= 3) O.veh = v; const m = localStorage.getItem('vl_ovl_map'); if (m === '0') O.onMap = false; } catch (e) {}
   const lvl = t => (TAG[t] || TAG.HC)[0];

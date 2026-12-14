@@ -4867,5 +4867,2408 @@
    -139.46,
    64.07
   ]
+ },
+ {
+  "id": "gold-belt-tour-shelf-road-phantom-canyon",
+  "name": "Gold Belt Tour: Shelf Road & Phantom Canyon",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "Two historic railroad/stage grades linking Cañon City with Cripple Creek. Phantom Canyon has old tunnels and a wooden bridge; Shelf Road is a narrow ledge above Fourmile Creek. Fine for most high-clearance rigs in dry weather; slick after rain.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/phantom-canyon-and-shelf-road-colorado.225546/"
+   ],
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/gold-belt-byway.11456/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Phantom Canyon Road, Fremont County, Colorado",
+  "near": [
+   -105.1,
+   38.6
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "tincup-cumberland-passes",
+  "name": "Tincup & Cumberland Passes",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CO",
+  "notes": "Loop from St. Elmo over Tincup Pass to the old town of Tincup, back over Cumberland Pass (easy). Tincup's east side is rocky and slow; snow lingers into July.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/tincup-and-cumberland-passes.216695/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Tincup Pass, Colorado",
+  "near": [
+   -106.43,
+   38.71
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "rollins-pass-corona-pass",
+  "name": "Rollins Pass (Corona Pass)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "Old railroad grade up from Winter Park to the Divide. The east side toward Needle Eye Tunnel is closed to vehicles, so it's an out-and-back. Summer only; big views and old trestles.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/colorado-adventuring-part-1.1792/post-24870"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Rollins Pass, Colorado",
+  "near": [
+   -105.68,
+   39.93
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "uncompahgre-plateau-divide-road",
+  "name": "Uncompahgre Plateau Divide Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "About 100 miles of dirt along the plateau spine between the Grand Junction and Montrose sides; easy graded road with lots of aspen dispersed camping. Gumbo mud when wet; closed in winter.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=2514330"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Divide Road, Uncompahgre Plateau, Colorado",
+  "near": [
+   -108.3,
+   38.45
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "corkscrew-gulch",
+  "name": "Corkscrew Gulch",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CO",
+  "notes": "Steep switchbacks from Red Mountain Pass into the Animas drainage via Hurricane/California Pass country; tight turns for long rigs. Snow until July.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/corkscrew-gulch-san-juan-mountains-colorado.198083/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Corkscrew Gulch, San Juan County, Colorado",
+  "near": [
+   -107.66,
+   37.92
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "lake-como-road-blanca-peak",
+  "name": "Lake Como Road (Blanca Peak)",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "CO",
+  "notes": "One of Colorado's roughest roads, climbing to the Blanca/Little Bear basin. Lower miles are passable in a stock high-clearance rig; above that are big ledges (Jaws) for built rigs only. Dispersed camping along the lower road.",
+  "sources": [
+   [
+    "14ers.com",
+    null,
+    "https://14ers.com/forum/viewtopic.php?p=618100"
+   ],
+   [
+    "14ers.com",
+    null,
+    "https://14ers.com/forum/viewtopic.php?p=668338"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Lake Como, Alamosa County, Colorado",
+  "near": [
+   -105.53,
+   37.58
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "rampart-range-road",
+  "name": "Rampart Range Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "Long graded forest road between Sedalia and Woodland Park; busy on weekends. Camping is in designated dispersed sites only (reserve on Recreation.gov), with OHV trail access.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/rampart-range-road-colorado.238262/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Rampart Range Road, Colorado",
+  "near": [
+   -105.03,
+   39.25
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "hurrah-pass-kane-creek-road",
+  "name": "Hurrah Pass (Kane Creek Road)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Kane Creek Road out of Moab climbs to Hurrah Pass with big Colorado River views; the stock-rig gateway to Chicken Corners and Lockhart Basin. BLM camping is in designated sites along Kane Creek (fee); slickrock and sand on the far side.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/chicken-corners-in-moab.46598/"
+   ],
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/moab-arches-camping.9462/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Hurrah Pass, Grand County, Utah",
+  "near": [
+   -109.63,
+   38.48
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "book-cliffs-sego-to-the-divide-road",
+  "name": "Book Cliffs (Sego to the Divide Road)",
+  "kind": "area",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Remote high plateau north of I-70 with long graded and ungraded roads, elk and no services. Clay roads turn to grease after rain; plan fuel from Green River or Grand Junction.",
+  "sources": [
+   [
+    "Backcountry Post",
+    null,
+    "https://backcountrypost.com/threads/book-cliffs-anybody-go-there.4237/"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://expeditionportal.com/exploring-eastern-utah/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Book Cliffs, Grand County, Utah",
+  "near": [
+   -109.55,
+   39.25
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "nine-mile-canyon",
+  "name": "Nine Mile Canyon",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "UT",
+  "notes": "Mostly paved canyon road known for thousands of rock-art panels (the Great Hunt panel is the highlight). Fine in any vehicle; side roads get rougher. No services in the canyon.",
+  "sources": [
+   [
+    "Backcountry Post",
+    null,
+    "https://backcountrypost.com/threads/nine-mile-the-third.3060/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Nine Mile Canyon, Carbon County, Utah",
+  "near": [
+   -110.4,
+   39.78
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "henry-mountains-bull-creek-pass",
+  "name": "Henry Mountains: Bull Creek Pass",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "BLM backcountry byway over the Henrys near 10,500 ft with free-roaming bison; steep and rocky in spots, snow until June. Primitive BLM campgrounds at McMillan Spring and Lonesome Beaver.",
+  "sources": [
+   [
+    "Backcountry Post",
+    null,
+    "https://backcountrypost.com/threads/camping-by-the-henry-mts-slots-and-cedar-mesa-ruins.7668/"
+   ],
+   [
+    "JK-Forum",
+    null,
+    "https://www.jk-forum.com/forums/jk-trails-tales-71/henry-mountains-revisited-143293/"
+   ],
+   [
+    "RME4x4",
+    null,
+    "https://rme4x4.com/threads/henry-mountains-trail-beta.97639"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Bull Creek Pass, Henry Mountains, Utah",
+  "near": [
+   -110.8,
+   38.08
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "elk-ridge-road-bears-ears",
+  "name": "Elk Ridge Road (Bears Ears)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Forest road from the Bears Ears buttes north along Elk Ridge toward Beef Basin; aspen dispersed camping and canyon overlooks. Muddy in spring; closed by snow in winter.",
+  "sources": [
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/beef-basin-ruin-park-bobbys-hole.966331/"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Elk Ridge Road, San Juan County, Utah",
+  "near": [
+   -109.82,
+   37.85
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "utah-bdr",
+  "name": "Utah BDR",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Multi-day north–south dirt route across Utah from the Arizona line toward Idaho, built for adventure bikes but often driven by high-clearance rigs. Some sections are sandy or washed out; check BDR route updates.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/back-country-discovery-routes-%E2%80%93-utah-colorado.41747/post-597870"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Utah Backcountry Discovery Route",
+  "near": [
+   -110.6,
+   39.0
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "el-camino-del-diablo",
+  "name": "El Camino del Diablo",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "AZ",
+  "notes": "Historic ~130 mi desert route along the Mexican border through Cabeza Prieta and the Barry Goldwater Range. Free permit and range-safety briefing required; deep sand at Pinta Sands and the lava flow; no water or services, Border Patrol traffic. Cool season only.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/el-camino-del-diablo-aka-the-devils-highway.40395/post-587598"
+   ],
+   [
+    "Expedition Portal",
+    2014,
+    "https://www.expeditionportal.com/forum/threads/127929-LONG-overdue-account-of-El-Camino-Del-Diablo-2-27-3-2-2014"
+   ],
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/redemption-on-el-camino-del-diablo.11679/"
+   ],
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/trip-report-el-camino-del-diablo.268700/"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "El Camino del Diablo, Cabeza Prieta National Wildlife Refuge, Arizona",
+  "near": [
+   -113.3,
+   32.25
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "arizona-bdr",
+  "name": "Arizona BDR",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Multi-day dirt route from the Mexican border near Douglas to the Utah line, crossing the Mogollon Rim and Coconino Plateau. Mostly high-clearance with a few rocky climbs; snow on the north half in winter, too hot in the south in summer.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://overlandbound.com/forums/threads/az-bdr.31996/"
+   ],
+   [
+    "Overland Bound",
+    2023,
+    "https://www.overlandbound.com/forums/threads/azbdr-via-23-ford-ranger-fx4.46883/"
+   ],
+   [
+    "IH8MUD",
+    2019,
+    "https://forum.ih8mud.com/threads/overland-trip-arizona-bdr-3-28-19-3-31-19.1120675/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Arizona Backcountry Discovery Route",
+  "near": [
+   -111.6,
+   33.9
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "mogollon-rim-road-fr-300",
+  "name": "Mogollon Rim Road (FR 300)",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "AZ",
+  "notes": "Graded forest road along the edge of the Rim with long views south; dozens of pull-off camps, many now designated sites. Cool summer escape from Phoenix; snow closes it in winter, and fire restrictions are common in June.",
+  "sources": [
+   [
+    "HikeArizona",
+    null,
+    "https://www.hikearizona.com/dex2/viewtopic.php?p=143958"
+   ],
+   [
+    "Campendium",
+    null,
+    "https://campendium.com/mogollon-rim-road"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Rim Road, Forest Road 300, Coconino National Forest, Arizona",
+  "near": [
+   -111.05,
+   34.35
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "kofa-queen-canyon",
+  "name": "Kofa Queen Canyon",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "AZ",
+  "notes": "Sandy wash and rocky narrows into the Kofa Mountains; camping allowed in the refuge away from water sources. Look for the native palms in nearby Palm Canyon. Winter season; no services.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://overlandbound.com/forums/threads/kofa-queen-canyon-run.45583/"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=2879732"
+   ],
+   [
+    "Expedition Portal",
+    2011,
+    "https://forum.expeditionportal.com/goto/post?id=1019978"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Kofa Queen Canyon, Kofa National Wildlife Refuge, Arizona",
+  "near": [
+   -114.03,
+   33.37
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "broken-arrow-sedona",
+  "name": "Broken Arrow (Sedona)",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "AZ",
+  "notes": "Short slickrock trail with steep drops (Devil's Staircase); popular with tour Jeeps. Built short-wheelbase rigs only; a Red Rock Pass is needed to park.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://www.expeditionportal.com/forum/threads/broken-arrow-trail-in-sedona.207241/"
+   ],
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/broken-arrow-trail.1285768/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Broken Arrow Trail, Sedona, Arizona",
+  "near": [
+   -111.74,
+   34.85
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "grand-canyon-north-rim-fire-point-saddle-mountain",
+  "name": "Grand Canyon North Rim: Fire Point & Saddle Mountain",
+  "kind": "area",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Kaibab NF forest roads off AZ-67 lead to rim viewpoints with free dispersed camping just outside the park. Open mid-May to the first big snow (AZ-67 closes in winter); roads get rutted after rain.",
+  "sources": [
+   [
+    "Campendium",
+    null,
+    "https://www.campendium.com/fire-point"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Fire Point, Kaibab National Forest, Arizona",
+  "near": [
+   -112.37,
+   36.35
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "nevada-bdr",
+  "name": "Nevada BDR",
+  "kind": "route",
+  "tag": "HC",
+  "region": "NV",
+  "notes": "Multi-day dirt route north–south across central Nevada's basins and ranges, linking ghost towns and hot springs. Long gaps between fuel (plan 250+ mi range); snow on the passes into May.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/nevada-bdr-customized.39281/"
+   ],
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/nevada-bdr.46431/"
+   ],
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/may-hit-the-nvbdr-may-15-18-looking-for-advice.1282360"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Nevada Backcountry Discovery Route",
+  "near": [
+   -116.9,
+   39.2
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "pony-express-trail-utah-west-desert",
+  "name": "Pony Express Trail (Utah West Desert)",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "UT",
+  "notes": "BLM backcountry byway on the old mail route from Fairfield to Ibapah past Simpson Springs and station ruins; graded gravel most of the way, rougher into Nevada. Hot and dry in summer; soft after rain.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/pony-express-across-utah-and-nevada-trip-report.228478"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/pony-express-trail-in-utahs-west-desert.198616/"
+   ],
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/did-the-pony-express-trail-across-utah-nevada.1266332/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Pony Express Trail, Tooele County, Utah",
+  "near": [
+   -113.2,
+   40.0
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "spencer-hot-springs",
+  "name": "Spencer Hot Springs",
+  "kind": "camp",
+  "tag": "2WD",
+  "region": "NV",
+  "notes": "Free BLM camping around soaking tubs in the Big Smoky Valley south of Austin; short gravel road. Wild burros and cows; pack out trash.",
+  "sources": [
+   [
+    "Campendium",
+    null,
+    "https://campendium.com/spencer-hot-springs"
+   ],
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/nevada/spencer-hot-springs"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Spencer Hot Springs, Lander County, Nevada",
+  "near": [
+   -117.05,
+   39.33
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "jarbidge-northern-nevada",
+  "name": "Jarbidge (northern Nevada)",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NV",
+  "notes": "Tiny old mining town in a deep canyon near the Idaho line, reached on long gravel roads; forest camps up the canyon. One of the most remote towns in the lower 48; snow closes the southern approach in winter.",
+  "sources": [
+   [
+    "IH8MUD",
+    2015,
+    "https://forum.ih8mud.com/threads/jarbidge-or-bust-overlanding-nevada-2015.861620/"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=3198428"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Jarbidge, Elko County, Nevada",
+  "near": [
+   -115.43,
+   41.87
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "hart-mountain-hot-springs",
+  "name": "Hart Mountain Hot Springs",
+  "kind": "camp",
+  "tag": "HC",
+  "region": "OR",
+  "notes": "Free refuge campground with a walled hot pool in the Hart Mountain antelope refuge, reached on gravel from Plush. Washboard and sharp rocks; cold nights even in summer.",
+  "sources": [
+   [
+    "Campendium",
+    null,
+    "https://campendium.com/hart-mountain-hot-springs-campground"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://expeditionportal.com/forum/posts/2641514/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Hart Mountain Hot Springs Campground, Oregon",
+  "near": [
+   -119.69,
+   42.42
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "leslie-gulch",
+  "name": "Leslie Gulch",
+  "kind": "area",
+  "tag": "HC",
+  "region": "OR",
+  "notes": "Steep gravel road down a canyon of honeycombed volcanic towers to Lake Owyhee, with a small free BLM campground at Slocum Creek. Very slick when wet; bighorn sheep; hot in summer.",
+  "sources": [
+   [
+    "Campendium",
+    null,
+    "https://www.campendium.com/leslie-gulch-site"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Leslie Gulch, Malheur County, Oregon",
+  "near": [
+   -117.3,
+   43.3
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "hells-canyon-hat-point-lord-flat",
+  "name": "Hells Canyon: Hat Point & Lord Flat",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "OR",
+  "notes": "Hat Point Road climbs steeply from Imnaha to a lookout 5,600 ft above the Snake River (high clearance; trailers not advised). Beyond, Lord Flat and the Dug Bar road are rough 4x4 tracks. Summer–fall; fire closures happen.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/hells-canyon-oregon-lord-flat-dug-bar-ranch.66074/post-958099"
+   ],
+   [
+    "Oregon Hikers",
+    null,
+    "https://www.oregonhikers.org/forum/viewtopic.php?p=57024"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Hat Point, Wallowa County, Oregon",
+  "near": [
+   -116.66,
+   45.44
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "coos-bay-dunes-spinreel",
+  "name": "Coos Bay Dunes (Spinreel)",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "OR",
+  "notes": "Southern Oregon Dunes OHV area with sand-camping sites you drive to on the dunes (reserve on Recreation.gov). Air down, carry a sand flag and whip; seasonal snowy plover closures on the beach.",
+  "sources": [
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/discussions/traveltrailerforum-board/florence--coos-bay-or-dunes-questions/2910363/replies/2910370"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Spinreel Campground, Siuslaw National Forest, Oregon",
+  "near": [
+   -124.2,
+   43.57
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "naches-wagon-trail",
+  "name": "Naches Wagon Trail",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "WA",
+  "notes": "The 1850s pioneer wagon route over the Cascades near Government Meadows: rocky, rooty and muddy with tight trees. Open roughly July–November; one-way sections and seasonal closures apply.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=2175921"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=1647150"
+   ],
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/naches-government-meadows-sometime-soon.820565/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Naches Pass, Washington",
+  "near": [
+   -121.33,
+   47.08
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "colockum-pass-road",
+  "name": "Colockum Pass Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "WA",
+  "notes": "Rough dirt road between Wenatchee and the Ellensburg side across state wildlife lands (Discover Pass required), with wildflowers in spring and wide-open ridgetop camps. Muddy ruts in spring; closed to protect wintering elk.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/pnw-bunny-trails.30475"
+   ],
+   [
+    "Expedition Portal",
+    2007,
+    "https://forum.expeditionportal.com/threads/washington-cascades-overland-tour-2007.7390/post-99556"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Colockum Pass, Washington",
+  "near": [
+   -120.33,
+   47.29
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "idaho-bdr",
+  "name": "Idaho BDR",
+  "kind": "route",
+  "tag": "HC",
+  "region": "ID",
+  "notes": "Long south–north dirt route through Idaho's mountains, mining towns and hot springs, from near the Nevada line to Canada. Mostly forest roads; a few steep, rocky or washed-out sections; snow on the passes until July.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/idaho-backcountry-discovery-route.220096/page-3"
+   ],
+   [
+    "Expedition Portal",
+    2018,
+    "https://forum.expeditionportal.com/threads/idaho-backcountry-discovery-route-july-2018.195506/page-3"
+   ],
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/idaho-bdr-and-then-some.42950/page-12"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Idaho Backcountry Discovery Route",
+  "near": [
+   -115.2,
+   44.5
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "owyhee-mountains-silver-city",
+  "name": "Owyhee Mountains: Silver City",
+  "kind": "area",
+  "tag": "HC",
+  "region": "ID",
+  "notes": "Well-preserved 1860s mining town high in the Owyhees, reached by a steep, narrow dirt road from Murphy. Usually open late May to October; muddy after storms. Dispersed camps nearby.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/owyhees-exploration-silver-city-id-memorial-day-monday-may-25.31760"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=2025472"
+   ],
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/owyhee-discovery-trail-route-needed.43220/post-613492"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Silver City, Owyhee County, Idaho",
+  "near": [
+   -116.73,
+   43.02
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "montana-bdr",
+  "name": "Montana BDR",
+  "kind": "route",
+  "tag": "HC",
+  "region": "MT",
+  "notes": "South–north dirt route from Yellowstone country to the Canadian line through old mining districts and big ranches. Snow lingers into July up high; long fuel gaps in the south.",
+  "sources": [
+   [
+    "Bronco6G",
+    null,
+    "https://www.bronco6g.com/forum/threads/mt-backcountry-discovery-route.128564/"
+   ],
+   [
+    "Bay Area Riders Forum",
+    2026,
+    "https://bayarearidersforum.com/forums/threads/my-2026-montana-bdr-ride-report.567284/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Montana Backcountry Discovery Route",
+  "near": [
+   -112.7,
+   46.2
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "wyoming-bdr",
+  "name": "Wyoming BDR",
+  "kind": "route",
+  "tag": "HC",
+  "region": "WY",
+  "notes": "Dirt route across Wyoming from the Colorado line through the Red Desert and Wind Rivers to Yellowstone. Clay roads become impassable when wet; wind and long distances between towns.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/wyoming-bdr.44298/"
+   ],
+   [
+    "Ranger5G",
+    null,
+    "https://www.ranger5g.com/forum/threads/wyoming-bdr.19303/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Wyoming Backcountry Discovery Route",
+  "near": [
+   -108.5,
+   42.8
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "green-river-lakes",
+  "name": "Green River Lakes",
+  "kind": "area",
+  "tag": "HC",
+  "region": "WY",
+  "notes": "Long gravel road north of Pinedale to the headwaters lakes under Squaretop Mountain; dispersed camps along the lower road plus a forest campground at the end. Washboard and mosquitoes; bears, so store food. Summer–early fall.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/green-river-lakes-wy-n-of-pinedale-wy.26699/"
+   ],
+   [
+    "Campendium",
+    null,
+    "https://maps.campendium.com/us/cora-wy/nature/green-river-lakes-dispersed-camping"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Green River Lakes, Sublette County, Wyoming",
+  "near": [
+   -109.86,
+   43.31
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "shadow-mountain-grand-teton",
+  "name": "Shadow Mountain (Grand Teton)",
+  "kind": "camp",
+  "tag": "HC",
+  "region": "WY",
+  "notes": "Designated free dispersed sites on Bridger-Teton NF land facing the Tetons, just outside the park. Upper sites need high clearance on a steep, rutted road; 5-night limit and fills early in summer. Bear country.",
+  "sources": [
+   [
+    "Mountain Project",
+    null,
+    "https://www.mountainproject.com/forum/message/122844564"
+   ],
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/wyoming/shadow-mountain-dispersed-camping/reviews"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Shadow Mountain, Bridger-Teton National Forest, Wyoming",
+  "near": [
+   -110.54,
+   43.71
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "pioneer-mountains-scenic-byway",
+  "name": "Pioneer Mountains Scenic Byway",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "MT",
+  "notes": "Mostly paved, partly gravel forest byway between Wise River and Polaris with several forest campgrounds, Crystal Park and Elkhorn Hot Springs. Northern part closes to cars in winter.",
+  "sources": [
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/discussions/campgrounds/pioneer-mountains-scenic-byway-in-october/3250700"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Pioneer Mountains Scenic Byway, Montana",
+  "near": [
+   -113.05,
+   45.5
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "bisti-de-na-zin-badlands",
+  "name": "Bisti/De-Na-Zin Badlands",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NM",
+  "notes": "Hoodoo badlands south of Farmington with free camping at the trailhead lots; the approach is graded dirt, slick clay when wet. No water or shade; hike in by compass/GPS.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/any-dispersed-camping-near-ship-rock-nm.14429/"
+   ],
+   [
+    "Campendium",
+    null,
+    "https://campendium.com/bisti-badlands-parking-access"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Bisti/De-Na-Zin Wilderness, San Juan County, New Mexico",
+  "near": [
+   -108.25,
+   36.27
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "chaco-canyon-approach-roads",
+  "name": "Chaco Canyon approach roads",
+  "kind": "route",
+  "tag": "HC",
+  "region": "NM",
+  "notes": "The northern approach (CR 7900/7950) has about 13 miles of washboard and ruts; large RVs manage it slowly but it's rough after rain. Gallo Campground inside the park takes reservations.",
+  "sources": [
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/discussions/bucketlistdestinationsforum-board/chaco-road/1127468"
+   ],
+   [
+    "Airforums",
+    null,
+    "https://www.airforums.com/threads/chaco-canyon-road.1444868/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Chaco Culture National Historical Park, New Mexico",
+  "near": [
+   -107.96,
+   36.06
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "snowy-range-fr-318-dispersed-medicine-bow-nf",
+  "name": "Snowy Range: FR 318 dispersed (Medicine Bow NF)",
+  "kind": "area",
+  "tag": "HC",
+  "region": "WY",
+  "notes": "Forest roads off the Snowy Range Road near Centennial with lots of free campsites in the lodgepole; good base for the Snowy Range lakes. Snow until mid-June; cold nights.",
+  "sources": [
+   [
+    "Campendium",
+    null,
+    "https://maps.campendium.com/us/centennial-wy/nature/forest-road-318-dispersed-camping"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Forest Road 318, Medicine Bow National Forest, Wyoming",
+  "near": [
+   -106.25,
+   41.3
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "carrizo-plain-soda-lake-elkhorn-roads",
+  "name": "Carrizo Plain: Soda Lake & Elkhorn Roads",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Soda Lake Road is graded; Elkhorn Road along the San Andreas Fault is rougher and impassable when wet (adobe clay). Spring wildflower superblooms; two free BLM campgrounds (Selby, KCL) and roadside dispersed spots. Hot and shadeless in summer.",
+  "sources": [
+   [
+    "Campendium",
+    null,
+    "https://campendium.com/elkhorn-road-dispersed"
+   ],
+   [
+    "FredMiranda Forum",
+    2023,
+    "https://www.fredmiranda.com/forum/topic/1805032/1&year=2023"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Carrizo Plain National Monument, California",
+  "near": [
+   -119.85,
+   35.15
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "holcomb-valley-big-bear",
+  "name": "Holcomb Valley (Big Bear)",
+  "kind": "area",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Gold-rush valley north of Big Bear with a forest campground and numbered yellow-post free sites (first come). 3N16 and side trails range from graded to rocky. Snow in winter; fire restrictions in summer.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/goto/post?id=324000"
+   ],
+   [
+    "Mountain Project",
+    null,
+    "https://www.mountainproject.com/forum/message/109157411"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Holcomb Valley, San Bernardino National Forest, California",
+  "near": [
+   -116.87,
+   34.3
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "death-valley-west-side-road-greenwater-valley",
+  "name": "Death Valley: West Side Road & Greenwater Valley",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "West Side Road is a graded alternative to Badwater Road with roadside backcountry camping; Greenwater Valley Road is a long easy dirt drive past old mining sites. Flash floods close both; check NPS road status.",
+  "sources": [
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/death-valley-overland-5-days-exploring-the-backcountry-of-the-hottest-place-on-earth.933362/"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=2232151"
+   ],
+   [
+    "Good Sam Community",
+    2014,
+    "https://community.goodsam.com/discussions/traveltrailerforum-board/trip-report-%E2%80%93-death-valley-national-park-ca-%E2%80%93-feb-2014/1001755"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "West Side Road, Death Valley National Park",
+  "near": [
+   -116.83,
+   36.13
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "plaskett-ridge-road-big-sur",
+  "name": "Plaskett Ridge Road (Big Sur)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Steep dirt road from Highway 1 up to the coast ridge with ocean-view dispersed camping (a campfire permit is required, and campfires are often banned). Closed after storms and in high fire danger; check Los Padres closures.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/closures-in-big-sur.27089/post-376665"
+   ],
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/california/plasket-ridge-dispersed-campground"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Plaskett Ridge Road, Los Padres National Forest, California",
+  "near": [
+   -121.43,
+   35.93
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "corn-springs-chuckwalla-mountains",
+  "name": "Corn Springs (Chuckwalla Mountains)",
+  "kind": "camp",
+  "tag": "2WD",
+  "region": "CA",
+  "notes": "Small BLM fee campground in a palm oasis with petroglyphs, about 9 miles of graded dirt off I-10 near Desert Center. Winter only; very hot the rest of the year.",
+  "sources": [
+   [
+    "Campendium",
+    null,
+    "https://campendium.com/corn-springs-campground-blm"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Corn Springs Campground, Riverside County, California",
+  "near": [
+   -115.33,
+   33.63
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "trona-pinnacles",
+  "name": "Trona Pinnacles",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "CA",
+  "notes": "Hundreds of tufa spires on an old lakebed with free BLM camping; about 5 miles of dirt that most cars manage in dry weather, but it turns to mud after rain.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/campsite-trona-pinnacles.19958/"
+   ],
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/heading-to-trona-pinnacles-4-2-4-4.37590/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Trona Pinnacles, San Bernardino County, California",
+  "near": [
+   -117.37,
+   35.62
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "laurel-lakes-road-mammoth",
+  "name": "Laurel Lakes Road (Mammoth)",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "CA",
+  "notes": "Steep, narrow, rocky switchbacks climbing from near Mammoth airport to alpine lakes; there have been rollovers on the off-camber sections. Summer only, and the upper section is for experienced drivers.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/mammoth-ca-laurel-lakes-trip-report.17498/page-2"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=1874306"
+   ],
+   [
+    "High Sierra Topix",
+    null,
+    "https://www.highsierratopix.com/community/viewtopic.php?p=77162"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Laurel Lakes, Inyo National Forest, California",
+  "near": [
+   -118.9,
+   37.58
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "warner-mountains-surprise-valley",
+  "name": "Warner Mountains & Surprise Valley",
+  "kind": "area",
+  "tag": "HC",
+  "region": "CA",
+  "notes": "Remote northeast-corner range with forest campgrounds and dirt roads over Cedar Pass and the South Warner rim; few visitors. Snow closes the high roads from November to June.",
+  "sources": [
+   [
+    "Wander the West",
+    null,
+    "https://www.wanderthewest.com/forum/topic/4872-modoc-county/"
+   ],
+   [
+    "Wander the West",
+    null,
+    "https://wanderthewest.com/threads/warners-oregon-and-california.4894"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Warner Mountains, Modoc County, California",
+  "near": [
+   -120.22,
+   41.35
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "big-bend-glenn-springs-pine-canyon-roads",
+  "name": "Big Bend: Glenn Springs & Pine Canyon Roads",
+  "kind": "route",
+  "tag": "HC",
+  "region": "TX",
+  "notes": "Primitive park roads to reservable roadside campsites (backcountry permit required) beneath the Chisos; Pine Canyon is the rougher spur. Rough after rain; summer heat is extreme.",
+  "sources": [
+   [
+    "Bronco6G",
+    null,
+    "https://www.bronco6g.com/forum/threads/glenn-springs-road-in-big-bend-national-park.72808/"
+   ],
+   [
+    "Expedition Portal",
+    2017,
+    "https://forum.expeditionportal.com/goto/post?id=2406167"
+   ],
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/big-bend-trip-report-with-pictures.1043298/page-2"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Glenn Springs Road, Big Bend National Park, Texas",
+  "near": [
+   -103.1,
+   29.22
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "mid-atlantic-bdr",
+  "name": "Mid-Atlantic BDR",
+  "kind": "route",
+  "tag": "HC",
+  "region": "PA",
+  "notes": "South–north gravel and forest-road route through the Virginia, West Virginia, Maryland and Pennsylvania mountains; easy for stock rigs except where it gets muddy. Some state-forest roads close seasonally, and it's busy in hunting season.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/mid-atlantic-backcountry-discovery-route.29196/post-481202"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/parts-of-the-mabdr.228525"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/mid-atlantic-back-country-discovery-route-pennsylvania.238265/"
+   ],
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/exploring-the-tat-mid-atlantic-backcountry-discovery-route.1306490"
+   ]
+  ],
+  "nsrc": 4,
+  "geocode_query": "Mid-Atlantic Backcountry Discovery Route, Pennsylvania",
+  "near": [
+   -77.6,
+   40.7
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "cape-hatteras-beach-driving",
+  "name": "Cape Hatteras beach driving",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "NC",
+  "notes": "Beach driving on designated ORV ramps needs an NPS permit; air down and expect soft sand and seasonal bird and turtle closures. Camp at the seashore campgrounds; no overnight beach camping without a night-driving permit.",
+  "sources": [
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/discussions/campgrounds/driving-on-beach-in-outer-banks/2493287/replies/2493291"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Cape Hatteras National Seashore, North Carolina",
+  "near": [
+   -75.53,
+   35.25
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "dolly-sods-forest-road-75-brushy-ridge",
+  "name": "Dolly Sods: Forest Road 75 & Brushy Ridge",
+  "kind": "area",
+  "tag": "HC",
+  "region": "WV",
+  "notes": "Gravel FR 75 climbs to the high, open Dolly Sods plateau with free roadside camps along FR 75 and Brushy Ridge Road. Weather turns fast; the road closes in winter.",
+  "sources": [
+   [
+    "Campendium",
+    null,
+    "https://www.campendium.com/forest-road-75-camping-area"
+   ],
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/west-virginia/dolly-sods-backcountry"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Dolly Sods Wilderness, Monongahela National Forest, West Virginia",
+  "near": [
+   -79.35,
+   39.02
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "ozark-nf-richland-creek-buffalo-river-backroads",
+  "name": "Ozark NF: Richland Creek & Buffalo River backroads",
+  "kind": "area",
+  "tag": "HC",
+  "region": "AR",
+  "notes": "Gravel forest roads through the Ozark highlands to a small creekside campground and waterfall hikes, with links to the Buffalo River country. Low-water crossings flood after rain; ticks and chiggers in summer.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=1773314"
+   ],
+   [
+    "Overland Bound",
+    null,
+    "https://overlandbound.com/forums/threads/short-ozark-national-forest-trip.23252/"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://expeditionportal.com/deep-ozarks/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Richland Creek Campground, Ozark National Forest, Arkansas",
+  "near": [
+   -92.93,
+   35.8
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "kentucky-adventure-tour-kat",
+  "name": "Kentucky Adventure Tour (KAT)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "KY",
+  "notes": "Loop through eastern Kentucky gravel, creek crossings and forest roads; truck friendly in most sections, but some optional legs get muddy and narrow. Spring and fall are best.",
+  "sources": [
+   [
+    "Expedition Portal",
+    2016,
+    "https://forum.expeditionportal.com/goto/post?id=2194301"
+   ],
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/kentucky-adventure-tour-kat-tips-trick-trips.20456/"
+   ],
+   [
+    "Overland Bound",
+    2020,
+    "https://overlandbound.com/forums/threads/2020-spring-run-kentucky-adventure-trail.23785/page-2"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Daniel Boone National Forest, Kentucky",
+  "near": [
+   -83.9,
+   37.4
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "mccarthy-road-wrangell-st-elias",
+  "name": "McCarthy Road (Wrangell–St. Elias)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AK",
+  "notes": "60 miles of gravel on an old railbed from Chitina to the footbridge at McCarthy and Kennecott; rental-car contracts often ban it. Watch for old rail spikes (carry a full-size spare). Summer; services only at the ends.",
+  "sources": [
+   [
+    "Good Sam Community",
+    2016,
+    "https://community.goodsam.com/discussions/bucketlistdestinationsforum-board/roll-call-alaska-2016/1707446/replies/1708084"
+   ],
+   [
+    "Escape Trailer Forum",
+    2025,
+    "https://www.escapeforum.org/forums/f39/alaska-2025-a-24911-10.html"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "McCarthy Road, Alaska",
+  "near": [
+   -144.2,
+   61.45
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "nabesna-road-wrangell-st-elias",
+  "name": "Nabesna Road (Wrangell–St. Elias)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AK",
+  "notes": "42-mile park road off the Tok Cutoff; good gravel to about mile 29, then creek fords that can rise after rain. Free roadside camping and NPS waysides; mosquitoes in June.",
+  "sources": [
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/discussions/bucketlistdestinationsforum-board/nabesna-road---tok-cutoff-of-glenn-highway/2945432"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Nabesna Road, Alaska",
+  "near": [
+   -143.3,
+   62.5
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "taylor-highway-to-chicken-eagle",
+  "name": "Taylor Highway to Chicken & Eagle",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AK",
+  "notes": "Narrow, winding gravel and broken pavement from Tetlin Junction past Chicken to the Yukon River at Eagle; slick after rain, no guardrails, and closed in winter. Links to the Top of the World Highway.",
+  "sources": [
+   [
+    "Airforums",
+    null,
+    "https://www.airforums.com/forums/f42/side-trip-to-eagle-alaska-122732.html"
+   ],
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/discussions/bucketlistdestinationsforum-board/eagle-alaksa/1985768"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Taylor Highway, Alaska",
+  "near": [
+   -141.9,
+   64.2
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "steese-highway-to-circle",
+  "name": "Steese Highway to Circle",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AK",
+  "notes": "Paved then gravel road northeast of Fairbanks over Eagle Summit to Central and the Yukon River at Circle; BLM campgrounds and a summer-solstice viewpoint. Long stretches with no services.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=1881132"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Steese Highway, Alaska",
+  "near": [
+   -146.3,
+   65.4
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "canol-road-yukon",
+  "name": "Canol Road (Yukon)",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "YT",
+  "notes": "WWII pipeline road from Johnson's Crossing to the NWT border at Macmillan Pass; the south half is rough gravel and the north half narrow with old bridges and washouts. No services; summer only; the far end past the border is ATV-only.",
+  "sources": [
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/canol-rd.311890/"
+   ],
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/canol-road-expedition.451270/page-10"
+   ],
+   [
+    "Expedition Portal",
+    2006,
+    "https://forum.expeditionportal.com/threads/mac-pass-nwt-august-26-sept-2-2006.2129"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "North Canol Road, Yukon",
+  "near": [
+   -131.3,
+   62.4
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "robert-campbell-highway-yukon",
+  "name": "Robert Campbell Highway (Yukon)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "YT",
+  "notes": "Mostly gravel road from Watson Lake to Carmacks via Ross River and Faro, with territorial campgrounds and very little traffic. Rough and dusty in spots; plan fuel carefully.",
+  "sources": [
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/t5/bucket-list-trips/robert-campbell-highway-in-yt/td-p/2304689"
+   ],
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/discussions/bucketlistdestinationsforum-board/a-road-less-travelled/3613025"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Robert Campbell Highway, Yukon",
+  "near": [
+   -130.8,
+   61.7
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "stewart-cassiar-highway",
+  "name": "Stewart-Cassiar Highway",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "BC",
+  "notes": "Paved but narrow, patched route through northern BC with bears on the roadsides, Boya Lake's turquoise water and a side trip to Stewart/Hyder glaciers. Long gaps between fuel; gravel patches after frost heaves.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/a-summer-journey-on-the-cassiar-highway.45955/"
+   ],
+   [
+    "IH8MUD",
+    2011,
+    "https://forum.ih8mud.com/threads/cassiar-hwy-july-2011.511697/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Stewart-Cassiar Highway, British Columbia",
+  "near": [
+   -129.5,
+   57.0
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "bella-coola-hill-freedom-road",
+  "name": "Bella Coola Hill (Freedom Road)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "BC",
+  "notes": "Famous gravel descent on BC Highway 20 down into the Bella Coola valley with 18% grades and switchbacks. Use low gear on the way down; large trailers are discouraged.",
+  "sources": [
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/so-i-went-for-a-drive-to-chilcotin.821921"
+   ],
+   [
+    "Oliver Travel Trailers Forum",
+    null,
+    "https://olivertraveltrailers.com/forums/topic/5843-bella-coola-bc-can-you-get-there-with-an-ollie"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://expeditionportal.com/into-the-valley-of-the-grizzlies/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Bella Coola Hill, Highway 20, British Columbia",
+  "near": [
+   -126.1,
+   52.45
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "hagerman-pass",
+  "name": "Hagerman Pass",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "Old Colorado Midland railroad grade from Turquoise Lake near Leadville over the Divide toward Basalt; the east side is easy, the summit and west side rockier. Snow until July; dispersed camps on the Basalt side.",
+  "sources": [
+   [
+    "14ers.com",
+    null,
+    "https://14ers.com/forum/viewtopic.php?p=794177"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=2512728"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/montero-milestones-9-days-2-800-miles-3-states-7-national-forests-and-9-alpine-passes.196881/page-2"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Hagerman Pass, Colorado",
+  "near": [
+   -106.48,
+   39.26
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "weston-pass",
+  "name": "Weston Pass",
+  "kind": "route",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "Historic toll-road pass between Fairplay and Leadville; the east side is easy gravel with forest campgrounds, the west side rockier near the top. Summer to early fall.",
+  "sources": [
+   [
+    "Ford Explorer Forums",
+    null,
+    "https://www.explorerforum.com/forums/posts/3642971/"
+   ],
+   [
+    "Ford Explorer Forums",
+    null,
+    "https://www.explorerforum.com/forums/posts/3185123/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Weston Pass, Colorado",
+  "near": [
+   -106.13,
+   39.13
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "owl-creek-pass-silver-jack",
+  "name": "Owl Creek Pass & Silver Jack",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "CO",
+  "notes": "Graded forest road from Ridgway to Silver Jack Reservoir under Chimney Rock and Courthouse Mountain; forest campgrounds and dispersed spots. Rough after rain; closed by snow in winter.",
+  "sources": [
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/discussions/bucketlistdestinationsforum-board/owl-creek-pass/3619111"
+   ],
+   [
+    "Campendium",
+    null,
+    "https://www.campendium.com/silver-jack"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Owl Creek Pass, Colorado",
+  "near": [
+   -107.56,
+   38.16
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "buffalo-pass-steamboat",
+  "name": "Buffalo Pass (Steamboat)",
+  "kind": "area",
+  "tag": "HC",
+  "region": "CO",
+  "notes": "Dirt road climbing from Steamboat Springs to the Divide with lots of free dispersed camps on the way up and on the summit meadows. Rocky and rutted near the top; snow into July.",
+  "sources": [
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/colorado/buffalo-pass-dispersed/reviews"
+   ],
+   [
+    "Campendium",
+    null,
+    "https://maps.campendium.com/us/steamboat-springs-co/camping-rv/west-buffalo-pass-dispersed-camping"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Buffalo Pass, Routt National Forest, Colorado",
+  "near": [
+   -106.68,
+   40.53
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "red-cone-webster-pass",
+  "name": "Red Cone & Webster Pass",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "CO",
+  "notes": "Red Cone is a steep, one-way-downhill trail with loose shale (no turning back once committed); Webster Pass is the easier way in. Built rigs and experienced drivers only; snow until mid-July.",
+  "sources": [
+   [
+    "Toyota 4Runner Forum",
+    null,
+    "https://www.toyota-4runner.org/586076-post10.html"
+   ],
+   [
+    "JL Wrangler Forums",
+    null,
+    "https://www.jlwranglerforums.com/forum/goto/post?id=3169264"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Red Cone, Park County, Colorado",
+  "near": [
+   -105.84,
+   39.52
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "kebler-pass-designated-camping",
+  "name": "Kebler Pass designated camping",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "CO",
+  "notes": "Graded road between Crested Butte and Paonia through one of the largest aspen groves anywhere; camping is in numbered designated sites only (first come). Busy in fall color season; closed by snow in winter.",
+  "sources": [
+   [
+    "Campendium",
+    null,
+    "https://campendium.com/kebler-pass-designated-dispersed-campsite-1"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Kebler Pass, Gunnison County, Colorado",
+  "near": [
+   -107.18,
+   38.86
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "boreas-pass-road",
+  "name": "Boreas Pass Road",
+  "kind": "route",
+  "tag": "2WD",
+  "region": "CO",
+  "notes": "Old narrow-gauge railroad grade between Breckenridge and Como; easy gravel with designated dispersed sites along the Breckenridge side. Snow until June; busy on weekends.",
+  "sources": [
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/colorado/boreas-pass/reviews"
+   ],
+   [
+    "Campendium",
+    null,
+    "https://maps.campendium.com/us/breckenridge-co/camping-rv/boreas-pass-road-designated-dispersed-campsites"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Boreas Pass, Colorado",
+  "near": [
+   -105.97,
+   39.41
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "poison-spider-mesa-moab",
+  "name": "Poison Spider Mesa (Moab)",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "UT",
+  "notes": "Classic Moab rock trail starting with sandy ledges and the Waterfall obstacle, then slickrock on the mesa top with Colorado River views. Lockers and armor recommended; summer heat on the rock is brutal.",
+  "sources": [
+   [
+    "TrailDamage",
+    2023,
+    "https://traildamage.com/reports/poison-spider-mesa-230603"
+   ],
+   [
+    "TrailDamage",
+    2025,
+    "https://traildamage.com/reports/poison-spider-mesa-250607/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Poison Spider Mesa Trailhead, Moab, Utah",
+  "near": [
+   -109.63,
+   38.55
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "hell-s-revenge-moab",
+  "name": "Hell's Revenge (Moab)",
+  "kind": "route",
+  "tag": "hard 4x4",
+  "region": "UT",
+  "notes": "Slickrock fins in Sand Flats with steep climbs and descents and optional extreme lines (Hell's Gate). Drivable by careful stock 4x4s on the bypasses, with a spotter. A Sand Flats day-use fee applies.",
+  "sources": [
+   [
+    "JL Wrangler Forums",
+    null,
+    "https://www.jlwranglerforums.com/forum/threads/moab-in-november.82812/"
+   ],
+   [
+    "Ford Explorer Forums",
+    2023,
+    "https://www.explorerforum.com/forums/posts/3993411/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Hell's Revenge Trailhead, Moab, Utah",
+  "near": [
+   -109.52,
+   38.58
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "sevenmile-rim-moab",
+  "name": "Sevenmile Rim (Moab)",
+  "kind": "route",
+  "tag": "4x4",
+  "region": "UT",
+  "notes": "Moderate trail with slickrock steps and canyon-rim views northwest of Moab; doable in a stock high-clearance 4x4 with care. Sandy in places; hot in summer.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/7-mile-rim-trail-moab.224622/"
+   ],
+   [
+    "Cherokee Forum",
+    null,
+    "https://www.cherokeeforum.com/f13/sevenmile-rim-moab-11452/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Sevenmile Rim Trailhead, Moab, Utah",
+  "near": [
+   -109.68,
+   38.67
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "sand-flats-recreation-area-moab",
+  "name": "Sand Flats Recreation Area (Moab)",
+  "kind": "camp",
+  "tag": "2WD",
+  "region": "UT",
+  "notes": "Paved-then-gravel road to 120-plus first-come fee campsites among the slickrock right above Moab; trailheads for Slickrock and Hell's Revenge. Busy in spring and fall; no water.",
+  "sources": [
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/utah/utah-sand-flats-recreation-area"
+   ],
+   [
+    "Campendium",
+    null,
+    "https://maps.campendium.com/us/moab-ut/nature/sand-flats-recreation-area"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Sand Flats Recreation Area, Moab, Utah",
+  "near": [
+   -109.52,
+   38.58
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "comb-wash-butler-wash-bluff",
+  "name": "Comb Wash & Butler Wash (Bluff)",
+  "kind": "area",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Free BLM camping in the cottonwoods along Comb Wash and Butler Wash below Cedar Mesa; trailheads to cliff dwellings. Sandy two-tracks get soft or flooded after storms; Bears Ears day-use permits for some sites.",
+  "sources": [
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/utah/comb-washr-dispersed"
+   ],
+   [
+    "Campendium",
+    null,
+    "https://campendium.com/comb-wash"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Comb Wash, San Juan County, Utah",
+  "near": [
+   -109.68,
+   37.3
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "skutumpah-road-johnson-canyon",
+  "name": "Skutumpah Road & Johnson Canyon",
+  "kind": "route",
+  "tag": "HC",
+  "region": "UT",
+  "notes": "Dirt road in Grand Staircase linking Johnson Canyon with the Willis Creek and Bull Valley Gorge slot canyons; slick clay and washouts after rain. Dispersed camps along the way.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=1632492"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Skutumpah Road, Kane County, Utah",
+  "near": [
+   -112.05,
+   37.35
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "wedge-overlook-buckhorn-wash",
+  "name": "Wedge Overlook & Buckhorn Wash",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "UT",
+  "notes": "Graded roads to \"Utah's Little Grand Canyon\" overlook and through Buckhorn Wash's rock-art panels, with free rim-edge campsites. Windy on the rim; mud after storms.",
+  "sources": [
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/utah/wedge-overlook/reviews"
+   ],
+   [
+    "Campendium",
+    null,
+    "https://campendium.com/wedge-overlook"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Wedge Overlook, San Rafael Swell, Utah",
+  "near": [
+   -110.86,
+   39.09
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "temple-mountain-goblin-valley-camping",
+  "name": "Temple Mountain & Goblin Valley camping",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "UT",
+  "notes": "BLM campgrounds and designated dispersed sites near Goblin Valley, with slot-canyon hikes (Little Wild Horse, Crack Canyon). Paved access, sandy side roads. Spring and fall; very hot in summer.",
+  "sources": [
+   [
+    "Rising Sun 4x4 Club",
+    null,
+    "https://risingsun4x4club.org/xf/threads/goblin-valley-camping-recommendations.31582/"
+   ],
+   [
+    "TheSamba",
+    null,
+    "https://www.thesamba.com/vw/forum/archive/index.php/o-t--t-648461--.html"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Temple Mountain, Emery County, Utah",
+  "near": [
+   -110.67,
+   38.66
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "organ-pipe-puerto-blanco-drive",
+  "name": "Organ Pipe: Puerto Blanco Drive",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Graded dirt loop through organ-pipe and saguaro country past Quitobaquito Springs (the southern part runs along the border wall; check NPS for closures). Rough in spots for low cars; winter is the season.",
+  "sources": [
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/discussions/campgrounds/organ-pipe-national-monument/1845523/replies/1845533"
+   ],
+   [
+    "HikeArizona",
+    null,
+    "https://hikearizona.com/dex2/viewtopic.php?p=107018"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Puerto Blanco Drive, Organ Pipe Cactus National Monument, Arizona",
+  "near": [
+   -112.95,
+   32.05
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "castle-hot-springs-road",
+  "name": "Castle Hot Springs Road",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Dirt road from Lake Pleasant through desert canyons past the historic resort (no public soaking) toward Crown King/Morristown; several wash crossings. Dispersed camping on the north end; winter and spring.",
+  "sources": [
+   [
+    "Bronco Sport Forum",
+    null,
+    "https://www.broncosportforum.com/forum/threads/az-castle-hot-springs-road.19677"
+   ],
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/arizona/north-castle-hot-springs-road-camp"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Castle Hot Springs Road, Yavapai County, Arizona",
+  "near": [
+   -112.35,
+   33.98
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "bulldog-canyon-ohv-zone",
+  "name": "Bulldog Canyon OHV Zone",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "AZ",
+  "notes": "Gated OHV permit zone east of Mesa with rocky washes and Superstition views; a free Tonto NF permit with the gate code is required. Popular with stock 4x4s; hot in summer.",
+  "sources": [
+   [
+    "IH8MUD",
+    2015,
+    "https://forum.ih8mud.com/threads/bulldog-canyon-03-01-2015.842240/"
+   ],
+   [
+    "HikeArizona",
+    null,
+    "https://hikearizona.com/dex2/viewtopic.php?p=134857"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Bulldog Canyon, Tonto National Forest, Arizona",
+  "near": [
+   -111.6,
+   33.48
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "house-rock-valley-road-vermilion-cliffs",
+  "name": "House Rock Valley Road (Vermilion Cliffs)",
+  "kind": "route",
+  "tag": "HC",
+  "region": "AZ",
+  "notes": "Long dirt road between US-89A and US-89 along the Vermilion Cliffs, with the Wire Pass/Buckskin Gulch trailheads and the Wave permit area. Impassable clay when wet; free BLM camping at Stateline.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=1581338"
+   ],
+   [
+    "Backcountry Post",
+    null,
+    "https://backcountrypost.com/threads/vermillion-cliffs-national-monument.5802/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "House Rock Valley Road, Coconino County, Arizona",
+  "near": [
+   -112.03,
+   36.85
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "chain-of-craters-backcountry-byway",
+  "name": "Chain of Craters Backcountry Byway",
+  "kind": "route",
+  "tag": "HC",
+  "region": "NM",
+  "notes": "About 36 miles of BLM dirt road on the west side of El Malpais past cinder cones and lava, with free primitive camping. Rough and rutted in places; muddy after summer monsoons.",
+  "sources": [
+   [
+    "Recreation.gov (BLM)",
+    null,
+    "https://www.recreation.gov/camping/poi/15137"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Chain of Craters Backcountry Byway, El Malpais, New Mexico",
+  "near": [
+   -108.15,
+   34.8
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "orilla-verde-rio-grande-gorge",
+  "name": "Orilla Verde (Rio Grande Gorge)",
+  "kind": "camp",
+  "tag": "2WD",
+  "region": "NM",
+  "notes": "BLM river campgrounds in the bottom of the Rio Grande Gorge near Pilar, paved to Taos Junction Bridge. The climb out west is steep, narrow gravel switchbacks; take it slowly with a long rig.",
+  "sources": [
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/new-mexico/new-mexico-orilla-verde-area-of-the-rio-grande-gorge-rio-bravo"
+   ],
+   [
+    "Campendium",
+    null,
+    "https://www.campendium.com/taos-junction-campground-orilla-verde-recreation-area"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Orilla Verde Recreation Area, Taos County, New Mexico",
+  "near": [
+   -105.75,
+   36.32
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "jemez-forest-road-376",
+  "name": "Jemez: Forest Road 376",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NM",
+  "notes": "Forest road south of the Jemez with dispersed sites along the Guadalupe River and canyon; rocky and rutted further in. Fire closures are common in late spring.",
+  "sources": [
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/goto/post?id=1842249"
+   ],
+   [
+    "The Dyrt",
+    null,
+    "https://thedyrt.com/camping/new-mexico/fr376"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Forest Road 376, Santa Fe National Forest, New Mexico",
+  "near": [
+   -106.67,
+   35.8
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "black-hills-nf-dispersed-camping",
+  "name": "Black Hills NF dispersed camping",
+  "kind": "area",
+  "tag": "HC",
+  "region": "SD",
+  "notes": "Most of the forest is open to free dispersed camping off numbered forest roads (check the motor vehicle use map; not near developed sites or Sturgis rally zones). Gravel to rocky two-tracks; afternoon thunderstorms in summer.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://overlandbound.com/forums/threads/dispersed-camping-in-the-black-hills-south-dakota-help.43207"
+   ],
+   [
+    "Good Sam Community",
+    null,
+    "https://community.goodsam.com/discussions/campgrounds/black-hills-sd/1274378"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Black Hills National Forest, South Dakota",
+  "near": [
+   -103.7,
+   44.0
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "ocala-national-forest",
+  "name": "Ocala National Forest",
+  "kind": "area",
+  "tag": "HC",
+  "region": "FL",
+  "notes": "Sand roads through scrub and longleaf pine with springs (Juniper, Alexander, Salt) and dispersed camping outside hunt-camp season rules. Deep sugar sand, so air down; bugs and heat in summer. Winter is best.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/ocala-camping.13511"
+   ],
+   [
+    "Expedition Portal",
+    null,
+    "https://forum.expeditionportal.com/threads/ocala-national-forest.95447/post-1284708"
+   ],
+   [
+    "IH8MUD",
+    null,
+    "https://forum.ih8mud.com/threads/ocala-national-forest.883666/page-4"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Ocala National Forest, Florida",
+  "near": [
+   -81.7,
+   29.2
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "apalachicola-national-forest",
+  "name": "Apalachicola National Forest",
+  "kind": "area",
+  "tag": "HC",
+  "region": "FL",
+  "notes": "Huge flat forest southwest of Tallahassee with sandy and clay forest roads, primitive camps and rivers. Roads flood after heavy rain; hunting seasons in fall and winter.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/apalachicola-national-forest.12678"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Apalachicola National Forest, Florida",
+  "near": [
+   -84.7,
+   30.25
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "pisgah-nantahala-forest-roads",
+  "name": "Pisgah & Nantahala forest roads",
+  "kind": "area",
+  "tag": "HC",
+  "region": "NC",
+  "notes": "Gravel forest roads (FR 475, FR 140 and others) to waterfalls and creekside dispersed sites in the Blue Ridge; some roads gate seasonally. Busy on summer weekends; ruts after rain.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/a-couple-days-exploring-cherokee-pisgah-and-nantahala-natl-forest.12440/page-3"
+   ],
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/threads/pisgah-national-forest.32425/"
+   ]
+  ],
+  "nsrc": 2,
+  "geocode_query": "Pisgah National Forest, North Carolina",
+  "near": [
+   -82.75,
+   35.3
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "mount-adams-takhlakh-lake-fr-23",
+  "name": "Mount Adams: Takhlakh Lake & FR 23",
+  "kind": "area",
+  "tag": "2WD",
+  "region": "WA",
+  "notes": "Paved-then-gravel forest roads to lakes with big Mount Adams reflections; forest campgrounds plus dispersed spots on side roads. Snow into June; mosquitoes in July.",
+  "sources": [
+   [
+    "Oregon Hikers",
+    null,
+    "https://www.oregonhikers.org/forum/viewtopic.php?p=209845"
+   ]
+  ],
+  "nsrc": 1,
+  "geocode_query": "Takhlakh Lake, Gifford Pinchot National Forest, Washington",
+  "near": [
+   -121.6,
+   46.28
+  ],
+  "src": "trip-reports"
+ },
+ {
+  "id": "tillamook-state-forest-ohv",
+  "name": "Tillamook State Forest OHV",
+  "kind": "area",
+  "tag": "4x4",
+  "region": "OR",
+  "notes": "Large state-forest OHV network west of Portland with rated 4x4 trails (some seasonal, closed in wet months) and OHV campgrounds at Browns Camp and Jordan Creek. Mud and roots; trails range from easy to extreme.",
+  "sources": [
+   [
+    "Overland Bound",
+    null,
+    "https://www.overlandbound.com/forums/goto/post?id=24760"
+   ],
+   [
+    "Wrangler TJ Forum",
+    2026,
+    "https://wranglertjforum.com/posts/1928221/"
+   ],
+   [
+    "IH8MUD",
+    2012,
+    "https://forum.ih8mud.com/threads/april-14-2012-oregon-tillamook-state-forest.573539/"
+   ]
+  ],
+  "nsrc": 3,
+  "geocode_query": "Tillamook State Forest, Oregon",
+  "near": [
+   -123.4,
+   45.6
+  ],
+  "src": "trip-reports"
  }
 ]
