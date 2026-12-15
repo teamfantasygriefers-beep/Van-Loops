@@ -2567,7 +2567,7 @@ const lum = hex => { const n = parseInt(String(hex).replace('#', ''), 16); retur
 const GY = 186; // ground line in side view
 // side-view geometry for each base; the vehicle faces right
 function geom(c) {
-  const lift = c.wheels === 'lifted' ? 9 : 0, R = c.wheels === 'lifted' ? 19 : c.wheels === 'at' ? 17.5 : 16;
+  const VAN = ['transit', 'sprinter', 'promaster', 'classb'].includes(c.base), lift = c.wheels === 'lifted' ? 9 : 0, R = (c.wheels === 'lifted' ? 19 : c.wheels === 'at' ? 17.5 : 16) + (VAN ? 2 : 0);
   const bot = GY - 15 - lift - (R - 16);
   const g = { lift, R, bot, parts: '', glass: '', roofs: [], rear: 0, front: 0, wheels: [], clip: '', beltY: 0, win: null, sticker: null, camper: null, trailer: null, kind: 'van' };
   const van = (x0, x1, roof, ws, hx, hy, nose) => {
@@ -2795,14 +2795,23 @@ function sideSVG(cfg, opt) {
 // top-down sprite: front points up. viewBox 0 0 40 100
 function topSVG(cfg) {
   const c = Object.assign({}, DEF, cfg || {}), b = c.base, id = uid();
-  const len = b === 'suv' ? 62 : b === 'teardrop' ? 48 : b === 'classc' ? 80 : 70, w = b === 'suv' || b === 'teardrop' ? 26 : b === 'classc' ? 30 : 28;
+  // Van silhouettes from above: nose taper and hood length per model (Sprinter long and pointed, ProMaster blunt and widest)
+  const VT = { transit: [11, 2.5, 6, 28, 70], sprinter: [13, 4, 7, 28, 72], classb: [13, 4, 7, 28, 74], promaster: [8, 1, 3.5, 30, 70] }[b];
+  const len = VT ? VT[4] : b === 'suv' ? 62 : b === 'teardrop' ? 48 : b === 'classc' ? 80 : 70, w = VT ? VT[3] : b === 'suv' || b === 'teardrop' ? 26 : b === 'classc' ? 30 : 28;
   const x = 20 - w / 2, y = b === 'teardrop' ? 4 : 50 - len / 2 - (c.bikes ? 4 : 0), dk = shade(c.color, -.25);
-  let s = `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${len}" rx="7"/></clipPath></defs>`;
+  let bodyD = '';
+  if (VT) { const [hd, tp, r] = VT, X = x + w;
+    bodyD = `M${x + tp + r} ${y}L${X - tp - r} ${y}Q${X - tp} ${y} ${X - tp * .4} ${y + r}L${X} ${y + hd}L${X} ${y + len - 4}Q${X} ${y + len} ${X - 4} ${y + len}L${x + 4} ${y + len}Q${x} ${y + len} ${x} ${y + len - 4}L${x} ${y + hd}L${x + tp * .4} ${y + r}Q${x + tp} ${y} ${x + tp + r} ${y}Z`; }
+  let s = `<defs><clipPath id="${id}">${bodyD ? `<path d="${bodyD}"/>` : `<rect x="${x}" y="${y}" width="${w}" height="${len}" rx="7"/>`}</clipPath></defs>`;
   if (b === 'teardrop') { s += `<path d="M20 ${y + len}L20 ${y + len + 10}" stroke="#333" stroke-width="2.5"/><rect x="${20 - 11}" y="${y + len + 10}" width="22" height="34" rx="10" fill="#c9cdd1" stroke="#7b8288" stroke-width="1"/><rect x="${20 - 11}" y="${y + len + 30}" width="22" height="3" fill="${c.stripe === 'none' ? '#8d949a' : c.stripeColor}"/>`; }
-  s += `<rect x="${x}" y="${y}" width="${w}" height="${len}" rx="7" fill="${c.color}" stroke="${dk}" stroke-width="1.2"/>`;
-  const hoodL = b === 'promaster' ? 8 : b === 'suv' || b === 'teardrop' ? 13 : 11;
+  s += bodyD ? `<path d="${bodyD}" fill="${c.color}" stroke="${dk}" stroke-width="1.2"/>` : `<rect x="${x}" y="${y}" width="${w}" height="${len}" rx="7" fill="${c.color}" stroke="${dk}" stroke-width="1.2"/>`;
+  const hoodL = VT ? VT[0] : b === 'suv' || b === 'teardrop' ? 13 : 11;
   // hood, windshield
   s += `<g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${w}" height="${hoodL}" fill="${shade(c.color, -.08)}"/><rect x="${x}" y="${y + hoodL}" width="${w}" height="6" fill="#2b3a44"/>`;
+  if (VT && !(b === 'transit' && c.roof === 'low')) { const ry = y + hoodL + 8, rh = len - hoodL - 11;
+    s += `<rect x="${x + 2.5}" y="${ry}" width="${w - 5}" height="${rh}" rx="${b === 'promaster' ? 2 : 4}" fill="${shade(c.color, .07)}" stroke="${shade(c.color, -.12)}" stroke-width=".6"/>`;
+    if (b === 'classb') s += `<rect x="${x + 4}" y="${ry + 4}" width="${w - 8}" height="8" rx="2" fill="#dfe3e4" stroke="#9aa1a5" stroke-width=".5"/><rect x="${x + 6}" y="${ry + rh - 14}" width="${w - 12}" height="7" rx="1.5" fill="#e9ecec" stroke="#9aa1a5" stroke-width=".5"/>`;
+    else for (let i = ry + 7; i < ry + rh - 4; i += 7) s += `<path d="M${x + 4} ${i}L${x + w - 4} ${i}" stroke="${shade(c.color, -.1)}" stroke-width=".6"/>`; }
   if (b === 'camper' || b === 'classc') s += `<rect x="${x}" y="${y + hoodL + (b === 'camper' ? 14 : 4)}" width="${w}" height="${len}" fill="#efe9da"/><rect x="${x + 3}" y="${y + hoodL + (b === 'camper' ? 20 : 12)}" width="${w - 6}" height="5" rx="1" fill="#d8d0bc"/>`;
   if (b === 'rtt') s += `<rect x="${x}" y="${y + len * .45}" width="${w}" height="${len}" fill="${shade(c.color, -.12)}"/>`;
   if (c.stripe === 'belt' || c.stripe === 'retro') s += `<rect x="${x}" y="${y}" width="2.5" height="${len}" fill="${c.stripe === 'retro' ? '#c2502e' : c.stripeColor}"/><rect x="${x + w - 2.5}" y="${y}" width="2.5" height="${len}" fill="${c.stripe === 'retro' ? '#c2502e' : c.stripeColor}"/>`;
@@ -2819,7 +2828,7 @@ function topSVG(cfg) {
   // mirrors
   s += `<rect x="${x - 3}" y="${y + hoodL + 1}" width="3.5" height="3" rx="1" fill="#2a2d30"/><rect x="${x + w - .5}" y="${y + hoodL + 1}" width="3.5" height="3" rx="1" fill="#2a2d30"/>`;
   // headlights
-  s += `<rect x="${x + 2}" y="${y}" width="5" height="2" rx="1" fill="#fff6d6"/><rect x="${x + w - 7}" y="${y}" width="5" height="2" rx="1" fill="#fff6d6"/>`;
+  { const tp = VT ? VT[1] : 0, hy = VT ? y + 1.6 : y; s += `<rect x="${x + 2 + tp * .7}" y="${hy}" width="5" height="2" rx="1" fill="#fff6d6"/><rect x="${x + w - 7 - tp * .7}" y="${hy}" width="5" height="2" rx="1" fill="#fff6d6"/>`; }
   return `<svg viewBox="0 0 40 ${b === 'teardrop' ? 100 : 100}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(c.name || 'Your rig')}, from above">${s}</svg>`;
 }
 const baseIcon = k => sideSVG(Object.assign({}, DEF, { base: k, roof: k === 'transit' ? 'mid' : 'low', windows: 0, color: '#c8a76b' }), { tight: true });
