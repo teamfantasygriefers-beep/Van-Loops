@@ -158,18 +158,22 @@ def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode: raise RuntimeError(f"{cmd[0]} failed: {(r.stderr or r.stdout)[-300:]}")
 
-def fetch_state(st, rows, tmp):
-    """Download the state's Geofabrik extract, keep drivable highways, read the ways near campgrounds."""
+def download(st, tmp):
+    """The state's Geofabrik extract (Geofabrik serves ~1 MB/s per connection; long transfers can drop, so resume)."""
     os.makedirs(tmp, exist_ok=True)
-    pbf, hw = f"{tmp}/{st}.osm.pbf", f"{tmp}/{st}-hw.osm.pbf"
-    t0 = time.time()
+    pbf = f"{tmp}/{st}.osm.pbf"; t0 = time.time()
+    run(["curl", "-fsSL", "--retry", "6", "--retry-all-errors", "--retry-delay", "15", "-C", "-", "--connect-timeout", "30",
+         "-A", UA, "-o", pbf, GEOFABRIK.format(SLUG[st])])
+    return pbf, os.path.getsize(pbf) / 1e6, time.time() - t0
+
+def process_state(st, rows, pbf, tmp):
+    """Keep drivable highways (osmium), then read the ways near campgrounds (pyosmium)."""
+    hw = f"{tmp}/{st}-hw.osm.pbf"; t1 = time.time()
     try:
-        run(["curl", "-fsSL", "--retry", "4", "--retry-delay", "20", "--connect-timeout", "30", "-A", UA, "-o", pbf, GEOFABRIK.format(SLUG[st])])
-        mb = os.path.getsize(pbf) / 1e6; t1 = time.time()
-        run(["osmium", "tags-filter", pbf, "w/highway=" + ",".join(DRIVE), "-o", hw, "--overwrite", "-q"])
+        run(["osmium", "tags-filter", pbf, "w/highway=" + ",".join(DRIVE), "-o", hw, "--overwrite"])
         os.remove(pbf); t2 = time.time()
         ways = read_ways(hw, camp_cells(rows))
-        print(f"  {st}: {mb:.0f} MB download {t1 - t0:.0f}s, filter {t2 - t1:.0f}s, read {time.time() - t2:.0f}s, {len(ways)} ways near camps", flush=True)
+        print(f"  {st}: filter {t2 - t1:.0f}s, read {time.time() - t2:.0f}s, {len(ways)} ways near camps", flush=True)
         return ways
     finally:
         for f in (pbf, hw):
@@ -199,11 +203,13 @@ def find_usfs_layer():
         seen.add(n)
         try:
             meta = http_json(f"{USFS_ROOT}/{n}", {"f": "json"})
+            if "error" in meta: print(f"  USFS {n}: {str(meta['error'])[:200]}", flush=True)
             for lyr in meta.get("layers", []):
                 info = http_json(f"{USFS_ROOT}/{n}/{lyr['id']}", {"f": "json"})
-                fields = [f["name"] for f in info.get("fields") or []]
-                if "OPER_MAINT_LEVEL" in fields:
-                    print(f"  USFS layer: {n}/{lyr['id']} ({lyr.get('name')}) fields: {', '.join(fields[:25])}", flush=True)
+                fields = [(f.get("name") or "") + ("|" + f["alias"] if f.get("alias") and f.get("alias") != f.get("name") else "") for f in info.get("fields") or []]
+                print(f"  USFS {n}/{lyr['id']} {lyr.get('name')!r} ({info.get('type')}): {', '.join(fields[:40])}", flush=True)
+                if any("OPER_MAINT_LEVEL" in f.upper() for f in fields) and info.get("type") != "Group Layer":
+                    print(f"  USFS layer chosen: {n}/{lyr['id']}", flush=True)
                     return f"{USFS_ROOT}/{n}/{lyr['id']}"
         except Exception as ex: print(f"  USFS {n}: {str(ex)[:120]}", flush=True)
     return None
@@ -219,7 +225,8 @@ def usfs_pick(features):
     """Easiest Forest Service road within reach of a campground -> (code, level) or (None, None)."""
     best = None
     for f in features or []:
-        lvl = (f.get("attributes") or {}).get("OPER_MAINT_LEVEL")
+        at = f.get("attributes") or {}
+        lvl = next((v for k, v in at.items() if k.upper().endswith("OPER_MAINT_LEVEL")), None)
         c = level_code(lvl)
         if c and (best is None or RANK[c] < RANK[best[0]]): best = (c, str(lvl)[:1])
     return best or (None, None)
@@ -233,7 +240,7 @@ class Pace:
 
 def usfs_query(layer, lat, lon, pace):
     params = {"geometry": f"{lon},{lat}", "geometryType": "esriGeometryPoint", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects",
-              "distance": 300, "units": "esriSRUnit_Meter", "outFields": "OPER_MAINT_LEVEL,SURFACE_TYPE,NAME,ID",
+              "distance": 300, "units": "esriSRUnit_Meter", "outFields": "*",
               "returnGeometry": "false", "f": "json"}
     for i in range(4):
         pace.wait()
@@ -366,15 +373,33 @@ def main():
     print("roads to fetch:", " ".join(todo) or "nothing", flush=True)
     tmp = os.environ.get("ACCESS_TMP", "/tmp/loops-osm")
     if todo and not shutil.which("osmium"): raise SystemExit("osmium-tool is not installed")
+    # downloads run ahead (3 at a time); each state is processed in order as soon as its file is in
+    dl = concurrent.futures.ThreadPoolExecutor(int(os.environ.get("ACCESS_DL", "3")))
+    futs, queue = {}, list(todo)
+    def top_up():
+        while queue and len(futs) < 3 and time.time() < osm_until - 300:
+            st = queue.pop(0); futs[st] = dl.submit(download, st, tmp)
+    top_up()
     for st in todo:
-        if time.time() > osm_until: print("OSM time budget used; the rest next run", flush=True); break
+        if st not in futs: break
+        try:
+            pbf, mb, secs = futs[st].result()
+            print(f"  {st}: {mb:.0f} MB in {secs:.0f}s", flush=True)
+        except Exception as ex:
+            print("SKIP", st, str(ex)[:300], flush=True); futs.pop(st); top_up(); continue
+        futs.pop(st)
+        if time.time() > osm_until:
+            os.remove(pbf); print("OSM time budget used; the rest next run", flush=True); break
+        top_up()
         rows = json.load(open(f"{DATA}/camps/{st}.json"))
-        try: ways = fetch_state(st, rows, tmp)
+        try: ways = process_state(st, rows, pbf, tmp)
         except Exception as ex: print("SKIP", st, str(ex)[:300], flush=True); continue
         roads = classify(rows, ways); dump(roads, f"{OUT}/roads/{st}.json")
         idx.setdefault(st, {}).update(at=today, v=VERSION)
         print(st, len(rows), "camps ->", {c: sum(v[0] == c for v in roads.values()) for c in RANK}, flush=True)
         dump(idx, ip)
+    for f in futs.values(): f.cancel()
+    dl.shutdown(wait=False, cancel_futures=True)
     if os.environ.get("ACCESS_USFS", "1") != "0":
         usfs_pass(have, start + total, int(os.environ.get("ACCESS_USFS_CAP", "7000")))
     for st in have:                                    # combine for every state, every run (no network)
@@ -451,6 +476,7 @@ def test():
     assert level_code("5 - HIGH DEGREE OF USER COMFORT") == "2WD" and level_code("1 - BASIC CUSTODIAL CARE (CLOSED)") is None and level_code(None) is None
     feats = [{"attributes": {"OPER_MAINT_LEVEL": "2 - HIGH CLEARANCE VEHICLES"}}, {"attributes": {"OPER_MAINT_LEVEL": "3 - SUITABLE FOR PASSENGER CARS"}},
              {"attributes": {"OPER_MAINT_LEVEL": "1 - BASIC CUSTODIAL CARE (CLOSED)"}}]
+    assert usfs_pick([{"attributes": {"S_USA.RoadCore_FS.OPER_MAINT_LEVEL": "2 - HIGH CLEARANCE VEHICLES"}}]) == ("HC", "2")
     assert usfs_pick(feats) == ("2WD", "3") and usfs_pick(feats[:1]) == ("HC", "2") and usfs_pick([]) == (None, None)
     assert usfs_tier("CA", ["x", 0, 0, "U", "", "", None, "", "n1", "USDA Forest Service"]) == 0
     assert usfs_tier("CA", ["x", 0, 0, "F", "", "", None, "", "n1", "National Park Service"]) == 1
