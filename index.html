@@ -3383,7 +3383,7 @@ function rigDraw() {
   const seg = (k, opts) => `<span class="vlr-seg" role="group">${opts.map(([v, l]) => `<button type="button" data-rk="${k}" data-rv="${esc(v)}" aria-pressed="${String(c[k]) === String(v)}">${esc(l)}</button>`).join('')}</span>`;
   const ck = (k, l) => `<label><input type="checkbox" data-rc="${k}"${c[k] ? ' checked' : ''}> ${esc(l)}</label>`;
   el.innerHTML = `<div class="vlr-in">
-  <div class="vlr-pv"><div class="vlr-pvh"><h3>Your rig</h3><span class="vlr-seg vlr-vt" role="group" aria-label="Preview"><button type="button" data-r3="3d" aria-pressed="${rig3dMode === '3d'}">3D</button><button type="button" data-r3="side" aria-pressed="${rig3dMode !== '3d'}">Side view</button></span></div><div class="vlr-3d"${rig3dMode === '3d' ? '' : ' hidden'}></div><div class="vlr-side"${rig3dMode === '3d' ? ' hidden' : ''}></div><div class="vlr-row2"><div class="vlr-top" title="How it looks on the map"></div><div><div class="vlr-nm"></div><div class="vlr-spec"></div><div class="vlr-note" style="margin-top:6px">The top view is your marker in Preview trip. Length also sets "My rig" in the campground filters.</div></div></div></div>
+  <div class="vlr-pv"><div class="vlr-pvh"><h3>Your rig</h3><span class="vlr-seg vlr-vt" role="group" aria-label="Preview"><button type="button" data-r3="3d" aria-pressed="${rig3dMode === '3d'}"${rig3dOff ? ' disabled title="3D view isn\'t available in this browser"' : ''}>3D</button><button type="button" data-r3="side" aria-pressed="${rig3dMode !== '3d'}">Side view</button></span></div><div class="vlr-3d"${rig3dMode === '3d' ? '' : ' hidden'}></div><div class="vlr-side"${rig3dMode === '3d' ? ' hidden' : ''}></div><div class="vlr-row2"><div class="vlr-top" title="How it looks on the map"></div><div><div class="vlr-nm"></div><div class="vlr-spec"></div><div class="vlr-note" style="margin-top:6px">The top view is your marker in Preview trip. Length also sets "My rig" in the campground filters.</div></div></div></div>
   <div class="vlr-f"><h2>Build your rig</h2>
    <fieldset class="vlr-g"><legend>Vehicle</legend><div class="vlr-chips">${BASES.map(([k, n]) => `<button type="button" data-rk="base" data-rv="${k}" aria-pressed="${c.base === k}" title="${esc(n)}">${baseIcon(k)}<span>${esc(n.replace(/-style/, ''))}</span></button>`).join('')}</div></fieldset>
    ${['transit', 'sprinter', 'promaster'].includes(c.base) ? `<div class="vlr-two"><fieldset class="vlr-g"><legend>Pop-top</legend>${seg('pop', [['none', 'None'], ['down', 'Closed'], ['up', 'Open']])}</fieldset>${c.pop !== 'none' ? `<fieldset class="vlr-g"><legend>Opens by</legend>${seg('popStyle', [['tilt', 'Tilting up'], ['lift', 'Lifting straight up']])}</fieldset>` : ''}</div>
@@ -3614,7 +3614,7 @@ function makeViewer(T) {
     view(y, p) { yaw = y; if (p != null) pitch = p; last = performance.now() + 1e9; dirty = true; },
     dispose() { alive = false; ro.disconnect(); if (obj) obj.userData.dispose && obj.userData.dispose(); ground.geometry.dispose(); ground.material.dispose(); R.dispose(); el.remove(); } };
 }
-let V3 = null, V3p = null, rig3dMode = ls.get('vl_rig3d', '3d');
+let V3 = null, V3p = null, rig3dMode = ls.get('vl_rig3d', '3d'), rig3dOff = false;
 function rig3dShow(c) {
   const el = document.getElementById('vlRig'); if (!el) return;
   const host = el.querySelector('.vlr-3d'), side = el.querySelector('.vlr-side'); if (!host || !side) return;
@@ -3626,7 +3626,7 @@ function rig3dShow(c) {
   V3p = V3p || loadThree().then(T => { V3 = makeViewer(T); return V3; });
   window.__V3 = () => V3;
   V3p.then(v => { const h = document.querySelector('#vlRig .vlr-3d'); if (!h || !rigDraft) return; const l = h.querySelector('.vlr-3dl'); if (l) l.remove(); h.appendChild(v.el); v.set(rigDraft); })
-    .catch(() => { V3p = null; rig3dMode = 'side'; const h = document.querySelector('#vlRig .vlr-3d'); if (h) { h.hidden = true; } const s2 = document.querySelector('#vlRig .vlr-side'); if (s2) s2.hidden = false; const t = document.querySelector('#vlRig [data-r3="3d"]'); if (t) { t.disabled = true; t.title = '3D view could not load here'; } });
+    .catch(() => { V3p = null; rig3dMode = 'side'; rig3dOff = true; document.querySelectorAll('#vlRig [data-r3]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r3 === 'side'))); const h = document.querySelector('#vlRig .vlr-3d'); if (h) { h.hidden = true; } const s2 = document.querySelector('#vlRig .vlr-side'); if (s2) s2.hidden = false; const t = document.querySelector('#vlRig [data-r3="3d"]'); if (t) { t.disabled = true; t.title = '3D view could not load here'; } });
 }
 function rig3dDispose() { if (V3) { V3.dispose(); V3 = null; } V3p = null; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-r3]'); if (!b || !rigDraft) return; rig3dMode = b.dataset.r3; ls.set('vl_rig3d', rig3dMode); rig3dShow(rigDraft); });
