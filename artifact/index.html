@@ -633,7 +633,7 @@ document.addEventListener('change', e => { if (e.target && e.target.id === 'vegT
   if (e.target && e.target.id === 'foodSel') { FOOD = e.target.value; try { localStorage.setItem('vl_food', FOOD); } catch (x) {} document.querySelectorAll('#foodSel').forEach(s => { s.value = FOOD; }); if (window.VL && window.VL.redraw) window.VL.redraw(); } });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-foodall]'); if (b) { FOOD = 'all'; VEG = false; try { localStorage.setItem('vl_food', FOOD); localStorage.setItem('vl_veg', '0'); } catch (x) {} document.querySelectorAll('#foodSel').forEach(s => { s.value = FOOD; }); document.querySelectorAll('#vegTog').forEach(c => { c.checked = false; }); if (window.VL && window.VL.redraw) window.VL.redraw(); } });
 // ---------- Things to do at each stop (our picks + NPS "things to do" + Wikidata attractions with Wikipedia summaries) ----------
-const TT = D.TT || { T: [], S: {} };
+let TT = D.TT || { T: [], S: {} };
 const TKIND = { nps: 'Park activity', viewpoint: 'Viewpoint', waterfall: 'Waterfall', beach: 'Beach', hot_spring: 'Hot spring', cave_entrance: 'Cave', arch: 'Rock arch', attraction: 'Attraction', museum: 'Museum', zoo: 'Zoo', aquarium: 'Aquarium', theme_park: 'Amusement park', picnic_site: 'Picnic spot', playground: 'Playground', swimming_area: 'Swimming spot', water_park: 'Water park', visitor_centre: 'Visitor center', ice_cream: 'Ice cream', lighthouse: 'Lighthouse', garden: 'Garden', park: 'Park', heritage_railroad: 'Historic railroad', cave: 'Cave', canyon: 'Canyon', lake: 'Lake', bridge: 'Bridge', castle: 'Castle', dam: 'Dam', mountain: 'Peak' };
 let TF = 'all';
 const ttFor = (p, L) => { const g = p.legs[L]; return L === p.legs.length - 1 ? [] : (TT.S[g.to] || []); };
@@ -703,7 +703,7 @@ document.addEventListener('click', e => {
   if (dx) { const [k, di, i] = dx.dataset.ddx.split('|'), p = D.plans.find(x => x.key === k); if (!p) return; itGet(p).days[+di].items.splice(+i, 1); saveItin(); if (VL.redraw) VL.redraw(); return; }
 });
 // Fishing (inside Things to do): fish recorded near each stop (iNaturalist), waters nearby (Wikidata), license and park rules
-const FISH = D.FI || { S: {}, W: {} };
+let FISH = D.FI || { S: {}, W: {} };
 const STNAME = { AL: 'alabama', AK: 'alaska', AZ: 'arizona', AR: 'arkansas', CA: 'california', CO: 'colorado', CT: 'connecticut', DE: 'delaware', FL: 'florida', GA: 'georgia', ID: 'idaho', IL: 'illinois', IN: 'indiana', IA: 'iowa', KS: 'kansas', KY: 'kentucky', LA: 'louisiana', ME: 'maine', MD: 'maryland', MA: 'massachusetts', MI: 'michigan', MN: 'minnesota', MS: 'mississippi', MO: 'missouri', MT: 'montana', NE: 'nebraska', NV: 'nevada', NH: 'new-hampshire', NJ: 'new-jersey', NM: 'new-mexico', NY: 'new-york', NC: 'north-carolina', ND: 'north-dakota', OH: 'ohio', OK: 'oklahoma', OR: 'oregon', PA: 'pennsylvania', RI: 'rhode-island', SC: 'south-carolina', SD: 'south-dakota', TN: 'tennessee', TX: 'texas', UT: 'utah', VT: 'vermont', VA: 'virginia', WA: 'washington', WV: 'west-virginia', WI: 'wisconsin', WY: 'wyoming' };
 const fishFor = name => ({ sp: FISH.S[name] || [], wa: FISH.W[name] || [] });
 function fishHtml(p, L) {
@@ -722,7 +722,7 @@ function fishHtml(p, L) {
   return h + `<p class="fnote">Fish records: iNaturalist (research-grade observations). Waters: Wikidata.</p></div>`;
 }
 // History: historic landmarks near each stop and along each drive (Wikidata: National Historic Landmarks, California Historical Landmarks, NPS historic sites and parks)
-const HI = D.HI || { T: [], S: {}, W: {} };
+let HI = D.HI || { T: [], S: {}, W: {} };
 const HGEN = /national register|^(historic |single-family (detached )?)?(house|home|building|place|site|structure|district|property)\b|^(building|place|structure|site) in |united states historic place|^$/i;
 const HKIND = { NHL: 'National Historic Landmark', CHL: 'California Historical Landmark', NHS: 'National Historic Site', NHP: 'National Historical Park', NRHP: 'National Register of Historic Places', CNHS: 'National Historic Site of Canada' };
 const hiFor = (p, L) => { const g = p.legs[L], last = L === p.legs.length - 1; return { near: last ? [] : (HI.S[g.to] || []), way: HI.W[p.key + '|' + L] || [] }; };
@@ -739,7 +739,7 @@ window.VLHistTab = (p, L) => {
   return s + `<p class="fnote">Names and descriptions from Wikidata.</p>`;
 };
 // What the forums say: van/RV forum findings matched to each stop and drive (from the project knowledge base)
-const FT = D.FT || { T: [], S: {}, W: {} };
+let FT = D.FT || { T: [], S: {}, W: {} };
 window.VLForum = (p, L) => {
   const g = p.legs[L], last = L === p.legs.length - 1, s = last ? [] : (FT.S[g.to] || []), w = FT.W[p.key + '|' + L] || [];
   if (!s.length && !w.length) return '';
@@ -1059,7 +1059,7 @@ let MAXH = DP.max * 60, MINH = DP.min * 60;
 const hrTxt = v => (Math.round(v * 10) / 10) + ' hr';
 const XM = {};   // drive times for campgrounds added from the nationwide list: "i,j" -> [raw minutes, miles]
 try { Object.assign(XM, JSON.parse(localStorage.getItem('vl_rbxm') || '{}')); } catch (e) {}
-const mat = (i, j) => { if (i >= NS || j >= NS) { const x = XM[i + ',' + j]; if (x) return x; const e = estDrive(RB.ll[i], RB.ll[j]); return [e[0] / PACE, e[1]]; }
+const mat = (i, j) => { if (i >= NS || j >= NS || !RB.m) { const x = XM[i + ',' + j]; if (x) return x; const e = estDrive(RB.ll[i], RB.ll[j]); return [e[0] / PACE, e[1]]; }
   const o = (i * NS + j) * 4, s = RB.m; return [RDEC[s[o]] * 64 + RDEC[s[o + 1]], RDEC[s[o + 2]] * 64 + RDEC[s[o + 3]]]; };
 const dmin = (i, j) => (i === 0 || j === 0) && i !== j && !START.home ? startLeg(i === 0 ? j : i, i === 0 ? 'to' : 'from')[0] : mat(i, j)[0] * PACE,
   dmi = (i, j) => (i === 0 || j === 0) && i !== j && !START.home ? startLeg(i === 0 ? j : i, i === 0 ? 'to' : 'from')[1] : mat(i, j)[1];
@@ -2050,7 +2050,7 @@ function mealsHtml(p, it, di) {
     return `<div class="itmrow"><span class="itmn">${esc(lab)}</span><span class="itmseg" role="group" aria-label="${esc(name)}"><button data-itml="${di}|${m}|cook" aria-pressed="${x.m === 'cook'}">${(di === 0 && m === 'b') || (home && m === 'd') ? 'At home' : 'Cook'}</button><button data-itml="${di}|${m}|out" aria-pressed="${x.m === 'out'}">Eat out</button></span><span class="itmb">${body}</span>${extra ? `<div class="itmx">${extra}</div>` : ''}</div>`; }).join('')}</div>`;
 }
 // ---- Along the drive: must-sees, food stops and history placed on each leg's road line (snapped at build time) ----
-const WP = D.WP || {};
+let WP = D.WP || {};
 const legMin = g => { const r = driveRange(g.drive); return r ? (r[0] + r[1]) / 2 : 0; };
 const WPK = { s: ['Must see', '★'], e: ['Food', '•'], h: ['History', '◆'], m: ['MICHELIN', '✪'], c: ['Critics’ pick', '✎'] }, WPC = { s: '#f4b63f', e: '#e0703a', h: '#9b7fd1', m: '#b8323d', c: '#5aa9d6' };
 function wpList(p, L) {
@@ -2209,6 +2209,7 @@ document.addEventListener('drop', e => {
   it.days[d1].items.splice(Math.max(0, k1), 0, x); itDrag = null; itMsg = ''; itSave();
 });
 
+window.addEventListener('vl-more', () => { TT = D.TT || TT; FISH = D.FI || FISH; HI = D.HI || HI; FT = D.FT || FT; WP = D.WP || WP; try { render(); } catch (e) {} });
 function render() { if (view === 'camps') drawCamps(); if (view === 'itin') drawItin(); if (view === 'favs') drawFavs(); if (view === 'route') drawRoute(); }
 VL.render = render;
 

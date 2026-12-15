@@ -425,6 +425,15 @@ for p, raw in zip(PLANS, RAW):
     q["stopsLL"] = [list(s[1]) for s in raw["stops"]]
     SPLANS.append(q)
 SDATA = dict(DATA, plans=SPLANS, HG=HG, homeLL=list(HOME), paths=[], npaths=NPATHS, RB=dict(RB, paths=paths, live=True))
+# Site only: split off data the first screen doesn't need into a hashed file fetched right after load
+import hashlib as _hl
+_LAZY = ["TT", "FT", "HI", "FI", "TR", "WP", "HG"]
+MORE = {k: SDATA.pop(k) for k in _LAZY if k in SDATA}
+SDATA["RB"] = dict(SDATA["RB"]); MORE["RBm"] = SDATA["RB"].pop("m")
+_mj = json.dumps(MORE, ensure_ascii=False, separators=(",", ":"))
+MORE_NAME = "data/more-%s.json" % _hl.sha1(_mj.encode()).hexdigest()[:10]
+open("site_more.json", "w").write(_mj); open("site_more.name", "w").write(MORE_NAME)
+SDATA["MORE"] = MORE_NAME
 stpl = open("site_template.html").read()
 open("site_index.html", "w").write(stpl.replace("__DATA__", json.dumps(SDATA, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")))
 print("site ok", len(open("site_index.html").read()))
@@ -449,7 +458,13 @@ if _os.path.exists("photos.json"):
     _js = open("photos.js").read()
     for fn, local in (("loops.html", True), ("site_index.html", False)):
         h = open(fn).read()
-        tag = "<script>window.VLPH=" + json.dumps(_ph(local), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script><script>" + _js + "</script>\n</body>"
+        if not local:
+            _pj = "window.VLPH=" + json.dumps(_ph(local), ensure_ascii=False, separators=(",", ":")) + ";\n" + _js
+            PH_NAME = "data/photos-%s.js" % _hl.sha1(_pj.encode()).hexdigest()[:10]
+            open("site_photos.js", "w").write(_pj); open("site_photos.name", "w").write(PH_NAME)
+            tag = '<script async src="%s"></script>\n</body>' % PH_NAME
+        else:
+            tag = "<script>window.VLPH=" + json.dumps(_ph(local), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";</script><script>" + _js + "</script>\n</body>"
         i = h.rindex("</body>"); h = h[:i] + tag + h[i + 7:]
         open(fn, "w").write(h)
     print("photos", len(PJ))

@@ -1,5 +1,5 @@
 // Road Trip Planner service worker: the app works offline once visited; "Save for offline" also keeps a trip's photos.
-const CACHE = 'rtp-v11', TRIPS = 'rtp-trips';
+const CACHE = 'rtp-v12', TRIPS = 'rtp-trips';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== TRIPS).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
