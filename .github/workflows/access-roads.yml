@@ -1,8 +1,17 @@
 name: Access roads (2WD / high clearance / 4x4)
 on:
   workflow_dispatch:
+    inputs:
+      states:
+        description: "Only these states (space separated, e.g. CA NV). Empty = whatever is due."
+        required: false
+        default: ""
+      usfs:
+        description: "Also ask the Forest Service road layer (1 or 0)"
+        required: false
+        default: "1"
   schedule:
-    - cron: "53 3,9,15,21 * * *"   # every 6 h; each state is refetched only when older than 30 days, so runs are cheap once caught up
+    - cron: "53 3,9,15,21 * * *"   # every 6 h; a state is refetched only when older than 30 days, so runs are cheap once caught up
   push:
     paths: [tools/access_roads.py, .github/workflows/access-roads.yml]
 permissions:
@@ -16,9 +25,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Install osmium
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool >/dev/null
+          pip install -q osmium
+          osmium --version | head -1
       - run: python tools/access_roads.py --test
-      - run: python tools/access_roads.py
-        env: { ACCESS_BUDGET_MIN: "90" }
+      - name: Road codes from Geofabrik extracts + Forest Service road levels
+        run: python tools/access_roads.py
+        env:
+          ACCESS_BUDGET_MIN: "100"
+          ACCESS_STATES: ${{ github.event.inputs.states }}
+          ACCESS_USFS: ${{ github.event.inputs.usfs || '1' }}
       - run: python tools/score_camps.py
       - name: Commit if changed
         run: |
@@ -26,5 +44,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/access data/camps
           git diff --cached --quiet && echo "No changes" && exit 0
-          git commit -m "Access-road codes (2WD / HC / 4x4) from OpenStreetMap + forum notes"
+          git commit -m "Access-road codes (2WD / HC / 4x4) from OpenStreetMap, Forest Service road levels and forum notes"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

@@ -17,8 +17,8 @@
  */
 (function () {
   const CODES = {
-    '2WD': ['2WD OK', 'Paved or graded road within about 150 m (OpenStreetMap / forum reports)', 'acc-2'],
-    'HC': ['High clearance', 'Nearest roads are rough tracks (grade 3–4, bad surface, dirt or sand): fine for a lifted van, slow for a stock 2WD', 'acc-h'],
+    '2WD': ['2WD OK', 'Paved or graded road within about 150 m (OpenStreetMap, Forest Service road levels, forum reports)', 'acc-2'],
+    'HC': ['High clearance', 'Rough tracks only (OpenStreetMap grade 3–4, dirt or sand) or a Forest Service level 2 high-clearance road: fine for a lifted van, slow for a stock 2WD', 'acc-h'],
     '4x4': ['4x4 only', 'Only 4x4 tracks nearby (4wd_only, grade 5 or horrible surface): do not take a 2WD van', 'acc-4'],
   };
   const MODES = { any: 'Any road', '2wd': '2WD van (hide HC + 4x4)', hc: 'High clearance (hide 4x4)' };
