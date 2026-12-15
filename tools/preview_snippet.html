@@ -606,7 +606,7 @@ function open(M) {
   const rng = el.querySelector('.vlp-scrub input');
   rng.addEventListener('input', () => { S.dragging = true; seek(S, rng.value / 1000 * S.tl.T, true); });
   rng.addEventListener('change', () => { S.dragging = false; });
-  const onRig = () => { drawBadge(S); if (S.vehEl) S.vehEl.innerHTML = topSVG(rigGet()); };
+  const onRig = () => { drawBadge(S); if (S.vehEl) S.vehEl.innerHTML = topSVG(rigGet()); if (S.setVehImg) S.setVehImg(); };
   rigCb.push(onRig);
   seek(S, 0, true);
   S.raf = requestAnimationFrame(now => frame(S, now));
@@ -649,7 +649,7 @@ function render(S, dt) {
     const ahead = at(P, Math.min(P.len, d + look)), behind = at(P, Math.max(0, d - look * .3));
     head = hav(behind, ahead) > 0.01 ? brg(behind, ahead) : S.head || 0; S.head = head;
     const camT = at(P, Math.min(P.len, d + look * 1.4));
-    zoom = P.len < 60 ? 11.3 : P.len < 160 ? 10.6 : P.len < 350 ? 9.9 : 9.3;
+    zoom = P.len < 30 ? 12.7 : P.len < 60 ? 12.2 : P.len < 160 ? 11.5 : P.len < 350 ? 10.9 : 10.4;
     const k = S.jump ? 1 : 1 - Math.exp(-dt * 2.2), kc = S.jump ? 1 : 1 - Math.exp(-dt * 4);
     S.camB = S.jump ? head : angLerp(S.camB, head, k);
     S.camC = S.jump || !S.camC ? camT : [S.camC[0] + (camT[0] - S.camC[0]) * kc, S.camC[1] + (camT[1] - S.camC[1]) * kc];
@@ -722,14 +722,20 @@ function setupGL(S, stage) {
     m.addLayer({ id: 'done', type: 'line', source: 'done', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#e8b54a', 'line-width': 5.5 } });
     m.addLayer({ id: 'wp', type: 'circle', source: 'wp', paint: { 'circle-radius': 7, 'circle-color': ['get', 'c'], 'circle-stroke-color': '#1b130c', 'circle-stroke-width': 2, 'circle-pitch-alignment': 'map' } });
     m.addLayer({ id: 'camps', type: 'circle', source: 'camps', paint: { 'circle-radius': 9, 'circle-color': '#2f5d46', 'circle-stroke-color': '#f4efe2', 'circle-stroke-width': 3, 'circle-pitch-alignment': 'map' } });
+    m.addSource('veh', { type: 'geojson', data: fc([{ type: 'Feature', properties: { h: 0 }, geometry: { type: 'Point', coordinates: c0 } }]) });
+    m.addLayer({ id: 'veh-halo', type: 'circle', source: 'veh', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 10, 13, 18, 15, 26], 'circle-color': '#fff', 'circle-opacity': .22, 'circle-stroke-color': '#e8b54a', 'circle-stroke-width': 2.5, 'circle-pitch-alignment': 'map' } });
+    m.addLayer({ id: 'veh', type: 'symbol', source: 'veh', layout: { 'icon-image': 'veh', 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, .42, 12, .62, 13.5, .85, 15, 1.15], 'icon-rotate': ['get', 'h'], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+    S.setVehImg = () => { const img = new Image(), svg = topSVG(rigGet()).replace('<svg ', '<svg width="80" height="200" ');
+      img.onload = () => { try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', img, { pixelRatio: 2 }); } catch (e) {} };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); };
+    S.setVehImg();
     S.glReady = true; S.jump = true; if (S.seg >= 0) S.onSeg(S.tl.segs[S.seg]);
   });
-  const ve = S.vehEl = document.createElement('div'); ve.className = 'vlp-veh'; ve.innerHTML = topSVG(rigGet());
-  S.marker = new maplibregl.Marker({ element: ve, rotationAlignment: 'map', pitchAlignment: 'map' }).setLngLat(c0).addTo(m);
+  S.marker = null;
   S.onSeg = sg => { if (!S.glReady) return; const L = sg.kind === 'drive' ? sg.L : null; m.getSource('leg').setData(fc(L ? [line(L.path.pts)] : [])); m.getSource('done').setData(fc([])); S.doneN = 0;
     if (S.rm) { if (L) m.fitBounds(L.path.pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(L.path.pts[0], L.path.pts[0])), { padding: 80, duration: 0, pitch: 0, bearing: 0 }); else m.jumpTo({ center: M.stops[sg.stop].ll, zoom: 12.5, pitch: 0, bearing: 0 }); } };
   S.draw = (S2, v) => {
-    S.marker.setLngLat(v.pos).setRotation(v.head);
+    if (S.glReady) { const src = m.getSource('veh'); if (src) src.setData({ type: 'Feature', properties: { h: v.head || 0 }, geometry: { type: 'Point', coordinates: v.pos } }); }
     if (!S.rm) m.jumpTo({ center: v.cam, zoom: v.zoom, pitch: v.pitch, bearing: v.bearing });
     else if (v.sg.kind === 'stay' && S.rmSeg !== S.seg) { S.rmSeg = S.seg; }
     if (S.glReady && S.done && (++S.doneN % 4 === 0 || S.jump)) { const P = S.done.P, d = S.done.d, pts = []; for (let i = 0; i < P.pts.length && P.cum[i] <= d; i++) pts.push(P.pts[i]); pts.push(at(P, d)); if (pts.length > 1) m.getSource('done').setData(fc([line(pts)])); }
