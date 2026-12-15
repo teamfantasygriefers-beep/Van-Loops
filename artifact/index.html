@@ -2505,6 +2505,13 @@ input,select,textarea{color-scheme:dark}
 .vlr-in{background:var(--card,#fff);color:var(--ink,#1d2620);border:2px solid var(--amb,#e8b54a);border-radius:14px;width:min(960px,100%);max-height:calc(100vh - 24px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .vlr-pv{padding:16px;background:light-dark(#efe9da,#20262a);border-radius:12px 0 0 12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;align-self:start}
 .vlr-pv h3{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#8a5a12,#e8b54a)}
+.vlr-pvh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.vlr-pvh h3{margin:0}
+.vlr-3d{position:relative;aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line,#d9d3c4);overflow:hidden;background:radial-gradient(ellipse at 50% 78%,light-dark(#e9e2cf,#3a4650) 0%,light-dark(#cfdbe3,#1a2731) 75%)}
+.vlr-3d[hidden],.vlr-side[hidden]{display:none}
+.vlr-3dv{position:absolute;inset:0;cursor:grab;outline:none;touch-action:none}.vlr-3dv.drag{cursor:grabbing}.vlr-3dv:focus-visible{box-shadow:inset 0 0 0 3px var(--amb,#e8b54a)}
+.vlr-3dv canvas{width:100%;height:100%;display:block}
+.vlr-3dh{position:absolute;left:10px;bottom:8px;font-size:12px;color:light-dark(#3d443d,#c9d3d6);background:light-dark(rgba(255,255,255,.7),rgba(0,0,0,.35));padding:2px 8px;border-radius:99px;pointer-events:none}
+.vlr-3dl{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:light-dark(#3d443d,#c9d3d6)}
 .vlr-side{background:linear-gradient(light-dark(#cfe2ee,#1b3140) 0 70%,light-dark(#b9a27a,#3b3427) 70%);border-radius:10px;border:1px solid var(--line,#d9d3c4);overflow:hidden}
 .vlr-side svg{display:block;width:100%;height:auto}
 .vlr-row2{display:flex;gap:12px;align-items:center}
@@ -2565,7 +2572,7 @@ const shade = (hex, f) => { const n = parseInt(String(hex).replace('#', ''), 16)
 const lum = hex => { const n = parseInt(String(hex).replace('#', ''), 16); return ((n >> 16 & 255) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114) / 255; };
 
 // Van outlines measured from scaled side elevations (see van_specs.py): inches, x from the rear bumper, y from the ground
-const VSPEC = {"transit":{"L":233.1,"wb":148,"wheels":[45.9,193.9],"tire":14.0,"arch":16.2,"flare":23.5,"rocker":10.0,"ws":[[200.6,54.5],[174.0,78.3]],"rear":[[0.4,12.5],[-0.3,13.5],[-0.3,15.8],[0.1,16.8],[1.2,17.4],[1.5,28.5],[1.9,36.3],[3.0,40.0],[3.1,49.6],[4.5,55.5],[5.3,74.1]],"front":[[200.6,54.5],[210.4,52.9],[219.2,50.0],[226.3,46.4],[228.3,43.8],[230.2,36.3],[230.7,28.8],[232.1,27.5],[233.1,24.9],[232.8,18.1],[231.6,14.1],[228.9,11.5],[223.7,10.2]],"roofs":{"low":[[174.0,78.3],[171.8,79.6],[168.0,80.4],[160.0,80.8],[150.0,80.9],[16.0,80.6],[11.4,79.8],[9.1,78.8],[7.6,77.2],[6.0,74.4]],"mid":[[174.0,78.3],[172.1,80.6],[166.0,84.8],[159.9,88.7],[152.9,92.0],[147.9,93.6],[136.3,95.9],[127.0,96.5],[10.6,96.7],[7.3,96.5],[5.6,94.6],[5.0,92.9],[5.6,85.0]],"high":[[174.0,78.3],[172.1,81.6],[166.0,87.7],[159.9,93.4],[152.9,98.2],[147.9,100.5],[136.3,103.8],[127.0,104.7],[10.6,105.0],[7.0,103.6],[5.6,101.0],[5.4,92.0]]},"bottom":[[221.4,10.0],[210.8,9.6],[176.6,10.0],[149.8,10.0],[148.1,8.4],[91.2,8.4],[89.5,10.0],[62.7,10.0],[28.5,10.6],[0.0,12.9]],"roofSpan":{"low":[12,150],"mid":[12,127],"high":[12,127]},"win":{"top":76.0,"rearEdge":146.0,"belt":[[149.0,51.5],[187.0,45.5]]},"seams":{"bpillar":141.0,"slider":82.0,"track":[20.0,82.0,54.0],"doorFront":[[193.0,50.0],[178.0,26.0]]},"cargo":[[18.0,79.0,79.0,52.5],[85.0,138.0,78.0,51.5]],"handles":[[145.0,152.0,45.0],[129.0,137.0,45.0]],"mirror":[179.0,186.5,44.5,59.0],"creases":[[[15.0,44.0],[100.0,42.0],[184.0,39.0]],[[64.0,22.0],[176.0,22.0]]],"head":[[229.2,44.8],[214.5,41.5],[213.2,36.8],[219.5,35.6],[229.8,38.5]],"fog":[216.5,225.5,17.0,22.0],"fbump":[[206.5,9.9],[206.5,19.5],[213.0,23.5],[233.0,24.6],[232.8,18.1],[231.6,14.1],[228.9,11.5],[223.7,10.2]],"rbump":[[-0.3,13.0],[-0.3,25.5],[12.5,26.0],[13.5,11.2],[28.5,10.6],[0.0,12.9]],"tail":[[1.6,29.5],[6.8,30.5],[8.2,51.0],[3.1,49.6]],"marker":[11.0,24.0]},"sprinter":{"L":235.3,"wb":144,"wheels":[50.1,194.1],"tire":15.0,"arch":16.8,"flare":21.0,"rocker":9.5,"ws":[[201.0,53.8],[175.4,78.4]],"rear":[[1.9,14.2],[0.1,15.5],[0.1,19.5],[1.2,20.8],[1.2,41.5],[1.9,59.4],[3.3,77.8]],"front":[[201.0,53.8],[211.0,51.5],[223.4,46.5],[231.7,41.5],[233.1,39.5],[233.8,37.1],[234.3,27.8],[235.3,26.2],[235.3,15.5],[234.2,12.8],[230.3,10.8],[224.5,9.8]],"roofs":{"std":[[175.4,78.4],[173.0,81.4],[165.8,86.4],[156.6,90.4],[149.3,91.7],[136.5,92.7],[11.7,92.9],[7.5,92.0],[5.0,90.2],[4.6,88.6]],"high":[[176.6,78.1],[174.7,81.2],[166.7,89.6],[161.4,94.0],[155.2,97.9],[146.1,101.8],[139.5,103.5],[131.3,104.2],[12.5,104.4],[9.8,103.7],[6.9,101.2],[4.4,90.0]]},"bottom":[[221.4,8.7],[212.3,8.9],[211.4,9.4],[175.6,7.9],[69.9,9.8],[67.4,10.3],[30.8,9.4],[16.6,12.1],[10.0,12.2],[1.7,14.4]],"roofSpan":{"std":[12,136],"high":[13,150]},"win":{"top":79.0,"rearEdge":141.5,"belt":[[141.7,52.0],[186.8,46.5]]},"seams":{"bpillar":136.5,"slider":76.3,"track":[12.0,76.3,50.0],"doorFront":[[193.0,49.0],[180.0,28.0]]},"cargo":[[12.0,74.0,80.0,50.0],[78.5,133.0,80.0,50.0]],"handles":[[140.0,150.0,45.0],[126.0,136.0,45.0]],"mirror":[173.8,179.5,49.0,63.0],"creases":[[[12.0,41.0],[130.0,40.6],[176.0,35.5]],[[66.0,30.0],[176.0,30.0]],[[30.0,31.5],[45.0,34.5],[66.0,33.5]]],"head":[[232.0,41.4],[223.0,46.0],[207.5,40.8],[208.5,35.0],[225.0,33.0]],"fog":[215.0,226.0,20.0,25.5],"fbump":[[196.0,8.6],[196.0,20.0],[208.0,23.5],[235.3,26.2],[235.3,15.5],[234.2,12.8],[230.3,10.8],[224.5,9.8]],"rbump":[[1.9,14.2],[0.1,15.5],[0.1,19.8],[30.0,20.5],[30.8,9.4],[16.6,12.1],[10.0,12.2]],"tail":[[1.9,58.0],[6.3,58.0],[6.9,86.0],[4.0,86.0]],"marker":[15.6,23.0]},"promaster":{"L":236.7,"wb":159,"wheels":[40.6,199.6],"tire":14.6,"arch":16.0,"flare":19.5,"rocker":10.6,"ws":[[210.9,51.8],[179.3,80.7]],"rear":[[0.6,11.9],[-0.3,12.9],[-0.3,15.3],[0.6,16.5],[0.0,20.8],[-0.1,28.8],[0.4,31.6],[1.4,32.2],[1.5,58.9],[1.5,70.6],[3.2,74.6]],"front":[[210.9,51.8],[223.8,48.5],[227.3,45.1],[230.0,40.8],[230.6,38.6],[232.8,36.5],[235.5,27.0],[236.1,22.7],[237.0,20.8],[237.0,16.5],[235.7,13.8],[236.0,11.3],[233.3,10.7]],"roofs":{"low":[[179.3,80.7],[174.5,85.0],[170.4,87.5],[165.0,90.8],[161.0,92.4],[156.8,92.7],[9.1,92.7],[7.2,92.1],[5.9,90.5]],"high":[[179.3,80.7],[173.5,86.2],[170.0,91.0],[167.5,96.5],[164.5,101.0],[160.5,103.3],[154.0,104.0],[9.1,104.0],[6.8,103.3],[5.6,101.3],[3.6,86.0]]},"bottom":[[218.7,9.8],[214.9,10.4],[184.9,10.4],[181.1,9.7],[175.0,10.6],[57.6,10.6],[25.3,11.5],[4.6,11.6],[0.0,12.5]],"roofSpan":{"low":[10,156.0],"high":[10,154.0]},"win":{"top":76.0,"rearEdge":153.0,"belt":[[153.0,50.0],[195.0,46.0]]},"seams":{"bpillar":150.5,"slider":93.5,"track":[4.0,93.5,78.6],"doorFront":[[203.0,47.0],[183.0,30.0]]},"cargo":[[8.0,92.0,75.0,50.0],[95.5,149.0,75.0,50.0]],"handles":[[154.0,160.0,45.0],[138.0,144.0,45.0]],"mirror":[181.8,189.3,47.5,61.5],"strip":[3.0,228.0,35.0,39.0],"creases":[[[3.0,56.5],[151.0,56.5]]],"head":[[228.2,44.3],[223.8,48.4],[209.5,49.4],[207.5,44.5],[215.5,38.5],[230.2,40.2]],"fog":[223.0,232.0,21.0,27.0],"fbump":[[214.0,9.6],[214.5,29.5],[222.5,33.0],[232.8,36.5],[235.5,27.0],[236.1,22.7],[237.0,20.8],[237.0,16.5],[235.7,13.8],[236.0,11.3],[233.3,10.7]],"rbump":[[0.6,11.9],[-0.3,12.9],[-0.3,20.5],[26.0,20.5],[25.3,11.5],[4.6,11.6]],"tail":[[-0.1,28.8],[3.6,29.2],[3.8,48.0],[1.4,48.0]],"marker":[12.0,22.0]}};
+const VSPEC = {"transit":{"L":233.1,"wb":148,"wheels":[45.9,193.9],"tire":14.0,"arch":16.2,"flare":23.5,"rocker":10.0,"ws":[[200.6,54.5],[174.0,78.3]],"rear":[[0.4,12.5],[-0.3,13.5],[-0.3,15.8],[0.1,16.8],[1.2,17.4],[1.5,28.5],[1.9,36.3],[3.0,40.0],[3.1,49.6],[4.5,55.5],[5.3,74.1]],"front":[[200.6,54.5],[210.4,52.9],[219.2,50.0],[226.3,46.4],[228.3,43.8],[230.2,36.3],[230.7,28.8],[232.1,27.5],[233.1,24.9],[232.8,18.1],[231.6,14.1],[228.9,11.5],[223.7,10.2]],"roofs":{"low":[[174.0,78.3],[171.8,79.6],[168.0,80.4],[160.0,80.8],[150.0,80.9],[16.0,80.6],[11.4,79.8],[9.1,78.8],[7.6,77.2],[6.0,74.4]],"mid":[[174.0,78.3],[172.1,80.6],[166.0,84.8],[159.9,88.7],[152.9,92.0],[147.9,93.6],[136.3,95.9],[127.0,96.5],[10.6,96.7],[7.3,96.5],[5.6,94.6],[5.0,92.9],[5.6,85.0]],"high":[[174.0,78.3],[172.1,81.6],[166.0,87.7],[159.9,93.4],[152.9,98.2],[147.9,100.5],[136.3,103.8],[127.0,104.7],[10.6,105.0],[7.0,103.6],[5.6,101.0],[5.4,92.0]]},"bottom":[[221.4,10.0],[210.8,9.6],[176.6,10.0],[149.8,10.0],[148.1,8.4],[91.2,8.4],[89.5,10.0],[62.7,10.0],[28.5,10.6],[0.0,12.9]],"roofSpan":{"low":[12,150],"mid":[12,127],"high":[12,127]},"win":{"top":76.0,"rearEdge":146.0,"belt":[[149.0,51.5],[187.0,45.5]]},"seams":{"bpillar":141.0,"slider":82.0,"track":[20.0,82.0,54.0],"doorFront":[[193.0,50.0],[178.0,26.0]]},"cargo":[[18.0,79.0,79.0,52.5],[85.0,138.0,78.0,51.5]],"handles":[[145.0,152.0,45.0],[129.0,137.0,45.0]],"mirror":[179.0,186.5,44.5,59.0],"creases":[[[15.0,44.0],[100.0,42.0],[184.0,39.0]],[[64.0,22.0],[176.0,22.0]]],"head":[[229.2,44.8],[214.5,41.5],[213.2,36.8],[219.5,35.6],[229.8,38.5]],"fog":[216.5,225.5,17.0,22.0],"fbump":[[206.5,9.9],[206.5,19.5],[213.0,23.5],[233.0,24.6],[232.8,18.1],[231.6,14.1],[228.9,11.5],[223.7,10.2]],"rbump":[[0.4,12.4],[-0.3,13.0],[-0.3,25.5],[12.5,26.0],[13.5,11.0]],"tail":[[1.6,29.5],[6.8,30.5],[8.2,51.0],[3.1,49.6]],"marker":[11.0,24.0]},"sprinter":{"L":235.3,"wb":144,"wheels":[50.1,194.1],"tire":15.0,"arch":16.8,"flare":21.0,"rocker":9.5,"ws":[[201.0,53.8],[175.4,78.4]],"rear":[[1.9,14.2],[0.1,15.5],[0.1,19.5],[1.2,20.8],[1.2,41.5],[1.9,59.4],[3.3,77.8]],"front":[[201.0,53.8],[211.0,51.5],[223.4,46.5],[231.7,41.5],[233.1,39.5],[233.8,37.1],[234.3,27.8],[235.3,26.2],[235.3,15.5],[234.2,12.8],[230.3,10.8],[224.5,9.8]],"roofs":{"std":[[175.4,78.4],[173.0,81.4],[165.8,86.4],[156.6,90.4],[149.3,91.7],[136.5,92.7],[11.7,92.9],[7.5,92.0],[5.0,90.2],[4.6,88.6]],"high":[[176.6,78.1],[174.7,81.2],[166.7,89.6],[161.4,94.0],[155.2,97.9],[146.1,101.8],[139.5,103.5],[131.3,104.2],[12.5,104.4],[9.8,103.7],[6.9,101.2],[4.4,90.0]]},"bottom":[[221.4,8.7],[212.3,8.9],[211.4,9.4],[175.6,7.9],[69.9,9.8],[67.4,10.3],[30.8,9.4],[16.6,12.1],[10.0,12.2],[1.7,14.4]],"roofSpan":{"std":[12,136],"high":[13,150]},"win":{"top":79.0,"rearEdge":141.5,"belt":[[141.7,52.0],[186.8,46.5]]},"seams":{"bpillar":136.5,"slider":76.3,"track":[12.0,76.3,50.0],"doorFront":[[193.0,49.0],[180.0,28.0]]},"cargo":[[12.0,74.0,80.0,50.0],[78.5,133.0,80.0,50.0]],"handles":[[140.0,150.0,45.0],[126.0,136.0,45.0]],"mirror":[173.8,179.5,49.0,63.0],"creases":[[[12.0,41.0],[130.0,40.6],[176.0,35.5]],[[66.0,30.0],[176.0,30.0]],[[30.0,31.5],[45.0,34.5],[66.0,33.5]]],"head":[[232.0,41.4],[223.0,46.0],[207.5,40.8],[208.5,35.0],[225.0,33.0]],"fog":[215.0,226.0,20.0,25.5],"fbump":[[196.0,8.6],[196.0,20.0],[208.0,23.5],[235.3,26.2],[235.3,15.5],[234.2,12.8],[230.3,10.8],[224.5,9.8]],"rbump":[[1.9,14.2],[0.1,15.5],[0.1,19.8],[30.0,20.5],[30.8,9.4],[16.6,12.1],[10.0,12.2]],"tail":[[1.9,58.0],[6.3,58.0],[6.9,86.0],[4.0,86.0]],"marker":[15.6,23.0]},"promaster":{"L":236.7,"wb":159,"wheels":[40.6,199.6],"tire":14.6,"arch":16.0,"flare":19.5,"rocker":10.6,"ws":[[210.9,51.8],[179.3,80.7]],"rear":[[0.6,11.9],[-0.3,12.9],[-0.3,15.3],[0.6,16.5],[0.0,20.8],[-0.1,28.8],[0.4,31.6],[1.4,32.2],[1.5,58.9],[1.5,70.6],[3.2,74.6]],"front":[[210.9,51.8],[223.8,48.5],[227.3,45.1],[230.0,40.8],[230.6,38.6],[232.8,36.5],[235.5,27.0],[236.1,22.7],[237.0,20.8],[237.0,16.5],[235.7,13.8],[236.0,11.3],[233.3,10.7]],"roofs":{"low":[[179.3,80.7],[174.5,85.0],[170.4,87.5],[165.0,90.8],[161.0,92.4],[156.8,92.7],[9.1,92.7],[7.2,92.1],[5.9,90.5]],"high":[[179.3,80.7],[173.5,86.2],[170.0,91.0],[167.5,96.5],[164.5,101.0],[160.5,103.3],[154.0,104.0],[9.1,104.0],[6.8,103.3],[5.6,101.3],[3.6,86.0]]},"bottom":[[218.7,9.8],[214.9,10.4],[184.9,10.4],[181.1,9.7],[175.0,10.6],[57.6,10.6],[25.3,11.5],[4.6,11.6],[0.0,12.5]],"roofSpan":{"low":[10,156.0],"high":[10,154.0]},"win":{"top":76.0,"rearEdge":153.0,"belt":[[153.0,50.0],[195.0,46.0]]},"seams":{"bpillar":150.5,"slider":93.5,"track":[4.0,93.5,78.6],"doorFront":[[203.0,47.0],[183.0,30.0]]},"cargo":[[8.0,92.0,75.0,50.0],[95.5,149.0,75.0,50.0]],"handles":[[154.0,160.0,45.0],[138.0,144.0,45.0]],"mirror":[181.8,189.3,47.5,61.5],"strip":[3.0,228.0,35.0,39.0],"creases":[[[3.0,56.5],[151.0,56.5]]],"head":[[228.2,44.3],[223.8,48.4],[209.5,49.4],[207.5,44.5],[215.5,38.5],[230.2,40.2]],"fog":[223.0,232.0,21.0,27.0],"fbump":[[214.0,9.6],[214.5,29.5],[222.5,33.0],[232.8,36.5],[235.5,27.0],[236.1,22.7],[237.0,20.8],[237.0,16.5],[235.7,13.8],[236.0,11.3],[233.3,10.7]],"rbump":[[0.6,11.9],[-0.3,12.9],[-0.3,20.5],[26.0,20.5],[25.3,11.5],[4.6,11.6]],"tail":[[-0.1,28.8],[3.6,29.2],[3.8,48.0],[1.4,48.0]],"marker":[12.0,22.0]}};
 const GY = 186; // ground line in side view
 // side-view geometry for each base; the vehicle faces right
 function geom(c) {
@@ -2628,6 +2635,7 @@ function geom(c) {
     g.win = null; g.sticker = [X(30), Y(40)];
     g.wheels = S.wheels.map(X); g.R = Rt;
     g.lights = null;
+    g.v3 = { S, X, Y, k, rv, roofH, wsx, inset, arcPts, POP, span, up };
     if (POP) { const xs = X(span[1] - 6), xe = X(span[0] + 4), roof = Y(roofH); g.pop = { xs, xe, roof, cap: 8 * k, up: c.pop === 'up', style: c.popStyle === 'lift' ? 'lift' : 'tilt' };
       g.roofs = [[xe + 6, xs - 8, roof - 8 * k]]; g.awY = roof; }
   } else if (b === 'classc') {
@@ -2849,12 +2857,13 @@ function rigOpen() {
   el = document.createElement('div'); el.id = 'vlRig'; el.className = 'vlr'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Build your rig');
   document.body.appendChild(el); rigDraw(); setTimeout(() => { const f = el.querySelector('.vlr-f button'); if (f) f.focus(); }, 30);
 }
-function rigClose() { const el = document.getElementById('vlRig'); if (el) el.remove(); rigDraft = null; }
+function rigClose() { rig3dDispose(); const el = document.getElementById('vlRig'); if (el) el.remove(); rigDraft = null; }
 const bName = k => (BASES.find(b => b[0] === k) || BASES[0])[1];
 function rigPreview() {
   const el = document.getElementById('vlRig'); if (!el || !rigDraft) return;
   const c = rigDraft;
   el.querySelector('.vlr-side').innerHTML = sideSVG(c);
+  rig3dShow(c);
   el.querySelector('.vlr-top').innerHTML = topSVG(c);
   el.querySelector('.vlr-nm').textContent = c.name || 'Your rig';
   const gear = [c.rack && 'roof rack', (c.rtt || c.base === 'rtt') && 'roof tent', c.solar && 'solar', c.kayak && 'kayak', c.bikes && 'bikes', c.awning !== 'none' && 'awning', c.ladder && 'ladder', c.spare && 'spare carrier', c.light && 'light bar'].filter(Boolean);
@@ -2866,7 +2875,7 @@ function rigDraw() {
   const seg = (k, opts) => `<span class="vlr-seg" role="group">${opts.map(([v, l]) => `<button type="button" data-rk="${k}" data-rv="${esc(v)}" aria-pressed="${String(c[k]) === String(v)}">${esc(l)}</button>`).join('')}</span>`;
   const ck = (k, l) => `<label><input type="checkbox" data-rc="${k}"${c[k] ? ' checked' : ''}> ${esc(l)}</label>`;
   el.innerHTML = `<div class="vlr-in">
-  <div class="vlr-pv"><h3>Your rig</h3><div class="vlr-side"></div><div class="vlr-row2"><div class="vlr-top" title="How it looks on the map"></div><div><div class="vlr-nm"></div><div class="vlr-spec"></div><div class="vlr-note" style="margin-top:6px">The top view is your marker in Preview trip. Length also sets "My rig" in the campground filters.</div></div></div></div>
+  <div class="vlr-pv"><div class="vlr-pvh"><h3>Your rig</h3><span class="vlr-seg vlr-vt" role="group" aria-label="Preview"><button type="button" data-r3="3d" aria-pressed="${rig3dMode === '3d'}">3D</button><button type="button" data-r3="side" aria-pressed="${rig3dMode !== '3d'}">Side view</button></span></div><div class="vlr-3d"${rig3dMode === '3d' ? '' : ' hidden'}></div><div class="vlr-side"${rig3dMode === '3d' ? ' hidden' : ''}></div><div class="vlr-row2"><div class="vlr-top" title="How it looks on the map"></div><div><div class="vlr-nm"></div><div class="vlr-spec"></div><div class="vlr-note" style="margin-top:6px">The top view is your marker in Preview trip. Length also sets "My rig" in the campground filters.</div></div></div></div>
   <div class="vlr-f"><h2>Build your rig</h2>
    <fieldset class="vlr-g"><legend>Vehicle</legend><div class="vlr-chips">${BASES.map(([k, n]) => `<button type="button" data-rk="base" data-rv="${k}" aria-pressed="${c.base === k}" title="${esc(n)}">${baseIcon(k)}<span>${esc(n.replace(/-style/, ''))}</span></button>`).join('')}</div></fieldset>
    ${['transit', 'sprinter', 'promaster'].includes(c.base) ? `<div class="vlr-two"><fieldset class="vlr-g"><legend>Pop-top</legend>${seg('pop', [['none', 'None'], ['down', 'Closed'], ['up', 'Open']])}</fieldset>${c.pop !== 'none' ? `<fieldset class="vlr-g"><legend>Opens by</legend>${seg('popStyle', [['tilt', 'Tilting up'], ['lift', 'Lifting straight up']])}</fieldset>` : ''}</div>
@@ -2919,7 +2928,201 @@ function rigSave(c) {
   rigClose(); rigCb.forEach(f => { try { f(v); } catch (e) {} });
   try { window.dispatchEvent(new CustomEvent('vl-rig', { detail: v })); } catch (e) {}
 }
-window.VLRig = { get: rigGet, set: rigSave, sideSVG, topSVG, open: rigOpen, close: rigClose, onChange: f => rigCb.push(f), button: (label) => `<button type="button" class="vlp-btn ghost" data-vlrig>${esc(label || '🚐 My rig')}</button>` };
+/* =====================  3D RIG (three.js, loaded the first time the 3D view opens)  ===================== */
+const LIB3 = (window.LOOPS_LIB || 'lib/') + 'rig3d-three.js';
+let T3p = null;
+const loadThree = () => T3p || (T3p = import(new URL(LIB3, document.baseURI).href).catch(e => { T3p = null; throw e; }));
+const WID = { transit: 81, sprinter: 79.7, promaster: 82.7, classb: 79.7, classc: 94, suv: 76, camper: 80, rtt: 80, teardrop: 72 };
+// SVG path (absolute M/L/H/V/Q/C/Z) to polygons
+function pathPolys(d) {
+  const t = String(d).match(/[MLHVQCZ]|-?\d*\.?\d+(?:e-?\d+)?/gi) || [], out = []; let i = 0, cmd = '', cur = null, px = 0, py = 0;
+  const n = () => +t[i++];
+  while (i < t.length) {
+    if (/^[MLHVQCZ]$/i.test(t[i])) { cmd = t[i++].toUpperCase(); if (cmd === 'Z') { if (cur && cur.length > 2) out.push(cur); cur = null; continue; } }
+    if (cmd === 'M') { if (cur && cur.length > 2) out.push(cur); px = n(); py = n(); cur = [[px, py]]; cmd = 'L'; }
+    else if (cmd === 'L') { px = n(); py = n(); cur.push([px, py]); }
+    else if (cmd === 'H') { px = n(); cur.push([px, py]); }
+    else if (cmd === 'V') { py = n(); cur.push([px, py]); }
+    else if (cmd === 'Q') { const ax = n(), ay = n(), x = n(), y = n(); for (let s = 1; s <= 6; s++) { const u = s / 6, a = (1 - u) ** 2, b = 2 * (1 - u) * u, c = u * u; cur.push([a * px + b * ax + c * x, a * py + b * ay + c * y]); } px = x; py = y; }
+    else if (cmd === 'C') { const ax = n(), ay = n(), bx = n(), by = n(), x = n(), y = n(); for (let s = 1; s <= 8; s++) { const u = s / 8, v = 1 - u; cur.push([v ** 3 * px + 3 * v * v * u * ax + 3 * v * u * u * bx + u ** 3 * x, v ** 3 * py + 3 * v * v * u * ay + 3 * v * u * u * by + u ** 3 * y]); } px = x; py = y; }
+    else i++;
+  }
+  if (cur && cur.length > 2) out.push(cur);
+  // drop repeated points (ExtrudeGeometry dislikes zero-length edges)
+  return out.map(p => p.filter((q, j) => !j || Math.hypot(q[0] - p[j - 1][0], q[1] - p[j - 1][1]) > .05));
+}
+function creased(T, geo, ang) {
+  const p = geo.attributes.position, n = p.count, fn = new Float32Array(n * 3), cos = Math.cos(ang || .7);
+  for (let i = 0; i + 2 < n; i += 3) { const ax = p.getX(i), ay = p.getY(i), az = p.getZ(i), bx = p.getX(i + 1) - ax, by = p.getY(i + 1) - ay, bz = p.getZ(i + 1) - az, cx2 = p.getX(i + 2) - ax, cy2 = p.getY(i + 2) - ay, cz2 = p.getZ(i + 2) - az;
+    let nx = by * cz2 - bz * cy2, ny = bz * cx2 - bx * cz2, nz = bx * cy2 - by * cx2; const L = Math.hypot(nx, ny, nz) || 1; nx /= L; ny /= L; nz /= L; for (let j = 0; j < 3; j++) { fn[(i + j) * 3] = nx; fn[(i + j) * 3 + 1] = ny; fn[(i + j) * 3 + 2] = nz; } }
+  const map = new Map(); for (let i = 0; i < n; i++) { const k = Math.round(p.getX(i) * 8) + ',' + Math.round(p.getY(i) * 8) + ',' + Math.round(p.getZ(i) * 8); let a = map.get(k); if (!a) map.set(k, a = []); a.push(i); }
+  const out = new Float32Array(n * 3);
+  map.forEach(ids => ids.forEach(i => { let sx = 0, sy = 0, sz = 0; ids.forEach(j => { if (fn[i * 3] * fn[j * 3] + fn[i * 3 + 1] * fn[j * 3 + 1] + fn[i * 3 + 2] * fn[j * 3 + 2] >= cos) { sx += fn[j * 3]; sy += fn[j * 3 + 1]; sz += fn[j * 3 + 2]; } }); const L = Math.hypot(sx, sy, sz) || 1; out[i * 3] = sx / L; out[i * 3 + 1] = sy / L; out[i * 3 + 2] = sz / L; }));
+  geo.setAttribute('normal', new T.Float32BufferAttribute(out, 3));
+}
+function build3D(T, c) {
+  c = Object.assign({}, DEF, c || {});
+  const g = geom(c), grp = new T.Group(), cx = (Math.min(g.rear, g.trailer ? 30 : g.rear) + g.front) / 2;
+  const wx = x => x - cx, wy = y => GY - y, W = (WID[c.base] || 80) * 1.25, hw = W / 2;
+  const disp = []; const keep = o => { disp.push(o); return o; };
+  const std = (color, o) => keep(new T.MeshStandardMaterial(Object.assign({ color, roughness: .5, metalness: .05 }, o || {})));
+  const mBody = std(c.color, { roughness: .38, metalness: .12 }), mDark = std('#25282b', { roughness: .8 }), mGlass = std('#18242c', { roughness: .05, metalness: .4, side: T.DoubleSide });
+  const mLite = std('#fff3d2', { emissive: '#fff0c0', emissiveIntensity: .35, roughness: .2 }), mRed = std('#c2302b', { emissive: '#7a1410', emissiveIntensity: .4, roughness: .3 });
+  const mTire = std('#1c1d1f', { roughness: .92 }), mHub = std(c.wheels === 'stock' ? '#b9bec2' : '#2b2e31', { roughness: .35, metalness: .7 }), mSeam = std('#1d1f21', { roughness: .9, transparent: true, opacity: .55 });
+  const add = (m, cast = true) => { m.castShadow = cast; m.receiveShadow = true; grp.add(m); return m; };
+  const shape = pts => new T.Shape(pts.map(([x, y]) => new T.Vector2(wx(x), wy(y))));
+  const ext = (pts, depth, bev, mat, z0, deform) => {
+    const d = Math.max(.2, depth - 2 * bev), geo = keep(new T.ExtrudeGeometry(shape(pts), { depth: d, bevelEnabled: bev > 0, bevelThickness: bev, bevelSize: bev, bevelOffset: -bev, bevelSegments: bev > 0 ? 4 : 0, curveSegments: 4, steps: 1 }));
+    geo.translate(0, 0, (z0 || 0) - d / 2); if (deform) deform(geo); if (geo.index) geo.computeVertexNormals(); else creased(T, geo, .72); return add(new T.Mesh(geo, mat));
+  };
+  const box = (x1, x2, y1, y2, z1, z2, mat, cast = true) => { const m = add(new T.Mesh(keep(new T.BoxGeometry(Math.abs(x2 - x1) || .5, Math.abs(y2 - y1) || .5, Math.abs(z2 - z1) || .5)), mat), cast); m.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2); return m; };
+  const decal = (pts, z, mat) => { const geo = keep(new T.ShapeGeometry(shape(pts))); const m = add(new T.Mesh(geo, mat), false); m.position.z = z; return m; };
+  const quad = (a, b, cc, d, mat) => { const geo = keep(new T.BufferGeometry()); geo.setAttribute('position', new T.Float32BufferAttribute([...a, ...b, ...cc, ...a, ...cc, ...d], 3)); geo.computeVertexNormals(); return add(new T.Mesh(geo, mat), false); };
+  // paint bands (stripes, two-tone) by clipping copies of the body mesh to height ranges
+  const bands = (() => { const by = wy(g.beltY); if (c.stripe === 'belt') return [[-1e4, by - 1, c.color], [by - 1, by + 6, c.stripeColor], [by + 6, 1e4, c.color]]; if (c.stripe === 'two') return [[-1e4, by - 5, c.stripeColor], [by - 5, 1e4, c.color]];
+    if (c.stripe === 'retro') return [[-1e4, by - 12, c.color], [by - 12, by - 8, '#8a2f2b'], [by - 8, by - 4, '#c2502e'], [by - 4, by, '#e8b54a'], [by, 1e4, c.color]]; return null; })();
+  const bodyMesh = (pts, depth, bev, deform) => {
+    if (!bands) return ext(pts, depth, bev, mBody, 0, deform);
+    bands.forEach(([y1, y2, col]) => { const m = std(col, { roughness: .38, metalness: .12, clippingPlanes: [new T.Plane(new T.Vector3(0, 1, 0), -y1), new T.Plane(new T.Vector3(0, -1, 0), y2)] }); ext(pts, depth, bev, m, 0, deform); });
+  };
+  const V = g.v3;
+  if (V) {
+    const { S, X, Y, k } = V, P = pts => pts.map(([x, y]) => [X(x), Y(y)]);
+    const frontX = wx(X(S.L)), taperFrom = wx(X(S.ws[0][0] - 4)), taper = (geo) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); if (x > taperFrom) { const u = Math.min(1, (x - taperFrom) / (frontX - taperFrom)); p.setZ(i, p.getZ(i) * (1 - .1 * u * u)); } } };
+    // body from the measured outline (wheel openings already cut in)
+    const thin = (pts, md) => { const o = [pts[0]]; for (const q of pts.slice(1)) { const p0 = o[o.length - 1]; if (Math.hypot(q[0] - p0[0], q[1] - p0[1]) >= md) o.push(q); } while (o.length > 3 && Math.hypot(o[0][0] - o[o.length - 1][0], o[0][1] - o[o.length - 1][1]) < md) o.pop(); return o; };
+    const outlinePx = thin(pathPolys(g.clip)[0], 2.6); bodyMesh(outlinePx, W, 7, taper);
+    // dark liners in the wheel openings and a hint of chassis underneath
+    S.wheels.forEach(w => { const r = S.arch * k - .6, geo = keep(new T.CylinderGeometry(r, r, W - 8, 28, 1, true, Math.PI / 2, Math.PI)); geo.rotateX(Math.PI / 2); const m = add(new T.Mesh(geo, std('#121314', { side: T.DoubleSide, roughness: 1 })), false); m.position.set(wx(X(w)), wy(Y(S.tire)), 0); });
+    box(wx(X(S.wheels[0] + S.arch)), wx(X(S.wheels[1] - S.arch)), wy(Y(4)), wy(Y(S.rocker + .5)), -hw + 10, hw - 10, mDark);
+    // bumpers, lights (blocks that show on the side and wrap round the corner), grille
+    const nudge = (pts, dx) => P(pts).map(([x, y]) => [x + dx, y + .5]); // sit just proud of the body so the surfaces don't fight
+    ext(nudge(S.fbump, 1.2), W + 3, 2, mDark, 0, taper); ext(nudge(S.rbump, -1.2), W + 3, 2, mDark, 0);
+    [1, -1].forEach(sd => { ext(P(S.head), 20, 1, mLite, sd * (hw - 9.4), taper); ext(P(S.tail), 12, 1, mRed, sd * (hw - 5.6)); });
+    const gy = { transit: [27, 44], sprinter: [27.5, 40], promaster: [29, 45] }[V.S === VSPEC.transit ? 'transit' : V.S === VSPEC.sprinter ? 'sprinter' : 'promaster'];
+    const fxAt = h => { let best = S.front[0][0], bd = 1e9; S.front.forEach(([x, y]) => { const dd = Math.abs(y - h); if (dd < bd) { bd = dd; best = x; } }); return best; };
+    const gx = wx(X(fxAt((gy[0] + gy[1]) / 2))); box(gx - 3, gx + .8, wy(Y(gy[0])), wy(Y(gy[1])), -W * .3, W * .3, std('#202326', { roughness: .45, metalness: .35 }));
+    box(gx - 1.5, gx + 1.2, wy(Y(gy[0] + 1)), wy(Y(gy[0] + 1.8)), -W * .28, W * .28, std('#8d9296', { metalness: .8, roughness: .25 }));
+    // windshield: a glass quad following the measured rake
+    const [wb, wt] = S.ws, n = (() => { const dx = X(wt[0]) - X(wb[0]), dy = Y(wt[1]) - Y(wb[1]); const L = Math.hypot(dx, dy); return [-dy / L * .7, -dx / L * .7]; })();
+    const A = [wx(X(wb[0])) + n[0], wy(Y(wb[1])) + n[1]], B = [wx(X(wt[0])) + n[0], wy(Y(wt[1])) + n[1]], zw = hw - 7;
+    quad([A[0], A[1], -zw], [A[0], A[1], zw], [B[0], B[1], zw], [B[0], B[1], -zw], mGlass);
+    // rear door glass (two panes), following the rear wall's lean
+    const rxAt = h => { let best = S.rear[0][0], bd = 1e9; S.rear.forEach(([x, y]) => { const dd = Math.abs(y - h); if (dd < bd) { bd = dd; best = x; } }); return best; };
+    const rt = Math.min(V.roofH - 6, 78), rb = 52; [[-hw + 9, -2.5], [2.5, hw - 9]].forEach(([z1, z2]) => { const xa = wx(X(rxAt(rb))) - .7, xb = wx(X(rxAt(rt))) - .7; quad([xa, wy(Y(rb)), z1], [xa, wy(Y(rb)), z2], [xb, wy(Y(rt)), z2], [xb, wy(Y(rt)), z1], mGlass); });
+    // side glass, seams, handles, mirrors, strip on both sides
+    const Wn = S.win, win = P([[Wn.rearEdge, Wn.top], [V.wsx(Wn.top) - V.inset, Wn.top], [V.wsx(S.ws[0][1] + 1) - V.inset, S.ws[0][1] + 1], Wn.belt[1], Wn.belt[0]]);
+    const cargo = c.windows > 0 ? (c.windows >= 2 ? S.cargo : [S.cargo[1]]) : [];
+    const sm = S.seams, topAt = V.roofH - 2.5;
+    [1, -1].forEach(sd => {
+      const z = sd * (hw + .3);
+      decal(win, z, mGlass);
+      cargo.forEach(([a1, a2, t, bb]) => decal(P([[a1, bb], [a2, bb], [a2, t], [a1, t]]), z, mGlass));
+      [sm.bpillar, sm.slider].forEach(sx => box(wx(X(sx)) - .45, wx(X(sx)) + .45, wy(Y(S.rocker + 1.5)), wy(Y(topAt)), z - .25, z + .25, mSeam, false));
+      box(wx(X(sm.track[0])), wx(X(sm.track[1])), wy(Y(sm.track[2])) - .45, wy(Y(sm.track[2])) + .45, z - .25, z + .25, mSeam, false);
+      S.handles.forEach(([h1, h2, hy]) => box(wx(X(h1)), wx(X(h2)), wy(Y(hy)) - 1.6, wy(Y(hy)) + 1.6, z, z + sd * 1.4, mDark, false));
+      if (S.strip) box(wx(X(S.strip[0])), wx(X(S.strip[1])), wy(Y(S.strip[2])), wy(Y(S.strip[3])), z - .5, z + sd * 1.2, mDark, false);
+      const mr = S.mirror; box(wx(X(mr[0])), wx(X(mr[1])), wy(Y(mr[2])), wy(Y(mr[3])), sd * (hw + 4), sd * (hw + 11), mDark);
+      box(wx(X(mr[0])) - 1, wx(X(mr[0])) + 4, wy(Y(mr[2] + 3)) - 1.2, wy(Y(mr[2] + 3)) + 1.2, sd * hw, sd * (hw + 5), mDark, false);
+      box(wx(X(S.fog[0])), wx(X(S.fog[1])), wy(Y(S.fog[2])), wy(Y(S.fog[3])), sd * (hw - 13), sd * (hw - 3), mLite, false);
+    });
+    if (c.base === 'classb') { const r0 = V.span; ext(P([[r0[0] - 4, V.roofH - 1], [r0[0] + 8, V.roofH + 3.5], [r0[1] - 10, V.roofH + 3.5], [r0[1] + 14, V.roofH - 3]]), W - 4, 3, std(shade(c.color, .12), { roughness: .5 })); }
+  } else {
+    // other vehicles: extrude their side outline (pickup cab + bed, SUV, Class C box and cab, car + teardrop)
+    const polys = pathPolys(g.clip);
+    if (c.base === 'classc' && polys.length > 1) { ext(polys[0], W + 10, 4, std('#f1ede2', { roughness: .55 })); ext(polys[1], W - 6, 4, mBody); }
+    else polys.forEach(p => bodyMesh(p, W, 4));
+    if (g.camper && c.base === 'camper') { const m = g.camper.match(/ d="([^"]+)"/); if (m) pathPolys(m[1]).forEach(p => ext(p, W + 14, 3, std('#efe9da', { roughness: .55 }))); }
+    if (g.trailer) { const m = g.trailer.match(/<path d="([^"]+)" fill="#c9cdd1"/); if (m) pathPolys(m[1]).forEach(p => ext(p, 74, 6, std('#c9cdd1', { roughness: .3, metalness: .4 }))); const cm = g.trailer.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/); if (cm) { const r = +cm[3], geo = keep(new T.CylinderGeometry(r, r, 76, 24)); geo.rotateX(Math.PI / 2); const t = add(new T.Mesh(geo, mTire)); t.position.set(wx(+cm[1]), wy(+cm[2]), 0); } }
+    const gl = (g.glass.match(/<path d="([^"]+)"(?! class)/g) || []).map(x => x.match(/d="([^"]+)"/)[1]);
+    [1, -1].forEach(sd => gl.forEach(dd => pathPolys(dd).forEach(p => decal(p, sd * (hw + .3), mGlass))));
+    box(wx(g.front) - 4, wx(g.front) + 1.5, wy(g.bot), wy(g.bot - 12), -hw - 1, hw + 1, mDark); box(wx(g.rear) - 1.5, wx(g.rear) + 4, wy(g.bot), wy(g.bot - 12), -hw - 1, hw + 1, mDark);
+  }
+  // wheels: tire, rim and hub on each side
+  const tw = Math.max(11, W * .12), R = g.R;
+  g.wheels.forEach(x => [1, -1].forEach(sd => {
+    const tg = keep(new T.CylinderGeometry(R, R, tw, 32)); tg.rotateX(Math.PI / 2); const t = add(new T.Mesh(tg, mTire)); t.position.set(wx(x), R, sd * (hw - tw / 2 - 1));
+    const hg = keep(new T.CylinderGeometry(R * .56, R * .56, tw + .8, 20)); hg.rotateX(Math.PI / 2); const h = add(new T.Mesh(hg, mHub), false); h.position.set(wx(x), R, sd * (hw - tw / 2 - 1));
+    const cg = keep(new T.CylinderGeometry(R * .16, R * .16, tw + 1.6, 12)); cg.rotateX(Math.PI / 2); const cap = add(new T.Mesh(cg, mDark), false); cap.position.set(wx(x), R, sd * (hw - tw / 2 - 1));
+  }));
+  // roof gear (rides on a pop-top when it is open)
+  const roofT = g.roofs[0], rg = new T.Group(); grp.add(rg);
+  const rbox = (x1, x2, y1, y2, z1, z2, mat) => { const m = new T.Mesh(keep(new T.BoxGeometry(Math.abs(x2 - x1) || .5, Math.abs(y2 - y1) || .5, Math.abs(z2 - z1) || .5)), mat); m.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2); m.castShadow = true; rg.add(m); return m; };
+  if (g.pop) { const p = g.pop, capPts = [[p.xe, p.roof], [p.xe, p.roof - p.cap + 3], [p.xe + 4, p.roof - p.cap], [p.xs - 16, p.roof - p.cap], [p.xs - 4, p.roof - p.cap + 2], [p.xs + 3, p.roof - 1.5], [p.xs + 3, p.roof]];
+    const capM = new T.Mesh(keep(new T.ExtrudeGeometry(shape(capPts), { depth: W - 10, bevelEnabled: true, bevelThickness: 2, bevelSize: 2, bevelOffset: -2, bevelSegments: 2 })), std(shade(c.color, .06), { roughness: .4 })); capM.geometry.translate(0, 0, -(W - 10) / 2); capM.castShadow = true; rg.add(capM);
+    const canvas = std('#6f7458', { roughness: .95 }), mesh = std('#2a2e22', { roughness: 1 });
+    if (p.up && p.style === 'lift') { const L = 27; rg.position.y = L; const cb = box(wx(p.xe + 2), wx(p.xs), wy(p.roof), wy(p.roof) + L, -hw + 6, hw - 6, canvas); [1, -1].forEach(sd => [[.12, .38], [.55, .82]].forEach(([f1, f2]) => { const a1 = wx(p.xe + (p.xs - p.xe) * f1), a2 = wx(p.xe + (p.xs - p.xe) * f2); box(a1, a2, wy(p.roof) + 5, wy(p.roof) + L - 6, sd * (hw - 6), sd * (hw - 5.6), mesh, false); })); }
+    else if (p.up) { const run = p.xs - p.xe, th = Math.atan(38 / run), hx = wx(p.xs), hy = wy(p.roof); rg.position.set(hx, hy, 0); rg.rotation.z = -th; rg.children.forEach(m => { m.position.x -= hx; m.position.y -= hy; });
+      const tri = new T.Shape([new T.Vector2(hx, hy), new T.Vector2(wx(p.xe + 1), hy), new T.Vector2(hx - run * Math.cos(th), hy + run * Math.sin(th))]);
+      const tg = keep(new T.ExtrudeGeometry(tri, { depth: W - 12, bevelEnabled: false })); tg.translate(0, 0, -(W - 12) / 2); add(new T.Mesh(tg, canvas)); }
+    rg.userData.pivot = rg.rotation.z !== 0;
+  }
+  const off = rg.userData.pivot ? [-rg.position.x, -rg.position.y] : [0, rg.position.y ? 0 : 0];
+  const RX = x => wx(x) + off[0], RY = y => wy(y) + off[1];
+  if (roofT) {
+    const [ra, rb, ry0] = roofT, ry = RY(ry0), rack = c.rack || c.kayak || (c.rtt && c.base !== 'rtt') || (c.solar && c.base === 'suv'), tent = c.base === 'rtt' || c.rtt;
+    if (rack && c.base !== 'rtt') { [1, -1].forEach(sd => rbox(RX(ra), RX(rb), ry + 5, ry + 8, sd * (hw - 9), sd * (hw - 6), mDark)); for (let x = ra + 4; x < rb; x += 34) rbox(RX(x) - 1.5, RX(x) + 1.5, ry, ry + 8, -hw + 6, hw - 6, mDark); }
+    if (c.solar) { const x2 = tent ? ra + (rb - ra) * .45 : rb - 10; rbox(RX(ra + 6), RX(x2), ry + (rack ? 9 : 2), ry + (rack ? 12 : 5), -hw + 11, hw - 11, std('#1e3550', { roughness: .2, metalness: .5 })); }
+    if (tent) { const tx1 = c.base === 'rtt' ? ra + 2 : rb - Math.min(130, (rb - ra) * .6), tx2 = c.base === 'rtt' ? rb : rb - 6, ty = ry + (c.base === 'rtt' ? 0 : 7); rbox(RX(tx1), RX(tx2), ty, ty + 18, -hw + 4, hw - 4, std('#4a5054', { roughness: .7 })); rbox(RX(tx1) + 2, RX(tx2) - 2, ty + 7, ty + 10, -hw + 3.5, -hw + 4.5, std('#e8b54a')); }
+    if (c.kayak) { const ky = ry + (rack ? 9 : 2) + (tent && c.base !== 'rtt' ? 24 : 0), kx1 = ra - 6, kx2 = Math.min(rb + 26, g.front - 20), cg = keep(new T.CapsuleGeometry(5.5, Math.max(10, kx2 - kx1 - 11), 6, 12)); cg.rotateZ(Math.PI / 2); const km = new T.Mesh(cg, std('#e0703a', { roughness: .45 })); km.scale.set(1, .75, 1.25); km.position.set((RX(kx1) + RX(kx2)) / 2, ky + 5, hw - 22); km.castShadow = true; rg.add(km); }
+    if (c.light) rbox(RX(rb - 6), RX(rb - 2), ry + (rack ? 8 : 2), ry + (rack ? 13 : 7), -hw * .65, hw * .65, mLite);
+    if (c.ladder) { const lx = wx(g.rear) - 3; [6, 18].forEach(z => box(lx - 1, lx + 1, wy(g.bot - 8), wy(ry0 + 4), z, z + 2, mDark, false)); for (let y = wy(g.bot - 10); y < wy(ry0 + 4); y += 12) box(lx - 1, lx + 1, y, y + 1.6, 6, 20, mDark, false); }
+    const awY = wy(g.awY != null ? g.awY : ry0), aw = [Math.max(g.rear + 18, ra + 8), rb - 34];
+    if (c.awning === 'in' && c.base !== 'rtt') { const ag = keep(new T.CylinderGeometry(3.5, 3.5, aw[1] - aw[0], 12)); ag.rotateZ(Math.PI / 2); const am = add(new T.Mesh(ag, std('#6c7276', { roughness: .5 }))); am.position.set((wx(aw[0]) + wx(aw[1])) / 2, awY - 4, -hw - 4); }
+    if (c.awning === 'out' && c.base !== 'rtt') { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 8; const x2 = cv.getContext('2d'); for (let i = 0; i < 8; i++) { x2.fillStyle = i % 2 ? '#f4efe2' : c.stripeColor; x2.fillRect(i * 8, 0, 8, 8); } const tex = keep(new T.CanvasTexture(cv)); tex.colorSpace = T.SRGBColorSpace; tex.wrapS = T.RepeatWrapping; tex.repeat.set((aw[1] - aw[0]) / 64, 1);
+      const a1 = wx(aw[0]), a2 = wx(aw[1]), y1 = awY - 4, z1 = -hw - 2; quad([a1, y1, z1], [a2, y1, z1], [a2, y1 - 14, z1 - 70], [a1, y1 - 14, z1 - 70], keep(new T.MeshStandardMaterial({ map: tex, side: T.DoubleSide, roughness: .9 })));
+      [a1, a2].forEach(x => box(x - 1, x + 1, 0, y1 - 14, z1 - 71, z1 - 69, std('#6c7276'))); }
+    if (c.bikes) { const bx = wx(g.rear) - 8; box(bx - 34, bx + 8, wy(g.bot - 10) - 1.5, wy(g.bot - 10) + 1.5, -3, 3, mDark); [['#c2502e', -16], ['#2f6f9e', -30]].forEach(([col, dx]) => { const m = std(col, { roughness: .4 }); [-16, 16].forEach(z => { const tg = keep(new T.TorusGeometry(10, 1.2, 6, 20)); const t = add(new T.Mesh(tg, mTire)); t.position.set(bx + dx, wy(g.bot - 10) + 11, z); }); box(bx + dx - 1, bx + dx + 1, wy(g.bot - 10) + 8, wy(g.bot - 10) + 24, -16, 16, m); }); }
+    if (c.spare) { const sg = keep(new T.CylinderGeometry(15, 15, 9, 24)); sg.rotateZ(Math.PI / 2); const sp = add(new T.Mesh(sg, mTire)); sp.position.set(wx(g.rear) - 7, wy(g.beltY + 12), hw * .45); }
+  }
+  grp.userData.dispose = () => disp.forEach(o => { try { o.dispose(); } catch (e) {} });
+  return grp;
+}
+function makeViewer(T) {
+  const el = document.createElement('div'); el.className = 'vlr-3dv'; el.tabIndex = 0; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Your rig in 3D. Drag or use the arrow keys to turn it.');
+  const R = new T.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.localClippingEnabled = true;
+  el.appendChild(R.domElement); el.insertAdjacentHTML('beforeend', '<span class="vlr-3dh">Drag to turn · scroll to zoom</span>');
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 16 / 9, 5, 6000);
+  scene.add(new T.HemisphereLight(0xe3edf5, 0x4b3d2d, 1.35));
+  const sun = new T.DirectionalLight(0xffffff, 2.5); sun.position.set(-170, 330, -260); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -280, right: 280, top: 280, bottom: -280, near: 10, far: 1400 }); sun.shadow.bias = -.0006; scene.add(sun);
+  const fill = new T.DirectionalLight(0xffe9cc, .75); fill.position.set(240, 160, 260); scene.add(fill);
+  const ground = new T.Mesh(new T.CircleGeometry(360, 48), new T.ShadowMaterial({ opacity: .33 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  let obj = null, yaw = .62, pitch = .2, dist = 640, alive = true, dirty = true, last = 0, drag = null;
+  const tgt = new T.Vector3(0, 60, 0), auto = !RM();
+  const place = () => { cam.position.set(tgt.x + dist * Math.sin(yaw) * Math.cos(pitch), tgt.y + dist * Math.sin(pitch), tgt.z - dist * Math.cos(yaw) * Math.cos(pitch)); cam.lookAt(tgt); };
+  const size = () => { const w = el.clientWidth || 640, h = el.clientHeight || 360; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; };
+  const ro = new ResizeObserver(size); ro.observe(el);
+  el.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); el.classList.add('drag'); last = performance.now(); });
+  el.addEventListener('pointermove', e => { if (!drag) return; yaw -= (e.clientX - drag[0]) * .009; pitch = Math.max(.02, Math.min(1.1, pitch + (e.clientY - drag[1]) * .006)); drag = [e.clientX, e.clientY]; last = performance.now(); dirty = true; });
+  const up = () => { drag = null; el.classList.remove('drag'); last = performance.now(); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(320, Math.min(1300, dist * (1 + e.deltaY * .001))); last = performance.now(); dirty = true; }, { passive: false });
+  el.addEventListener('keydown', e => { const k = e.key; if (k === 'ArrowLeft') yaw += .15; else if (k === 'ArrowRight') yaw -= .15; else if (k === 'ArrowUp') pitch = Math.min(1.1, pitch + .08); else if (k === 'ArrowDown') pitch = Math.max(.02, pitch - .08); else return; e.preventDefault(); last = performance.now(); dirty = true; });
+  const loop = () => { if (!alive) return; requestAnimationFrame(loop); if (auto && !drag && performance.now() - last > 3000 && !document.hidden && el.isConnected) { yaw += .0035; dirty = true; } if (!dirty || !el.isConnected) return; dirty = false; place(); R.render(scene, cam); };
+  requestAnimationFrame(loop);
+  return { el,
+    set(c) { if (obj) { scene.remove(obj); obj.userData.dispose && obj.userData.dispose(); } obj = build3D(T, c); scene.add(obj); const bb = new T.Box3().setFromObject(obj), sz = bb.getSize(new T.Vector3()); tgt.set((bb.min.x + bb.max.x) / 2, sz.y * .42, 0); dist = Math.max(sz.x * 1.55, sz.y * 3.4, 380); dirty = true; },
+    snapshot() { place(); R.render(scene, cam); return R.domElement.toDataURL('image/png'); },
+    view(y, p) { yaw = y; if (p != null) pitch = p; last = performance.now() + 1e9; dirty = true; },
+    dispose() { alive = false; ro.disconnect(); if (obj) obj.userData.dispose && obj.userData.dispose(); ground.geometry.dispose(); ground.material.dispose(); R.dispose(); el.remove(); } };
+}
+let V3 = null, V3p = null, rig3dMode = ls.get('vl_rig3d', '3d');
+function rig3dShow(c) {
+  const el = document.getElementById('vlRig'); if (!el) return;
+  const host = el.querySelector('.vlr-3d'), side = el.querySelector('.vlr-side'); if (!host || !side) return;
+  const on = rig3dMode === '3d'; host.hidden = !on; side.hidden = on;
+  el.querySelectorAll('[data-r3]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r3 === rig3dMode)));
+  if (!on) return;
+  if (V3) { if (V3.el.parentNode !== host) host.appendChild(V3.el); V3.set(c); return; }
+  if (!host.querySelector('.vlr-3dl')) host.insertAdjacentHTML('beforeend', '<span class="vlr-3dl">Loading 3D…</span>');
+  V3p = V3p || loadThree().then(T => { V3 = makeViewer(T); return V3; });
+  window.__V3 = () => V3;
+  V3p.then(v => { const h = document.querySelector('#vlRig .vlr-3d'); if (!h || !rigDraft) return; const l = h.querySelector('.vlr-3dl'); if (l) l.remove(); h.appendChild(v.el); v.set(rigDraft); })
+    .catch(() => { V3p = null; rig3dMode = 'side'; const h = document.querySelector('#vlRig .vlr-3d'); if (h) { h.hidden = true; } const s2 = document.querySelector('#vlRig .vlr-side'); if (s2) s2.hidden = false; const t = document.querySelector('#vlRig [data-r3="3d"]'); if (t) { t.disabled = true; t.title = '3D view could not load here'; } });
+}
+function rig3dDispose() { if (V3) { V3.dispose(); V3 = null; } V3p = null; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-r3]'); if (!b || !rigDraft) return; rig3dMode = b.dataset.r3; ls.set('vl_rig3d', rig3dMode); rig3dShow(rigDraft); });
+window.VLRig = { _geom: c => geom(Object.assign({}, DEF, c)), _build3D: build3D, _loadThree: loadThree, _makeViewer: makeViewer, get: rigGet, set: rigSave, sideSVG, topSVG, open: rigOpen, close: rigClose, onChange: f => rigCb.push(f), button: (label) => `<button type="button" class="vlp-btn ghost" data-vlrig>${esc(label || '🚐 My rig')}</button>` };
 
 /* =====================  TRIP PREVIEW  ===================== */
 const KX = Math.cos(38.5 * Math.PI / 180);
