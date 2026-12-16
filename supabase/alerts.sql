@@ -51,4 +51,12 @@ end $$;
 revoke all on function public.unsubscribe(uuid) from public;
 grant execute on function public.unsubscribe(uuid) to anon, authenticated;
 
+-- ---------------------------------------------------------------- checker access
+-- The hourly checker signs in with the secret (service_role) key. That role skips row-level
+-- security, but newer projects don't grant it table access by default, so grant it here.
+grant usage on schema public to service_role;
+grant select, update on public.watches to service_role;
+grant select, insert on public.alert_log to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
 notify pgrst, 'reload schema';
