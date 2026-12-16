@@ -32,6 +32,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://teamfantasygriefers-beep.github.io/Van-Loops/"
 RG_MONTH = "https://www.recreation.gov/api/camps/availability/campground/{id}/month?start_date={y:04d}-{m:02d}-01T00%3A00%3A00.000Z"
 UA = "Mozilla/5.0 (compatible; LoopsAlerts/1.0; +https://teamfantasygriefers-beep.github.io/Van-Loops/)"
+# Supabase refuses secret keys from anything that looks like a browser, so its calls use a plain agent.
+DB_UA = "LoopsAlerts/1.0 (python-urllib; server)"
 PACE_S = 1.5            # pause between Recreation.gov requests
 MAX_FETCH = 240         # month requests per run
 MIN_GAP_H = 6           # at most one email per watch per 6 hours
@@ -228,7 +230,7 @@ class DB:
         self.url, self.key = url.rstrip("/"), key
 
     def _req(self, method, path, body=None, prefer=None):
-        h = {"apikey": self.key, "Content-Type": "application/json", "User-Agent": UA}
+        h = {"apikey": self.key, "Content-Type": "application/json", "User-Agent": DB_UA}
         if not self.key.startswith("sb_secret_"):          # legacy service_role JWT also goes in Authorization
             h["Authorization"] = f"Bearer {self.key}"
         if prefer:
