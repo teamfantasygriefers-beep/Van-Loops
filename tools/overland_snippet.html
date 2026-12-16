@@ -102,7 +102,7 @@
         <label><input type="checkbox" data-ovlonly${O.only ? ' checked' : ''}> Only what my vehicle can do</label>
         <label><input type="checkbox" data-ovlmap${O.onMap ? ' checked' : ''}> Show on trip map</label>
       </div>
-      ${l.map(([o, i]) => { const d = h && O.sort === 'near' ? mi(h[0], h[1], o.lon, o.lat) : null; return `<div class="ovlrow${canDo(o.tag) ? '' : ' no'}"><b>${esc(o.name)}</b><div class="m">${chip(o.tag)}${KINDS[o.kind] || ''} · ${ST[o.region] || o.region}${d != null && !o.approx ? ` · ${Math.round(d).toLocaleString()} mi away` : ''}${o.approx ? ' · approximate location' : ''} · ${fitTxt(o)}</div><div class="n">${esc(o.notes)}</div><div class="a">${o.approx ? '' : `<button data-ovlgo="${i}">Show on map</button>`}${srcs(o)}</div></div>`; }).join('') || '<p class="soft">Nothing matches those filters.</p>'}`;
+      ${l.map(([o, i]) => { const d = h && O.sort === 'near' ? mi(h[0], h[1], o.lon, o.lat) : null; return `<div class="ovlrow${canDo(o.tag) ? '' : ' no'}"><b>${esc(o.name)}</b><div class="m">${chip(o.tag)}${KINDS[o.kind] || ''} · ${ST[o.region] || o.region}${d != null && !o.approx ? ` · ${Math.round(d).toLocaleString()} mi away` : ''}${o.approx ? ' · approximate location' : ''} · ${fitTxt(o)}</div><div class="n">${esc(o.notes)}</div><div class="a">${o.approx ? '' : `<button data-ovlgo="${i}">Show on map</button>`}${srcs(o)}${window.VLStampBtn && o.lat != null ? window.VLStampBtn({ k: 'ov:' + o.id, n: o.name, t: o.kind === 'camp' ? 'camp' : 'ov', x: o.tag, ll: [o.lon, o.lat] }) : ''}</div></div>`; }).join('') || '<p class="soft">Nothing matches those filters.</p>'}`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-ovlveh],[data-ovlgo]'); if (!b) return;

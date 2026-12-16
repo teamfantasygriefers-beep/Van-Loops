@@ -73,7 +73,7 @@ h1 .from{font-size:.5em;font-weight:600;opacity:.8;letter-spacing:.02em;margin-l
 .legend .satl{margin-left:auto;color:var(--amb,#eab04a);font-weight:700}
 </style>
 <header class="top">
-  <h1>Loops <button type="button" class="vlp-btn ghost" data-vlrig style="font-size:13px;vertical-align:middle">🚐 My rig</button></h1>
+  <h1><a href="#home" class="vlhome" data-gohome title="Home" aria-label="Loops home">Loops</a> <button type="button" class="vlp-btn ghost" data-vlrig style="font-size:13px;vertical-align:middle">🚐 My rig</button> <button type="button" class="vlp-btn ghost vlpp-hb" data-vlpp>🏅 Passport</button></h1>
   <nav class="views" id="views" role="tablist" aria-label="Views"><button role="tab" data-view="loops" aria-selected="true">Trips</button><button role="tab" data-view="camps" aria-selected="false">Campsites by area</button><button role="tab" data-view="route" aria-selected="false">Build a route</button><button role="tab" data-view="itin" aria-selected="false">Itinerary</button><button role="tab" data-view="favs" aria-selected="false">★ Favorites and alerts</button></nav>
   <div class="seasons loopsOnly" id="seasons" role="group" aria-label="When are you going?"></div>
   <div class="plans loopsOnly" id="plans" role="group" aria-label="Choose a trip"></div>
@@ -238,11 +238,11 @@ function drawPanel() {
   if (T === 'hikes') { T = 'todo'; if (window.VLSetTF) window.VLSetTF('hike'); }
   if (T === 'history' && !(window.VLHistCount && window.VLHistCount(p, L))) T = 'plan';
   if (T === 'todo' && !(window.VLTodoCount && window.VLTodoCount(p, L))) T = 'plan';
-  panel.innerHTML = `<h2>${esc(p.name)}</h2><div class="tag">${esc(p.tag)}</div><button class="lnk favb" data-favplan="${p.key}">☆ Watch this trip for open campsites</button>${window.VLCustomBtn ? window.VLCustomBtn(p) : ''}${window.VLTools ? window.VLTools(p) : ''}
+  panel.innerHTML = `<h2>${esc(p.name)}</h2><div class="tag">${esc(p.tag)}</div><button class="lnk favb" data-favplan="${p.key}">☆ Watch this trip for open campsites</button>${window.VLCustomBtn ? window.VLCustomBtn(p) : ''}${window.VLTools ? window.VLTools(p) : ''}${window.VLStampTrip ? window.VLStampTrip(p) : ''}
     <div class="chips"><span class="chip">${esc(p.nights)}</span><span class="chip">Best: ${esc(p.month)}</span><span class="chip ${p.warn ? 'warn' : ''}">${esc(p.chip)}</span></div>
     <p class="why">${esc(p.why)}</p>${S !== 'all' ? `<div class="snote"><b>${RL[p.season[S][0]]} in ${SEAS.find(x => x[0] === S)[1]}:</b> ${esc(p.season[S][1])}</div>` : `<div class="snote"><b>By season:</b> ${SEAS.slice(1).map(([k, l]) => `${l}: ${RL[p.season[k][0]]}`).join(' · ')}</div>`}
     <ol class="legs">${p.legs.map((x, i) => `<li><button data-leg="${i}" aria-current="${i === L}"><span class="n ${i === p.legs.length - 1 ? 'h' : ''}">${i === p.legs.length - 1 ? '★' : i + 1}</span><span><b>${esc(x.to)}</b><br><small>${esc(window.VLDays ? window.VLDays(p, i) : x.days)}</small></span><small class="${window.VLDriveCls ? window.VLDriveCls(x.drive) : ''}">${esc(x.drive.split(' · ')[0])}</small></button></li>`).join('')}</ol>
-    <div class="detail"><h3>${esc(g.frm)} → ${esc(g.to)}</h3><div class="dd">${esc(window.VLDays ? window.VLDays(p, L) : g.days)}</div><div class="tabs" role="tablist"><button role="tab" data-tab="plan" aria-selected="${T === 'plan'}">Day plan</button>${window.VLTodoCount && window.VLTodoCount(p, L) ? `<button role="tab" data-tab="todo" aria-selected="${T === 'todo'}">Things to do (${window.VLTodoCount(p, L)})</button>` : ''}${window.VLHistCount && window.VLHistCount(p, L) ? `<button role="tab" data-tab="history" aria-selected="${T === 'history'}">History (${window.VLHistCount(p, L)})</button>` : ''}${window.VLDayTab ? `<button role="tab" data-tab="days" aria-selected="${T === 'days'}">Day by day</button>` : ''}</div>${T === 'days' && window.VLDayTab ? window.VLDayTab(p, L) : T === 'history' && window.VLHistTab ? window.VLHistTab(p, L) : T === 'todo' && window.VLTodoTab ? window.VLTodoTab(p, L) : T === 'hikes' ? hikesHtml : `${window.VLPlanDL ? window.VLPlanDL(p, L, g, last, K) : `<dl>${window.VLStartRow ? window.VLStartRow(p, L) : ''}${window.VLMust ? window.VLMust(p, L) : ''}${window.VLForum ? window.VLForum(p, L) : ''}${rows}</dl>`}${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}`}
+    <div class="detail"><h3>${esc(g.frm)} → ${esc(g.to)}</h3><div class="dd">${esc(window.VLDays ? window.VLDays(p, L) : g.days)}</div>${window.VLStampLeg ? window.VLStampLeg(p, L) : ''}<div class="tabs" role="tablist"><button role="tab" data-tab="plan" aria-selected="${T === 'plan'}">Day plan</button>${window.VLTodoCount && window.VLTodoCount(p, L) ? `<button role="tab" data-tab="todo" aria-selected="${T === 'todo'}">Things to do (${window.VLTodoCount(p, L)})</button>` : ''}${window.VLHistCount && window.VLHistCount(p, L) ? `<button role="tab" data-tab="history" aria-selected="${T === 'history'}">History (${window.VLHistCount(p, L)})</button>` : ''}${window.VLDayTab ? `<button role="tab" data-tab="days" aria-selected="${T === 'days'}">Day by day</button>` : ''}</div>${T === 'days' && window.VLDayTab ? window.VLDayTab(p, L) : T === 'history' && window.VLHistTab ? window.VLHistTab(p, L) : T === 'todo' && window.VLTodoTab ? window.VLTodoTab(p, L) : T === 'hikes' ? hikesHtml : `${window.VLPlanDL ? window.VLPlanDL(p, L, g, last, K) : `<dl>${window.VLStartRow ? window.VLStartRow(p, L) : ''}${window.VLMust ? window.VLMust(p, L) : ''}${window.VLForum ? window.VLForum(p, L) : ''}${rows}</dl>`}${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}`}
     <div class="nav"><button data-step="-1" ${L === 0 ? 'disabled' : ''}>← Previous leg</button><button data-step="1" ${last ? 'disabled' : ''}>Next leg →</button></div></div>
     <div class="forum"><h3>${esc(p.forumTitle || 'What the forums say')}</h3>${list(p.forum)}</div>`;
   vlAnimPanel(panel);
@@ -555,6 +555,42 @@ body[data-view=camps] .plans,body[data-view=favs] .plans,body[data-view=route] .
 @media(max-width:640px){#tripbar{flex-wrap:wrap}#tripbar .tpnow{order:-1;flex-basis:100%}#tripbar .tpall{flex:1}#tripbar .tpnow b{font-size:15px}}
 .bcalw{margin:8px 0 12px}.bcal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.bcalt{width:100%;border-collapse:collapse;font-size:14px}.bcalt td,.bcalt th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}.bcalt td:first-child{white-space:nowrap;width:7.5em}.bcnt{font-size:12px;color:var(--amb)}.bok{color:#9fe08f}
 .rbx{margin:6px 0 10px}.rbx input{width:100%;margin-top:4px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}.rbxr{display:block;width:100%;text-align:left;padding:7px 9px;margin-top:4px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.rbxr small{display:block;color:var(--soft)}.rbxr:hover{border-color:var(--amb)}
+
+body[data-view=home] .loopsOnly,body[data-view=home] .plans{display:none!important}
+.vhome{padding:6px max(4vw,16px) 46px;max-width:1320px;margin:auto}
+.vhome .hhero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:end;margin:6px 0 18px}
+.vhome .hhero h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;margin:0;color:var(--cream,#f3e6c0)}
+.vhome .hhero p{font-size:17px;color:var(--soft);margin:10px 0 0;max-width:46ch}
+.vhome .hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.vhome .hgo{font:inherit;font-weight:800;font-size:16px;padding:11px 18px;border-radius:12px;border:2px solid var(--amb,#eab04a);background:var(--amb,#eab04a);color:#2b1d0f;cursor:pointer}
+.vhome .hgo.alt{background:transparent;color:var(--ink)}
+.vhome .hpass{justify-self:end;display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(var(--wood,#4a3423),var(--wood2,#3c2a1c));border:2px solid var(--amb,#eab04a);border-radius:14px;padding:10px 16px 10px 12px;cursor:pointer;max-width:100%}
+.vhome .hpass svg{width:54px;height:61px;flex:0 0 auto}
+.vhome .hpass b{display:block;font-size:19px;font-family:"Zilla Slab",Georgia,serif}
+.vhome .hpass span{display:block;font-size:13px;color:var(--soft)}
+.vhome .htiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.vhome .htile{grid-column:span 2}
+.vhome .htile div b,.vhome .htile div span{display:block}
+.vhome .htile{font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px 16px 15px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),transparent),var(--card);color:var(--ink);cursor:pointer;text-decoration:none;position:relative;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.vhome .htile:hover{border-color:var(--amb,#eab04a);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.vhome .htile .i{font-size:24px;line-height:1}
+.vhome .htile b{font-family:"Zilla Slab",Georgia,serif;font-size:19px;color:var(--cream,#f3e6c0)}
+.vhome .htile span{font-size:13.5px;color:var(--soft);line-height:1.35}
+.vhome .htile.big{grid-column:span 3;flex-direction:row;align-items:center;gap:14px;border:2px solid var(--amb,#eab04a)}
+.vhome .htile.big .i{font-size:38px}
+.vhome .htile.big b{font-size:23px}
+.vhome .hshelf{margin:0 0 24px}
+.vhome .hshelf .hh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.vhome .hshelf h3{margin:0;font-size:21px;color:var(--amb,#eab04a)}
+.vhome .hshelf .hh span{color:var(--soft);font-size:14px}
+.vhome .hrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.vhome .hrow .plan{width:100%}
+.vhome .hlast{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-8px 0 22px;font-size:15px;color:var(--soft)}
+.vhome .hlast .plan{flex:0 1 340px}
+@media (max-width:900px){.vhome .htiles{grid-template-columns:repeat(2,minmax(0,1fr))}.vhome .htile{grid-column:span 1}.vhome .htile.big{grid-column:1/-1}.vhome .hhero{grid-template-columns:1fr}.vhome .hpass{justify-self:start}}
+@media (max-width:560px){.vhome .htile.big{grid-column:1/-1}.vhome .htile b{font-size:17px}.vhome .htile span{font-size:12.5px}.vhome .hrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.vhome .hrow .plan{flex:0 0 76%;scroll-snap-align:start}.vhome .hhero p{font-size:15.5px}}
+h1 .vlhome{color:inherit;text-decoration:none;cursor:pointer}
+h1 .vlhome:hover,h1 .vlhome:focus-visible{text-shadow:0 0 18px rgba(234,176,74,.55)}
 </style>
 <script>
 const wayBits = w => String(w || '').split(/;\s*/).map(x => x.trim()).filter(Boolean);
@@ -655,6 +691,12 @@ function todoItems(p, L) {
   return out;
 }
 window.VLSetTF = v => { TF = v; };
+const stampOf = (x, g) => { const sll = window.VLStopLL ? window.VLStopLL(g.to) : null, ll = x.lat != null ? [x.lon, x.lat] : sll;
+  if (x.src === 'tt') { const t = TT.T[x.i]; return { k: 'tt:' + t[0], n: t[0], t: 'do', c: t[1], ll }; }
+  if (x.src === 'hike') return { k: 'hk:' + x.title, n: x.title, t: 'hike', c: 'hike', ll, near: g.to };
+  if (x.src === 'hist') { const t = HI.T[x.i]; return { k: 'hi:' + t[0], n: t[0], t: 'hist', c: t[3], ll }; }
+  const tt = x.title.replace(/^(optional |easy |short )?(day trip|side trip|detour|bonus)\s*:\s*/i, ''), nm = tt.split(/\s*[:;(]|\s+(?:[—–-]|for|with|at sunset|at dusk|on the|via)\s+/i)[0].trim() || tt;
+  return { k: 'pk:' + x.title, n: nm.length > 70 ? nm.slice(0, 68) + '…' : nm, t: 'do', c: [...(x.cats || [])][0] || '', ll, near: g.to }; };
 window.VLTodoTab = (p, L) => {
   const g = p.legs[L], all = todoItems(p, L), it = itGet(p), days = it.days.map((d, i) => [d, i]).filter(([d]) => d.stop === L);
   let kidMode = true; try { kidMode = localStorage.getItem('hikeMode') !== 'adults'; } catch (e) {}
@@ -664,7 +706,7 @@ window.VLTodoTab = (p, L) => {
   const count = k => k === 'fish' ? fish : pick(k).length;
   if (TF !== 'all' && !count(TF) && !['bike', 'paddle'].includes(TF)) TF = 'all';
   const inDay = txt => { const x = days.find(([d]) => d.items.some(y => y.text === txt || y.text === 'Hike: ' + txt || y.text.startsWith(txt + ' ·') || y.text.includes(txt))); return x ? x[1] : -1; };
-  const addTo = x => { const key = x.src + ':' + (x.i != null ? x.i : x.n), at = inDay(x.title); return at >= 0 ? `<span class="tdin">✓ In day ${at + 1}</span>` : days.length ? `<span class="tdadd">Add to ${days.map(([d, di]) => `<button class="lnk" data-tdx="${esc(p.key)}|${di}|${L}|${esc(key)}">day ${di + 1}</button>`).join(' ')}</span>` : ''; };
+  const addTo = x => { const key = x.src + ':' + (x.i != null ? x.i : x.n), at = inDay(x.title); return (window.VLStampBtn ? window.VLStampBtn(stampOf(x, g)) : '') + (at >= 0 ? `<span class="tdin">✓ In day ${at + 1}</span>` : days.length ? `<span class="tdadd">Add to ${days.map(([d, di]) => `<button class="lnk" data-tdx="${esc(p.key)}|${di}|${L}|${esc(key)}">day ${di + 1}</button>`).join(' ')}</span>` : ''); };
   let h = `<p class="hkh">Everything to do around ${esc(g.to)}: hikes, our picks, park programs from the National Park Service, nearby sights with a short description from Wikipedia, history and fishing. Pick a kind of activity and add anything to a day of your trip.</p>
   <label class="tfsel">Show <select id="tfSel" aria-label="Kind of activity">${TCATS.map(([k, l]) => { const n = count(k); return (n || k === 'all' || k === 'bike' || k === 'paddle') ? `<option value="${k}"${TF === k ? ' selected' : ''}>${l}${n ? ` (${n})` : ''}</option>` : ''; }).join('')}</select></label>`;
   if (TF === 'fish') return h + fishHtml(p, L);
@@ -731,7 +773,7 @@ window.VLHistTab = (p, L) => {
   const g = p.legs[L], h = hiFor(p, L);
   const kinds = k => k.split('+').map(x => HKIND[x]).filter(Boolean).join(' · ');
   const li = (i, where) => { const t = HI.T[i], wiki = t[2] ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t[2].replace(/ /g, '_')) : '', mapu = `https://www.google.com/maps/search/?api=1&query=${t[5]},${t[4]}`;
-    return `<li class="hi"><div class="hi-n">${wiki ? `<a href="${esc(wiki)}" target="_blank" rel="noopener">${esc(t[0])} ↗</a>` : esc(t[0])}</div>${t[1] && !HGEN.test(t[1]) ? `<div class="hi-d">${esc(t[1].charAt(0).toUpperCase() + t[1].slice(1))}</div>` : ''}<div class="hi-m"><span class="hbadge">${esc(kinds(t[3]))}</span>${where ? ` · ${esc(where)}` : ''} · <a href="${esc(mapu)}" target="_blank" rel="noopener">Map ↗</a></div></li>`; };
+    return `<li class="hi"><div class="hi-n">${wiki ? `<a href="${esc(wiki)}" target="_blank" rel="noopener">${esc(t[0])} ↗</a>` : esc(t[0])}</div>${t[1] && !HGEN.test(t[1]) ? `<div class="hi-d">${esc(t[1].charAt(0).toUpperCase() + t[1].slice(1))}</div>` : ''}<div class="hi-m"><span class="hbadge">${esc(kinds(t[3]))}</span>${where ? ` · ${esc(where)}` : ''} · <a href="${esc(mapu)}" target="_blank" rel="noopener">Map ↗</a>${window.VLStampBtn ? window.VLStampBtn({ k: 'hi:' + t[0], n: t[0], t: 'hist', c: t[3], ll: [t[4], t[5]] }) : ''}</div></li>`; };
   let s = `<p class="hkh">Landmarks, National Park Service sites, California Historical Landmarks and the best-known places on the National Register of Historic Places, near ${esc(g.to)} and just off the road on the drive there. A few are private homes or ships you can only see from outside, so check hours before a detour.</p>`;
   if (h.near.length) s += `<h4 class="hi-h">Near ${esc(g.to)}</h4><ul class="hil">${h.near.map(([i, d]) => li(i, d <= 1 ? 'right here' : `${Math.round(d * 0.62)} mi from camp`)).join('')}</ul>`;
   if (h.way.length) s += `<h4 class="hi-h">On the drive from ${esc(g.frm)}</h4><ul class="hil">${h.way.map(i => li(i, 'just off the route')).join('')}</ul>`;
@@ -836,11 +878,74 @@ const okMail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 function setView(v) {
   view = v; document.body.dataset.view = v;
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === v))); { const on = tabs.querySelector('[aria-selected=true]'); if (on && on.scrollIntoView && tabs.scrollWidth > tabs.clientWidth) on.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }
-  vCamps.hidden = v !== 'camps'; vFavs.hidden = v !== 'favs'; vRoute.hidden = v !== 'route'; const vI = document.getElementById('vItin'); if (vI) vI.hidden = v !== 'itin';
+  vCamps.hidden = v !== 'camps'; vFavs.hidden = v !== 'favs'; vRoute.hidden = v !== 'route'; const vI = document.getElementById('vItin'); if (vI) vI.hidden = v !== 'itin'; const vH = document.getElementById('vHome'); if (vH) vH.hidden = v !== 'home'; if (v === 'home') drawHome();
   if (v === 'itin') drawItin();
   if (v === 'camps') drawCamps(); if (v === 'favs') drawFavs(); if (v === 'route') drawRoute();
 }
 tabs.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
+// ---------- Home: the big Loops sign brings you here; it's also the first screen when the address has no trip in it ----------
+const vHome = (() => { let el = document.getElementById('vHome'); if (!el && vCamps) { el = document.createElement('section'); el.className = 'vpane vhome'; el.id = 'vHome'; el.hidden = true; el.setAttribute('aria-label', 'Home'); vCamps.parentNode.insertBefore(el, vCamps); } return el; })();
+const MONTHN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function goodNow(p) {
+  const m = new Date().getMonth() + 1, k = m >= 4 && m <= 5 ? 'spring' : m === 6 ? 'june' : m >= 7 && m <= 8 ? 'summer' : m >= 9 && m <= 10 ? 'fall' : '';
+  if (k) return p.season && p.season[k] && p.season[k][0] >= 3;
+  return /all year|winter|nov|dec|jan|feb|mar|sept?\S*\s*[–-]\s*may/i.test(p.month || '');
+}
+const planCard = p => { const i = D.plans.indexOf(p); return `<button class="plan" style="--pc:${esc(p.color)}" data-homeplan="${i}"><b>${esc(p.name)}</b><span>${esc(p.nights)} · ${esc(p.month)}</span></button>`; };
+function drawHome() {
+  if (!vHome) return;
+  const shelf = (id, title, list, note) => list.length ? `<section class="hshelf" id="${id}"><div class="hh"><h3>${esc(title)}</h3><span>${note || ''}<button class="lnk" data-homego="browse">All ${D.plans.length} trips →</button></span></div><div class="hrow">${list.map(planCard).join('')}</div></section>` : '';
+  const now = D.plans.filter(goodNow), wk = D.plans.filter(p => p.group === 'weekend' || p.group === 'local'), east = D.plans.filter(p => p.group === 'east' || p.group === 'big'), west = D.plans.filter(p => !['weekend', 'local', 'east', 'big'].includes(p.group));
+  const PS = window.VLPassport && window.VLPassport.summary ? window.VLPassport.summary() : null;
+  const nw = !!window.VLNW, watches = (items || []).filter(x => x.on !== false).length;
+  let saved = 0; try { saved = (JSON.parse(localStorage.getItem('vl_mytrips') || '[]') || []).length; } catch (e) {}
+  let last = null; try { const k = localStorage.getItem('vl_lastplan'); last = k && D.plans.find(p => p.key === k); } catch (e) {}
+  const tile = (go, icon, title, sub, big) => `<button type="button" class="htile${big ? ' big' : ''}" data-homego="${go}"><span class="i" aria-hidden="true">${icon}</span><div><b>${esc(title)}</b><span>${sub}</span></div></button>`;
+  let h = `<div class="hhero"><div><h2>Where to next?</h2><p>Ready-made road trips with campgrounds, hikes, food and history on every leg, or build your own route between any campgrounds.</p>
+</div>
+    ${PS ? `<button type="button" class="hpass" data-vlpp>${PS.patch}<div><b>${esc(PS.rank)} · ${PS.total.toLocaleString()} pts</b><span>${PS.np63} park${PS.np63 === 1 ? '' : 's'} · ${PS.fifty} state${PS.fifty === 1 ? '' : 's'} · ${PS.badges} badge${PS.badges === 1 ? '' : 's'} · Open your passport</span></div></button>` : ''}</div>`;
+  if (last) h += `<div class="hlast">Pick up where you left off: ${planCard(last)}</div>`;
+  h += `<div class="htiles">
+    ${tile('browse', '🗺', 'Trips', `${D.plans.length} loops from weekend getaways to every state, with day-by-day plans`, true)}
+    ${tile('camps', '⛺', 'Find a campground', nw ? 'Over 25,000 across the US, with road access and rig fit' : 'Every campground on the trips, with the best sites to book', true)}
+    ${tile('route', '✏️', 'Build a route', saved ? `${saved} saved route${saved === 1 ? '' : 's'} · pick campgrounds and we drive the roads` : 'Pick campgrounds and we drive the roads between them')}
+    ${tile('favs', '★', 'Favorites and alerts', watches ? `Watching ${watches} for open campsites` : 'Get an email when a campsite opens up')}
+    ${tile('itin', '📅', 'Itinerary', 'Plan each day: meals, hikes and must-sees')}
+    ${tile('rig', '🚐', 'My rig', 'Build your van, truck or trailer for the trip preview')}
+    ${tile('pass', '🏅', 'Passport', PS ? `${esc(PS.rank)} · stamp places you go, earn badges` : 'Stamp places you go and earn badges')}
+    ${nw ? `<a class="htile" href="help/"><span class="i" aria-hidden="true">❓</span><div><b>Getting started</b><span>Tips and answers for long stretches on the road</span></div></a>` : tile('dates', '🗓', 'Trip dates', TD.from ? `Going ${esc(TD.from)}${TD.to ? ' to ' + esc(TD.to) : ''}: booking windows and best sites` : 'Set your dates to see when each campground opens for booking')}
+  </div>`;
+  h += shelf('hNow', `Good in ${MONTHN[new Date().getMonth()]}`, now.slice(0, 8), '');
+  h += shelf('hWeekend', 'Weekend getaways', wk, '');
+  h += shelf('hWest', 'Big trips out West', west.slice(0, 12), '');
+  h += shelf('hEast', 'Back East and coast to coast', east, '');
+  vHome.innerHTML = h;
+}
+function goHome() {
+  try { if (view === 'loops' && document.body.classList.contains('picked')) { const [cur] = VL.cur(); if (D.plans[cur]) localStorage.setItem('vl_lastplan', D.plans[cur].key); } } catch (e) {}
+  document.body.classList.remove('browse');
+  setView('home'); if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.VLHome = goHome;
+document.addEventListener('click', e => {
+  const t = e.target; if (!t.closest) return;
+  const hl = t.closest('[data-gohome]'); if (hl) { e.preventDefault(); goHome(); return; }
+  if (!vHome || !vHome.contains(t)) return;
+  const pc = t.closest('[data-homeplan]');
+  if (pc) { const i = +pc.dataset.homeplan; setView('loops'); document.body.classList.add('picked'); document.body.classList.remove('browse'); VL.pick(i, 0); try { localStorage.setItem('vl_lastplan', D.plans[i].key); } catch (x) {} if (window.VLSide) window.VLSide(); window.dispatchEvent(new Event('resize')); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const g = t.closest('[data-homego]'); if (!g) return;
+  const go = g.dataset.homego;
+  if (go === 'browse') { setView('loops'); setTimeout(() => { const b = document.querySelector('[data-tpopen]'); if (b && !document.body.classList.contains('browse')) b.click(); }, 0); return; }
+  if (go === 'rig') { if (window.VLRig) window.VLRig.open(); return; }
+  if (go === 'pass') { if (window.VLPassport) window.VLPassport.open(); return; }
+  if (go === 'dates') { const f = document.getElementById('tdFrom'); if (f) { const sb = f.closest('.startbar'); if (sb && !sb.classList.contains('sbopen')) { const s = sb.querySelector('.sbsum'); if (s) s.click(); } f.focus(); try { f.showPicker && f.showPicker(); } catch (x) {} f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; }
+  setView(go); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+window.addEventListener('vl-passport', () => { if (view === 'home') drawHome(); });
+window.addEventListener('hashchange', () => { if (view === 'home' && /^#(plan-|trip)/.test(location.hash)) { document.body.classList.add('picked'); setView('loops'); } else if (location.hash === '#home') goHome(); });
+{ const h0 = window.VLLastHash != null ? window.VLLastHash : location.hash; if (!h0 || h0 === '#' || h0 === '#home') setTimeout(() => { if (view === 'loops') { setView('home'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); } }, 0); }
+
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-favplan]'); if (f) { openForm = 'trip'; tripPlan = f.dataset.favplan; setView('favs'); return; }
   const g = e.target.closest('[data-goplan]'); if (g) { setView('loops'); const i = D.plans.findIndex(p => p.key === g.dataset.goplan); VL.pick(i, 0); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -2445,6 +2550,566 @@ input,select,textarea{color-scheme:dark}
 .rbwrap{grid-template-columns:minmax(260px,380px) minmax(0,1fr)}
 @media(min-width:1400px){.rbmap{max-height:none;height:calc(100vh - 160px);min-height:520px}}
 </style>
+<!--PASSPORT-->
+<style>
+/* =====================  PASSPORT: stamps, points, ranks and badges  ===================== */
+.vlpp-hb{font-size:13px;vertical-align:middle}
+.vlpp-hb b{font-weight:800}
+.vlst-b{font:inherit;font-size:12.5px;line-height:1.3;padding:2px 10px;border-radius:999px;border:1px dashed var(--amb,#eab04a);background:transparent;color:var(--ink,#f3e6c0);cursor:pointer;white-space:nowrap;margin:2px 0 2px 6px}
+.vlst-b:hover{background:color-mix(in srgb,var(--amb,#eab04a) 14%,transparent)}
+.vlst-b[aria-pressed=true]{border-style:solid;background:color-mix(in srgb,var(--amb,#eab04a) 24%,transparent);font-weight:700}
+.vlst-b small{font-weight:600;opacity:.8}
+.vlst-row{display:flex;flex-wrap:wrap;gap:4px 2px;align-items:center;margin:8px 0 4px;font-size:13px}
+.vlst-row>span:first-child{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:11px;color:var(--soft,#cdb98c);margin-right:2px}
+.vlst-row .vlst-b{margin-left:0}
+.vlpp{position:fixed;inset:0;z-index:9998;background:rgba(12,9,5,.66);display:grid;place-items:center;padding:10px}
+.vlpp-in{background:var(--card,#32251a);color:var(--ink,#f3e6c0);border:2px solid var(--amb,#eab04a);border-radius:14px;width:min(1000px,100%);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:auto;box-shadow:0 12px 44px rgba(0,0,0,.5);overscroll-behavior:contain}
+.vlpp-hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;background:linear-gradient(var(--wood,#4a3423),var(--wood2,#3c2a1c));border-bottom:2px solid var(--amb,#eab04a);position:sticky;top:0;z-index:2}
+.vlpp-hd h2{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft,#cdb98c)}
+.vlpp-rank{font-size:24px;font-weight:800;line-height:1.15}
+.vlpp-pts{font-size:14px;color:var(--soft,#cdb98c);margin-top:2px}
+.vlpp-bar{height:9px;border-radius:99px;background:color-mix(in srgb,var(--ink,#f3e6c0) 14%,transparent);overflow:hidden;margin-top:7px;max-width:420px}
+.vlpp-bar i{display:block;height:100%;background:linear-gradient(90deg,#d99a2b,var(--amb,#eab04a));border-radius:99px;transition:width .6s ease}
+.vlpp-x{font:inherit;font-size:22px;line-height:1;background:transparent;border:1px solid var(--line,#5d4630);color:var(--ink,#f3e6c0);border-radius:10px;width:40px;height:40px;cursor:pointer;align-self:start}
+.vlpp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;padding:12px 16px 4px}
+.vlpp-stat{border:1px solid var(--line,#5d4630);border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--wood2,#3c2a1c) 60%,transparent)}
+.vlpp-stat b{display:block;font-size:22px;line-height:1.1}
+.vlpp-stat span{font-size:12px;color:var(--soft,#cdb98c)}
+.vlpp-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px}
+.vlpp-act .vlpp-go{font:inherit;font-weight:800;padding:8px 14px;border-radius:10px;border:2px solid var(--amb,#eab04a);background:var(--amb,#eab04a);color:#2b1d0f;cursor:pointer}
+.vlpp-act .vlpp-go2{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#5d4630);background:transparent;color:var(--ink,#f3e6c0);cursor:pointer}
+.vlpp-find{position:relative;flex:1 1 260px;display:flex;gap:6px}
+.vlpp-find input,.vlpp-find select{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line,#5d4630);background:var(--bg,#211810);color:var(--ink,#f3e6c0);min-width:0}
+.vlpp-find input{flex:1 1 auto}
+.vlpp-res{list-style:none;margin:0;padding:0 16px 6px}
+.vlpp-res li,.vlpp-near li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line,#5d4630)}
+.vlpp-res .s,.vlpp-near .s{font-size:12px;color:var(--soft,#cdb98c)}
+.vlpp-near{margin:0 16px 8px;padding:8px 12px;border:1px solid var(--amb,#eab04a);border-radius:10px;list-style:none}
+.vlpp-msg{margin:0 16px 8px;font-size:14px;color:var(--soft,#cdb98c)}
+.vlpp-tabs{display:flex;gap:4px;padding:6px 16px 0;border-bottom:1px solid var(--line,#5d4630);flex-wrap:wrap}
+.vlpp-tabs button{font:inherit;font-size:14px;font-weight:700;padding:8px 12px;border:1px solid transparent;border-bottom:0;border-radius:9px 9px 0 0;background:transparent;color:var(--soft,#cdb98c);cursor:pointer}
+.vlpp-tabs button[aria-selected=true]{background:var(--bg,#211810);color:var(--ink,#f3e6c0);border-color:var(--line,#5d4630)}
+.vlpp-body{padding:14px 16px 18px;background:var(--bg,#211810)}
+.vlpp-grp{margin:4px 0 14px}
+.vlpp-grp h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft,#cdb98c);margin:6px 0 8px}
+.vlpp-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.vlpp-badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:8px 6px 9px;border-radius:12px;border:1px solid var(--line,#5d4630);background:var(--card,#32251a)}
+.vlpp-badge svg{width:64px;height:72px}
+.vlpp-badge.lock svg{filter:grayscale(1) brightness(.75);opacity:.5}
+.vlpp-badge b{font-size:13px;line-height:1.2}
+.vlpp-badge span{font-size:11.5px;color:var(--soft,#cdb98c);line-height:1.25}
+.vlpp-badge .pb{width:80%;height:5px;border-radius:9px;background:color-mix(in srgb,var(--ink,#f3e6c0) 14%,transparent);overflow:hidden;margin-top:3px}
+.vlpp-badge .pb i{display:block;height:100%;background:var(--amb,#eab04a)}
+.vlpp-badge.new{animation:vlppPop .9s ease}
+.vlpp-parks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.vlpp-park{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;border:1px solid var(--line,#5d4630);background:var(--card,#32251a);color:var(--ink,#f3e6c0);cursor:pointer;position:relative}
+.vlpp-park svg{width:46px;height:46px}
+.vlpp-park[aria-pressed=false] svg{filter:grayscale(1);opacity:.42}
+.vlpp-park[aria-pressed=true]{border-color:var(--amb,#eab04a);background:color-mix(in srgb,var(--amb,#eab04a) 12%,var(--card,#32251a))}
+.vlpp-park[aria-pressed=true]::after{content:"✓";position:absolute;top:4px;right:7px;font-weight:900;color:var(--amb,#eab04a)}
+.vlpp-park span{font-size:11.5px;line-height:1.2}
+.vlpp-park small{font-size:10.5px;color:var(--soft,#cdb98c)}
+.vlpp-map svg{width:100%;height:auto;display:block}
+.vlpp-map path{fill:color-mix(in srgb,var(--ink,#f3e6c0) 9%,transparent);stroke:var(--line,#5d4630);stroke-width:4}
+.vlpp-map path.on{fill:var(--amb,#eab04a);stroke:#7a5520}
+.vlpp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vlpp-chips span{font-size:12.5px;padding:2px 9px;border-radius:99px;border:1px solid var(--line,#5d4630)}
+.vlpp-chips span.on{border-color:var(--amb,#eab04a);background:color-mix(in srgb,var(--amb,#eab04a) 20%,transparent);font-weight:700}
+.vlpp-list{list-style:none;margin:0;padding:0}
+.vlpp-list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line,#5d4630)}
+.vlpp-list .ic{font-size:18px;text-align:center}
+.vlpp-list .n{font-weight:700}
+.vlpp-list .s{font-size:12px;color:var(--soft,#cdb98c)}
+.vlpp-list .ed{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.vlpp-list input{font:inherit;font-size:12.5px;padding:3px 6px;border-radius:7px;border:1px solid var(--line,#5d4630);background:var(--card,#32251a);color:var(--ink,#f3e6c0)}
+.vlpp-list input[type=number]{width:4em}
+.vlpp-list .rm{font:inherit;background:transparent;border:1px solid var(--line,#5d4630);color:var(--soft,#cdb98c);border-radius:7px;cursor:pointer;padding:2px 8px}
+.vlpp-how{font-size:13px;color:var(--soft,#cdb98c);margin:12px 0 0}
+.vlpp-how summary{cursor:pointer;font-weight:700;color:var(--ink,#f3e6c0)}
+.vlpp-how ul{margin:6px 0;padding-left:18px}
+.vlpp-foot{font-size:12.5px;color:var(--soft,#cdb98c);padding:10px 16px 14px;border-top:1px solid var(--line,#5d4630)}
+.vlpp-toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(440px,calc(100vw - 20px))}
+.vlpp-toast{pointer-events:auto;display:flex;gap:12px;align-items:center;width:100%;padding:10px 14px;border-radius:12px;background:var(--wood,#4a3423);color:var(--ink,#f3e6c0);border:2px solid var(--amb,#eab04a);box-shadow:0 8px 26px rgba(0,0,0,.45);animation:vlppIn .35s ease}
+.vlpp-toast svg{width:48px;height:54px;flex:0 0 auto}
+.vlpp-toast b{display:block}
+.vlpp-toast small{color:var(--soft,#cdb98c)}
+.vlpp-toast button{font:inherit;margin-left:auto;background:transparent;border:1px solid var(--amb,#eab04a);color:var(--ink,#f3e6c0);border-radius:8px;padding:3px 10px;cursor:pointer}
+.vlpp-toast.big{border-width:3px}
+.vlpp-toast.big svg{animation:vlppPop .9s ease}
+@keyframes vlppIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes vlppPop{0%{transform:scale(.6) rotate(-8deg)}55%{transform:scale(1.12) rotate(3deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.vlpp-toast,.vlpp-toast.big svg,.vlpp-badge.new{animation:none}.vlpp-bar i{transition:none}}
+@media (max-width:640px){.vlpp{padding:0;place-items:stretch}.vlpp-in{border-radius:0;max-height:100vh;max-height:100dvh;border-width:0}.vlpp-hd{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 12px;gap:10px}.vlpp-hd .vlpp-me svg{width:52px;height:58px}.vlpp-rank{font-size:19px}.vlpp-stats{grid-template-columns:repeat(3,1fr)}.vlpp-stat b{font-size:18px}.vlpp-badges{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.vlpp-hb .vlpp-long{display:none}}
+</style>
+<script>
+(() => {
+  const VL = window.VL; if (!VL || !VL.D) return;
+  const D = VL.D;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LSK = 'vl_passport';
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const km = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b[1] - a[1]) * r, dn = (b[0] - a[0]) * r, x = Math.sin(dl / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+  const home = () => { try { const s = window.VLStart && window.VLStart(); if (s && isFinite(s[0])) return s; } catch (e) {} return D.homeLL || [-121.9, 37.43]; };
+
+  // ---------------------------------------------------------------- states
+  const ST = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
+  const CODE = {}; Object.entries(ST).forEach(([k, v]) => { CODE[v] = k; }); CODE['District of Columbia'] = 'DC';
+  const KX = Math.cos(38.5 * Math.PI / 180);
+  const pxy = ll => [(ll[0] + 124.7) * KX * 100, (42.2 - ll[1]) * 100];
+  let SP = null;
+  const polys = () => SP || (SP = (D.npaths || []).filter(p => CODE[p.name]).map(p => {
+    const rings = p.d.split('M').filter(Boolean).map(r => r.replace(/Z/g, '').split('L').map(q => q.split(',').map(Number)));
+    const bb = [1e9, 1e9, -1e9, -1e9]; rings.forEach(r => r.forEach(([x, y]) => { if (x < bb[0]) bb[0] = x; if (y < bb[1]) bb[1] = y; if (x > bb[2]) bb[2] = x; if (y > bb[3]) bb[3] = y; }));
+    return { c: CODE[p.name], d: p.d, rings, bb };
+  }));
+  function stateAt(ll) {
+    if (!ll || !isFinite(ll[0]) || !isFinite(ll[1])) return '';
+    const [lon, lat] = ll;
+    if (lon < -154 && lon > -161 && lat > 18 && lat < 23) return 'HI';
+    const [x, y] = pxy(ll);
+    for (const s of polys()) {
+      if (x < s.bb[0] || x > s.bb[2] || y < s.bb[1] || y > s.bb[3]) continue;
+      let inside = false;
+      for (const r of s.rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; }
+      if (inside) return s.c;
+    }
+    // just outside a simplified coastline or border: nearest state outline within ~30 km
+    let best = '', bd = 27 * 27;
+    for (const s of polys()) {
+      if (x < s.bb[0] - 27 || x > s.bb[2] + 27 || y < s.bb[1] - 27 || y > s.bb[3] + 27) continue;
+      for (const r of s.rings) for (const [px, py] of r) { const d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; best = s.c; } }
+    }
+    return best;
+  }
+
+  // ---------------------------------------------------------------- places on file
+  const CAMP = {}; (D.camps || []).forEach(c => { CAMP[c.id] = c; });
+  const RBI = {}; ((D.RB && D.RB.names) || []).forEach((n, i) => { RBI[n] = i; });
+  const stopLL = n => { if (D.AL && D.AL.ll && D.AL.ll[n]) return D.AL.ll[n]; const i = RBI[n]; return i != null && D.RB.ll[i] ? D.RB.ll[i] : null; };
+  const stopST = n => (D.AL && D.AL.st && D.AL.st[n]) || stateAt(stopLL(n));
+  window.VLStopLL = stopLL;
+  const NPS = (D.NP || []).map(n => ({ name: n[0], ll: [n[1], n[2]], slug: n[7], color: n[8] }));
+  const NPBY = {}; NPS.forEach(n => { NPBY[n.slug] = n; });
+  const NOT_NP = new Set(['chiricahua']);          // a national monument with a map icon; stampable, not one of the 63
+  const NPST = { haleakala: 'HI', hawaiivolcanoes: 'HI', samoa: 'AS', virginislands: 'VI' };
+  const npState = n => NPST[n.slug] || stateAt(n.ll);
+  const npTitle = n => NOT_NP.has(n.slug) ? n.name + ' National Monument' : n.name + ' National Park';
+  const npIcon = (slug, size) => { const n = NPBY[slug]; if (!n) return ''; return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><rect x=".6" y=".6" width="22.8" height="22.8" rx="5" fill="${esc(n.color)}" stroke="#f3e6c0" stroke-width="1.3"/>${((D.NPI || {})[slug] || []).map(l => `<path d="${l[0]}" fill="${l[1]}"${l[2] ? ` stroke="${l[2]}" stroke-width="${l[3]}" stroke-linecap="round"` : ' stroke="none"'}/>`).join('')}</svg>`; };
+  const nearestNP = (ll, maxKm) => { let b = null, bd = maxKm; NPS.forEach(n => { const d = km(ll, n.ll); if (d < bd) { bd = d; b = n; } }); return b; };
+
+  // ---------------------------------------------------------------- the passport (this browser, synced to the account when signed in)
+  const blank = () => ({ v: 1, visits: {}, ach: {} });
+  let P = (() => { try { const o = JSON.parse(localStorage.getItem(LSK) || 'null'); if (o && o.visits) return Object.assign(blank(), o); } catch (e) {} return blank(); })();
+  const live = () => Object.values(P.visits).filter(r => r && !r.del);
+  const has = k => { const r = P.visits[k]; return !!(r && !r.del); };
+  const persist = () => { try { localStorage.setItem(LSK, JSON.stringify(P)); } catch (e) {} };
+  function merge(a, b) {
+    const out = blank(), keys = new Set([...Object.keys(a.visits || {}), ...Object.keys(b.visits || {})]);
+    keys.forEach(k => { const x = (a.visits || {})[k], y = (b.visits || {})[k]; out.visits[k] = !x ? y : !y ? x : ((y.u || 0) > (x.u || 0) ? y : x); });
+    Object.entries(Object.assign({}, b.ach || {}, a.ach || {})).forEach(([k, v]) => { const w = [(a.ach || {})[k], (b.ach || {})[k]].filter(Boolean).sort()[0] || v; out.ach[k] = w; });
+    return out;
+  }
+
+  // ---------------------------------------------------------------- points
+  const TYPE = { np: ['🏞', 'Park', 50], camp: ['⛺', 'Campground', 20], hike: ['🥾', 'Hike', 15], do: ['📍', 'Sight', 10], hist: ['🏛', 'History', 10], ov: ['🛞', 'Overland', 40], trip: ['🏅', 'Trip', 100] };
+  const ptsOf = r => { const base = (TYPE[r.t] || TYPE.do)[2] + (r.t === 'camp' ? 5 * Math.max(0, Math.min(30, (+r.ni || 1)) - 1) : 0) + (r.t === 'ov' && /4x4/.test(r.x || '') ? 20 : 0); return r.t === 'trip' ? base : base * (r.v ? 2 : 1); };
+  const RANKS = [[0, 'Day Tripper', '#7c8a6a'], [100, 'Tenderfoot', '#5f7f4f'], [300, 'Trail Hand', '#3f7d4e'], [700, 'Camp Boss', '#2f6f6a'], [1500, 'Ranger', '#2c5b7a'], [3000, 'Backcountry Ranger', '#6a4a8a'], [6000, 'Trail Legend', '#9a5a1a'], [12000, 'Lifer', '#a8322d']];
+  const rankOf = pts => { let i = 0; RANKS.forEach((r, j) => { if (pts >= r[0]) i = j; }); return { i, name: RANKS[i][1], color: RANKS[i][2], next: RANKS[i + 1] || null, from: RANKS[i][0] }; };
+
+  // ---------------------------------------------------------------- stats used by points and badges
+  const PAC = new Set(['CA', 'OR', 'WA']), ATL = new Set(['ME', 'NH', 'MA', 'RI', 'CT', 'NY', 'NJ', 'DE', 'MD', 'VA', 'NC', 'SC', 'GA', 'FL']);
+  const RED = /redwood|sequoia|big basin|humboldt|prairie creek|jedediah|henry cowell|samuel p\.? taylor|armstrong|portola|muir woods|del norte|richardson grove|navarro/i;
+  const season = d => { const m = +String(d || '').slice(5, 7); return !m ? '' : m <= 2 || m === 12 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'fall'; };
+  function stats() {
+    const V = live(), S = { V, camps: 0, nights: 0, np: new Set(), np63: 0, states: new Set(), cat: {}, hist: 0, nhl: 0, ov: 0, ov4: 0, hc: 0, trips: new Set(), weekend: 0, verified: 0, red: new Set(), lakes: new Set(), hot: 0, near: 0, far: 0, seasons: new Set(), pts: 0, statePts: 0, achPts: 0 };
+    const H = home(), cat = c => { S.cat[c] = (S.cat[c] || 0) + 1; };
+    V.forEach(r => {
+      S.pts += ptsOf(r);
+      if (r.v) S.verified++;
+      if (r.st && (ST[r.st] || r.st === 'DC')) S.states.add(r.st);
+      if (r.d) S.seasons.add(season(r.d));
+      const n = String(r.n || '');
+      if (r.ll && isFinite(r.ll[0])) { const d = km(H, r.ll) * 0.621; if (d <= 75) S.near++; if (d > S.far) S.far = d; }
+      if (RED.test(n)) S.red.add(n);
+      if (/\blake\b/i.test(n) || r.c === 'lake') S.lakes.add(n);
+      if (/hot springs?/i.test(n) || r.c === 'hot_spring') S.hot++;
+      if (r.t === 'camp') { S.camps++; S.nights += Math.max(1, +r.ni || 1); if (r.x === 'HC' || r.x === '4x4') S.hc++; }
+      else if (r.t === 'np') { S.np.add(r.c); if (!NOT_NP.has(r.c)) S.np63++; }
+      else if (r.t === 'hike') cat('hike');
+      else if (r.t === 'do') { cat(r.c || 'other'); if (/\bfalls?\b|waterfall/i.test(n) && r.c !== 'waterfall') cat('waterfall'); if (/trail|hike|loop\b/i.test(n) && r.c === 'nps') cat('hike'); }
+      else if (r.t === 'hist') { S.hist++; if (/NHL/.test(r.c || '')) S.nhl++; }
+      else if (r.t === 'ov') { S.ov++; if (/4x4/.test(r.x || '')) S.ov4++; if (r.x === 'HC') S.hc++; }
+      else if (r.t === 'trip') { S.trips.add(r.k); if (r.g === 'weekend') S.weekend++; }
+    });
+    S.statePts = 25 * [...S.states].filter(s => s !== 'DC').length;
+    S.lower48 = [...S.states].filter(s => ST[s] && s !== 'AK' && s !== 'HI').length;
+    S.fifty = [...S.states].filter(s => ST[s]).length;
+    return S;
+  }
+
+  // ---------------------------------------------------------------- badges
+  const G = {   // simple line glyphs, 24×24
+    tent: '<path d="M3 19 12 5l9 14zM12 5v14M9.5 19 12 14l2.5 5"/>',
+    tree: '<path d="M12 3 6.5 11H9l-4 6.5h14L15 11h2.5zM12 17.5V21"/>',
+    mtn: '<path d="M2 19 9 8l4 6 3-4 6 9z"/><path d="m7.4 10.6 1.6 1.4 1.5-1.6"/>',
+    falls: '<path d="M4 4h16M8 4v11M12 4v14M16 4v11M3 20q4.5-3 9 0t9 0"/>',
+    wave: '<path d="M2 13q3-4 6 0t6 0 6 0M2 18q3-4 6 0t6 0 6 0"/><circle cx="17" cy="6" r="2.4"/>',
+    light: '<path d="M10 5h4l1.2 15H8.8zM9.4 10h5.2M7.5 20h9M12 2.5V5M15.5 6.5 20 5M15.5 8.5 20 10"/>',
+    star: '<path d="m12 3 2.6 6 6.4.3-5 4.1 1.8 6.6-5.8-3.7L6.2 20 8 13.4l-5-4.1L9.4 9z"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
+    fire: '<path d="M12 4c3 4 4.5 6.5 2.5 9.5-1-1.8-2.5-2-2.5-2 0 2-1.6 3.4-3 2.4C7.8 11 9.6 8 12 4zM5 20l14-3.6M5 16.4 19 20"/>',
+    moon: '<path d="M15 4a8 8 0 1 0 5 11A6.2 6.2 0 0 1 15 4z"/><path d="m5 5 .6 1.4L7 7l-1.4.6L5 9l-.6-1.4L3 7l1.4-.6z"/>',
+    map: '<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
+    pin: '<path d="M12 21c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12z"/><circle cx="12" cy="9" r="2.6"/>',
+    boot: '<path d="M7 3h5v9l6.6 2c1.5.5 2.4 1.5 2.4 3v3H5v-8zM5 17h16M12 6H8M12 9H8"/>',
+    wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v5.6M12 15.4V21M3 12h5.6M15.4 12H21"/>',
+    column: '<path d="M3.5 8 12 4l8.5 4zM6 8v10M10 8v10M14 8v10M18 8v10M3.5 20.5h17"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+    steam: '<path d="M3.5 18q8.5 4.5 17 0M8 14.5q-2-3 0-6t0-6M12 14.5q-2-3 0-6t0-6M16 14.5q-2-3 0-6t0-6"/>',
+    cave: '<path d="M2.5 20q0-15 9.5-15.5 9.5.5 9.5 15.5zM8 20q0-8 4-8t4 8"/>',
+    flag: '<path d="M5.5 21V3M5.5 4h12l-3 4 3 4h-12"/>',
+    lake: '<path d="M3 15.5h18M5.5 18.5h13M8.5 21.5h7M6 12.5l4-6 3 3.6 2-2.3 3.5 4.7"/>',
+    van: '<path d="M2.5 15.5V9c0-1.2.8-2 2-2h10.5l5 4.6v3.9zM2.5 15.5h17.5M14 7v4.6h6"/><circle cx="7" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>',
+    loop: '<path d="M7 7a7 7 0 1 1-2 6.5"/><path d="M3 4.5 7 7l-.4-4.6"/>',
+    bear: '<circle cx="12" cy="13" r="6.5"/><circle cx="6.8" cy="7.2" r="2.2"/><circle cx="17.2" cy="7.2" r="2.2"/><circle cx="9.6" cy="12" r=".6"/><circle cx="14.4" cy="12" r=".6"/><path d="M10.5 15.2q1.5 1.3 3 0"/>',
+    house: '<path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
+    road: '<path d="M9 3 5 21M15 3l4 18M12 4v2.5M12 10v3M12 16.5V20"/>'
+  };
+  const SHAPE = {
+    shield: 'M32 3 58 10v24c0 18-12 29-26 35C18 63 6 52 6 34V10z',
+    round: 'M32 5a31 31 0 1 1 0 62 31 31 0 0 1 0-62z',
+    hex: 'M32 4l27 15.5v33L32 68 5 52.5v-33z',
+    pen: 'M8 5h48v40L32 68 8 45z'
+  };
+  function patch(a, size) {
+    const w = size || 64, h = Math.round(w * 72 / 64), sh = SHAPE[a.s] || SHAPE.shield, col = a.col || '#3f7d4e';
+    const glyph = a.np ? `<g transform="translate(17 15) scale(1.25)">${(npIcon(a.np, 24).match(/<svg[^>]*>([\s\S]*)<\/svg>/) || ['', ''])[1]}</g>`
+      : `<g transform="translate(16 14) scale(1.333)" fill="none" stroke="#f3e6c0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${G[a.g] || G.star}</g>`;
+    return `<svg viewBox="0 0 64 72" width="${w}" height="${h}" aria-hidden="true"><path d="${sh}" fill="${col}" stroke="#2b1d0f" stroke-width="2"/><path d="${sh}" transform="translate(32 36) scale(.84) translate(-32 -36)" fill="none" stroke="#f3e6c0" stroke-width="1.5" stroke-dasharray="3 2.4" opacity=".85"/>${glyph}${a.tag ? `<rect x="15" y="49" width="34" height="12" rx="3" fill="#f3e6c0" stroke="#2b1d0f" stroke-width="1"/><text x="32" y="58.3" text-anchor="middle" font-size="8.6" font-weight="800" font-family="system-ui,sans-serif" fill="${col}">${esc(a.tag)}</text>` : ''}</svg>`;
+  }
+  const npSet = (S, list) => list.filter(s => S.np.has(s)).length;
+  const CAL9 = ['halfdome', 'sequoia', 'kingscanyon', 'joshua', 'deathvalley', 'pinnacles', 'channel', 'lassen', 'redwoodnp'];
+  const MIGHTY = ['arches', 'canyonlands', 'capitolreef', 'bryce', 'zion'];
+  const FIRE = ['lassen', 'craterlake', 'rainier', 'hawaiivolcanoes', 'haleakala'];
+  const DESERT = ['joshua', 'deathvalley', 'saguaro', 'whitesands', 'bigbend', 'petrified', 'greatbasin', 'carlsbad', 'guadalupe', 'chiricahua'];
+  const ALASKA = ['denali', 'kenai', 'glacierbay', 'katmai', 'wrangell', 'gates', 'kobuk', 'lakeclark'];
+  const tier = (id, grp, name, need, f, art, bonus, how) => ({ id, grp, name, need, f, art, bonus, how });
+  const ACH = [
+    tier('first', 'Getting started', 'First Night Out', 1, S => S.camps, { s: 'round', col: '#3f7d4e', g: 'tent' }, 25, 'Stamp your first campground.'),
+    tier('checkin1', 'Getting started', 'Here and Now', 1, S => S.verified, { s: 'round', col: '#2c5b7a', g: 'pin' }, 25, 'Check in with your location at a campground, park or sight.'),
+    tier('trip1', 'Getting started', 'Loop Closer', 1, S => S.trips.size, { s: 'round', col: '#9a5a1a', g: 'loop' }, 50, 'Mark a whole trip as done.'),
+    tier('weekend', 'Getting started', 'Weekend Warrior', 1, S => S.weekend, { s: 'round', col: '#6a4a8a', g: 'van' }, 50, 'Finish one of the Friday-to-Sunday trips.'),
+    tier('checkin10', 'Getting started', 'Boots on the Ground', 10, S => S.verified, { s: 'round', col: '#2c5b7a', g: 'boot', tag: '10' }, 100, 'Check in at 10 places with your location.'),
+    tier('trips5', 'Getting started', 'Road Regular', 5, S => S.trips.size, { s: 'round', col: '#9a5a1a', g: 'road', tag: '5' }, 150, 'Finish 5 trips.'),
+
+    tier('camp5', 'Campgrounds', 'Happy Camper', 5, S => S.camps, { s: 'shield', col: '#3f7d4e', g: 'tent', tag: '5' }, 50, 'Stay at 5 campgrounds.'),
+    tier('camp15', 'Campgrounds', 'Campfire Regular', 15, S => S.camps, { s: 'shield', col: '#2f6f4a', g: 'fire', tag: '15' }, 100, 'Stay at 15 campgrounds.'),
+    tier('camp40', 'Campgrounds', 'Camp Host', 40, S => S.camps, { s: 'shield', col: '#28603f', g: 'tree', tag: '40' }, 250, 'Stay at 40 campgrounds.'),
+    tier('camp100', 'Campgrounds', 'Hundred Camps', 100, S => S.camps, { s: 'shield', col: '#1f4f33', g: 'star', tag: '100' }, 500, 'Stay at 100 campgrounds.'),
+    tier('n7', 'Campgrounds', 'A Week Under the Stars', 7, S => S.nights, { s: 'shield', col: '#3a3f6a', g: 'moon', tag: '7' }, 50, 'Spend 7 nights camping.'),
+    tier('n30', 'Campgrounds', 'A Month of Nights', 30, S => S.nights, { s: 'shield', col: '#2e3360', g: 'moon', tag: '30' }, 150, 'Spend 30 nights camping.'),
+    tier('n100', 'Campgrounds', '100 Nights Out', 100, S => S.nights, { s: 'shield', col: '#23284f', g: 'moon', tag: '100' }, 400, 'Spend 100 nights camping.'),
+    tier('hc3', 'Campgrounds', 'Dirt Road Diploma', 3, S => S.hc, { s: 'shield', col: '#7a5520', g: 'road', tag: '3' }, 75, 'Camp or drive 3 places that need high clearance.'),
+
+    tier('np1', 'National parks', 'First Park Stamp', 1, S => S.np63, { s: 'hex', col: '#2f5f3f', g: 'mtn' }, 25, 'Visit a national park.'),
+    tier('np5', 'National parks', 'Park Hopper', 5, S => S.np63, { s: 'hex', col: '#2f5f3f', g: 'mtn', tag: '5' }, 100, 'Visit 5 national parks.'),
+    tier('np15', 'National parks', 'Ranger in Training', 15, S => S.np63, { s: 'hex', col: '#25503a', g: 'compass', tag: '15' }, 250, 'Visit 15 national parks.'),
+    tier('np30', 'National parks', 'Halfway Hero', 32, S => S.np63, { s: 'hex', col: '#1d4330', g: 'map', tag: '32' }, 500, 'Visit 32 of the 63 national parks.'),
+    tier('np63', 'National parks', 'All 63', 63, S => S.np63, { s: 'hex', col: '#a8322d', g: 'star', tag: '63' }, 2000, 'Visit every national park.'),
+    tier('cal9', 'National parks', 'California Nine', 9, S => npSet(S, CAL9), { s: 'round', col: '#2c4a6b', np: 'halfdome' }, 400, 'Visit all 9 national parks in California.'),
+    tier('mighty5', 'National parks', 'Mighty Five', 5, S => npSet(S, MIGHTY), { s: 'round', col: '#8a4a2a', np: 'arches' }, 300, 'Visit all 5 of Utah\'s national parks.'),
+    tier('ystone', 'National parks', 'Greater Yellowstone', 2, S => npSet(S, ['yellowstone', 'tetons']), { s: 'round', col: '#5a6a3a', np: 'yellowstone' }, 150, 'Visit Yellowstone and Grand Teton.'),
+    tier('fire', 'National parks', 'Ring of Fire', 3, S => npSet(S, FIRE), { s: 'round', col: '#7a3020', np: 'lassen' }, 200, 'Visit 3 volcano parks: Lassen, Crater Lake, Mount Rainier or Hawai\'i\'s two.'),
+    tier('desert', 'National parks', 'Desert Rat', 3, S => npSet(S, DESERT), { s: 'round', col: '#9a6a2a', np: 'joshua' }, 150, 'Visit 3 desert parks.'),
+    tier('alaska', 'National parks', 'Last Frontier', 1, S => npSet(S, ALASKA), { s: 'round', col: '#2c5b7a', np: 'denali' }, 200, 'Visit a national park in Alaska.'),
+
+    tier('st3', 'States', 'State Line', 3, S => S.fifty, { s: 'pen', col: '#6a4a8a', g: 'flag', tag: '3' }, 50, 'Stamp places in 3 states.'),
+    tier('st10', 'States', 'Ten-State Tour', 10, S => S.fifty, { s: 'pen', col: '#5a3d7a', g: 'flag', tag: '10' }, 150, 'Stamp places in 10 states.'),
+    tier('st25', 'States', 'Half the Map', 25, S => S.fifty, { s: 'pen', col: '#4a316a', g: 'map', tag: '25' }, 400, 'Stamp places in 25 states.'),
+    tier('st48', 'States', 'Lower 48', 48, S => S.lower48, { s: 'pen', col: '#3c275a', g: 'van', tag: '48' }, 1000, 'Stamp every state in the lower 48.'),
+    tier('st50', 'States', 'All Fifty', 50, S => S.fifty, { s: 'pen', col: '#a8322d', g: 'star', tag: '50' }, 2000, 'Stamp all 50 states.'),
+    tier('pac', 'States', 'Pacific Coast', 3, S => [...PAC].filter(s => S.states.has(s)).length, { s: 'pen', col: '#2c5b7a', g: 'wave' }, 150, 'Stamp California, Oregon and Washington.'),
+    tier('fourc', 'States', 'Four Corners', 4, S => ['AZ', 'NM', 'UT', 'CO'].filter(s => S.states.has(s)).length, { s: 'pen', col: '#9a5a1a', g: 'compass' }, 200, 'Stamp Arizona, New Mexico, Utah and Colorado.'),
+    tier('c2c', 'States', 'Coast to Coast', 2, S => ([...S.states].some(s => PAC.has(s)) ? 1 : 0) + ([...S.states].some(s => ATL.has(s)) ? 1 : 0), { s: 'pen', col: '#2f6f6a', g: 'road' }, 300, 'Stamp a Pacific state and an Atlantic state.'),
+
+    tier('trail10', 'Outdoors', 'Trail Tot', 10, S => S.cat.hike || 0, { s: 'round', col: '#3f7d4e', g: 'boot', tag: '10' }, 100, 'Do 10 hikes or trail walks.'),
+    tier('falls5', 'Outdoors', 'Waterfall Chaser', 5, S => S.cat.waterfall || 0, { s: 'round', col: '#2c5b7a', g: 'falls', tag: '5' }, 100, 'See 5 waterfalls.'),
+    tier('beach5', 'Outdoors', 'Beach Bum', 5, S => S.cat.beach || 0, { s: 'round', col: '#2f6f8a', g: 'wave', tag: '5' }, 75, 'Visit 5 beaches.'),
+    tier('lake5', 'Outdoors', 'Lake Days', 5, S => S.lakes.size, { s: 'round', col: '#2a5a7a', g: 'lake', tag: '5' }, 75, 'Camp at or visit 5 lakes.'),
+    tier('red3', 'Outdoors', 'Redwood Ring', 3, S => S.red.size, { s: 'round', col: '#7a3a2a', g: 'tree', tag: '3' }, 100, 'Visit 3 redwood or giant sequoia groves and parks.'),
+    tier('lights3', 'Outdoors', 'Lighthouse Keeper', 3, S => S.cat.lighthouse || 0, { s: 'round', col: '#8a2a2a', g: 'light', tag: '3' }, 75, 'Visit 3 lighthouses.'),
+    tier('hot1', 'Outdoors', 'Hot Water', 1, S => S.hot, { s: 'round', col: '#9a5a2a', g: 'steam' }, 50, 'Visit a hot spring.'),
+    tier('cave1', 'Outdoors', 'Into the Dark', 1, S => S.cat.cave || 0, { s: 'round', col: '#4a3a2a', g: 'cave' }, 50, 'Visit a cave.'),
+    tier('views5', 'Outdoors', 'Viewfinder', 5, S => (S.cat.viewpoint || 0) + (S.cat.canyon || 0) + (S.cat.mountain || 0), { s: 'round', col: '#5a6a3a', g: 'mtn', tag: '5' }, 75, 'Take in 5 viewpoints, canyons or summits.'),
+
+    tier('museum3', 'History and culture', 'Museum Mouse', 3, S => S.cat.museum || 0, { s: 'hex', col: '#6a4a2a', g: 'column', tag: '3' }, 50, 'Visit 3 museums.'),
+    tier('hist10', 'History and culture', 'History Buff', 10, S => S.hist, { s: 'hex', col: '#5a3a2a', g: 'column', tag: '10' }, 150, 'Visit 10 historic places.'),
+    tier('nhl5', 'History and culture', 'Landmark Collector', 5, S => S.nhl, { s: 'hex', col: '#7a5520', g: 'star', tag: '5' }, 150, 'Visit 5 National Historic Landmarks.'),
+
+    tier('ov1', 'Overland', 'Off the Pavement', 1, S => S.ov, { s: 'hex', col: '#7a5520', g: 'road' }, 50, 'Drive an overland route or camp in a backcountry area.'),
+    tier('ov4', 'Overland', 'Low Range', 1, S => S.ov4, { s: 'hex', col: '#5a3a1a', g: 'wheel' }, 100, 'Drive a 4x4 route.'),
+    tier('ov5', 'Overland', 'Trail Rated', 5, S => S.ov, { s: 'hex', col: '#4a2f15', g: 'wheel', tag: '5' }, 250, 'Drive 5 overland routes or areas.'),
+
+    tier('home5', 'Near and far', 'Home Turf', 5, S => S.near, { s: 'shield', col: '#3f7d4e', g: 'house', tag: '5' }, 50, 'Stamp 5 places within 75 miles of your start point.'),
+    tier('far1000', 'Near and far', 'Long Haul', 1000, S => Math.round(S.far), { s: 'shield', col: '#9a5a1a', g: 'van', tag: '1,000' }, 200, 'Stamp a place more than 1,000 miles from your start point.'),
+    tier('seasons4', 'Near and far', 'All Seasons', 4, S => S.seasons.size, { s: 'shield', col: '#2f6f6a', g: 'sun', tag: '4' }, 150, 'Stamp places in winter, spring, summer and fall.')
+  ];
+  const ACHBY = {}; ACH.forEach(a => { ACHBY[a.id] = a; });
+  function evaluate(S) { const got = ACH.filter(a => a.f(S) >= a.need); S.achPts = got.reduce((s, a) => s + a.bonus, 0); S.total = S.pts + S.statePts + S.achPts; return got; }
+
+  // ---------------------------------------------------------------- changes
+  let quiet = true;            // no badge toasts until the first user action (loading or syncing never toasts)
+  function commit(opts) {
+    const S = stats(), got = evaluate(S), now = today(), fresh = [];
+    const ids = new Set(got.map(a => a.id));
+    got.forEach(a => { if (!P.ach[a.id]) { P.ach[a.id] = now; fresh.push(a); } });
+    Object.keys(P.ach).forEach(k => { if (!ids.has(k)) delete P.ach[k]; });
+    persist(); paint();
+    if (!quiet && !(opts && opts.silent)) fresh.forEach((a, i) => setTimeout(() => toastBadge(a), 350 + i * 900));
+    queueSync();
+    return { S, fresh };
+  }
+  function stamp(o, opts) {
+    if (!o || !o.k) return null;
+    const old = P.visits[o.k], keep = old && !old.del ? old : null;
+    const statesBefore = stats().states;
+    const r = Object.assign({}, keep || {}, { k: o.k, n: o.n || (keep && keep.n) || o.k, t: o.t || (keep && keep.t) || 'do', u: Date.now() });
+    delete r.del;
+    ['c', 'x', 'g', 'near'].forEach(f => { if (o[f] != null && o[f] !== '') r[f] = o[f]; });
+    if (o.ll && isFinite(o.ll[0])) r.ll = [+(+o.ll[0]).toFixed(5), +(+o.ll[1]).toFixed(5)];
+    r.st = o.st || (keep && keep.st) || (r.ll ? stateAt(r.ll) : '');
+    if (!keep) { r.d = o.d || today(); if (r.t === 'camp') r.ni = Math.max(1, +o.ni || 1); }
+    if (o.v) { r.v = 1; r.d = today(); }
+    P.visits[o.k] = r;
+    quiet = false;
+    const res = commit({ silent: opts && opts.silent });
+    if (!(opts && opts.silent)) {
+      const newSt = r.st && ST[r.st] && !statesBefore.has(r.st);
+      toast(`<b>${keep && o.v ? 'Checked in ✓' : 'Stamped'} · +${keep && o.v ? ptsOf(r) - ptsOf(Object.assign({}, r, { v: 0 })) : ptsOf(r)} pts</b><small>${esc(r.n)}${newSt ? ` · new state: ${esc(ST[r.st])} +25` : ''}</small>`, { icon: (TYPE[r.t] || TYPE.do)[0] });
+    }
+    return res;
+  }
+  function unstamp(k, opts) {
+    const r = P.visits[k]; if (!r || r.del) return;
+    const before = Object.assign({}, r);
+    P.visits[k] = { k, del: 1, u: Date.now() };
+    quiet = false; commit({ silent: true });
+    if (!(opts && opts.silent)) toast(`<b>Removed</b><small>${esc(before.n)}</small>`, { icon: '↩', undo: () => { P.visits[k] = Object.assign(before, { u: Date.now() }); commit({ silent: true }); } });
+  }
+
+  // ---------------------------------------------------------------- stamp buttons used by the rest of the site
+  const LABEL = { np: ['🏞 Visited', '✓ Visited'], camp: ['⛺ Camped here', '✓ Camped here'], hike: ['🥾 Hiked it', '✓ Hiked it'], do: ['📍 Been here', '✓ Been here'], hist: ['🏛 Been here', '✓ Been here'], ov: ['🛞 Drove it', '✓ Drove it'], trip: ['🏅 We did this trip', '✓ Trip done'] };
+  const btnInner = o => { const on = has(o.k), L = LABEL[o.t] || LABEL.do, r = P.visits[o.k]; return on ? `${L[1]}${r && r.v ? ' 📍' : ''}` : `${L[0]} <small>+${ptsOf(Object.assign({ ni: o.ni }, o))}</small>`; };
+  window.VLStampBtn = o => o && o.k ? `<button type="button" class="vlst-b" data-vlst="${esc(JSON.stringify(o))}" aria-pressed="${has(o.k)}" title="${has(o.k) ? 'In your passport. Tap to remove.' : 'Add to your passport'}">${btnInner(o)}</button>` : '';
+  const tripOf = p => ({ k: 'trip:' + p.key, n: p.name, t: 'trip', g: p.group, c: p.key });
+  window.VLStampTrip = p => p && p.key ? `<div class="vlst-row"><span>Passport</span>${window.VLStampBtn(tripOf(p))}</div>` : '';
+  function legStamps(p, L) {
+    const g = p.legs[L]; if (!g || L === p.legs.length - 1) return [];
+    const tr = ((D.trips || {})[p.key] || []).find(x => x.to === g.to) || {}, ll = stopLL(g.to), st = stopST(g.to), out = [];
+    const ids = (tr.camps || []).filter(id => CAMP[id]).slice(0, 3);
+    if (ids.length) ids.forEach(id => out.push({ k: 'cg:' + id, n: CAMP[id].name, t: 'camp', ll, st, ni: tr.n || 1, near: g.to }));
+    else out.push({ k: 'stop:' + g.to, n: g.to, t: 'camp', ll, st, ni: tr.n || 1 });
+    if (ll && D.AL && D.AL.np && D.AL.np[g.to]) { const n = nearestNP(ll, 60); if (n) out.push({ k: 'np:' + n.slug, n: npTitle(n), t: 'np', c: n.slug, ll: n.ll, st: npState(n) }); }
+    return out;
+  }
+  window.VLStampLeg = (p, L) => { const s = legStamps(p, L); return s.length ? `<div class="vlst-row"><span>Passport</span>${s.map(window.VLStampBtn).join('')}</div>` : ''; };
+  function stampTrip(p) {
+    const legs = p.legs.map((g, i) => legStamps(p, i)).flat(), add = legs.filter(o => !has(o.k));
+    add.forEach(o => stamp(o, { silent: true }));
+    const r = stamp(tripOf(p), { silent: true });
+    const camps = legs.filter(o => o.t === 'camp').length, parks = legs.filter(o => o.t === 'np').length;
+    toast(`<b>Trip done · ${esc(p.name)}</b><small>${camps} campground${camps === 1 ? '' : 's'}${parks ? `, ${parks} park${parks === 1 ? '' : 's'}` : ''} stamped. Passport total ${r ? r.S.total.toLocaleString() : ''} pts.</small>`, { icon: '🏅' });
+    if (r) r.fresh.forEach((a, i) => setTimeout(() => toastBadge(a), 700 + i * 900));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-vlst]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    let o; try { o = JSON.parse(b.dataset.vlst); } catch (x) { return; }
+    if (has(o.k)) { unstamp(o.k); return; }
+    if (o.t === 'trip') { const p = (D.plans || []).find(x => 'trip:' + x.key === o.k); if (p) { stampTrip(p); return; } }
+    stamp(o);
+  }, true);
+
+  // ---------------------------------------------------------------- header button
+  function paint() {
+    const S = stats(); evaluate(S); const R = rankOf(S.total);
+    document.querySelectorAll('[data-vlpp]').forEach(b => { b.innerHTML = `🏅 <span class="vlpp-long">${esc(R.name)} · </span><b>${S.total.toLocaleString()}</b><span class="vlpp-long"> pts</span>`; b.title = `Your passport: ${R.name}, ${S.total.toLocaleString()} points`; });
+    document.querySelectorAll('[data-vlst]').forEach(b => { try { const o = JSON.parse(b.dataset.vlst); b.setAttribute('aria-pressed', String(has(o.k))); b.innerHTML = btnInner(o); b.title = has(o.k) ? 'In your passport. Tap to remove.' : 'Add to your passport'; } catch (x) {} });
+    if (document.getElementById('vlPass')) drawSheet();
+    try { window.dispatchEvent(new Event('vl-passport')); } catch (e) {}
+  }
+  function ensureHeaderButton() {
+    if (document.querySelector('[data-vlpp]')) return;
+    const h1 = document.querySelector('h1'); if (!h1) return;
+    h1.insertAdjacentHTML('beforeend', ` <button type="button" class="vlp-btn ghost vlpp-hb" data-vlpp>🏅</button>`);
+  }
+
+  // ---------------------------------------------------------------- toasts
+  function toastBox() { let t = document.querySelector('.vlpp-toasts'); if (!t) { t = document.createElement('div'); t.className = 'vlpp-toasts'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); } return t; }
+  function toast(html, o) {
+    o = o || {}; const el = document.createElement('div'); el.className = 'vlpp-toast' + (o.big ? ' big' : '');
+    el.innerHTML = (o.svg || `<span style="font-size:24px">${o.icon || '🏅'}</span>`) + `<div>${html}</div>` + (o.undo ? '<button type="button">Undo</button>' : '');
+    if (o.undo) el.querySelector('button').onclick = () => { o.undo(); el.remove(); };
+    const box = toastBox(); box.appendChild(el); while (box.children.length > 3) box.firstElementChild.remove(); setTimeout(() => el.remove(), o.big ? 6500 : o.undo ? 6000 : 3200);
+  }
+  const toastBadge = a => toast(`<b>Badge earned: ${esc(a.name)}</b><small>${esc(a.how)} +${a.bonus} pts</small>`, { big: true, svg: patch(a.art, 48) });
+
+  // ---------------------------------------------------------------- search catalog
+  let CAT = null, OV = null, NWST = '', NWROWS = [];
+  const TK = { nps: 'Park program or site', waterfall: 'Waterfall', museum: 'Museum', park: 'Park', lighthouse: 'Lighthouse', beach: 'Beach', lake: 'Lake', canyon: 'Canyon', viewpoint: 'Viewpoint', theme_park: 'Theme park', hot_spring: 'Hot spring', zoo: 'Zoo', cave: 'Cave', mountain: 'Mountain', heritage_railroad: 'Heritage railroad', garden: 'Garden', attraction: 'Attraction' };
+  function catalog() {
+    if (CAT && CAT.more === !!(D.TT && D.HI) && CAT.ov === !!OV) return CAT.items;
+    const items = [];
+    NPS.forEach(n => items.push({ k: 'np:' + n.slug, n: npTitle(n), t: 'np', c: n.slug, ll: n.ll, st: npState(n), sub: 'National park' }));
+    (D.plans || []).forEach(p => items.push({ k: 'trip:' + p.key, n: p.name, t: 'trip', g: p.group, c: p.key, sub: 'Loops trip · ' + (p.nights || '') }));
+    (D.camps || []).forEach(c => { const ll = stopLL(c.stop); items.push({ k: 'cg:' + c.id, n: c.name, t: 'camp', ll, st: (D.AL && D.AL.st && D.AL.st[c.stop]) || '', near: c.stop, sub: 'Campground · ' + (c.area || c.stop) }); });
+    const TT = window.VL.D.TT, HI = window.VL.D.HI;
+    if (TT && TT.T) TT.T.forEach(t => items.push({ k: 'tt:' + t[0], n: t[0], t: 'do', c: t[1], ll: [t[6], t[7]], sub: TK[t[1]] || 'Sight' }));
+    if (HI && HI.T) HI.T.forEach(t => items.push({ k: 'hi:' + t[0], n: t[0], t: 'hist', c: t[3], ll: [t[4], t[5]], sub: 'Historic place' }));
+    (OV || []).forEach(o => { if (o.lat == null) return; items.push({ k: 'ov:' + o.id, n: o.name, t: o.kind === 'camp' ? 'camp' : 'ov', x: o.tag, ll: [o.lon, o.lat], sub: `Overland ${o.kind} · ${o.tag} · ${o.region || ''}` }); });
+    CAT = { items, more: !!(D.TT && D.HI), ov: !!OV };
+    return items;
+  }
+  function loadOverland() { if (OV || !window.VLOverland || !window.VLOverland.data) return Promise.resolve(); return Promise.resolve(window.VLOverland.data()).then(d => { OV = Array.isArray(d) ? d : []; CAT = null; }).catch(() => {}); }
+  const HAS_NW = () => !!document.getElementById('nwst') || !!window.VLNW;
+  function loadNW(st) {
+    if (!st || !HAS_NW()) return Promise.resolve([]);
+    if (st === NWST) return Promise.resolve(NWROWS);
+    return fetch(`data/camps/${st}.json`).then(r => r.ok ? r.json() : []).then(rows => { NWST = st; NWROWS = rows.map(r => ({ k: `nw:${st}:${r[8] || r[0]}`, n: r[0], t: 'camp', ll: [r[2], r[1]], st, x: r[19] || '', sub: `Campground · ${ST[st]}${r[9] ? ' · ' + r[9] : ''}` })); return NWROWS; }).catch(() => []);
+  }
+  function search(q) {
+    q = q.trim().toLowerCase(); if (q.length < 2) return [];
+    const pool = catalog().concat(NWROWS), seen = new Set(), out = [];
+    const score = it => { const n = it.n.toLowerCase(); return n.startsWith(q) ? 0 : n.includes(' ' + q) ? 1 : n.includes(q) ? 2 : (it.sub || '').toLowerCase().includes(q) ? 3 : 9; };
+    pool.forEach(it => { if (seen.has(it.k)) return; const s = score(it); if (s < 9) { seen.add(it.k); out.push([s, it]); } });
+    return out.sort((a, b) => a[0] - b[0] || a[1].n.length - b[1].n.length).slice(0, 25).map(x => x[1]);
+  }
+
+  // ---------------------------------------------------------------- check in near me
+  let NEAR = null, NEARMSG = '';
+  function checkIn() {
+    NEAR = null; NEARMSG = 'Finding where you are…'; drawSheet();
+    if (!navigator.geolocation) { NEARMSG = 'This browser can\'t share your location. You can still log places with the search box.'; drawSheet(); return; }
+    navigator.geolocation.getCurrentPosition(async pos => {
+      const ll = [pos.coords.longitude, pos.coords.latitude], acc = pos.coords.accuracy || 0;
+      if (acc > 5000) { NEARMSG = `Your location is only accurate to about ${Math.round(acc / 1609)} miles right now. Try again with GPS on, or log the place with the search box.`; drawSheet(); return; }
+      await loadOverland();
+      const st = stateAt(ll); if (st) await loadNW(st);
+      const R = { np: 45, camp: 2.5, do: 1.6, hist: 1.6, ov: 8, hike: 2 };
+      const c = catalog().concat(NWROWS).filter(it => it.ll && isFinite(it.ll[0]) && it.t !== 'trip').map(it => [km(ll, it.ll), it]).filter(([d, it]) => d <= (R[it.t] || 1.5));
+      const seen = new Set(); NEAR = c.sort((a, b) => a[0] - b[0]).filter(([, it]) => !seen.has(it.k) && seen.add(it.k)).slice(0, 14);
+      NEARMSG = NEAR.length ? `You're ${st ? 'in ' + ST[st] + ', ' : ''}near these places. Checking in stamps them as verified (double points).` : `Nothing on file within a short walk of you${st ? ' in ' + ST[st] : ''}. Log the place with the search box instead.`;
+      drawSheet();
+    }, err => { NEARMSG = err && err.code === 1 ? 'Location is blocked for this page. Allow location in your browser settings, or log places with the search box.' : 'Couldn\'t get your location. Try again outside, or log the place with the search box.'; drawSheet(); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+  }
+
+  // ---------------------------------------------------------------- the passport sheet
+  let TAB = 'badges', RES = [], Q = '', LASTNEW = new Set();
+  function open() {
+    let el = document.getElementById('vlPass'); if (el) el.remove();
+    el = document.createElement('div'); el.id = 'vlPass'; el.className = 'vlpp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Your Loops passport');
+    document.body.appendChild(el); NEAR = null; NEARMSG = ''; drawSheet();
+    setTimeout(() => { const f = el.querySelector('.vlpp-x'); if (f) f.focus(); }, 30);
+    loadOverland().then(() => { if (Q) { RES = search(Q); drawSheet(); } });
+  }
+  function close() { const el = document.getElementById('vlPass'); if (el) el.remove(); const b = document.querySelector('[data-vlpp]'); if (b) b.focus(); }
+  function drawSheet() {
+    const el = document.getElementById('vlPass'); if (!el) return;
+    const keepScroll = el.querySelector('.vlpp-in') ? el.querySelector('.vlpp-in').scrollTop : 0, hadFocus = document.activeElement && document.activeElement.id;
+    const S = stats(), got = evaluate(S), R = rankOf(S.total), gotIds = new Set(got.map(a => a.id));
+    const pct = R.next ? Math.min(100, Math.round(100 * (S.total - R.from) / (R.next[0] - R.from))) : 100;
+    const rp = { s: 'shield', col: R.color, g: R.i >= 6 ? 'star' : R.i >= 4 ? 'compass' : R.i >= 2 ? 'boot' : 'tent', tag: 'RANK ' + (R.i + 1) };
+    const signed = window.VLAuth && window.VLAuth.user && window.VLAuth.user();
+    const stSel = `<select id="vlppSt" aria-label="Also search all campgrounds in this state">${['', ...Object.keys(ST)].map(k => `<option value="${k}"${k === NWST ? ' selected' : ''}>${k ? 'All campgrounds in ' + ST[k] : 'Places in Loops'}</option>`).join('')}</select>`;
+    let h = `<div class="vlpp-in"><div class="vlpp-hd"><div class="vlpp-me">${patch(rp, 64)}</div><div><h2>Loops passport</h2><div class="vlpp-rank">${esc(R.name)}</div><div class="vlpp-pts"><b>${S.total.toLocaleString()}</b> points${R.next ? ` · ${(R.next[0] - S.total).toLocaleString()} to ${esc(R.next[1])}` : ' · top rank'}</div><div class="vlpp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progress to the next rank"><i style="width:${pct}%"></i></div></div><button type="button" class="vlpp-x" data-vlppx aria-label="Close">×</button></div>
+    <div class="vlpp-stats"><div class="vlpp-stat"><b>${S.np63}</b><span>of 63 national parks</span></div><div class="vlpp-stat"><b>${S.fifty}</b><span>of 50 states</span></div><div class="vlpp-stat"><b>${S.camps}</b><span>campgrounds</span></div><div class="vlpp-stat"><b>${S.nights}</b><span>nights out</span></div><div class="vlpp-stat"><b>${got.length}</b><span>of ${ACH.length} badges</span></div><div class="vlpp-stat"><b>${S.verified}</b><span>check-ins</span></div></div>
+    <div class="vlpp-act"><button type="button" class="vlpp-go" data-vlppci>📍 Check in near me</button><div class="vlpp-find"><input type="search" id="vlppQ" placeholder="Log a place you've been: park, campground, hike, trip…" value="${esc(Q)}" aria-label="Search places to add to your passport" autocomplete="off">${HAS_NW() ? stSel : ''}</div><button type="button" class="vlpp-go2" data-vlppshare>Share</button></div>`;
+    if (NEARMSG) h += `<p class="vlpp-msg">${esc(NEARMSG)}</p>`;
+    if (NEAR && NEAR.length) h += `<ul class="vlpp-near">${NEAR.map(([d, it]) => { const r = P.visits[it.k], on = r && !r.del; return `<li><div><b>${(TYPE[it.t] || TYPE.do)[0]} ${esc(it.n)}</b><div class="s">${esc(it.sub || '')} · ${d < 1 ? Math.round(d * 1000) + ' m' : (d * 0.621).toFixed(1) + ' mi'} away</div></div>${on && r.v ? '<span>✓ Checked in</span>' : `<button type="button" class="vlst-b" data-vlppck="${esc(JSON.stringify(it))}">${on ? 'Verify ✓' : 'Check in'} <small>+${on ? ptsOf(Object.assign({}, it, { ni: r.ni })) : 2 * ptsOf(it)}</small></button>`}</li>`; }).join('')}</ul>`;
+    if (Q.trim().length >= 2) h += RES.length ? `<ul class="vlpp-res" aria-label="Search results">${RES.map(it => `<li><div><b>${(TYPE[it.t] || TYPE.do)[0]} ${esc(it.n)}</b><div class="s">${esc(it.sub || '')}${it.st && ST[it.st] ? ' · ' + esc(ST[it.st]) : ''}</div></div>${window.VLStampBtn(it)}</li>`).join('')}</ul>` : `<p class="vlpp-msg">No matches${HAS_NW() && !NWST ? '. To find any campground in the US, pick its state next to the search box.' : '.'}</p>`;
+    const tabs = [['badges', `Badges (${got.length})`], ['parks', `Parks (${S.np63})`], ['states', `States (${S.fifty})`], ['stamps', `Stamps (${S.V.length})`]];
+    h += `<div class="vlpp-tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-vlpptab="${k}" aria-selected="${TAB === k}">${l}</button>`).join('')}</div><div class="vlpp-body">`;
+    if (TAB === 'badges') {
+      const groups = [...new Set(ACH.map(a => a.grp))];
+      h += groups.map(gname => `<div class="vlpp-grp"><h3>${esc(gname)}</h3><div class="vlpp-badges">${ACH.filter(a => a.grp === gname).map(a => { const n = Math.min(a.need, a.f(S)), on = gotIds.has(a.id); return `<div class="vlpp-badge${on ? '' : ' lock'}${LASTNEW.has(a.id) ? ' new' : ''}" title="${esc(a.how)}">${patch(a.art, 64)}<b>${esc(a.name)}</b><span>${esc(a.how)}</span>${on ? `<span>✓ ${esc(P.ach[a.id] || '')} · +${a.bonus}</span>` : `<div class="pb" aria-hidden="true"><i style="width:${Math.round(100 * n / a.need)}%"></i></div><span>${n.toLocaleString()} / ${a.need.toLocaleString()}</span>`}</div>`; }).join('')}</div></div>`).join('');
+      h += `<details class="vlpp-how"><summary>How points work</summary><ul><li>National park 50 · overland route 40 (4x4 60) · campground 20, plus 5 for each extra night · hike 15 · sight or historic place 10 · finished trip 100.</li><li>Checking in with your location doubles the points for that place.</li><li>Each new state is worth 25, and every badge adds a bonus.</li><li>Points are just for fun: nothing is shared unless you tap Share.</li></ul></details>`;
+    } else if (TAB === 'parks') {
+      const list = NPS.slice().sort((a, b) => a.name.localeCompare(b.name));
+      h += `<p class="vlpp-msg" style="margin:0 0 10px">Tap a park to stamp it (or to remove a stamp).</p><div class="vlpp-parks">${list.map(n => { const k = 'np:' + n.slug, on = has(k), r = P.visits[k]; return `<button type="button" class="vlpp-park" data-vlst="${esc(JSON.stringify({ k, n: npTitle(n), t: 'np', c: n.slug, ll: n.ll, st: npState(n) }))}" aria-pressed="${on}">${npIcon(n.slug, 46)}<span>${esc(n.name)}</span>${on ? `<small>${esc(r.d || '')}${r.v ? ' 📍' : ''}</small>` : `<small>${NOT_NP.has(n.slug) ? 'Nat. monument' : ' '}</small>`}</button>`; }).join('')}</div>`;
+    } else if (TAB === 'states') {
+      const P48 = polys().filter(s => s.c !== 'AK');
+      h += `<div class="vlpp-map" role="img" aria-label="Map of states with stamps: ${esc([...S.states].map(s => ST[s] || s).join(', ') || 'none yet')}"><svg viewBox="-20 -720 4570 2510">${P48.map(s => `<path d="${s.d}" class="${S.states.has(s.c) ? 'on' : ''}"><title>${esc(ST[s.c] || s.c)}</title></path>`).join('')}</svg></div>
+      <div class="vlpp-chips">${Object.keys(ST).map(k => `<span class="${S.states.has(k) ? 'on' : ''}" title="${esc(ST[k])}">${k}</span>`).join('')}</div>
+      <p class="vlpp-msg" style="margin:10px 0 0">${S.fifty} of 50 states${S.states.has('DC') ? ' plus DC' : ''}. A state counts once you stamp any campground, park, sight or trip stop in it.</p>`;
+    } else {
+      const V = S.V.slice().sort((a, b) => String(b.d || '').localeCompare(String(a.d || '')) || (b.u || 0) - (a.u || 0));
+      h += V.length ? `<ul class="vlpp-list">${V.map(r => `<li><span class="ic" aria-hidden="true">${(TYPE[r.t] || TYPE.do)[0]}</span><div><div class="n">${esc(r.n)}${r.v ? ' <span title="Checked in with location">📍</span>' : ''}</div><div class="s">${esc((TYPE[r.t] || TYPE.do)[1])}${r.st && ST[r.st] ? ' · ' + esc(ST[r.st]) : ''} · ${ptsOf(r)} pts</div></div><div class="ed"><input type="date" value="${esc(r.d || '')}" data-vlppd="${esc(r.k)}" aria-label="Date visited">${r.t === 'camp' ? `<label class="s"><input type="number" min="1" max="60" value="${+r.ni || 1}" data-vlppn="${esc(r.k)}" aria-label="Nights"> nights</label>` : ''}<button type="button" class="rm" data-vlpprm="${esc(r.k)}" aria-label="Remove ${esc(r.n)}">Remove</button></div></li>`).join('')}</ul>` : `<p class="vlpp-msg" style="margin:0">No stamps yet. Tap "We did this trip" on a trip, "Camped here" on a stop, or search above for places you've already been.</p>`;
+    }
+    h += `</div><div class="vlpp-foot">${signed ? 'Saved to your Loops account, so it follows you to your other devices.' : window.VLAuth ? 'Saved in this browser. Sign in to keep your passport on all your devices.' : 'Saved in this browser.'} Check-ins use your location only to find places near you; it isn't stored or sent anywhere.</div></div>`;
+    el.innerHTML = h; LASTNEW = new Set();
+    const inn = el.querySelector('.vlpp-in'); if (inn) inn.scrollTop = keepScroll;
+    if (hadFocus === 'vlppQ') { const q = el.querySelector('#vlppQ'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
+  }
+  let qT = null;
+  document.addEventListener('input', e => {
+    if (e.target && e.target.id === 'vlppQ') { Q = e.target.value; clearTimeout(qT); qT = setTimeout(() => { RES = search(Q); drawSheet(); }, 160); }
+  });
+  document.addEventListener('change', e => {
+    const t = e.target; if (!t) return;
+    if (t.id === 'vlppSt') { const st = t.value; if (!st) { NWST = ''; NWROWS = []; RES = search(Q); drawSheet(); return; } loadNW(st).then(() => { RES = search(Q); drawSheet(); }); return; }
+    if (t.dataset && t.dataset.vlppd) { const r = P.visits[t.dataset.vlppd]; if (r && !r.del && /^\d{4}-\d\d-\d\d$/.test(t.value)) { r.d = t.value; r.u = Date.now(); commit({ silent: true }); } return; }
+    if (t.dataset && t.dataset.vlppn) { const r = P.visits[t.dataset.vlppn]; if (r && !r.del) { r.ni = Math.max(1, Math.min(60, +t.value || 1)); r.u = Date.now(); quiet = false; commit(); } }
+  });
+  document.addEventListener('click', e => {
+    const t = e.target; if (!t.closest) return;
+    if (t.closest('[data-vlpp]')) { e.preventDefault(); open(); return; }
+    const pass = document.getElementById('vlPass'); if (!pass || !pass.contains(t)) return;
+    if (t === pass || t.closest('[data-vlppx]')) { close(); return; }
+    const tb = t.closest('[data-vlpptab]'); if (tb) { TAB = tb.dataset.vlpptab; drawSheet(); return; }
+    if (t.closest('[data-vlppci]')) { checkIn(); return; }
+    const ck = t.closest('[data-vlppck]'); if (ck) { try { const it = JSON.parse(ck.dataset.vlppck); stamp(Object.assign({}, it, { v: 1 })); } catch (x) {} return; }
+    const rm = t.closest('[data-vlpprm]'); if (rm) { unstamp(rm.dataset.vlpprm); return; }
+    if (t.closest('[data-vlppshare]')) { share(); return; }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('vlPass')) close(); });
+  function share() {
+    const S = stats(); evaluate(S); const R = rankOf(S.total);
+    const txt = `My Loops passport: ${R.name}, ${S.total.toLocaleString()} points. ${S.np63} national park${S.np63 === 1 ? '' : 's'}, ${S.fifty} state${S.fifty === 1 ? '' : 's'}, ${S.camps} campground${S.camps === 1 ? '' : 's'}, ${S.nights} night${S.nights === 1 ? '' : 's'} out, ${Object.keys(P.ach).length} badge${Object.keys(P.ach).length === 1 ? '' : 's'}.`;
+    const url = /^https?:/.test(location.href) && !/claude/.test(location.hostname) ? location.origin + location.pathname : '';
+    if (navigator.share) { navigator.share({ title: 'My Loops passport', text: txt, url: url || undefined }).catch(() => {}); return; }
+    const done = () => toast('<b>Copied</b><small>Your passport summary is on the clipboard.</small>', { icon: '📋' });
+    try { navigator.clipboard.writeText(txt + (url ? ' ' + url : '')).then(done, () => toast(`<b>Your passport</b><small>${esc(txt)}</small>`, { icon: '🏅' })); } catch (x) { toast(`<b>Your passport</b><small>${esc(txt)}</small>`, { icon: '🏅' }); }
+  }
+
+  // ---------------------------------------------------------------- account sync (GitHub site: profile.prefs.passport)
+  let syncT = null, syncBusy = false, subscribed = false;
+  const signedIn = () => !!(window.VLAuth && window.VLAuth.user && window.VLAuth.user());
+  function queueSync() { if (!signedIn()) return; clearTimeout(syncT); syncT = setTimeout(sync, 1500); }
+  async function sync() {
+    if (!signedIn() || syncBusy) return; syncBusy = true;
+    try {
+      const prof = await window.VLAuth.getProfile(), prefs = Object.assign({}, (prof && prof.prefs) || {}), remote = prefs.passport;
+      const mine = JSON.stringify(P);
+      if (remote && remote.visits) P = merge(P, remote);
+      const cutoff = Date.now() - 90 * 864e5; Object.keys(P.visits).forEach(k => { const r = P.visits[k]; if (r && r.del && (r.u || 0) < cutoff) delete P.visits[k]; });
+      if (!remote || JSON.stringify(remote) !== JSON.stringify(P)) { prefs.passport = P; await window.VLAuth.saveProfile({ prefs }); }
+      if (JSON.stringify(P) !== mine) { const q = quiet; quiet = true; commit({ silent: true }); quiet = q; }
+    } catch (e) {} finally { syncBusy = false; }
+  }
+  function hookAuth() {
+    if (subscribed || !window.VLAuth || !window.VLAuth.onChange) return false;
+    subscribed = true; window.VLAuth.onChange(u => { if (u) setTimeout(sync, 400); paint(); }); return true;
+  }
+  if (!hookAuth()) { let n = 0; const iv = setInterval(() => { if (hookAuth() || ++n > 40) clearInterval(iv); }, 500); }
+
+  // ---------------------------------------------------------------- start
+  window.addEventListener('vl-more', () => { CAT = null; });
+  window.VLPassport = { summary: () => { const S = stats(); evaluate(S); const R = rankOf(S.total); return { rank: R.name, total: S.total, np63: S.np63, fifty: S.fifty, badges: Object.keys(P.ach).length, patch: patch({ s: 'shield', col: R.color, g: R.i >= 6 ? 'star' : R.i >= 4 ? 'compass' : R.i >= 2 ? 'boot' : 'tent', tag: 'RANK ' + (R.i + 1) }, 54) }; }, open, close, stamp, unstamp, has, stats: () => { const S = stats(); evaluate(S); return S; }, data: () => P, achievements: ACH, stateAt, _reset: () => { P = blank(); persist(); commit({ silent: true }); } };
+  const boot = () => { ensureHeaderButton(); commit({ silent: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<!--/PASSPORT-->
 <!--PREVIEW-->
 <style>
 /* ---- Loops: trip preview + rig builder (add-on) ---- */
