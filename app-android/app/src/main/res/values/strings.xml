@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">Loops</string>
+    <string name="launchUrl">https://teamfantasygriefers-beep.github.io/Van-Loops/?source=android</string>
+    <string name="providerAuthority">io.github.teamfantasygriefers.loops.fileprovider</string>
+    <string name="assetStatements" translatable="false">
+        [{ \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+           \"target\": {\"namespace\": \"web\", \"site\": \"https://teamfantasygriefers-beep.github.io\"}}]
+    </string>
+</resources>

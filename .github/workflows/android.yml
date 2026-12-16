@@ -1,0 +1,60 @@
+name: Android test app
+
+# Builds the Loops Android test app (a Trusted Web Activity around the site) and attaches the APK to
+# the "android-test" pre-release. The test signing key is made once and kept in the Actions cache, so
+# new builds install over old ones; if the cache is ever cleared, uninstall the old app first.
+on:
+  workflow_dispatch:
+  push:
+    paths: [app-android/**, .github/workflows/android.yml]
+
+permissions:
+  contents: write
+
+concurrency: { group: android, cancel-in-progress: true }
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - name: Test signing key (cached)
+        id: ks
+        uses: actions/cache@v4
+        with:
+          path: ~/.loops-ks
+          key: loops-test-keystore-v1
+      - name: Make the test signing key
+        if: steps.ks.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.loops-ks
+          openssl rand -hex 16 > ~/.loops-ks/pass
+          keytool -genkeypair -v -keystore ~/.loops-ks/test.keystore -alias loops-test -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$(cat ~/.loops-ks/pass)" -keypass "$(cat ~/.loops-ks/pass)" -dname "CN=Loops test build"
+      - name: Build
+        working-directory: app-android
+        run: |
+          export LOOPS_KEYSTORE=$HOME/.loops-ks/test.keystore LOOPS_KEYSTORE_PASSWORD="$(cat ~/.loops-ks/pass)" LOOPS_VERSION_CODE=${{ github.run_number }}
+          gradle --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../loops-android-test.apk
+      - name: Publish to the android-test pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FP=$(keytool -list -v -keystore ~/.loops-ks/test.keystore -storepass "$(cat ~/.loops-ks/pass)" -alias loops-test | sed -n 's/.*SHA256: //p')
+          NOTES="Loops for Android, test build ${{ github.run_number }} from ${GITHUB_SHA::7}.
+
+          Install: open this page on an Android phone, tap loops-android-test.apk, then allow installs from your browser when Android asks. Needs Chrome (it opens the Loops site full screen, so sign-in and notifications work as on the web).
+
+          Test key SHA-256 fingerprint (for assetlinks.json): $FP"
+          gh release view android-test >/dev/null 2>&1 || gh release create android-test --prerelease --title "Android test app" --notes "$NOTES" --target "$GITHUB_SHA"
+          gh release edit android-test --notes "$NOTES"
+          gh release upload android-test loops-android-test.apk --clobber
+          echo "Fingerprint: $FP"
+      - uses: actions/upload-artifact@v4
+        with: { name: loops-android-test, path: loops-android-test.apk, retention-days: 30 }

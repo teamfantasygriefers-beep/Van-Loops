@@ -1,0 +1,41 @@
+plugins { id "com.android.application" }
+
+// Test builds are signed with a key the workflow keeps in its cache (see .github/workflows/android.yml).
+// A Google Play release would use its own upload key instead.
+def ks = System.getenv("LOOPS_KEYSTORE")
+
+android {
+    namespace "io.github.teamfantasygriefers.loops"
+    compileSdk 34
+    defaultConfig {
+        applicationId "io.github.teamfantasygriefers.loops"
+        minSdk 21
+        targetSdk 34
+        versionCode((System.getenv("LOOPS_VERSION_CODE") ?: "1") as int)
+        versionName "0.1." + (System.getenv("LOOPS_VERSION_CODE") ?: "1")
+    }
+    signingConfigs {
+        test {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("LOOPS_KEYSTORE_PASSWORD")
+                keyAlias "loops-test"
+                keyPassword System.getenv("LOOPS_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks ? signingConfigs.test : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+}
