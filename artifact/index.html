@@ -262,7 +262,7 @@ function pick(i, leg) {
   const h = 'plan-' + D.plans[P].key.toLowerCase();
   if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
 }
-function fromHash() { window.VLLastHash = location.hash; const m = location.hash.match(/^#plan-([a-z0-9]+)(?:-d\d{8})?$/); if (m) document.body.classList.add('picked'); const i = m ? D.plans.findIndex(p => p.key.toLowerCase() === m[1]) : 0; pick(i < 0 ? 0 : i, 0); }
+function fromHash(e) { window.VLLastHash = location.hash; if (e && /^#(favs|camps|route|passport|trips|home|invite=)/.test(location.hash)) return; const m = location.hash.match(/^#plan-([a-z0-9]+)(?:-d\d{8})?$/); if (m) document.body.classList.add('picked'); const i = m ? D.plans.findIndex(p => p.key.toLowerCase() === m[1]) : 0; pick(i < 0 ? 0 : i, 0); }
 document.addEventListener('click', e => { const a = e.target.closest('#satLink'); if (a && D.plans[P]) a.href = 'https://teamfantasygriefers-beep.github.io/Van-Loops/map.html#plan-' + D.plans[P].key.toLowerCase(); }, true);
 window.VL = { D, pick: (i, l) => pick(i, l), cur: () => [P, L], redraw: () => drawPanel(), map: () => drawMap() };
 drawSeasons();
@@ -949,8 +949,15 @@ document.addEventListener('click', e => {
   setView(go); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 window.addEventListener('vl-passport', () => { if (view === 'home') drawHome(); });
-window.addEventListener('hashchange', () => { if (view === 'home' && /^#(plan-|trip)/.test(location.hash)) { document.body.classList.add('picked'); setView('loops'); } else if (location.hash === '#home') goHome(); });
-{ const h0 = window.VLLastHash != null ? window.VLLastHash : location.hash; const iv = /^#invite=([A-Za-z0-9]{4,16})$/.exec(h0 || ''); if (iv) try { localStorage.setItem('vl_invite', iv[1].toUpperCase()); } catch (e) {} if (!h0 || h0 === '#' || h0 === '#home' || iv) setTimeout(() => { if (view === 'loops') { setView('home'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); } }, 0); }
+// view links (#favs from alert emails and notifications, #camps, #route; #passport opens the passport)
+const VIEWHASH = { '#favs': 'favs', '#camps': 'camps', '#route': 'route', '#trips': 'loops' };
+function viewFromHash(h) {
+  if (h === '#passport') { setTimeout(() => { if (window.VLPassport) window.VLPassport.open(); }, 300); history.replaceState(null, '', location.pathname + location.search); return true; }
+  const v = VIEWHASH[h]; if (!v || (v !== 'loops' && !document.getElementById(v === 'favs' ? 'vFavs' : v === 'camps' ? 'vCamps' : 'vRoute'))) return false;
+  document.body.classList.add('picked'); setView(v); history.replaceState(null, '', location.pathname + location.search); return true;
+}
+window.addEventListener('hashchange', () => { if (viewFromHash(location.hash)) return; if (view === 'home' && /^#(plan-|trip)/.test(location.hash)) { document.body.classList.add('picked'); setView('loops'); } else if (location.hash === '#home') goHome(); });
+{ const h0 = window.VLLastHash != null ? window.VLLastHash : location.hash; const iv = /^#invite=([A-Za-z0-9]{4,16})$/.exec(h0 || ''); if (iv) try { localStorage.setItem('vl_invite', iv[1].toUpperCase()); } catch (e) {} if (VIEWHASH[h0] || h0 === '#passport') setTimeout(() => viewFromHash(h0), 0); else if (!h0 || h0 === '#' || h0 === '#home' || iv) setTimeout(() => { if (view === 'loops') { setView('home'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); } }, 0); }
 
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-favplan]'); if (f) { openForm = 'trip'; tripPlan = f.dataset.favplan; setView('favs'); return; }

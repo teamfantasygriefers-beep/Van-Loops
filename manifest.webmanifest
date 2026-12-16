@@ -1,15 +1,30 @@
 {
+  "id": "./",
   "name": "Loops: road trip and campsite planner",
   "short_name": "Loops",
-  "description": "Van road-trip loops, campsites, booking windows and day-by-day plans.",
+  "description": "Road trips planned around campsites: which sites to book, alerts when sold-out campgrounds open, and day-by-day plans with hikes, food and history.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#211810",
   "theme_color": "#211810",
+  "categories": ["travel", "navigation", "lifestyle"],
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
     {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Trips", "url": "./#trips", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Find a campground", "short_name": "Campgrounds", "url": "./#camps", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Favorites and alerts", "short_name": "Alerts", "url": "./#favs", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Passport", "url": "./#passport", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ],
+  "screenshots": [
+    {"src": "assets/screens/home-narrow.jpg", "sizes": "1170x2532", "type": "image/jpeg", "form_factor": "narrow", "label": "Pick a ready-made trip or build your own"},
+    {"src": "assets/screens/passport-narrow.jpg", "sizes": "1170x2532", "type": "image/jpeg", "form_factor": "narrow", "label": "Stamp parks and campgrounds, earn badges"},
+    {"src": "assets/screens/camps-narrow.jpg", "sizes": "1170x2532", "type": "image/jpeg", "form_factor": "narrow", "label": "Campgrounds with the best sites to book"},
+    {"src": "assets/screens/home-wide.jpg", "sizes": "2560x1600", "type": "image/jpeg", "form_factor": "wide", "label": "Loops on a computer"}
   ]
 }
