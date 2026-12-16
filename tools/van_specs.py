@@ -98,6 +98,7 @@ P_ROOF = {
 }
 P_BOTTOM = [[195.7, 9.8], [191.9, 10.4], [161.9, 10.4], [158.1, 9.7], [152.0, 10.6], [57.6, 10.6], [25.3, 11.5], [4.6, 11.6], [0.0, 12.5]]
 PROMASTER = dict(
+    belt=45.5,                                                              # stripe height: under the windows, over the rub strip
     L=213.7 + STRETCH, wb=159, wheels=[40.6, 176.6 + STRETCH], tire=14.6, arch=16.0, flare=19.5, rocker=10.6,
     ws=st([[187.9, 51.8], [156.3, 80.7]]),
     rear=st(P_REAR), front=st(P_FRONT), roofs={k: st(v) for k, v in P_ROOF.items()}, bottom=st(P_BOTTOM),
