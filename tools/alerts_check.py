@@ -181,8 +181,8 @@ def compose(w, new, total):
 def sender():
     """Pick an email sender from the environment: Resend, SMTP, or None (log only)."""
     frm = os.environ.get("ALERT_FROM", "").strip()
-    if os.environ.get("RESEND_API_KEY"):
-        key = os.environ["RESEND_API_KEY"]
+    if os.environ.get("RESEND_API_KEY", "").strip():
+        key = os.environ["RESEND_API_KEY"].strip()
         # Resend's shared test sender works without a verified domain (it only delivers to the
         # Resend account's own address). Set ALERT_FROM once a domain is verified.
         frm = frm or "Loops <onboarding@resend.dev>"
@@ -312,7 +312,15 @@ def main():
     try:
         watches = db.active_watches()
     except urllib.error.HTTPError as e:
-        log(f"Could not read watches: HTTP {e.code}. Check the secret and that schema.sql ran.")
+        kind = ("secret key (sb_secret_)" if key.startswith("sb_secret_") else
+                "PUBLISHABLE key: use the secret key instead" if key.startswith("sb_publishable_") else
+                "legacy JWT key" if key.count(".") == 2 else "unrecognized key format")
+        try:
+            why = re.sub(r"sb_\w+|eyJ[\w.-]+", "[key]", e.read().decode("utf-8", "replace"))[:200]
+        except Exception:
+            why = ""
+        log(f"Could not read watches: HTTP {e.code} with a {kind}, {len(key)} characters. {why}")
+        log("Check the SUPABASE_SERVICE_ROLE_KEY secret and that schema.sql ran.")
         return 1
     log(f"{len(watches)} active watch(es)")
     fetch = make_fetch()
