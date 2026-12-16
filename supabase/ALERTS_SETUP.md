@@ -39,10 +39,10 @@ The project URL is read from the site's public config, so no `SUPABASE_URL` secr
    (for example `alerts.yourdomain.com`). Without a verified domain Resend only delivers
    to your own sign-up address, which is fine for testing.
 3. **API Keys → Create API key** with "Sending access".
-4. Add two GitHub secrets:
-   - `RESEND_API_KEY`: the key.
-   - `ALERT_FROM`: the sender, e.g. `Loops alerts <alerts@yourdomain.com>`
-     (for testing before a domain is verified: `Loops <onboarding@resend.dev>`).
+4. Add the GitHub secret `RESEND_API_KEY`: the key.
+5. Optional, once a domain is verified: add `ALERT_FROM` with the sender, e.g.
+   `Loops alerts <alerts@yourdomain.com>`. Without it the checker sends from Resend's test
+   sender `Loops <onboarding@resend.dev>`, which only delivers to your Resend sign-up address.
 
 ### Option B: a Gmail account over SMTP
 

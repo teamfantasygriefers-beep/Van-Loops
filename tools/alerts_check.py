@@ -181,8 +181,11 @@ def compose(w, new, total):
 def sender():
     """Pick an email sender from the environment: Resend, SMTP, or None (log only)."""
     frm = os.environ.get("ALERT_FROM", "").strip()
-    if os.environ.get("RESEND_API_KEY") and frm:
+    if os.environ.get("RESEND_API_KEY"):
         key = os.environ["RESEND_API_KEY"]
+        # Resend's shared test sender works without a verified domain (it only delivers to the
+        # Resend account's own address). Set ALERT_FROM once a domain is verified.
+        frm = frm or "Loops <onboarding@resend.dev>"
 
         def send_resend(to, subj, html, text, unsub):
             payload = {"from": frm, "to": [to], "subject": subj, "html": html, "text": text}
