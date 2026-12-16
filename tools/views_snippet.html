@@ -658,7 +658,7 @@ document.addEventListener('click', e => {
 });
 window.addEventListener('vl-passport', () => { if (view === 'home') drawHome(); });
 window.addEventListener('hashchange', () => { if (view === 'home' && /^#(plan-|trip)/.test(location.hash)) { document.body.classList.add('picked'); setView('loops'); } else if (location.hash === '#home') goHome(); });
-{ const h0 = window.VLLastHash != null ? window.VLLastHash : location.hash; if (!h0 || h0 === '#' || h0 === '#home') setTimeout(() => { if (view === 'loops') { setView('home'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); } }, 0); }
+{ const h0 = window.VLLastHash != null ? window.VLLastHash : location.hash; const iv = /^#invite=([A-Za-z0-9]{4,16})$/.exec(h0 || ''); if (iv) try { localStorage.setItem('vl_invite', iv[1].toUpperCase()); } catch (e) {} if (!h0 || h0 === '#' || h0 === '#home' || iv) setTimeout(() => { if (view === 'loops') { setView('home'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); } }, 0); }
 
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-favplan]'); if (f) { openForm = 'trip'; tripPlan = f.dataset.favplan; setView('favs'); return; }

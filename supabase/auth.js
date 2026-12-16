@@ -259,6 +259,43 @@ function pushTrips() {
   }, 600);
 }
 
+// ---------------------------------------------------------------- passport leaderboard (friends you invite; see leaderboard.sql)
+const num = v => Math.max(0, Math.min(1e9, Math.round(+v || 0)));
+async function myScore() {
+  const c = await need(); if (!c) return null;
+  return ok(await c.from('passport_scores').select('*').eq('user_id', me.id).maybeSingle());
+}
+async function publishScore(s) {
+  const c = await need(); if (!c || !s) return null;
+  const row = { user_id: me.id, display_name: (String(s.name || me.name || 'Traveler').trim().slice(0, 40) || 'Traveler'),
+    points: num(s.points), stamps: num(s.stamps), parks: num(s.parks), states: num(s.states), badges: num(s.badges),
+    rank: String(s.rank || '').slice(0, 40), updated_at: new Date().toISOString() };
+  return ok(await c.from('passport_scores').upsert(row).select().single());
+}
+async function leaveLeaderboard() {
+  const c = await need(); if (!c) return null;
+  ok(await c.from('passport_scores').delete().eq('user_id', me.id)); return true;
+}
+async function leaderboard() {
+  const c = await need(); if (!c) return [];
+  return ok(await c.from('passport_scores').select('user_id,display_name,points,stamps,parks,states,badges,rank,updated_at').order('points', { ascending: false }).limit(200))
+    .map(r => ({ ...r, me: r.user_id === me.id }));
+}
+async function inviteCode(fresh = false) {
+  const c = await need(); if (!c) return null;
+  return ok(await c.rpc('passport_invite_code', { fresh: !!fresh }));
+}
+async function acceptInvite(code) {
+  const c = await need(); if (!c) return null;
+  code = String(code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+  if (!code) throw new Error('Enter an invite code.');
+  return ok(await c.rpc('passport_accept_invite', { invite: code }));
+}
+async function removeFriend(id) {
+  const c = await need(); if (!c || !id) return null;
+  ok(await c.rpc('passport_remove_friend', { friend: id })); return true;
+}
+
 window.VLAuth = {
   enabled: ON,
   ready: init,
@@ -268,6 +305,7 @@ window.VLAuth = {
   saveTrip, listTrips, deleteTrip, shareTrip, loadSharedTrip, pushTrips,
   saveFavorite, listFavorites, removeFavorite,
   saveWatch, listWatches, deleteWatch,
+  myScore, publishScore, leaveLeaderboard, leaderboard, inviteCode, acceptInvite, removeFriend,
   syncLocal,
 };
 init();

@@ -995,7 +995,7 @@ document.addEventListener('click', e => {
 });
 window.addEventListener('vl-passport', () => { if (view === 'home') drawHome(); });
 window.addEventListener('hashchange', () => { if (view === 'home' && /^#(plan-|trip)/.test(location.hash)) { document.body.classList.add('picked'); setView('loops'); } else if (location.hash === '#home') goHome(); });
-{ const h0 = window.VLLastHash != null ? window.VLLastHash : location.hash; if (!h0 || h0 === '#' || h0 === '#home') setTimeout(() => { if (view === 'loops') { setView('home'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); } }, 0); }
+{ const h0 = window.VLLastHash != null ? window.VLLastHash : location.hash; const iv = /^#invite=([A-Za-z0-9]{4,16})$/.exec(h0 || ''); if (iv) try { localStorage.setItem('vl_invite', iv[1].toUpperCase()); } catch (e) {} if (!h0 || h0 === '#' || h0 === '#home' || iv) setTimeout(() => { if (view === 'loops') { setView('home'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); } }, 0); }
 
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-favplan]'); if (f) { openForm = 'trip'; tripPlan = f.dataset.favplan; setView('favs'); return; }
@@ -3148,6 +3148,25 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
 @keyframes vlppPop{0%{transform:scale(.6) rotate(-8deg)}55%{transform:scale(1.12) rotate(3deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.vlpp-toast,.vlpp-toast.big svg,.vlpp-badge.new{animation:none}.vlpp-bar i{transition:none}}
 @media (max-width:640px){.vlpp{padding:0;place-items:stretch}.vlpp-in{border-radius:0;max-height:100vh;max-height:100dvh;border-width:0}.vlpp-hd{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 12px;gap:10px}.vlpp-hd .vlpp-me svg{width:52px;height:58px}.vlpp-rank{font-size:19px}.vlpp-stats{grid-template-columns:repeat(3,1fr)}.vlpp-stat b{font-size:18px}.vlpp-badges{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.vlpp-hb .vlpp-long{display:none}}
+.vlpp-body .vlpp-go,.vlpp-body .vlpp-go2{font:inherit;font-size:14px;padding:7px 13px;border-radius:10px;cursor:pointer}
+.vlpp-body .vlpp-go{font-weight:800;border:2px solid var(--amb,#eab04a);background:var(--amb,#eab04a);color:#2b1d0f}
+.vlpp-body .vlpp-go2{border:1px solid var(--line,#5d4630);background:transparent;color:var(--ink,#f3e6c0)}
+.vlpp-body input.vlpp-in2{font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid var(--line,#5d4630);background:var(--card,#32251a);color:var(--ink,#f3e6c0);min-width:0}
+.vlpp-lnk{font:inherit;background:none;border:0;padding:0;color:var(--amb,#eab04a);text-decoration:underline;cursor:pointer}
+.vlpp-inv{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;margin:0 0 12px;border:1px solid var(--amb,#eab04a);border-radius:12px;background:color-mix(in srgb,var(--amb,#eab04a) 10%,transparent)}
+.vlpp-inv span{flex:1 1 220px;font-size:13.5px;color:var(--soft,#cdb98c)}
+.vlpp-join{max-width:560px}.vlpp-join h3{margin:0 0 6px;font-size:17px}.vlpp-join p{margin:0 0 12px;font-size:14px;color:var(--soft,#cdb98c);line-height:1.45}
+.vlpp-join label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;margin-bottom:12px}
+.vlpp-lb{list-style:none;margin:0 0 14px;padding:0;border:1px solid var(--line,#5d4630);border-radius:12px;overflow:hidden}
+.vlpp-lb li{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line,#5d4630);background:var(--card,#32251a)}
+.vlpp-lb li:first-child{border-top:0}.vlpp-lb li.me{background:color-mix(in srgb,var(--amb,#eab04a) 16%,var(--card,#32251a))}
+.vlpp-lb .n{font-weight:900;font-size:18px;text-align:center;color:var(--soft,#cdb98c)}.vlpp-lb li:nth-child(1) .n{color:#eab04a}.vlpp-lb li:nth-child(2) .n{color:#c9cdd1}.vlpp-lb li:nth-child(3) .n{color:#c88a54}
+.vlpp-lb .s{font-size:12px;color:var(--soft,#cdb98c)}.vlpp-lb .p{font-weight:900;font-size:16px;white-space:nowrap}.vlpp-lb .p small{font-weight:600;font-size:11px;color:var(--soft,#cdb98c)}
+.vlpp-lb .rm{font:inherit;font-size:13px;background:transparent;border:1px solid var(--line,#5d4630);color:var(--soft,#cdb98c);border-radius:8px;padding:3px 8px;cursor:pointer;min-width:30px}
+.vlpp-invbox{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px;border:1px dashed var(--line,#5d4630);border-radius:12px;margin-bottom:10px}
+.vlpp-invbox>div{flex:1 1 240px}.vlpp-invbox span{display:block;font-size:12.5px;color:var(--soft,#cdb98c)}
+.vlpp-invbox code{font-size:18px;font-weight:800;letter-spacing:.14em;padding:4px 10px;border-radius:8px;background:var(--card,#32251a);border:1px solid var(--line,#5d4630)}
+.vlpp-addf{display:flex;gap:8px;flex-wrap:wrap}.vlpp-addf input{width:170px;text-transform:uppercase;letter-spacing:.08em}
 </style>
 <script>
 (() => {
@@ -3513,6 +3532,69 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
 
   // ---------------------------------------------------------------- the passport sheet
   let TAB = 'badges', RES = [], Q = '', LASTNEW = new Set();
+  // ---------------------------------------------------------------- friends leaderboard (site accounts only; see supabase/leaderboard.sql)
+  const LBON = () => !!(window.VLAuth && window.VLAuth.enabled && window.VLAuth.leaderboard);
+  const lbFresh = () => ({ joined: null, row: null, rows: null, code: null, loading: false, err: '', rename: false, sure: '' });
+  let LB = lbFresh(), INV = null;
+  const takeInvite = () => {
+    const m = location.hash.match(/^#invite=([A-Za-z0-9]{4,16})$/);
+    if (m) { try { localStorage.setItem('vl_invite', m[1].toUpperCase()); } catch (e) {} try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    try { return localStorage.getItem('vl_invite') || null; } catch (e) { return m ? m[1].toUpperCase() : null; }
+  };
+  const dropInvite = () => { INV = null; try { localStorage.removeItem('vl_invite'); } catch (e) {} };
+  const lbName = () => { const u = window.VLAuth && window.VLAuth.user && window.VLAuth.user(); return ((LB.row && LB.row.display_name) || (u && u.name) || 'Traveler').split(/[\s@]/)[0].slice(0, 40); };
+  const lbSummary = () => { const S = stats(), got = evaluate(S), R = rankOf(S.total); return { points: S.total, stamps: S.V.length, parks: S.np63, states: S.fifty, badges: got.length, rank: R.name }; };
+  async function publishLB(name) {
+    if (!signedIn() || !LBON()) return; const s = lbSummary(), prev = LB.row;
+    if (!name && prev && ['points', 'stamps', 'parks', 'states', 'badges', 'rank'].every(k => prev[k] === s[k])) return;
+    LB.row = await window.VLAuth.publishScore(Object.assign(s, { name: name || (prev && prev.display_name) || lbName() })); LB.joined = !!LB.row;
+  }
+  async function loadLB() {
+    if (LB.loading || !signedIn() || !LBON()) return; LB.loading = true; LB.err = '';
+    try {
+      const A = window.VLAuth; LB.row = await A.myScore(); LB.joined = !!LB.row;
+      if (LB.row) { await publishLB(); const both = await Promise.all([A.leaderboard(), A.inviteCode()]); LB.rows = both[0]; LB.code = both[1]; }
+    } catch (e) { if (LB.joined == null) LB.joined = false; LB.err = 'The friends leaderboard isn\'t available right now. Try again in a bit.'; }
+    finally { LB.loading = false; if (TAB === 'friends') drawSheet(); }
+  }
+  async function acceptLB() {
+    const code = INV; if (!code || !signedIn()) return;
+    try {
+      const nm = await window.VLAuth.acceptInvite(code); dropInvite();
+      if (nm == null) toast(`<b>Code not found</b><small>Check the code ${esc(code)} with your friend.</small>`, { icon: '🤔' });
+      else if (nm === 'self') toast('<b>That\'s your own code</b><small>Send it to a friend so they can add you.</small>', { icon: '🙂' });
+      else toast(`<b>You and ${esc(nm)} are friends</b><small>You'll see each other on the Friends tab.</small>`, { icon: '🤝' });
+    } catch (e) { toast('<b>Couldn\'t add that friend</b><small>Try again in a bit.</small>', { icon: '⚠️' }); }
+    LB.rows = null; LB.joined = null; loadLB();
+  }
+  function inviteLink() {
+    if (!LB.code) return;
+    const url = location.origin + location.pathname + '#invite=' + LB.code, txt = `Compare passports with me on Loops: national parks, states and campgrounds we've been to. My invite code is ${LB.code}.`;
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: 'Join me on Loops', text: txt, url }).catch(() => {}); return; }
+    const done = () => toast('<b>Invite link copied</b><small>Paste it in a text or email to a friend.</small>', { icon: '📋' });
+    try { navigator.clipboard.writeText(txt + ' ' + url).then(done, () => toast(`<b>Your invite link</b><small>${esc(url)}</small>`, { icon: '🔗' })); } catch (x) { toast(`<b>Your invite link</b><small>${esc(url)}</small>`, { icon: '🔗' }); }
+  }
+  function friendsHTML() {
+    let h = '';
+    const inv = INV ? `<div class="vlpp-inv"><b>🤝 Invite code ${esc(INV)}</b><span>${!signedIn() ? 'Sign in, then accept it to add this friend.' : LB.joined ? 'Accept it to add this friend to your leaderboard.' : 'Join the leaderboard below and this friend is added too.'}</span>${!signedIn() ? '<button type="button" class="vlpp-go" data-vlsignin>Sign in</button>' : LB.joined ? '<button type="button" class="vlpp-go" data-vlpplbacc>Accept</button>' : ''}<button type="button" class="vlpp-go2" data-vlpplbskip>Dismiss</button></div>` : '';
+    if (!signedIn()) return inv + `<div class="vlpp-join"><h3>Friends leaderboard</h3><p>Sign in to compare points with friends you invite. Nothing is shared until you join, and friends never see which places you went or when.</p><button type="button" class="vlpp-go" data-vlsignin>Sign in</button></div>`;
+    if (LB.joined == null) { loadLB(); return inv + '<p class="vlpp-msg" style="margin:0">Loading the leaderboard…</p>'; }
+    if (LB.err) h += `<p class="vlpp-msg" style="margin:0 0 10px">${esc(LB.err)}</p>`;
+    const nameForm = (btn) => `<label>Name friends will see <input class="vlpp-in2" id="vlppLbName" maxlength="40" value="${esc(lbName())}" autocomplete="nickname"></label><button type="button" class="vlpp-go" data-vlpplbjoin>${btn}</button>`;
+    if (!LB.joined) return inv + h + `<div class="vlpp-join"><h3>Friends leaderboard</h3><p>Compare points with people you invite. Friends see the name you pick, your points and rank, and how many stamps, parks, states and badges you have. They never see which places or when.</p>${nameForm('Join the leaderboard')}</div>`;
+    const rows = LB.rows || [];
+    h += inv + `<ol class="vlpp-lb" aria-label="Friends leaderboard">${rows.map((r, i) => `<li class="${r.me ? 'me' : ''}"><span class="n">${i + 1}</span><div><b>${esc(r.display_name)}${r.me ? ' (you)' : ''}</b><div class="s">${esc(r.rank || '')} · ${r.parks} park${r.parks === 1 ? '' : 's'} · ${r.states} state${r.states === 1 ? '' : 's'} · ${r.stamps} stamp${r.stamps === 1 ? '' : 's'} · ${r.badges} badge${r.badges === 1 ? '' : 's'}</div></div><span class="p">${(+r.points || 0).toLocaleString()} <small>pts</small></span>${r.me ? '<span></span>' : `<button type="button" class="rm" data-vlpplbrm="${esc(r.user_id)}" aria-label="Remove ${esc(r.display_name)} from your friends">${LB.sure === r.user_id ? 'Remove?' : '×'}</button>`}</li>`).join('')}</ol>`;
+    if (rows.length <= 1) h += '<p class="vlpp-msg" style="margin:0 0 12px">No friends here yet. Send someone your invite link and you\'ll both show up here.</p>';
+    h += `<div class="vlpp-invbox"><div><b>Invite a friend</b><span>Anyone with this link or code can add you once they sign in.</span></div><code aria-label="Your invite code">${esc(LB.code || '…')}</code><button type="button" class="vlpp-go" data-vlpplbcopy>Copy invite link</button><button type="button" class="vlpp-go2" data-vlpplbnew title="Makes a new code; old links stop working">${LB.sure === 'new' ? 'Sure? Old links stop working' : 'New code'}</button></div>`;
+    h += `<div class="vlpp-addf"><input class="vlpp-in2" id="vlppLbCode" placeholder="Friend's code" maxlength="16" autocomplete="off" aria-label="Friend's invite code"><button type="button" class="vlpp-go2" data-vlpplbadd>Add friend</button></div>`;
+    h += LB.rename ? `<div class="vlpp-join" style="margin-top:12px">${nameForm('Save name')}</div>` : `<p class="vlpp-msg" style="margin:12px 0 0">Showing as <b>${esc(LB.row.display_name)}</b> · <button type="button" class="vlpp-lnk" data-vlpplbren>Change name</button> · <button type="button" class="vlpp-lnk" data-vlpplbleave>${LB.sure === 'leave' ? 'Sure? This removes you from friends\' boards' : 'Leave the leaderboard'}</button></p>`;
+    return h;
+  }
+  async function lbJoin() {
+    const inp = document.getElementById('vlppLbName'), name = (inp && inp.value.trim()) || lbName();
+    try { await publishLB(name); LB.rename = false; if (INV) { await acceptLB(); return; } LB.rows = null; LB.joined = null; await loadLB(); toast(`<b>You're on the board as ${esc(name)}</b><small>Copy your invite link to add friends.</small>`, { icon: '🏆' }); }
+    catch (e) { LB.err = 'Couldn\'t join the leaderboard right now. Try again in a bit.'; drawSheet(); }
+  }
   function open() {
     let el = document.getElementById('vlPass'); if (el) el.remove();
     el = document.createElement('div'); el.id = 'vlPass'; el.className = 'vlpp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Your Loops passport');
@@ -3535,7 +3617,8 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
     if (NEARMSG) h += `<p class="vlpp-msg">${esc(NEARMSG)}</p>`;
     if (NEAR && NEAR.length) h += `<ul class="vlpp-near">${NEAR.map(([d, it]) => { const r = P.visits[it.k], on = r && !r.del; return `<li><div><b>${(TYPE[it.t] || TYPE.do)[0]} ${esc(it.n)}</b><div class="s">${esc(it.sub || '')} · ${d < 1 ? Math.round(d * 1000) + ' m' : (d * 0.621).toFixed(1) + ' mi'} away</div></div>${on && r.v ? '<span>✓ Checked in</span>' : `<button type="button" class="vlst-b" data-vlppck="${esc(JSON.stringify(it))}">${on ? 'Verify ✓' : 'Check in'} <small>+${on ? ptsOf(Object.assign({}, it, { ni: r.ni })) : 2 * ptsOf(it)}</small></button>`}</li>`; }).join('')}</ul>`;
     if (Q.trim().length >= 2) h += RES.length ? `<ul class="vlpp-res" aria-label="Search results">${RES.map(it => `<li><div><b>${(TYPE[it.t] || TYPE.do)[0]} ${esc(it.n)}</b><div class="s">${esc(it.sub || '')}${it.st && ST[it.st] ? ' · ' + esc(ST[it.st]) : ''}</div></div>${window.VLStampBtn(it)}</li>`).join('')}</ul>` : `<p class="vlpp-msg">No matches${HAS_NW() && !NWST ? '. To find any campground in the US, pick its state next to the search box.' : '.'}</p>`;
-    const tabs = [['badges', `Badges (${got.length})`], ['parks', `Parks (${S.np63})`], ['states', `States (${S.fifty})`], ['stamps', `Stamps (${S.V.length})`]];
+    const tabs = [['badges', `Badges (${got.length})`], ['parks', `Parks (${S.np63})`], ['states', `States (${S.fifty})`], ['stamps', `Stamps (${S.V.length})`], ...(LBON() ? [['friends', LB.rows && LB.rows.length > 1 ? `Friends (${LB.rows.length - 1})` : 'Friends']] : [])];
+    if (TAB === 'friends' && !LBON()) TAB = 'badges';
     h += `<div class="vlpp-tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-vlpptab="${k}" aria-selected="${TAB === k}">${l}</button>`).join('')}</div><div class="vlpp-body">`;
     if (TAB === 'badges') {
       const groups = [...new Set(ACH.map(a => a.grp))];
@@ -3549,6 +3632,8 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
       h += `<div class="vlpp-map" role="img" aria-label="Map of states with stamps: ${esc([...S.states].map(s => ST[s] || s).join(', ') || 'none yet')}"><svg viewBox="-20 -720 4570 2510">${P48.map(s => `<path d="${s.d}" class="${S.states.has(s.c) ? 'on' : ''}"><title>${esc(ST[s.c] || s.c)}</title></path>`).join('')}</svg></div>
       <div class="vlpp-chips">${Object.keys(ST).map(k => `<span class="${S.states.has(k) ? 'on' : ''}" title="${esc(ST[k])}">${k}</span>`).join('')}</div>
       <p class="vlpp-msg" style="margin:10px 0 0">${S.fifty} of 50 states${S.states.has('DC') ? ' plus DC' : ''}. A state counts once you stamp any campground, park, sight or trip stop in it.</p>`;
+    } else if (TAB === 'friends') {
+      h += friendsHTML();
     } else {
       const V = S.V.slice().sort((a, b) => String(b.d || '').localeCompare(String(a.d || '')) || (b.u || 0) - (a.u || 0));
       h += V.length ? `<ul class="vlpp-list">${V.map(r => `<li><span class="ic" aria-hidden="true">${(TYPE[r.t] || TYPE.do)[0]}</span><div><div class="n">${esc(r.n)}${r.v ? ' <span title="Checked in with location">📍</span>' : ''}</div><div class="s">${esc((TYPE[r.t] || TYPE.do)[1])}${r.st && ST[r.st] ? ' · ' + esc(ST[r.st]) : ''} · ${ptsOf(r)} pts</div></div><div class="ed"><input type="date" value="${esc(r.d || '')}" data-vlppd="${esc(r.k)}" aria-label="Date visited">${r.t === 'camp' ? `<label class="s"><input type="number" min="1" max="60" value="${+r.ni || 1}" data-vlppn="${esc(r.k)}" aria-label="Nights"> nights</label>` : ''}<button type="button" class="rm" data-vlpprm="${esc(r.k)}" aria-label="Remove ${esc(r.n)}">Remove</button></div></li>`).join('')}</ul>` : `<p class="vlpp-msg" style="margin:0">No stamps yet. Tap "We did this trip" on a trip, "Camped here" on a stop, or search above for places you've already been.</p>`;
@@ -3578,8 +3663,17 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
     const ck = t.closest('[data-vlppck]'); if (ck) { try { const it = JSON.parse(ck.dataset.vlppck); stamp(Object.assign({}, it, { v: 1 })); } catch (x) {} return; }
     const rm = t.closest('[data-vlpprm]'); if (rm) { unstamp(rm.dataset.vlpprm); return; }
     if (t.closest('[data-vlppshare]')) { share(); return; }
+    if (t.closest('[data-vlpplbjoin]')) { lbJoin(); return; }
+    if (t.closest('[data-vlpplbacc]')) { acceptLB(); return; }
+    if (t.closest('[data-vlpplbskip]')) { dropInvite(); drawSheet(); return; }
+    if (t.closest('[data-vlpplbcopy]')) { inviteLink(); return; }
+    if (t.closest('[data-vlpplbren]')) { LB.rename = true; drawSheet(); const i = document.getElementById('vlppLbName'); if (i) i.focus(); return; }
+    if (t.closest('[data-vlpplbadd]')) { const i = document.getElementById('vlppLbCode'), v = i && i.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v) { INV = v; acceptLB(); } else if (i) i.focus(); return; }
+    if (t.closest('[data-vlpplbnew]')) { if (LB.sure !== 'new') { LB.sure = 'new'; drawSheet(); return; } LB.sure = ''; window.VLAuth.inviteCode(true).then(c => { LB.code = c; drawSheet(); toast('<b>New invite code</b><small>Links with the old code no longer work.</small>', { icon: '🔁' }); }, () => {}); return; }
+    if (t.closest('[data-vlpplbleave]')) { if (LB.sure !== 'leave') { LB.sure = 'leave'; drawSheet(); return; } LB.sure = ''; window.VLAuth.leaveLeaderboard().then(() => { LB = lbFresh(); LB.joined = false; drawSheet(); toast('<b>You left the leaderboard</b><small>Your passport itself is unchanged.</small>', { icon: '👋' }); }, () => {}); return; }
+    const lbr = t.closest('[data-vlpplbrm]'); if (lbr) { const id = lbr.dataset.vlpplbrm; if (LB.sure !== id) { LB.sure = id; drawSheet(); return; } LB.sure = ''; window.VLAuth.removeFriend(id).then(() => { LB.rows = (LB.rows || []).filter(r => r.user_id !== id); drawSheet(); }, () => {}); return; }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('vlPass')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('vlPass')) close(); if (e.key === 'Enter' && e.target && (e.target.id === 'vlppLbCode' || e.target.id === 'vlppLbName')) { e.preventDefault(); const b = document.querySelector(e.target.id === 'vlppLbCode' ? '[data-vlpplbadd]' : '[data-vlpplbjoin]'); if (b) b.click(); } });
   function share() {
     const S = stats(); evaluate(S); const R = rankOf(S.total);
     const txt = `My Loops passport: ${R.name}, ${S.total.toLocaleString()} points. ${S.np63} national park${S.np63 === 1 ? '' : 's'}, ${S.fifty} state${S.fifty === 1 ? '' : 's'}, ${S.camps} campground${S.camps === 1 ? '' : 's'}, ${S.nights} night${S.nights === 1 ? '' : 's'} out, ${Object.keys(P.ach).length} badge${Object.keys(P.ach).length === 1 ? '' : 's'}.`;
@@ -3603,17 +3697,20 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
       if (!remote || JSON.stringify(remote) !== JSON.stringify(P)) { prefs.passport = P; await window.VLAuth.saveProfile({ prefs }); }
       if (JSON.stringify(P) !== mine) { const q = quiet; quiet = true; commit({ silent: true }); quiet = q; }
     } catch (e) {} finally { syncBusy = false; }
+    if (LB.joined) publishLB().catch(() => {});
   }
   function hookAuth() {
     if (subscribed || !window.VLAuth || !window.VLAuth.onChange) return false;
-    subscribed = true; window.VLAuth.onChange(u => { if (u) setTimeout(sync, 400); paint(); }); return true;
+    subscribed = true; window.VLAuth.onChange(u => { LB = lbFresh(); if (u) setTimeout(sync, 400); paint(); if (document.getElementById('vlPass')) drawSheet(); }); return true;
   }
   if (!hookAuth()) { let n = 0; const iv = setInterval(() => { if (hookAuth() || ++n > 40) clearInterval(iv); }, 500); }
 
   // ---------------------------------------------------------------- start
   window.addEventListener('vl-more', () => { CAT = null; });
   window.VLPassport = { summary: () => { const S = stats(); evaluate(S); const R = rankOf(S.total); return { rank: R.name, total: S.total, np63: S.np63, fifty: S.fifty, badges: Object.keys(P.ach).length, patch: patch({ s: 'shield', col: R.color, g: R.i >= 6 ? 'star' : R.i >= 4 ? 'compass' : R.i >= 2 ? 'boot' : 'tent', tag: 'RANK ' + (R.i + 1) }, 54) }; }, open, close, stamp, unstamp, has, stats: () => { const S = stats(); evaluate(S); return S; }, data: () => P, achievements: ACH, stateAt, _reset: () => { P = blank(); persist(); commit({ silent: true }); } };
-  const boot = () => { ensureHeaderButton(); commit({ silent: true }); };
+  const inviteBoot = () => { INV = takeInvite(); if (INV && LBON()) { TAB = 'friends'; open(); } };
+  window.addEventListener('hashchange', () => { if (/^#invite=/.test(location.hash)) inviteBoot(); });
+  const boot = () => { ensureHeaderButton(); commit({ silent: true }); if (/^#invite=/.test(location.hash) || (() => { try { return localStorage.getItem('vl_invite'); } catch (e) { return null; } })()) { let n = 0; const iv = setInterval(() => { if (LBON() || ++n > 20) { clearInterval(iv); inviteBoot(); } }, 300); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
