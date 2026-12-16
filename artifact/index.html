@@ -3404,12 +3404,22 @@ const CAMPER = { rear: 14,
 function arcAround(wx, tire, arch, rock) { const a = Math.asin(Math.max(-1, Math.min(1, (tire - rock) / arch))), o = []; for (let i = 0; i <= 18; i++) { const t = -a + (Math.PI + 2 * a) * i / 18; o.push([wx + arch * Math.cos(t), tire + arch * Math.sin(t)]); } return o; }
 // the part of a closed outline at or in front of x0
 function clipX(pts, x0) { const out = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], ia = a[0] >= x0, ib = b[0] >= x0; if (ia) out.push(a); if (ia !== ib) { const t = (x0 - a[0]) / (b[0] - a[0]); out.push([x0, a[1] + (b[1] - a[1]) * t]); } } return out; }
+// wheel and tire, side view. kind: stock (silver 6-spoke alloy), at (matte black, chunky all-terrain shoulders), lifted (bronze beadlock-style)
 function wheel(cx, cy, r, kind) {
-  const hub = kind === 'stock' ? '#c9ccce' : '#34383b', tire = '#1f2224';
-  let tread = '';
-  if (kind !== 'stock') for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; tread += `<rect x="${(cx + Math.cos(a) * (r - 1.5) - 2).toFixed(1)}" y="${(cy + Math.sin(a) * (r - 1.5) - 2).toFixed(1)}" width="4" height="4" rx="1" fill="#141618" transform="rotate(${(a * 180 / Math.PI).toFixed(0)} ${(cx + Math.cos(a) * (r - 1.5)).toFixed(1)} ${(cy + Math.sin(a) * (r - 1.5)).toFixed(1)})"/>`; }
-  let sp = ''; for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 - Math.PI / 2; sp += `<circle cx="${(cx + Math.cos(a) * r * .32).toFixed(1)}" cy="${(cy + Math.sin(a) * r * .32).toFixed(1)}" r="${(r * .1).toFixed(1)}" fill="${kind === 'stock' ? '#9a9ea1' : '#55595c'}"/>`; }
-  return `<g class="whl"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${tire}"/>${tread}<circle cx="${cx}" cy="${cy}" r="${(r * (kind === 'stock' ? .58 : .52)).toFixed(1)}" fill="${hub}"/>${sp}<circle cx="${cx}" cy="${cy}" r="${(r * .14).toFixed(1)}" fill="${kind === 'stock' ? '#7d8285' : '#1f2224'}"/></g>`;
+  const P = { stock: ['#c9ccce', '#4a4e52', .6, '#9a9ea1'], at: ['#34383b', '#121416', .53, '#4a4e52'], lifted: ['#8c6b3f', '#15120f', .53, '#6d5230'] }[kind] || ['#c9ccce', '#4a4e52', .6, '#9a9ea1'];
+  const [rim, gap, rf, cap] = P, rr = r * rf, f = v => v.toFixed(1);
+  let o = `<g class="whl"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#1f2224"/>`;
+  if (kind === 'stock') o += `<circle cx="${cx}" cy="${cy}" r="${f(r * .82)}" fill="none" stroke="#2b2e31" stroke-width="${f(r * .05)}"/>`;
+  else for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, a2 = a + Math.PI / 16;
+    o += `<rect x="${f(cx + Math.cos(a) * (r - 1.6) - 2.2)}" y="${f(cy + Math.sin(a) * (r - 1.6) - 2)}" width="4.4" height="4" rx="1" fill="#141618" transform="rotate(${(a * 180 / Math.PI).toFixed(0)} ${f(cx + Math.cos(a) * (r - 1.6))} ${f(cy + Math.sin(a) * (r - 1.6))})"/>`;
+    o += `<rect x="${f(cx + Math.cos(a2) * r * .76 - 1.6)}" y="${f(cy + Math.sin(a2) * r * .76 - 1)}" width="3.2" height="2" rx=".8" fill="#2b2e31" transform="rotate(${(a2 * 180 / Math.PI).toFixed(0)} ${f(cx + Math.cos(a2) * r * .76)} ${f(cy + Math.sin(a2) * r * .76)})"/>`; }
+  o += `<circle cx="${cx}" cy="${cy}" r="${f(rr)}" fill="${gap}"/>`;
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 - Math.PI / 2, n = [Math.cos(a), Math.sin(a)], t = [-n[1], n[0]], r1 = r * .15, r2 = rr * .92, w1 = r * .055, w2 = r * .09;
+    o += `<path d="M${f(cx + n[0] * r1 + t[0] * w1)} ${f(cy + n[1] * r1 + t[1] * w1)}L${f(cx + n[0] * r2 + t[0] * w2)} ${f(cy + n[1] * r2 + t[1] * w2)}L${f(cx + n[0] * r2 - t[0] * w2)} ${f(cy + n[1] * r2 - t[1] * w2)}L${f(cx + n[0] * r1 - t[0] * w1)} ${f(cy + n[1] * r1 - t[1] * w1)}Z" fill="${rim}"/>`; }
+  o += `<circle cx="${cx}" cy="${cy}" r="${f(rr * .95)}" fill="none" stroke="${rim}" stroke-width="${f(r * .07)}"/>`;
+  if (kind === 'lifted') for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7; o += `<circle cx="${f(cx + Math.cos(a) * rr * .95)}" cy="${f(cy + Math.sin(a) * rr * .95)}" r="${f(Math.max(.5, r * .022))}" fill="#3a2c1a"/>`; }
+  o += `<circle cx="${cx}" cy="${cy}" r="${f(r * .17)}" fill="${cap}"/><circle cx="${cx}" cy="${cy}" r="${f(r * .08)}" fill="${rim}"/></g>`;
+  return o;
 }
 // two bikes on a hitch tray rack, seen end-on from the side (27.5" wheels). x: hitch at the bumper, ty: tray height
 function bikeRack(x, ty, k) {
@@ -3530,7 +3540,7 @@ function sideSVG(cfg, opt) {
     if (c.awning === 'out') s += `<rect x="${aw[0]}" y="${ay}" width="${aw[1] - aw[0]}" height="6" rx="3" fill="#454a4e"/><path d="M${aw[0] - 4} ${ay + 4}L${aw[1] + 4} ${ay + 4}L${aw[1] + 4} ${ay + 26}L${aw[0] - 4} ${ay + 26}Z" fill="url(#${id}s)" opacity=".9"/><path d="M${aw[0] - 4} ${ay + 26}L${aw[1] + 4} ${ay + 26}" stroke="#454a4e" stroke-width="2"/>`;
   }
   // wheels on top
-  const wk = c.wheels === 'stock' ? 'stock' : 'at';
+  const wk = ['stock', 'at', 'lifted'].includes(c.wheels) ? c.wheels : 'stock';
   g.wheels.forEach((x, wi) => {
     const cy = GY - g.R;
     s += g.archD ? g.archD[wi] : `<path d="M${x - g.R - 5} ${g.bot + 1}A${g.R + 5} ${g.R + 5} 0 0 1 ${x + g.R + 5} ${g.bot + 1}Z" fill="#1a1c1e"/>`;
@@ -3782,13 +3792,23 @@ function build3D(T, c) {
     if (!g.m3 && !g.classc) { box(wx(g.front) - 4, wx(g.front) + 1.5, wy(g.bot), wy(g.bot - 12), -hw - 1, hw + 1, mDark); box(wx(g.rear) - 1.5, wx(g.rear) + 4, wy(g.bot), wy(g.bot - 12), -hw - 1, hw + 1, mDark); }
     if (c.base === 'rtt' && g.bedTop != null) { const [ra, rb] = g.roofs[0]; box(wx(ra + 2), wx(rb - 2), wy(g.bedTop) - .4, wy(g.bedTop) + .25, -hw + 5, hw - 5, mDark, false); }
   }
-  // wheels: tire, rim and hub on each side
-  const tw = Math.max(11, W * .12), R = g.R;
-  g.wheels.forEach(x => [1, -1].forEach(sd => {
-    const tg = keep(new T.CylinderGeometry(R, R, tw, 32)); tg.rotateX(Math.PI / 2); const t = add(new T.Mesh(tg, mTire)); t.position.set(wx(x), R, sd * (hw - tw / 2 - 1));
-    const hg = keep(new T.CylinderGeometry(R * .56, R * .56, tw + .8, 20)); hg.rotateX(Math.PI / 2); const h = add(new T.Mesh(hg, mHub), false); h.position.set(wx(x), R, sd * (hw - tw / 2 - 1));
-    const cg = keep(new T.CylinderGeometry(R * .16, R * .16, tw + 1.6, 12)); cg.rotateX(Math.PI / 2); const cap = add(new T.Mesh(cg, mDark), false); cap.position.set(wx(x), R, sd * (hw - tw / 2 - 1));
-  }));
+  // wheels: tire (lugged shoulders off-road), six-spoke rim with a lip and centre cap, on each side
+  const tw = Math.max(11, W * .12), R = g.R, wkind = ['stock', 'at', 'lifted'].includes(c.wheels) ? c.wheels : 'stock';
+  const mRim = std({ stock: '#c9ccce', at: '#34383b', lifted: '#8c6b3f' }[wkind], { roughness: wkind === 'at' ? .6 : .3, metalness: wkind === 'at' ? .3 : .75 }), mGap = std(wkind === 'stock' ? '#3a3d40' : '#121416', { roughness: .8 });
+  const rr = R * (wkind === 'stock' ? .6 : .53);
+  const mkWheel = (x, y, rad, z, sd) => { const wg = new T.Group(); wg.position.set(x, y, z); grp.add(wg);
+    const put = (geo, mat, px, py, pz, cast) => { const m = new T.Mesh(keep(geo), mat); m.position.set(px, py, pz); if (cast !== false) m.castShadow = true; wg.add(m); return m; };
+    const tg = new T.CylinderGeometry(rad, rad, tw, 36); tg.rotateX(Math.PI / 2); put(tg, mTire, 0, 0, 0);
+    if (wkind !== 'stock') for (let i = 0; i < 18; i++) { const a = i * Math.PI / 9, lg = new T.BoxGeometry(rad * .2, rad * .1, 1.2); const l = put(lg, mTire, Math.cos(a) * rad * .87, Math.sin(a) * rad * .87, sd * (tw / 2 + .5), false); l.rotation.z = a; }
+    const face = sd * (tw / 2 + .9), rgap = new T.CylinderGeometry(rr, rr, .8, 28); rgap.rotateX(Math.PI / 2); put(rgap, mGap, 0, 0, sd * (tw / 2 + .3), false);
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 2, len = rr * .8, sp = put(new T.BoxGeometry(len, rad * .12, 1.4), mRim, Math.cos(a) * (rad * .15 + len / 2), Math.sin(a) * (rad * .15 + len / 2), face, false); sp.rotation.z = a; }
+    const lip = new T.Mesh(keep(new T.TorusGeometry(rr * .95, rad * .045, 6, 32)), mRim); lip.position.set(0, 0, face); wg.add(lip);
+    const cg = new T.CylinderGeometry(rad * .17, rad * .17, 1.8, 16); cg.rotateX(Math.PI / 2); put(cg, mRim, 0, 0, face + sd * .3, false);
+    return wg; };
+  g.wheels.forEach(x => [1, -1].forEach(sd => mkWheel(wx(x), R, R, sd * (hw - tw / 2 - 1), sd)));
+  // high-roof vans: the roof's transverse ribs
+  if (g.v3 && !g.pop && c.base !== 'classb' && g.roofs[0] && ((g.v3.rv === 'high') || (c.base === 'transit' && g.v3.rv === 'mid'))) { const [ra, rb, ry] = g.roofs[0], mRib = std(c.color, { roughness: .55 });
+    for (let x = ra + 22; x < rb - 18; x += 26) box(wx(x) - 1.4, wx(x) + 1.4, wy(ry) - .6, wy(ry) + .9, -hw + 9, hw - 9, mRib); }
   // roof gear (rides on a pop-top when it is open)
   const roofT = g.roofs[0], rg = new T.Group(); grp.add(rg);
   const rbox = (x1, x2, y1, y2, z1, z2, mat) => { const m = new T.Mesh(keep(new T.BoxGeometry(Math.abs(x2 - x1) || .5, Math.abs(y2 - y1) || .5, Math.abs(z2 - z1) || .5)), mat); m.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2); m.castShadow = true; rg.add(m); return m; };
@@ -3893,7 +3913,23 @@ function rig3dShow(c) {
 }
 function rig3dDispose() { if (V3) { V3.dispose(); V3 = null; } V3p = null; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-r3]'); if (!b || !rigDraft) return; rig3dMode = b.dataset.r3; ls.set('vl_rig3d', rig3dMode); rig3dShow(rigDraft); });
-window.VLRig = { _geom: c => geom(Object.assign({}, DEF, c)), _build3D: build3D, _loadThree: loadThree, _makeViewer: makeViewer, get: rigGet, set: rigSave, sideSVG, topSVG, open: rigOpen, close: rigClose, onChange: f => rigCb.push(f), button: (label) => `<button type="button" class="vlp-btn ghost" data-vlrig>${esc(label || '🚐 My rig')}</button>` };
+// the rig rendered from straight above with the 3D model (front up, 160x400 px): the trip-preview map marker
+async function rig3dTopImage(c) {
+  const T = await loadThree(), W = 160, H = 400, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
+  let grp = null;
+  try {
+    r.setPixelRatio(1); r.setSize(W, H, false); r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.ACESFilmicToneMapping; r.setClearColor(0x000000, 0);
+    const scene = new T.Scene(); grp = build3D(T, Object.assign({}, DEF, c, { awning: c.awning === 'out' ? 'in' : c.awning })); scene.add(grp);
+    scene.add(new T.HemisphereLight(0xffffff, 0x6b6250, 1.7)); const sun = new T.DirectionalLight(0xffffff, 1.7); sun.position.set(140, 420, 180); scene.add(sun);
+    const bb = new T.Box3().setFromObject(grp), cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, len = bb.max.x - bb.min.x;
+    const hh = len / 2 / Math.max(.55, Math.min(.95, .7 * len / 291));
+    const D = hh / Math.tan(4 * Math.PI / 180), cam = new T.PerspectiveCamera(8, W / H, D * .5, D * 2); cam.up.set(1, 0, 0); cam.position.set(cx, bb.max.y + D, cz); cam.lookAt(cx, bb.max.y, cz);
+    r.render(scene, cam);
+    return cv.toDataURL('image/png');
+  } finally { try { grp && grp.userData.dispose && grp.userData.dispose(); } catch (e) {} r.dispose(); try { r.forceContextLoss(); } catch (e) {} }
+}
+window.VLRig = { _geom: c => geom(Object.assign({}, DEF, c)), _build3D: build3D, _top3D: rig3dTopImage, _loadThree: loadThree, _makeViewer: makeViewer, get: rigGet, set: rigSave, sideSVG, topSVG, open: rigOpen, close: rigClose, onChange: f => rigCb.push(f), button: (label) => `<button type="button" class="vlp-btn ghost" data-vlrig>${esc(label || '🚐 My rig')}</button>` };
 
 /* =====================  TRIP PREVIEW  ===================== */
 const KX = Math.cos(38.5 * Math.PI / 180);
@@ -4049,7 +4085,7 @@ function open(M) {
   const rng = el.querySelector('.vlp-scrub input');
   rng.addEventListener('input', () => { S.dragging = true; seek(S, rng.value / 1000 * S.tl.T, true); });
   rng.addEventListener('change', () => { S.dragging = false; });
-  const onRig = () => { drawBadge(S); if (S.vehEl) S.vehEl.innerHTML = topSVG(rigGet()); if (S.setVehImg) S.setVehImg(); };
+  const onRig = () => { drawBadge(S); if (S.vehEl) S.vehEl.innerHTML = topSVG(rigGet()); if (S.setVehImg) S.setVehImg(); if (S.setVehSvg) S.setVehSvg(); };
   rigCb.push(onRig);
   seek(S, 0, true);
   S.raf = requestAnimationFrame(now => frame(S, now));
@@ -4170,7 +4206,10 @@ function setupGL(S, stage) {
     m.addLayer({ id: 'veh', type: 'symbol', source: 'veh', layout: { 'icon-image': 'veh', 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, .42, 12, .62, 13.5, .85, 15, 1.15], 'icon-rotate': ['get', 'h'], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     S.setVehImg = () => { const img = new Image(), svg = topSVG(rigGet()).replace('<svg ', '<svg width="80" height="200" ');
       img.onload = () => { try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', img, { pixelRatio: 2 }); } catch (e) {} };
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      // then swap in a top-down render of the 3D rig where WebGL allows (keeps the flat marker otherwise)
+      const tok = S.vehTok = (S.vehTok || 0) + 1;
+      if (!rig3dOff) rig3dTopImage(rigGet()).then(url => { if (tok !== S.vehTok) return; const im = new Image(); im.onload = () => { if (tok !== S.vehTok) return; try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', im, { pixelRatio: 4 }); S.veh3d = true; } catch (e) {} }; im.src = url; }).catch(() => {}); };
     S.setVehImg();
     S.glReady = true; S.jump = true; if (S.seg >= 0) S.onSeg(S.tl.segs[S.seg]);
   });
@@ -4210,7 +4249,10 @@ function setupSVG(S, stage) {
   h += `<g class="vlp-car"></g>`;
   g.innerHTML = h; svg.appendChild(g);
   tilt.appendChild(svg); stage.appendChild(sky); stage.appendChild(tilt);
-  S.vehG = g.querySelector('.vlp-car'); S.vehG.innerHTML = topSVG(rigGet()).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+  S.vehG = g.querySelector('.vlp-car');
+  S.setVehSvg = () => { S.vehG.innerHTML = topSVG(rigGet()).replace(/^<svg[^>]*>|<\/svg>$/g, ''); const tok = S.vehTok = (S.vehTok || 0) + 1;
+    if (!rig3dOff) rig3dTopImage(rigGet()).then(url => { if (tok === S.vehTok && S.vehG) { S.vehG.innerHTML = `<image href="${url}" x="0" y="0" width="40" height="100"/>`; S.veh3d = true; } }).catch(() => {}); };
+  S.setVehSvg();
   const leg = g.querySelector('.vlp-leg'), leg2 = g.querySelector('.vlp-leg2'), done = g.querySelector('.vlp-done'), wpEls = [...g.querySelectorAll('.vlp-wp')], campEls = [...g.querySelectorAll('.vlp-camp')];
   S.el.querySelector('.vlp-att').textContent = 'Map: Loops';
   S.onSeg = sg => { const pts = sg.kind === 'drive' ? pl(sg.L.path.pts) : ''; leg.setAttribute('points', pts); leg2.setAttribute('points', pts); done.setAttribute('points', ''); S.doneN = 0; };
