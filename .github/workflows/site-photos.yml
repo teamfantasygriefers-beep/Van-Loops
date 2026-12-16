@@ -1,0 +1,29 @@
+name: Best-site photos from Recreation.gov (RIDB)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 10 12 * *"   # monthly, 12th at 10:41 UTC
+  push:
+    paths: [tools/site_photos.py, tools/best_sites.json, .github/workflows/site-photos.yml]
+permissions:
+  contents: write
+concurrency: { group: site-photos, cancel-in-progress: false }
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/site_photos.py
+        env:
+          RIDB_API_KEY: ${{ secrets.RIDB_API_KEY }}
+      - name: Commit if changed
+        run: |
+          git config user.name "loops-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/site_photos.json
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Best-site photos from Recreation.gov"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
