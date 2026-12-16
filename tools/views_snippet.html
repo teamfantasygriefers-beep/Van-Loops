@@ -305,6 +305,12 @@ body[data-view=home] .loopsOnly,body[data-view=home] .plans{display:none!importa
 @media (max-width:560px){.vhome .htile.big{grid-column:1/-1}.vhome .htile b{font-size:17px}.vhome .htile span{font-size:12.5px}.vhome .hrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.vhome .hrow .plan{flex:0 0 76%;scroll-snap-align:start}.vhome .hhero p{font-size:15.5px}}
 h1 .vlhome{color:inherit;text-decoration:none;cursor:pointer}
 h1 .vlhome:hover,h1 .vlhome:focus-visible{text-shadow:0 0 18px rgba(234,176,74,.55)}
+.bphotos{display:flex;gap:6px;overflow-x:auto;margin-top:7px;padding-bottom:2px;scrollbar-width:thin}
+.bphotos a{flex:0 0 auto;position:relative;display:block;width:116px;height:78px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.bphotos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.bphotos a:hover img{transform:scale(1.05)}
+.bphotos span{position:absolute;left:0;right:0;bottom:0;padding:10px 6px 3px;font-size:11.5px;font-weight:800;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.bcal .bphotos{max-width:min(520px,62vw)}.bcal .bphotos a{width:92px;height:62px}
 </style>
 <script>
 const wayBits = w => String(w || '').split(/;\s*/).map(x => x.trim()).filter(Boolean);
@@ -689,11 +695,23 @@ function drawCamps() {
     const w = watchingCamp(c.id);
     h += `<div class="crow"><div class="ch"><b>${esc(c.name)}</b><span>${w.length ? `<span class="pill watch">Watching</span> ` : ''}${monitored(c) ? `<span class="pill on">Auto-check</span>` : `<span class="pill">Book manually</span>`}</span></div>
       <div class="cm">${esc(c.stop)} · ${esc(srcName(c))} · ${c.url.startsWith('https://') ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">Book ↗</a>` : c.url.startsWith('tel:') ? `<a href="${esc(c.url)}">Call</a>` : ''} · In ${c.plans.map(k => `<button class="lnk" data-goplan="${esc(k)}">${esc((D.plans.find(p => p.key === k) || { name: k }).name)}</button>`).join(', ')}</div>
-      ${c.best ? c.best.map(b => `<div class="best"><span class="star">★ Best sites</span> ${esc(b.sites)} <span class="why">· ${esc(b.why)}</span></div>`).join('') : monitored(c) ? `<div class="best none">No standout site numbers in camper reviews; any open site will alert.</div>` : ''}
+      ${c.best ? c.best.map(b => `<div class="best"><span class="star">★ Best sites</span> ${esc(b.sites)} <span class="why">· ${esc(b.why)}</span></div>`).join('') + bestPhotos(c) : monitored(c) ? `<div class="best none">No standout site numbers in camper reviews; any open site will alert.</div>` : ''}
       ${watchable(c) && canWatch() ? (openForm === c.id ? campForm(c) : `<div style="margin-top:8px"><button class="wbtn" data-openwatch="${esc(c.id)}">Watch dates</button></div>`) : ''}</div>`;
   }
   vCamps.innerHTML = (window.VLNW ? window.VLNW.tog() : '') + h + (window.VLOverland ? window.VLOverland.panel() : '');
 }
+// photos of the best sites, from Recreation.gov (addresses from the site-photos workflow; images load from rec.gov)
+const SPHOTO = () => window.VLSP || D.SP || {};
+let spAsked = false;
+function bestPhotos(c) {
+  if (!spAsked && !db && /^https?:$/.test(location.protocol)) { spAsked = true; fetch('data/site_photos.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && Object.keys(j).length) { window.VLSP = j; if (view === 'camps') drawCamps(); } }).catch(() => {}); }
+  if (c.kind !== 'rg' || !c.ref) return '';
+  const m = SPHOTO()[String(c.ref)]; if (!m) return '';
+  const ks = Object.keys(m).sort((a, b) => (parseInt(a.replace(/\D/g, ''), 10) || 0) - (parseInt(b.replace(/\D/g, ''), 10) || 0) || a.localeCompare(b)).slice(0, 10);
+  if (!ks.length) return '';
+  return `<div class="bphotos" role="list" aria-label="Photos of the best sites at ${esc(c.name)}">${ks.map(k => `<a role="listitem" href="https://www.recreation.gov/camping/campsites/${encodeURIComponent(m[k].c)}" target="_blank" rel="noopener" title="Site ${esc(k)} on Recreation.gov"><img src="${esc(m[k].u)}" alt="Campsite ${esc(k)} at ${esc(c.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Site ${esc(k)}</span></a>`).join('')}</div>`;
+}
+document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.closest && t.closest('.bphotos')) { const a = t.closest('a'); if (a) a.remove(); } }, true);
 vCamps.addEventListener('click', e => {
   const a = e.target.closest('[data-area]'); if (a) { area = a.dataset.area; return drawCamps(); }
   const o = e.target.closest('[data-openwatch]'); if (o) { openForm = o.dataset.openwatch; drawCamps(); const f = vCamps.querySelector('form'); f && f.querySelector('input').focus(); return; }
@@ -1578,7 +1596,7 @@ function bookCal(p) {
   rows.sort((a, b) => a.open < b.open ? -1 : a.open > b.open ? 1 : 0);
   const li = r => {
     const when = r.fcfs ? '<b>First come, first served</b>' : !r.st ? 'Check the site' : r.st.cls === 'open' ? '<b class="bok">Bookable now</b>' : r.st.cls === 'soon' ? `<b>${esc(fmtShort(r.st.open))}</b>${r.st.rule && r.st.rule.time ? `<br><span class="soft">${esc(r.st.rule.time)}</span>` : ''}<br><span class="bcnt">in ${daysBetween(today(), r.st.open)} days</span>` : esc(r.st.txt);
-    const best = r.c && r.c.best ? `<div class="soft">★ Ask for: ${esc(r.c.best.map(x => x.sites).join('; '))}</div>` : '';
+    const best = r.c && r.c.best ? `<div class="soft">★ Ask for: ${esc(r.c.best.map(x => x.sites).join('; '))}</div>${bestPhotos(r.c)}` : '';
     return `<tr><td>${when}</td><td>${r.b ? `<a href="${esc(r.b.u)}" target="_blank" rel="noopener">${esc(r.b.l)} ↗</a>` : esc(r.g.to)}<div class="soft">${esc(r.g.to)} · ${esc(fmtShort(r.arr))} – ${esc(fmtShort(r.out))} (${r.n} night${r.n > 1 ? 's' : ''})</div>${best}${r.st && r.st.rule && r.st.rule.note ? `<div class="soft">${esc(r.st.rule.note)}</div>` : ''}</td></tr>`;
   };
   const soon = rows.filter(r => r.st && r.st.cls === 'soon');
