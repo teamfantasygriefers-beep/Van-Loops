@@ -32,6 +32,11 @@ jobs:
         with: { python-version: "3.12" }
       - name: Offline tests
         run: python3 tests/test_alerts.py
+      - name: Push library (only when the push key secret is set)
+        env:
+          HAS_PUSH: ${{ secrets.VAPID_PRIVATE_KEY != '' }}
+        if: env.HAS_PUSH == 'true'
+        run: pip install --quiet "pywebpush>=2,<3"
       - name: Check watches
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -39,5 +44,7 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_FROM: ${{ secrets.ALERT_FROM }}
           SMTP_URL: ${{ secrets.SMTP_URL }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
           ALERTS_DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '0' }}
         run: python3 tools/alerts_check.py

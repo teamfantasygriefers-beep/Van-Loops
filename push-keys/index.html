@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Push key for Loops alerts</title><meta name="robots" content="noindex"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="../assets/pages.css">
+<style>.key{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.key code{font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid currentColor;word-break:break-all;flex:1 1 320px}.key button,.go{font:inherit;font-weight:800;padding:9px 16px;border-radius:10px;border:2px solid #eab04a;background:#eab04a;color:#211810;cursor:pointer}ol li{margin:6px 0}.warn{border-left:4px solid #eab04a;padding:6px 12px}</style></head>
+<body><header class="top"><a class="brand" href="../">Loops</a></header><main><h1>Push key for alerts</h1>
+<p class="lead">This makes the private key that lets the alerts checker send campsite alerts as notifications. It is made here in your browser and is never sent anywhere.</p>
+<p class="warn"><b>Keep it private.</b> Paste it only into the GitHub secret below. Don't paste it in a chat, an email or an issue, and don't share a screenshot of this page once the key shows.</p>
+<button class="go" id="make" type="button">Make a key</button>
+<div id="out" hidden><div class="key"><code id="k"></code><button type="button" id="copy">Copy</button></div>
+<ol><li>Open the repository on GitHub: <b>Settings → Secrets and variables → Actions → New repository secret</b>.</li>
+<li>Name: <code>VAPID_PRIVATE_KEY</code>. Secret: paste the key. Save.</li>
+<li>Close this page. The next hourly alerts run publishes the matching public key, and the <b>Turn on</b> button for notifications appears in the planner's Favorites and alerts tab.</li></ol>
+<p>Making a new key later replaces this one; devices that already turned on notifications then need to turn them on again.</p></div>
+<p id="no" hidden>This browser can't make the key (it needs a recent Chrome, Edge, Firefox or Safari).</p>
+</main><script>
+document.getElementById('make').onclick = async () => {
+  try {
+    const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    const j = await crypto.subtle.exportKey('jwk', kp.privateKey);
+    if (!j.d || j.d.length !== 43) throw new Error('unexpected key');
+    document.getElementById('k').textContent = j.d; document.getElementById('out').hidden = false; document.getElementById('make').textContent = 'Make a different key';
+  } catch (e) { document.getElementById('no').hidden = false; }
+};
+document.getElementById('copy').onclick = () => { const t = document.getElementById('k').textContent; navigator.clipboard.writeText(t).then(() => { document.getElementById('copy').textContent = 'Copied'; setTimeout(() => document.getElementById('copy').textContent = 'Copy', 1500); }); };
+</script></body></html>

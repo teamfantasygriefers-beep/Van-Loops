@@ -12,6 +12,8 @@ Env (GitHub secrets / vars; nothing is printed):
   RESEND_API_KEY + ALERT_FROM  email through Resend, or
   SMTP_URL (+ ALERT_FROM)     smtp[s]://user:password@host:port
   With no email settings, the run logs what it would have sent.
+  VAPID_PRIVATE_KEY           optional; also send alerts as push notifications to devices that turned
+                              them on (make it at /push-keys/; needs push.sql and the pywebpush package)
   ALERTS_DRY_RUN=1            check and log, but don't email or write back
 """
 import datetime as dt
@@ -224,6 +226,54 @@ def sender():
     return None, None
 
 
+# ---------------------------------------------------------------- push notifications
+def vapid():
+    """The push key from VAPID_PRIVATE_KEY (43-character base64url P-256 key), with its public half."""
+    priv = os.environ.get("VAPID_PRIVATE_KEY", "").strip()
+    if not priv:
+        return None
+    try:
+        import base64
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric import ec
+        raw = base64.urlsafe_b64decode(priv + "=" * (-len(priv) % 4))
+        if len(raw) != 32:
+            raise ValueError("length")
+        pk = ec.derive_private_key(int.from_bytes(raw, "big"), ec.SECP256R1())
+        pub = pk.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+        import pywebpush  # noqa: F401  (checked here so a missing package is reported once)
+    except ImportError:
+        log("Push: the pywebpush package is missing; sending email only.")
+        return None
+    except Exception:
+        log("Push: VAPID_PRIVATE_KEY isn't a valid key (make one at /push-keys/); sending email only.")
+        return None
+    return {"priv": priv, "pub": base64.urlsafe_b64encode(pub).rstrip(b"=").decode(), "sub": os.environ.get("VAPID_SUBJECT", "").strip() or "https://" + urllib.parse.urlparse(SITE).netloc}
+
+
+def push_payload(w, new):
+    head, pref = new[0], any(f["pref"] for f in new)
+    title = ("★ Preferred site open: " if pref else "Campsite open: ") + head["name"]
+    more = len(new) - 1
+    body = f'Site {head["site"]}, {fmt_day(head["start"])} for {head["n"]} night{"s" if head["n"] > 1 else ""}' + (f' · {more} more open' if more > 0 else "") + ". Tap to book."
+    url = f'https://www.recreation.gov/camping/campsites/{urllib.parse.quote(head["campsite_id"])}' if len(new) == 1 else f"{SITE}#favs"
+    return {"title": title[:120], "body": body[:240], "url": url, "tag": "watch-" + str(w["id"])[:40]}
+
+
+def send_push(v, sub, payload):
+    """Returns 'ok', 'gone' (the device unsubscribed: delete it) or 'fail'."""
+    from pywebpush import WebPushException, webpush
+    try:
+        webpush(subscription_info={"endpoint": sub["endpoint"], "keys": {"p256dh": sub["p256dh"], "auth": sub["auth"]}},
+                data=json.dumps(payload), vapid_private_key=v["priv"], vapid_claims={"sub": v["sub"]}, ttl=6 * 3600, timeout=20)
+        return "ok"
+    except WebPushException as e:
+        code = getattr(getattr(e, "response", None), "status_code", None)
+        return "gone" if code in (404, 410) else "fail"
+    except Exception:
+        return "fail"
+
+
 # ---------------------------------------------------------------- Supabase (service role)
 class DB:
     def __init__(self, url, key):
@@ -247,6 +297,22 @@ class DB:
 
     def update(self, wid, fields):
         self._req("PATCH", f"/rest/v1/watches?id=eq.{urllib.parse.quote(wid)}", fields, prefer="return=minimal")
+
+    def push_subs(self):
+        try:
+            return self._req("GET", "/rest/v1/push_subscriptions?select=id,user_id,endpoint,p256dh,auth&limit=5000") or []
+        except urllib.error.HTTPError:                          # push.sql not run yet
+            return []
+
+    def drop_sub(self, sid):
+        self._req("DELETE", f"/rest/v1/push_subscriptions?id=eq.{int(sid)}", prefer="return=minimal")
+
+    def touch_sub(self, sid, when):
+        self._req("PATCH", f"/rest/v1/push_subscriptions?id=eq.{int(sid)}", {"last_ok": when}, prefer="return=minimal")
+
+    def set_config(self, key, value):
+        self._req("POST", "/rest/v1/app_config?on_conflict=key", {"key": key, "value": value, "updated_at": dt.datetime.now(dt.timezone.utc).isoformat()},
+                  prefer="resolution=merge-duplicates,return=minimal")
 
     def log(self, row):
         try:
@@ -325,16 +391,29 @@ def main():
         log("Check the SUPABASE_SERVICE_ROLE_KEY secret and that schema.sql ran.")
         return 1
     log(f"{len(watches)} active watch(es)")
+    v = vapid()
+    subs = {}
+    if v:
+        if not dry:
+            try:
+                db.set_config("public:vapid", v["pub"])
+            except urllib.error.HTTPError as e:
+                log(f"Push: couldn't publish the public key (HTTP {e.code}); run supabase/push.sql.")
+        for r in db.push_subs():
+            subs.setdefault(r["user_id"], []).append(r)
+        log(f"Push: on, {sum(len(x) for x in subs.values())} device(s)")
     fetch = make_fetch()
     now = dt.datetime.now(dt.timezone.utc)
-    sent = 0
+    sent = pushed = 0
     for w in watches:
         wid = w["id"]
         found = evaluate(w, fetch)
         seen = w.get("last_seen") or {}
         before = set(seen.get("keys") or [])
         new = [f for f in found if f["key"] not in before]
-        notify = (w.get("spec") or {}).get("notify", True) is not False and bool(w.get("email"))
+        mail_ok = (w.get("spec") or {}).get("notify", True) is not False and bool(w.get("email"))
+        devices = subs.get(w.get("user_id"), []) if v else []
+        notify = mail_ok or bool(devices)
         last_mail = w.get("notified_at") or w.get("last_notified")
         recent = last_mail and (now - dt.datetime.fromisoformat(last_mail.replace("Z", "+00:00"))) < dt.timedelta(hours=MIN_GAP_H)
         log(f"- watch {wid[:8]}: {len(found)} open, {len(new)} new{' (emailed recently)' if new and recent else ''}")
@@ -343,9 +422,29 @@ def main():
         mailed = False
         if new and notify and not recent:
             subj, html, text, unsub = compose(w, new, len(found))
-            if dry or not send:
+            if devices:
+                pay = push_payload(w, new)
+                for d in devices:
+                    if dry:
+                        log(f"  would push: {pay['title']}")
+                        continue
+                    res = send_push(v, d, pay)
+                    if res == "ok":
+                        mailed = True
+                        pushed += 1
+                        try:
+                            db.touch_sub(d["id"], now.isoformat())
+                        except Exception:
+                            pass
+                    elif res == "gone":
+                        try:
+                            db.drop_sub(d["id"])
+                        except Exception:
+                            pass
+                    log(f"  push to device {d['id']}: {res}")
+            if mail_ok and (dry or not send):
                 log(f"  would email: {subj}")
-            else:
+            elif mail_ok:
                 try:
                     send(w["email"], subj, html, text, unsub)
                     mailed = True
@@ -376,7 +475,7 @@ def main():
                 log("  note: run supabase/alerts.sql so new-site tracking and unsubscribe links work")
             else:
                 log(f"  could not update watch: HTTP {e.code}")
-    log(f"Done: {len(watches)} watch(es), {fetch.state['n']} Recreation.gov request(s), {sent} email(s).")
+    log(f"Done: {len(watches)} watch(es), {fetch.state['n']} Recreation.gov request(s), {sent} email(s), {pushed} push notification(s).")
     return 0
 
 

@@ -296,6 +296,28 @@ async function removeFriend(id) {
   ok(await c.rpc('passport_remove_friend', { friend: id })); return true;
 }
 
+// ---------------------------------------------------------------- push notifications (see push.sql)
+async function pushKey() {
+  const c = await init(); if (!c) return null;
+  const r = await c.from('app_config').select('value').eq('key', 'public:vapid').maybeSingle();
+  return r.error || !r.data ? null : r.data.value;
+}
+async function savePush(sub) {
+  const c = await need(); if (!c || !sub) return null;
+  const j = sub.toJSON ? sub.toJSON() : sub, k = j.keys || {};
+  ok(await c.rpc('push_subscribe', { p_endpoint: j.endpoint, p_p256dh: k.p256dh, p_auth: k.auth, p_ua: (navigator.userAgent || '').slice(0, 200) }));
+  return true;
+}
+async function deletePush(endpoint) {
+  const c = await need(); if (!c || !endpoint) return null;
+  ok(await c.from('push_subscriptions').delete().eq('user_id', me.id).eq('endpoint', endpoint)); return true;
+}
+async function hasPush(endpoint) {
+  const c = await need(); if (!c || !endpoint) return false;
+  const r = await c.from('push_subscriptions').select('id').eq('endpoint', endpoint).maybeSingle();
+  return !r.error && !!r.data;
+}
+
 window.VLAuth = {
   enabled: ON,
   ready: init,
@@ -306,6 +328,7 @@ window.VLAuth = {
   saveFavorite, listFavorites, removeFavorite,
   saveWatch, listWatches, deleteWatch,
   myScore, publishScore, leaveLeaderboard, leaderboard, inviteCode, acceptInvite, removeFriend,
+  pushKey, savePush, deletePush, hasPush,
   syncLocal,
 };
 init();

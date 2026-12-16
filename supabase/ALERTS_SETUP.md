@@ -75,3 +75,13 @@ other people use the site.
 - Watches whose dates have passed, paused watches and watches with "Email me when a site opens"
   turned off are not emailed.
 - Each email is recorded in the `alert_log` table (users can see their own rows).
+
+## Push notifications (optional)
+
+Alerts can also pop up as notifications on phones and computers that turn them on (Favorites and alerts tab → **Turn on**). On iPhone this works once Loops is added to the Home Screen and opened from there.
+
+1. Run `supabase/push.sql` in the Supabase SQL Editor.
+2. Open `/push-keys/` on the site, tap **Make a key**, and add it as the repository secret `VAPID_PRIVATE_KEY` (Settings → Secrets and variables → Actions). Keep it private: don't paste it anywhere else.
+3. The next alerts run publishes the matching public key; the **Turn on** button then appears for signed-in users. Each alert goes to every device the watch owner turned on, as well as by email.
+
+Optional secret `VAPID_SUBJECT`: a `mailto:` address or `https://` origin that push services can contact; it defaults to the site's origin.

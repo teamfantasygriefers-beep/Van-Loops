@@ -1163,6 +1163,7 @@ function drawFavs() {
   let h = `<h2>Favorites and alerts</h2><p class="lead">Save a whole trip with a window of possible start dates, pick single campgrounds from the Campsites tab, or watch a route you made in Build a route. About once an hour, while the owner's computer and Chrome are on, a check looks for open sites and emails the address on each watch (sent from the owner's Gmail). Book quickly: open sites go fast.</p>`;
   if (SB()) h = h.replace(/About once an hour, while the owner's computer and Chrome are on, a check looks for open sites and emails the address on each watch \(sent from the owner's Gmail\)\./, 'About once an hour a checker looks for open sites on Recreation.gov and emails the address on your Loops account.');
   h += accessNote();
+  if (SB() && sbUser() && window.VLPush) h += window.VLPush.card();
   if (canWatch()) h += `<h3 style="margin:10px 0 0">Watch a whole trip</h3>` + tripForm();
   h += myTripsHtml('favs');
   h += `<h3 style="margin:22px 0 8px">Your watches</h3>`;
@@ -3051,6 +3052,59 @@ window.VLSyncMT = () => { const A = window.VLAuth; if (A && A.enabled && A.user(
 </script>
 
 <!--/OVERLAND-->
+<style>
+.vlpush{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-left-color:var(--amb,#eab04a)}
+.vlpush>span{flex:1 1 260px}.vlpush button{font:inherit;font-weight:700;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.vlpush button.on{background:var(--amb,#eab04a);border-color:var(--amb,#eab04a);color:#211810}
+</style>
+<script>
+// Push notifications for campsite alerts (site accounts only). Needs: supabase/push.sql run, and the
+// VAPID_PRIVATE_KEY GitHub secret (the alerts checker then publishes the public key in app_config).
+(function () {
+  const ok = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const P = { key: undefined, sub: null, on: false, busy: false, msg: '' };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const u8 = b => { const s = atob((b + '='.repeat((4 - b.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
+  const same = (sub, key) => { try { const a = new Uint8Array(sub.options.applicationServerKey), b = u8(key); return a.length === b.length && a.every((v, i) => v === b[i]); } catch (e) { return true; } };
+  function html() {
+    if (P.key === null) return '';
+    if (!ok) return ios && !standalone ? `<div class="notice vlpush" id="vlPush"><span>📲 To get alerts as notifications on this iPhone, add Loops to your Home Screen (Share, then Add to Home Screen) and open it from there.</span></div>` : '';
+    if (P.key === undefined) return '<div id="vlPush"></div>';
+    if (Notification.permission === 'denied') return `<div class="notice vlpush" id="vlPush"><span>📲 Notifications are blocked for this site. To get alerts on this device, allow notifications for it in your browser's site settings.</span></div>`;
+    return `<div class="notice vlpush" id="vlPush"><span>${P.on ? '📲 <b>Alerts also pop up on this device.</b> You still get the emails.' : '📲 Get campsite alerts as notifications on this device too, not just by email.'}${P.msg ? ` <small>${esc(P.msg)}</small>` : ''}</span>${P.on ? '<button type="button" data-vlpush="test">Send a test</button><button type="button" data-vlpush="off">Turn off</button>' : `<button type="button" class="on" data-vlpush="on"${P.busy ? ' disabled' : ''}>${P.busy ? 'Turning on…' : 'Turn on'}</button>`}</div>`;
+  }
+  const paint = () => { const el = document.getElementById('vlPush'); if (el) el.outerHTML = html() || '<div id="vlPush"></div>'; };
+  async function refresh() {
+    const A = window.VLAuth; if (!A || !A.enabled || !A.pushKey) return;
+    try { P.key = (await A.pushKey()) || null; } catch (e) { P.key = null; }
+    if (P.key && ok) { try { const reg = await navigator.serviceWorker.getRegistration(); P.sub = reg && await reg.pushManager.getSubscription(); P.on = !!(P.sub && same(P.sub, P.key) && Notification.permission === 'granted' && await A.hasPush(P.sub.endpoint)); } catch (e) { P.on = false; } }
+    paint();
+  }
+  async function turnOn() {
+    const A = window.VLAuth; P.busy = true; P.msg = ''; paint();
+    try {
+      if (await Notification.requestPermission() !== 'granted') { P.msg = 'Notifications weren\'t allowed.'; return; }
+      const reg = await navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready);
+      let sub = await reg.pushManager.getSubscription();
+      if (sub && !same(sub, P.key)) { await sub.unsubscribe(); sub = null; }
+      sub = sub || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(P.key) });
+      await A.savePush(sub); P.sub = sub; P.on = true;
+    } catch (e) { P.msg = 'Couldn\'t turn on notifications here. Try again, or check the browser\'s notification settings.'; }
+    finally { P.busy = false; paint(); }
+  }
+  async function turnOff() {
+    try { const s = P.sub; if (s) { await window.VLAuth.deletePush(s.endpoint).catch(() => {}); await s.unsubscribe(); } } catch (e) {}
+    P.sub = null; P.on = false; P.msg = 'Turned off for this device.'; paint();
+  }
+  async function test() {
+    try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Loops alerts are on', { body: 'When a watched campsite opens, it shows up here like this.', icon: 'icon-192.png', tag: 'loops-test', data: { url: './#favs' } }); } catch (e) { P.msg = 'Couldn\'t show a test notification.'; paint(); }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vlpush]'); if (!b) return; const a = b.dataset.vlpush; if (a === 'on') turnOn(); else if (a === 'off') turnOff(); else test(); });
+  window.addEventListener('vl-auth', () => { P.key = undefined; P.on = false; P.loading = true; refresh().finally(() => { P.loading = false; }); });
+  window.VLPush = { card: () => { if (P.key === undefined && !P.loading) { P.loading = true; setTimeout(() => refresh().finally(() => { P.loading = false; }), 0); } return html() || '<div id="vlPush"></div>'; }, refresh, _state: () => P };
+})();
+</script>
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 let deferredInstall = null;

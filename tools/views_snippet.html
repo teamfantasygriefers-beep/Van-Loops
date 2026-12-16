@@ -826,6 +826,7 @@ function drawFavs() {
   let h = `<h2>Favorites and alerts</h2><p class="lead">Save a whole trip with a window of possible start dates, pick single campgrounds from the Campsites tab, or watch a route you made in Build a route. About once an hour, while the owner's computer and Chrome are on, a check looks for open sites and emails the address on each watch (sent from the owner's Gmail). Book quickly: open sites go fast.</p>`;
   if (SB()) h = h.replace(/About once an hour, while the owner's computer and Chrome are on, a check looks for open sites and emails the address on each watch \(sent from the owner's Gmail\)\./, 'About once an hour a checker looks for open sites on Recreation.gov and emails the address on your Loops account.');
   h += accessNote();
+  if (SB() && sbUser() && window.VLPush) h += window.VLPush.card();
   if (canWatch()) h += `<h3 style="margin:10px 0 0">Watch a whole trip</h3>` + tripForm();
   h += myTripsHtml('favs');
   h += `<h3 style="margin:22px 0 8px">Your watches</h3>`;
