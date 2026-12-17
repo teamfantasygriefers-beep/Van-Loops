@@ -36,6 +36,7 @@ jobs:
           openssl rand -hex 16 > ~/.loops-ks/pass
           keytool -genkeypair -v -keystore ~/.loops-ks/test.keystore -alias loops-test -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass "$(cat ~/.loops-ks/pass)" -keypass "$(cat ~/.loops-ks/pass)" -dname "CN=Loops test build"
+          echo "NEWKEY=1" >> "$GITHUB_ENV"
       - name: Build
         working-directory: app-android
         run: |
@@ -52,6 +53,9 @@ jobs:
           Install: open this page on an Android phone, tap loops-android-test.apk, then allow installs from your browser when Android asks. Needs Chrome (it opens the Loops site full screen, so sign-in and notifications work as on the web).
 
           Test key SHA-256 fingerprint (for assetlinks.json): $FP"
+          if [ -n "$NEWKEY" ]; then NOTES="$NOTES
+
+          This build is signed with a new test key: uninstall any earlier Loops test app before installing it."; fi
           gh release view android-test >/dev/null 2>&1 || gh release create android-test --prerelease --title "Android test app" --notes "$NOTES" --target "$GITHUB_SHA"
           gh release edit android-test --notes "$NOTES"
           gh release upload android-test loops-android-test.apk --clobber

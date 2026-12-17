@@ -473,7 +473,7 @@
   let TAB = 'badges', RES = [], Q = '', LASTNEW = new Set();
   // ---------------------------------------------------------------- friends leaderboard (site accounts only; see supabase/leaderboard.sql)
   const LBON = () => !!(window.VLAuth && window.VLAuth.enabled && window.VLAuth.leaderboard);
-  const lbFresh = () => ({ joined: null, row: null, rows: null, code: null, loading: false, err: '', rename: false, sure: '' });
+  const lbFresh = () => ({ joined: null, row: null, rows: null, code: null, loading: false, again: false, checked: false, err: '', rename: false, sure: '' });
   let LB = lbFresh(), INV = null;
   const takeInvite = () => {
     const m = location.hash.match(/^#invite=([A-Za-z0-9]{4,16})$/);
@@ -489,12 +489,12 @@
     LB.row = await window.VLAuth.publishScore(Object.assign(s, { name: name || (prev && prev.display_name) || lbName() })); LB.joined = !!LB.row;
   }
   async function loadLB() {
-    if (LB.loading || !signedIn() || !LBON()) return; LB.loading = true; LB.err = '';
+    if (LB.loading) { LB.again = true; return; } if (!signedIn() || !LBON()) return; LB.loading = true; LB.again = false; LB.err = '';
     try {
       const A = window.VLAuth; LB.row = await A.myScore(); LB.joined = !!LB.row;
       if (LB.row) { await publishLB(); const both = await Promise.all([A.leaderboard(), A.inviteCode()]); LB.rows = both[0]; LB.code = both[1]; }
     } catch (e) { if (LB.joined == null) LB.joined = false; LB.err = 'The friends leaderboard isn\'t available right now. Try again in a bit.'; }
-    finally { LB.loading = false; if (TAB === 'friends') drawSheet(); }
+    finally { LB.loading = false; if (LB.again) { LB.again = false; LB.joined = null; LB.rows = null; loadLB(); return; } if (TAB === 'friends') drawSheet(); }
   }
   async function acceptLB() {
     const code = INV; if (!code || !signedIn()) return;
@@ -531,7 +531,8 @@
   }
   async function lbJoin() {
     const inp = document.getElementById('vlppLbName'), name = (inp && inp.value.trim()) || lbName();
-    try { await publishLB(name); LB.rename = false; if (INV) { await acceptLB(); return; } LB.rows = null; LB.joined = null; await loadLB(); toast(`<b>You're on the board as ${esc(name)}</b><small>Copy your invite link to add friends.</small>`, { icon: '🏆' }); }
+    const renaming = !!LB.joined;
+    try { await publishLB(name); LB.rename = false; if (INV) { await acceptLB(); return; } LB.rows = null; LB.joined = null; await loadLB(); toast(renaming ? `<b>Name saved</b><small>Friends now see you as ${esc(name)}.</small>` : `<b>You're on the board as ${esc(name)}</b><small>Copy your invite link to add friends.</small>`, { icon: renaming ? '✏️' : '🏆' }); }
     catch (e) { LB.err = 'Couldn\'t join the leaderboard right now. Try again in a bit.'; drawSheet(); }
   }
   function open() {
@@ -545,6 +546,7 @@
   function drawSheet() {
     const el = document.getElementById('vlPass'); if (!el) return;
     const keepScroll = el.querySelector('.vlpp-in') ? el.querySelector('.vlpp-in').scrollTop : 0, hadFocus = document.activeElement && document.activeElement.id;
+    const typed = {}; ['vlppLbCode', 'vlppLbName'].forEach(id => { const i = el.querySelector('#' + id); if (i) typed[id] = i.value; });
     const S = stats(), got = evaluate(S), R = rankOf(S.total), gotIds = new Set(got.map(a => a.id));
     const pct = R.next ? Math.min(100, Math.round(100 * (S.total - R.from) / (R.next[0] - R.from))) : 100;
     const rp = { s: 'shield', col: R.color, g: R.i >= 6 ? 'star' : R.i >= 4 ? 'compass' : R.i >= 2 ? 'boot' : 'tent', tag: 'RANK ' + (R.i + 1) };
@@ -581,6 +583,7 @@
     el.innerHTML = h; LASTNEW = new Set();
     const inn = el.querySelector('.vlpp-in'); if (inn) inn.scrollTop = keepScroll;
     if (hadFocus === 'vlppQ') { const q = el.querySelector('#vlppQ'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
+    Object.keys(typed).forEach(id => { const i = el.querySelector('#' + id); if (i) { i.value = typed[id]; if (hadFocus === id) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } } });
   }
   let qT = null;
   document.addEventListener('input', e => {
@@ -636,7 +639,9 @@
       if (!remote || JSON.stringify(remote) !== JSON.stringify(P)) { prefs.passport = P; await window.VLAuth.saveProfile({ prefs }); }
       if (JSON.stringify(P) !== mine) { const q = quiet; quiet = true; commit({ silent: true }); quiet = q; }
     } catch (e) {} finally { syncBusy = false; }
+    if (!LBON() || !signedIn()) return;
     if (LB.joined) publishLB().catch(() => {});
+    else if (LB.joined == null && !LB.loading && !LB.checked) { LB.checked = true; window.VLAuth.myScore().then(r => { if (LB.joined == null) { LB.row = r; LB.joined = !!r; } if (r) return publishLB(); }).catch(() => {}); }
   }
   function hookAuth() {
     if (subscribed || !window.VLAuth || !window.VLAuth.onChange) return false;
@@ -647,9 +652,13 @@
   // ---------------------------------------------------------------- start
   window.addEventListener('vl-more', () => { CAT = null; });
   window.VLPassport = { summary: () => { const S = stats(); evaluate(S); const R = rankOf(S.total); return { rank: R.name, total: S.total, np63: S.np63, fifty: S.fifty, badges: Object.keys(P.ach).length, patch: patch({ s: 'shield', col: R.color, g: R.i >= 6 ? 'star' : R.i >= 4 ? 'compass' : R.i >= 2 ? 'boot' : 'tent', tag: 'RANK ' + (R.i + 1) }, 54) }; }, open, close, stamp, unstamp, has, stats: () => { const S = stats(); evaluate(S); return S; }, data: () => P, achievements: ACH, stateAt, _reset: () => { P = blank(); persist(); commit({ silent: true }); } };
-  const inviteBoot = () => { INV = takeInvite(); if (INV && LBON()) { TAB = 'friends'; open(); } };
-  window.addEventListener('hashchange', () => { if (/^#invite=/.test(location.hash)) inviteBoot(); });
-  const boot = () => { ensureHeaderButton(); commit({ silent: true }); if (/^#invite=/.test(location.hash) || (() => { try { return localStorage.getItem('vl_invite'); } catch (e) { return null; } })()) { let n = 0; const iv = setInterval(() => { if (LBON() || ++n > 20) { clearInterval(iv); inviteBoot(); } }, 300); } };
+  const inviteBoot = (force) => {
+    INV = takeInvite(); if (!INV || !LBON()) return;
+    let shown = false; try { shown = sessionStorage.getItem('vl_inv_open') === INV; sessionStorage.setItem('vl_inv_open', INV); } catch (e) {}
+    if (force || !shown) { TAB = 'friends'; open(); }
+  };
+  window.addEventListener('hashchange', () => { if (/^#invite=/.test(location.hash)) inviteBoot(true); });
+  const boot = () => { ensureHeaderButton(); commit({ silent: true }); const fresh = /^#invite=/.test(location.hash) || window.VLInviteNew; if (fresh || (() => { try { return localStorage.getItem('vl_invite'); } catch (e) { return null; } })()) { let n = 0; const iv = setInterval(() => { if (LBON() || ++n > 20) { clearInterval(iv); inviteBoot(!!fresh); } }, 300); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>

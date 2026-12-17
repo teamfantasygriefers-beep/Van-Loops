@@ -1008,7 +1008,7 @@ function viewFromHash(h) {
   document.body.classList.add('picked'); setView(v); history.replaceState(null, '', location.pathname + location.search); return true;
 }
 window.addEventListener('hashchange', () => { if (viewFromHash(location.hash)) return; if (view === 'home' && /^#(plan-|trip)/.test(location.hash)) { document.body.classList.add('picked'); setView('loops'); } else if (location.hash === '#home') goHome(); });
-{ const h0 = window.VLLastHash != null ? window.VLLastHash : location.hash; const iv = /^#invite=([A-Za-z0-9]{4,16})$/.exec(h0 || ''); if (iv) try { localStorage.setItem('vl_invite', iv[1].toUpperCase()); } catch (e) {} if (VIEWHASH[h0] || h0 === '#passport') setTimeout(() => viewFromHash(h0), 0); else if (!h0 || h0 === '#' || h0 === '#home' || iv) setTimeout(() => { if (view === 'loops') { setView('home'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); } }, 0); }
+{ const h0 = window.VLLastHash != null ? window.VLLastHash : location.hash; const iv = /^#invite=([A-Za-z0-9]{4,16})$/.exec(h0 || ''); if (iv) { window.VLInviteNew = true; try { localStorage.setItem('vl_invite', iv[1].toUpperCase()); } catch (e) {} } if (VIEWHASH[h0] || h0 === '#passport') setTimeout(() => viewFromHash(h0), 0); else if (!h0 || h0 === '#' || h0 === '#home' || iv) setTimeout(() => { if (view === 'loops') { setView('home'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); } }, 0); }
 
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-favplan]'); if (f) { openForm = 'trip'; tripPlan = f.dataset.favplan; setView('favs'); return; }
@@ -3123,10 +3123,14 @@ window.VLSyncMT = () => { const A = window.VLAuth; if (A && A.enabled && A.user(
     P.sub = null; P.on = false; P.msg = 'Turned off for this device.'; paint();
   }
   async function test() {
-    try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Loops alerts are on', { body: 'When a watched campsite opens, it shows up here like this.', icon: 'icon-192.png', tag: 'loops-test', data: { url: './#favs' } }); } catch (e) { P.msg = 'Couldn\'t show a test notification.'; paint(); }
+    try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Loops alerts are on', { body: 'When a watched campsite opens, it shows up here like this.', icon: 'icon-192.png', badge: 'badge-96.png', tag: 'loops-test', data: { url: './#favs' } }); } catch (e) { P.msg = 'Couldn\'t show a test notification.'; paint(); }
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vlpush]'); if (!b) return; const a = b.dataset.vlpush; if (a === 'on') turnOn(); else if (a === 'off') turnOff(); else test(); });
-  window.addEventListener('vl-auth', () => { P.key = undefined; P.on = false; P.loading = true; refresh().finally(() => { P.loading = false; }); });
+  // signing out stops this device getting that account's alerts (the checker drops the dead address on its next send)
+  window.addEventListener('vl-auth', e => {
+    if (!e.detail && ok) navigator.serviceWorker.getRegistration().then(reg => reg && reg.pushManager.getSubscription()).then(sub => sub && sub.unsubscribe()).catch(() => {});
+    P.key = undefined; P.on = false; P.sub = null; P.msg = ''; P.loading = true; refresh().finally(() => { P.loading = false; });
+  });
   window.VLPush = { card: () => { if (P.key === undefined && !P.loading) { P.loading = true; setTimeout(() => refresh().finally(() => { P.loading = false; }), 0); } return html() || '<div id="vlPush"></div>'; }, refresh, _state: () => P };
 })();
 </script>
@@ -3613,7 +3617,7 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
   let TAB = 'badges', RES = [], Q = '', LASTNEW = new Set();
   // ---------------------------------------------------------------- friends leaderboard (site accounts only; see supabase/leaderboard.sql)
   const LBON = () => !!(window.VLAuth && window.VLAuth.enabled && window.VLAuth.leaderboard);
-  const lbFresh = () => ({ joined: null, row: null, rows: null, code: null, loading: false, err: '', rename: false, sure: '' });
+  const lbFresh = () => ({ joined: null, row: null, rows: null, code: null, loading: false, again: false, checked: false, err: '', rename: false, sure: '' });
   let LB = lbFresh(), INV = null;
   const takeInvite = () => {
     const m = location.hash.match(/^#invite=([A-Za-z0-9]{4,16})$/);
@@ -3629,12 +3633,12 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
     LB.row = await window.VLAuth.publishScore(Object.assign(s, { name: name || (prev && prev.display_name) || lbName() })); LB.joined = !!LB.row;
   }
   async function loadLB() {
-    if (LB.loading || !signedIn() || !LBON()) return; LB.loading = true; LB.err = '';
+    if (LB.loading) { LB.again = true; return; } if (!signedIn() || !LBON()) return; LB.loading = true; LB.again = false; LB.err = '';
     try {
       const A = window.VLAuth; LB.row = await A.myScore(); LB.joined = !!LB.row;
       if (LB.row) { await publishLB(); const both = await Promise.all([A.leaderboard(), A.inviteCode()]); LB.rows = both[0]; LB.code = both[1]; }
     } catch (e) { if (LB.joined == null) LB.joined = false; LB.err = 'The friends leaderboard isn\'t available right now. Try again in a bit.'; }
-    finally { LB.loading = false; if (TAB === 'friends') drawSheet(); }
+    finally { LB.loading = false; if (LB.again) { LB.again = false; LB.joined = null; LB.rows = null; loadLB(); return; } if (TAB === 'friends') drawSheet(); }
   }
   async function acceptLB() {
     const code = INV; if (!code || !signedIn()) return;
@@ -3671,7 +3675,8 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
   }
   async function lbJoin() {
     const inp = document.getElementById('vlppLbName'), name = (inp && inp.value.trim()) || lbName();
-    try { await publishLB(name); LB.rename = false; if (INV) { await acceptLB(); return; } LB.rows = null; LB.joined = null; await loadLB(); toast(`<b>You're on the board as ${esc(name)}</b><small>Copy your invite link to add friends.</small>`, { icon: '🏆' }); }
+    const renaming = !!LB.joined;
+    try { await publishLB(name); LB.rename = false; if (INV) { await acceptLB(); return; } LB.rows = null; LB.joined = null; await loadLB(); toast(renaming ? `<b>Name saved</b><small>Friends now see you as ${esc(name)}.</small>` : `<b>You're on the board as ${esc(name)}</b><small>Copy your invite link to add friends.</small>`, { icon: renaming ? '✏️' : '🏆' }); }
     catch (e) { LB.err = 'Couldn\'t join the leaderboard right now. Try again in a bit.'; drawSheet(); }
   }
   function open() {
@@ -3685,6 +3690,7 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
   function drawSheet() {
     const el = document.getElementById('vlPass'); if (!el) return;
     const keepScroll = el.querySelector('.vlpp-in') ? el.querySelector('.vlpp-in').scrollTop : 0, hadFocus = document.activeElement && document.activeElement.id;
+    const typed = {}; ['vlppLbCode', 'vlppLbName'].forEach(id => { const i = el.querySelector('#' + id); if (i) typed[id] = i.value; });
     const S = stats(), got = evaluate(S), R = rankOf(S.total), gotIds = new Set(got.map(a => a.id));
     const pct = R.next ? Math.min(100, Math.round(100 * (S.total - R.from) / (R.next[0] - R.from))) : 100;
     const rp = { s: 'shield', col: R.color, g: R.i >= 6 ? 'star' : R.i >= 4 ? 'compass' : R.i >= 2 ? 'boot' : 'tent', tag: 'RANK ' + (R.i + 1) };
@@ -3721,6 +3727,7 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
     el.innerHTML = h; LASTNEW = new Set();
     const inn = el.querySelector('.vlpp-in'); if (inn) inn.scrollTop = keepScroll;
     if (hadFocus === 'vlppQ') { const q = el.querySelector('#vlppQ'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
+    Object.keys(typed).forEach(id => { const i = el.querySelector('#' + id); if (i) { i.value = typed[id]; if (hadFocus === id) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } } });
   }
   let qT = null;
   document.addEventListener('input', e => {
@@ -3776,7 +3783,9 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
       if (!remote || JSON.stringify(remote) !== JSON.stringify(P)) { prefs.passport = P; await window.VLAuth.saveProfile({ prefs }); }
       if (JSON.stringify(P) !== mine) { const q = quiet; quiet = true; commit({ silent: true }); quiet = q; }
     } catch (e) {} finally { syncBusy = false; }
+    if (!LBON() || !signedIn()) return;
     if (LB.joined) publishLB().catch(() => {});
+    else if (LB.joined == null && !LB.loading && !LB.checked) { LB.checked = true; window.VLAuth.myScore().then(r => { if (LB.joined == null) { LB.row = r; LB.joined = !!r; } if (r) return publishLB(); }).catch(() => {}); }
   }
   function hookAuth() {
     if (subscribed || !window.VLAuth || !window.VLAuth.onChange) return false;
@@ -3787,9 +3796,13 @@ addEventListener('appinstalled', () => { const b = document.getElementById('inst
   // ---------------------------------------------------------------- start
   window.addEventListener('vl-more', () => { CAT = null; });
   window.VLPassport = { summary: () => { const S = stats(); evaluate(S); const R = rankOf(S.total); return { rank: R.name, total: S.total, np63: S.np63, fifty: S.fifty, badges: Object.keys(P.ach).length, patch: patch({ s: 'shield', col: R.color, g: R.i >= 6 ? 'star' : R.i >= 4 ? 'compass' : R.i >= 2 ? 'boot' : 'tent', tag: 'RANK ' + (R.i + 1) }, 54) }; }, open, close, stamp, unstamp, has, stats: () => { const S = stats(); evaluate(S); return S; }, data: () => P, achievements: ACH, stateAt, _reset: () => { P = blank(); persist(); commit({ silent: true }); } };
-  const inviteBoot = () => { INV = takeInvite(); if (INV && LBON()) { TAB = 'friends'; open(); } };
-  window.addEventListener('hashchange', () => { if (/^#invite=/.test(location.hash)) inviteBoot(); });
-  const boot = () => { ensureHeaderButton(); commit({ silent: true }); if (/^#invite=/.test(location.hash) || (() => { try { return localStorage.getItem('vl_invite'); } catch (e) { return null; } })()) { let n = 0; const iv = setInterval(() => { if (LBON() || ++n > 20) { clearInterval(iv); inviteBoot(); } }, 300); } };
+  const inviteBoot = (force) => {
+    INV = takeInvite(); if (!INV || !LBON()) return;
+    let shown = false; try { shown = sessionStorage.getItem('vl_inv_open') === INV; sessionStorage.setItem('vl_inv_open', INV); } catch (e) {}
+    if (force || !shown) { TAB = 'friends'; open(); }
+  };
+  window.addEventListener('hashchange', () => { if (/^#invite=/.test(location.hash)) inviteBoot(true); });
+  const boot = () => { ensureHeaderButton(); commit({ silent: true }); const fresh = /^#invite=/.test(location.hash) || window.VLInviteNew; if (fresh || (() => { try { return localStorage.getItem('vl_invite'); } catch (e) { return null; } })()) { let n = 0; const iv = setInterval(() => { if (LBON() || ++n > 20) { clearInterval(iv); inviteBoot(!!fresh); } }, 300); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
@@ -4889,11 +4902,11 @@ function setupGL(S, stage) {
     m.addLayer({ id: 'veh-halo', type: 'circle', source: 'veh', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 10, 13, 18, 15, 26], 'circle-color': '#fff', 'circle-opacity': .22, 'circle-stroke-color': '#e8b54a', 'circle-stroke-width': 2.5, 'circle-pitch-alignment': 'map' } });
     m.addLayer({ id: 'veh', type: 'symbol', source: 'veh', layout: { 'icon-image': 'veh', 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, .42, 12, .62, 13.5, .85, 15, 1.15], 'icon-rotate': ['get', 'h'], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     S.setVehImg = () => { const img = new Image(), svg = topSVG(rigGet()).replace('<svg ', '<svg width="80" height="200" ');
-      img.onload = () => { try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', img, { pixelRatio: 2 }); } catch (e) {} };
+      const tok = S.vehTok = (S.vehTok || 0) + 1; let got3d = false;
+      img.onload = () => { if (got3d || tok !== S.vehTok) return; try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', img, { pixelRatio: 2 }); } catch (e) {} };
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       // then swap in a top-down render of the 3D rig where WebGL allows (keeps the flat marker otherwise)
-      const tok = S.vehTok = (S.vehTok || 0) + 1;
-      if (!rig3dOff) rig3dTopImage(rigGet()).then(url => { if (tok !== S.vehTok) return; const im = new Image(); im.onload = () => { if (tok !== S.vehTok) return; try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', im, { pixelRatio: 4 }); S.veh3d = true; } catch (e) {} }; im.src = url; }).catch(() => {}); };
+      if (!rig3dOff) rig3dTopImage(rigGet()).then(url => { if (tok !== S.vehTok) return; const im = new Image(); im.onload = () => { if (tok !== S.vehTok) return; got3d = true; try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', im, { pixelRatio: 4 }); S.veh3d = true; } catch (e) {} }; im.src = url; }).catch(() => {}); };
     S.setVehImg();
     S.glReady = true; S.jump = true; if (S.seg >= 0) S.onSeg(S.tl.segs[S.seg]);
   });

@@ -77,6 +77,15 @@ begin
   return c;
 end $$;
 
+-- Wrong codes tried, so nobody can guess their way into strangers' leaderboards (30 an hour).
+create table if not exists public.passport_invite_misses (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  at      timestamptz not null default now()
+);
+create index if not exists passport_invite_misses_idx on public.passport_invite_misses (user_id, at);
+alter table public.passport_invite_misses enable row level security;
+revoke all on public.passport_invite_misses from anon, authenticated;
+
 -- Accept a friend's code: makes the friendship both ways. Returns their leaderboard name,
 -- 'self' for your own code, or null when the code is unknown.
 create or replace function public.passport_accept_invite(invite text)
@@ -84,8 +93,15 @@ returns text language plpgsql security definer set search_path = public as $$
 declare me uuid := auth.uid(); owner uuid; nm text;
 begin
   if me is null then raise exception 'sign in first'; end if;
+  if (select count(*) from passport_invite_misses m where m.user_id = me and m.at > now() - interval '1 hour') >= 30 then
+    raise exception 'too many wrong codes; try again in an hour';
+  end if;
   select i.user_id into owner from passport_invites i where i.code = upper(trim(invite));
-  if owner is null then return null; end if;
+  if owner is null then
+    delete from passport_invite_misses m where m.user_id = me and m.at < now() - interval '1 day';
+    insert into passport_invite_misses (user_id) values (me);
+    return null;
+  end if;
   if owner = me then return 'self'; end if;
   insert into friendships (user_id, friend_id) values (me, owner), (owner, me) on conflict do nothing;
   select s.display_name into nm from passport_scores s where s.user_id = owner;

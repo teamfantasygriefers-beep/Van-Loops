@@ -1092,11 +1092,11 @@ function setupGL(S, stage) {
     m.addLayer({ id: 'veh-halo', type: 'circle', source: 'veh', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 10, 13, 18, 15, 26], 'circle-color': '#fff', 'circle-opacity': .22, 'circle-stroke-color': '#e8b54a', 'circle-stroke-width': 2.5, 'circle-pitch-alignment': 'map' } });
     m.addLayer({ id: 'veh', type: 'symbol', source: 'veh', layout: { 'icon-image': 'veh', 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, .42, 12, .62, 13.5, .85, 15, 1.15], 'icon-rotate': ['get', 'h'], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     S.setVehImg = () => { const img = new Image(), svg = topSVG(rigGet()).replace('<svg ', '<svg width="80" height="200" ');
-      img.onload = () => { try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', img, { pixelRatio: 2 }); } catch (e) {} };
+      const tok = S.vehTok = (S.vehTok || 0) + 1; let got3d = false;
+      img.onload = () => { if (got3d || tok !== S.vehTok) return; try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', img, { pixelRatio: 2 }); } catch (e) {} };
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       // then swap in a top-down render of the 3D rig where WebGL allows (keeps the flat marker otherwise)
-      const tok = S.vehTok = (S.vehTok || 0) + 1;
-      if (!rig3dOff) rig3dTopImage(rigGet()).then(url => { if (tok !== S.vehTok) return; const im = new Image(); im.onload = () => { if (tok !== S.vehTok) return; try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', im, { pixelRatio: 4 }); S.veh3d = true; } catch (e) {} }; im.src = url; }).catch(() => {}); };
+      if (!rig3dOff) rig3dTopImage(rigGet()).then(url => { if (tok !== S.vehTok) return; const im = new Image(); im.onload = () => { if (tok !== S.vehTok) return; got3d = true; try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', im, { pixelRatio: 4 }); S.veh3d = true; } catch (e) {} }; im.src = url; }).catch(() => {}); };
     S.setVehImg();
     S.glReady = true; S.jump = true; if (S.seg >= 0) S.onSeg(S.tl.segs[S.seg]);
   });

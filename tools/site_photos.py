@@ -75,15 +75,19 @@ def main():
         need = {norm_site(s) for s in sites}
         if not need:
             continue
-        got, offset = {}, 0
+        got, offset, listed, named, names = {}, 0, 0, 0, []
         while True:
             page = get(f"/facilities/{urllib.parse.quote(fac)}/campsites", {"limit": 50, "offset": offset, "full": "true"})
             calls += 1
             rows = (page or {}).get("RECDATA") or []
             for c in rows:
                 n = norm_site(c.get("CampsiteName"))
+                listed += 1
+                if len(names) < 6:
+                    names.append(n)
                 if n not in need:
                     continue
+                named += 1
                 url = pick(c.get("ENTITYMEDIA"))
                 if not url and c.get("CampsiteID"):
                     media = get(f"/campsites/{urllib.parse.quote(str(c['CampsiteID']))}/media", {"limit": 10})
@@ -98,7 +102,8 @@ def main():
         if got:
             out[fac] = got
         found += len(got)
-        print(f"{fac}: {len(got)}/{len(need)} best sites with a photo", flush=True)
+        why = "" if got else (f" ({listed} sites listed, {named} matched by number, none with a photo)" if named else f" ({listed} sites listed, none matched; names look like {', '.join(names) or 'nothing'})")
+        print(f"{fac}: {len(got)}/{len(need)} best sites with a photo{why}", flush=True)
     out = {k: out[k] for k in sorted(out) if k in want}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:

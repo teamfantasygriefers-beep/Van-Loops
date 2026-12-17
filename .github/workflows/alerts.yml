@@ -26,6 +26,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # step "if" can't read secrets, and a step's own env isn't visible to its "if", so this lives on the job
+      HAS_PUSH: ${{ secrets.VAPID_PRIVATE_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,9 +36,8 @@ jobs:
       - name: Offline tests
         run: python3 tests/test_alerts.py
       - name: Push library (only when the push key secret is set)
-        env:
-          HAS_PUSH: ${{ secrets.VAPID_PRIVATE_KEY != '' }}
         if: env.HAS_PUSH == 'true'
+        continue-on-error: true      # without it the checker still emails; it logs that push is off
         run: pip install --quiet "pywebpush>=2,<3"
       - name: Check watches
         env:
