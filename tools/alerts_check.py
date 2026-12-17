@@ -48,8 +48,9 @@ def log(*a):
 
 # ---------------------------------------------------------------- availability matching (pure, tested)
 def norm_site(s):
-    """'009' -> '9', 'A027' -> 'A27', ' b 5 ' -> 'B5'."""
+    """'009' -> '9', 'A027' -> 'A27', ' b 5 ' -> 'B5', 'SITE:010' -> '10', '038-039' -> '38-39'."""
     s = re.sub(r"\s+", "", str(s or "")).upper()
+    s = re.sub(r"^SITE[:#.\-]?(?=[A-Z]{0,3}\d)", "", s)       # 'SITE:10' -> '10' (how some campgrounds name sites)
     return re.sub(r"(?<![0-9])0+(?=[0-9])", "", s)
 
 
@@ -63,6 +64,7 @@ def parse_best(texts):
             if m and int(m.group(3)) >= int(m.group(2)) and int(m.group(3)) - int(m.group(2)) <= 40:
                 for n in range(int(m.group(2)), int(m.group(3)) + 1):
                     out.add(norm_site(m.group(1) + str(n)))
+                out.add(norm_site(tok))          # some double sites are named like this ("15-16")
                 continue
             m = re.search(r"\b([A-Za-z]{0,3}\s*\d{1,4}[A-Za-z]?)\b", tok)
             if m:

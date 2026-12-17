@@ -26,6 +26,7 @@ PACE = 1.2            # seconds between API calls (RIDB allows about 50 a minute
 
 def norm_site(s):
     s = re.sub(r"\s+", "", str(s or "")).upper()
+    s = re.sub(r"^SITE[:#.\-]?(?=[A-Z]{0,3}\d)", "", s)       # 'SITE:10' -> '10' (how some campgrounds name sites)
     return re.sub(r"(?<![0-9])0+(?=[0-9])", "", s)
 
 

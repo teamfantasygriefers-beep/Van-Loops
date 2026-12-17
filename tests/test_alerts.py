@@ -8,8 +8,10 @@ def fetch(rec, y, m):
     return FIX["campsites"] if (y, m) == (2027, 7) else {}
 
 # site-number parsing
-assert A.parse_best(["9, 11, 20-23", "A27 and A038"]) == {"9", "11", "20", "21", "22", "23", "A27", "A38"}, A.parse_best(["9, 11, 20-23", "A27 and A038"])
+assert A.parse_best(["9, 11, 20-23", "A27 and A038"]) == {"9", "11", "20", "21", "22", "23", "20-23", "A27", "A38"}, A.parse_best(["9, 11, 20-23", "A27 and A038"])
 assert A.norm_site("009") == "9" and A.norm_site("A027") == "A27"
+assert A.norm_site("SITE:010") == "10" and A.norm_site("Site 64") == "64" and A.norm_site("038-039") == "38-39" and A.norm_site("WINTERSCANANDPAY") == "WINTERSCANANDPAY"
+assert "15-16" in A.parse_best(["15-16"]) and {"15", "16"} <= A.parse_best(["15-16"])
 
 orig_today = A.dt.date
 class FakeDate(dt.date):
