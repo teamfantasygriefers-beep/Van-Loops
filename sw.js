@@ -1,6 +1,6 @@
 // Road Trip Planner service worker: the app works offline once visited; "Save for offline" also keeps a trip's photos.
-const CACHE = 'rtp-v19', TRIPS = 'rtp-trips';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'rtp-v20', TRIPS = 'rtp-trips';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './help/'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== TRIPS).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -12,7 +12,14 @@ self.addEventListener('fetch', e => {
     return;
   }
   // network first for the page and data so updates show up; fall back to the cached copy offline
-  e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html'))));
+  e.respondWith(fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => {
+    if (r) return r;
+    // never answer a script, data file or image with the app's HTML (that only breaks the page)
+    if (req.mode !== 'navigate') return Response.error();
+    const home = new URL(self.registration.scope).pathname;
+    if (u.pathname === home || u.pathname === home + 'index.html') return caches.match('./index.html');
+    return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline | Loops</title><body style="font:16px/1.5 system-ui,sans-serif;background:#211810;color:#f3e6c0;padding:40px 20px;max-width:560px;margin:auto"><h1 style="font-size:22px">You're offline</h1><p>This page isn't saved on this device yet. The planner itself works offline once you've opened it.</p><p><a style="color:#eab04a;font-weight:700" href="${home}">Open Loops</a></p>`, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
+  })));
 });
 
 // campsite alerts sent as push notifications (see supabase/push.sql and tools/alerts_check.py)

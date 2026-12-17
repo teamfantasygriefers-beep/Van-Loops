@@ -19,6 +19,18 @@ STATE = re.compile(r"state park|state forest|state recreation|state beach|depart
 LOCAL = re.compile(r"county|city of|\bcity\b|town of|township|regional park|municipal|borough|parish|village of|metro park|park district", re.I)
 PRIV = re.compile(r"\bkoa\b|kampgrounds of america|thousand trails|encore|sun rv|yogi bear|jellystone|good sam|rv resort|resort", re.I)
 
+def clean_url(u):
+    """OpenStreetMap website tags, tidied: Forest Service links sometimes carry a literal '/null/'
+    segment (https://www.fs.usda.gov/recarea/boise/null/recarea/?recid=5172), and some lack https://."""
+    u = (u or "").strip().split(";")[0].strip()
+    if not u:
+        return ""
+    if not re.match(r"https?://", u, re.I):
+        u = "https://" + u.lstrip("/")
+    u = re.sub(r"/(?:null|undefined|None)(?=/)", "", u)
+    return u if re.match(r"https?://[^/\s]+\.[^/\s]+", u) else ""
+
+
 def kind(t):
     op = " ".join(t.get(k, "") for k in ("operator", "owner", "operator:type", "ownership", "name", "brand"))
     ot = (t.get("operator:type", "") + " " + t.get("ownership", "")).lower()
@@ -59,7 +71,7 @@ def rec(e):
     if ml:
         v = float(ml.group(1)); mlf = round(v if ml.group(2) or v > 20 else v * 3.281)
     sites = t.get("capacity") or t.get("capacity:pitches") or ""
-    url = t.get("website") or t.get("contact:website") or t.get("url") or ""
+    url = clean_url(t.get("website") or t.get("contact:website") or t.get("url") or "")
     return [name[:80], round(lat, 5), round(lon, 5), k, f, url[:160], mlf, sites[:6], e["type"][0] + str(e["id"]), (t.get("operator") or "")[:60]]
 
 

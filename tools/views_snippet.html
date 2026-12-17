@@ -324,7 +324,8 @@ const CAMP = Object.fromEntries(D.camps.map(c => [c.id, c]));
 const PLAN = Object.fromEntries(D.plans.map(p => [p.key, p]));
 const vCamps = document.getElementById('vCamps'), vFavs = document.getElementById('vFavs'), vRoute = document.getElementById('vRoute'), tabs = document.getElementById('views');
 let tripPlan = null, view = 'loops', area = 'all', db = null, user = null, uid = null, items = [], alerts = {}, ready = false, canWrite = true, email0 = '', openForm = null, busy = false, loadNote = 'Loading your watch list…';
-const today = () => new Date().toISOString().slice(0, 10);
+// the date where you are (toISOString would give the UTC date: "tomorrow" every evening in the US)
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const nightsBetween = (a, b) => Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z')) / 864e5);
 // ---- trip dates (When are you going?) and booking windows
@@ -365,6 +366,13 @@ function openDate(r, arrive) {
   if (r.block15) { const [y, mo, dd] = arrive.split('-').map(Number); let start = new Date(Date.UTC(y, mo - 1 - (dd < 15 ? 1 : 0), 15)); start.setUTCMonth(start.getUTCMonth() - r.block15); return start.toISOString().slice(0, 10); }
   return r.months ? addMonths(arrive, -r.months) : addDays(arrive, -r.days);
 }
+// before today's release time ("7 AM Pacific") in that time zone?
+const RELTZ = { Pacific: 'America/Los_Angeles', Mountain: 'America/Denver', Central: 'America/Chicago', Eastern: 'America/New_York', Arizona: 'America/Phoenix' };
+function beforeRelease(r) {
+  const m = /^(\d{1,2})\s*(AM|PM)\s+(\w+)/i.exec((r && r.time) || ''); if (!m || !RELTZ[m[3]]) return false;
+  const h = (+m[1] % 12) + (/pm/i.test(m[2]) ? 12 : 0);
+  try { const p = new Intl.DateTimeFormat('en-US', { timeZone: RELTZ[m[3]], hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()); const hh = +p.find(x => x.type === 'hour').value; return hh < h; } catch (e) { return false; }
+}
 function bookStatus(url, campText, arrive, name, st) {
   if (!arrive) return null;
   if (arrive < today()) return { cls: 'past', txt: 'These dates are in the past.' };
@@ -373,7 +381,8 @@ function bookStatus(url, campText, arrive, name, st) {
   const open = openDate(r, arrive);
   const win = r.block15 ? `${r.block15} months ahead on the 15th` : r.months ? `${r.months} month${r.months > 1 ? 's' : ''}` : `${r.days} days`;
   const note = r.note ? ` ${r.note[0].toUpperCase() + r.note.slice(1)}.` : '';
-  if (open <= today()) return { cls: 'open', txt: `Bookable now (${win}${r.block15 ? '' : ' window'}${r.usual ? ', usually' : ''}).${note}`, open, rule: r };
+  if (open < today() || (open === today() && !beforeRelease(r))) return { cls: 'open', txt: `Bookable now (${win}${r.block15 ? '' : ' window'}${r.usual ? ', usually' : ''}).${note}`, open, rule: r };
+  if (open === today()) return { cls: 'soon', txt: `Booking opens today at about ${r.time} (${win}${r.block15 ? '' : ' ahead'}${r.usual ? ', usually' : ''}).${note}`, open, rule: r };
   const n = daysBetween(today(), open);
   return { cls: 'soon', txt: `Booking opens ${fmt(open)}${r.time ? ' at ' + (r.time.startsWith('midnight') ? r.time : 'about ' + r.time) : ''}, ${n} day${n > 1 ? 's' : ''} from now (${win}${r.block15 ? '' : ' ahead'}${r.usual ? ', usually' : ''}).${note}`, open, rule: r };
 }
@@ -591,12 +600,13 @@ const planDL = (p, L, g, last, K) => {
 window._planDL = planDL;
 const OPENSEC = new Set(); document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('dsec')) { d.open ? OPENSEC.add(d.dataset.sec) : OPENSEC.delete(d.dataset.sec); } }, true);
 const fmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const srcName = c => c.kind === 'rg' ? 'Recreation.gov' : c.kind === 'rc' ? 'ReserveCalifornia' : 'Other booking site';
+const srcName = c => c.kind === 'rg' ? 'Recreation.gov' : c.kind === 'rc' ? 'ReserveCalifornia' : c.org || 'Other booking site';
 const monitored = c => c.kind === 'rg' || c.kind === 'rc';
 const okMail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 
 function setView(v) {
   view = v; document.body.dataset.view = v;
+  if (v !== 'loops') document.body.classList.remove('browse');   // the open trip list belongs to the Trips view only
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === v))); { const on = tabs.querySelector('[aria-selected=true]'); if (on && on.scrollIntoView && tabs.scrollWidth > tabs.clientWidth) on.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }
   vCamps.hidden = v !== 'camps'; vFavs.hidden = v !== 'favs'; vRoute.hidden = v !== 'route'; const vI = document.getElementById('vItin'); if (vI) vI.hidden = v !== 'itin'; const vH = document.getElementById('vHome'); if (vH) vH.hidden = v !== 'home'; if (v === 'home') drawHome();
   if (v === 'itin') drawItin();
@@ -1618,13 +1628,19 @@ document.addEventListener('click', e => {
   if (box && box.classList.contains('bcalw')) { box.remove(); b.setAttribute('aria-expanded', 'false'); return; }
   host.insertAdjacentHTML('afterend', `<div class="bcalw">${bookCal(p)}</div>`); b.setAttribute('aria-expanded', 'true');
 });
-function ptUTC(d, hr) {
-  const [y, m, dd] = d.split('-').map(Number);
-  for (const off of [7, 8]) { const t = new Date(Date.UTC(y, m - 1, dd, hr + off)); const h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hourCycle: 'h23' }).format(t); if (h === hr) return t; }
-  return new Date(Date.UTC(y, m - 1, dd, hr + 8));
-}
 const icsT = t => t.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-const hourOf = r => { if (!r || !r.time || !/\d/.test(r.time)) return 0; const h = +r.time.match(/(\d+)/)[1]; return h - (/Eastern/.test(r.time) ? 3 : /Central/.test(r.time) ? 2 : /Mountain|Arizona/.test(r.time) ? 1 : 0); };
+// the moment a booking window opens: the listed hour in that system's own time zone
+// (Arizona keeps standard time all year, so it can't be a fixed offset from Pacific)
+function relUTC(d, r) {
+  const m = /^(\d{1,2})\s*(AM|PM)\s+(\w+)/i.exec((r && r.time) || ''); if (!m || !RELTZ[m[3]] || !d) return null;
+  const hr = (+m[1] % 12) + (/pm/i.test(m[2]) ? 12 : 0), tz = RELTZ[m[3]], [y, mo, dd] = d.split('-').map(Number);
+  for (let off = 3; off <= 11; off++) {
+    const t = new Date(Date.UTC(y, mo - 1, dd, hr + off));
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', day: 'numeric', hourCycle: 'h23' }).formatToParts(t);
+    if (+p.find(x => x.type === 'hour').value === hr && +p.find(x => x.type === 'day').value === dd) return t;
+  }
+  return null;
+}
 // every booking-open reminder and every campground stay for a trip, using the trip dates at the top
 function tripEvents(p) {
   if (!TD.from) return [];
@@ -1636,14 +1652,15 @@ function tripEvents(p) {
     ev.push({ uid: `${p.key}-${L}-stay`, title: `Camp: ${g.to}`, allDay: [arr, out], desc: `${g.camp || ''}\n${links}`.trim() });
     (g.book || []).forEach((b, k) => {
       const st = bookStatus(b.u, g.camp, arr, b.l); if (!st || st.cls !== 'soon') return;
-      const r = bookRule(b.u, g.camp, b.l), hr = hourOf(r);
-      ev.push({ uid: `${p.key}-${L}-${k}-book`, title: `Book ${b.l} (${g.to})`, at: hr ? ptUTC(st.open, hr) : null, day: st.open, desc: `Booking opens for ${fmtShort(arr)} – ${fmtShort(out)}${r && r.time ? ' at about ' + r.time : ''}. Popular sites go in minutes.\n${b.u}`, url: b.u });
+      const r = bookRule(b.u, g.camp, b.l);
+      ev.push({ uid: `${p.key}-${L}-${k}-book`, title: `Book ${b.l} (${g.to})`, at: relUTC(st.open, r), day: st.open, desc: `Booking opens for ${fmtShort(arr)} – ${fmtShort(out)}${r && r.time ? ' at about ' + r.time : ''}. Popular sites go in minutes.\n${b.u}`, url: b.u });
     });
   });
   return ev;
 }
 const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-const fold = l => { let o = '', s = l; while (s.length > 60) { o += s.slice(0, 60) + '\r\n '; s = s.slice(60); } return o + s; };
+// calendar lines are limited to 75 bytes: fold by UTF-8 size, never inside a character
+const fold = l => { const out = []; let cur = '', n = 0; for (const ch of l) { const b = new TextEncoder().encode(ch).length; if (n + b > (out.length ? 73 : 74)) { out.push(cur); cur = ''; n = 0; } cur += ch; n += b; } out.push(cur); return out.join('\r\n '); };
 function icsFor(p, ev) {
   const now = icsT(new Date()), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Loops//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsEsc(p.name)];
   ev.forEach(e => {
@@ -1805,6 +1822,8 @@ window.VLAlerts = (p, L) => {
 
 // ---------- Itinerary builder: pick a trip, then edit each day (times, order, add/remove), export to calendar or copy ----------
 let ITIN = {}; try { ITIN = JSON.parse(localStorage.getItem('vl_itin') || '{}') || {}; } catch (e) {}
+if (!ITIN || typeof ITIN !== 'object' || Array.isArray(ITIN)) ITIN = {};   // saved data from an old version or damaged
+Object.keys(ITIN).forEach(k => { const t = ITIN[k]; if (k !== '_v2' && !(t && Array.isArray(t.days) && t.days.every(d => d && Array.isArray(d.items)))) delete ITIN[k]; });
 if (!ITIN._v2) { Object.keys(ITIN).forEach(k => { const t = ITIN[k]; if (t && t.days) t.days.forEach(d => { d.items = d.items.filter(x => !(x.kind === 'eat' && /^Eat: /.test(x.text))); }); }); ITIN._v2 = 1; try { localStorage.setItem('vl_itin', JSON.stringify(ITIN)); } catch (e) {} }
 let itKey = (() => { try { return localStorage.getItem('vl_itin_key') || ''; } catch (e) { return ''; } })(), itAdd = null, itMsg = '', itDrag = null;
 const saveItin = () => { try { localStorage.setItem('vl_itin', JSON.stringify(ITIN)); localStorage.setItem('vl_itin_key', itKey); } catch (e) {} };
@@ -1992,8 +2011,8 @@ function itIcs(p, it) {
   it.days.forEach((d, i) => {
     const day = addDays(TD.from, i), untimed = d.items.filter(x => !x.time);
     L.push('BEGIN:VEVENT', `UID:${p.key}-it-${i}-${ymd(TD.from)}@road-trip-planner`, 'DTSTAMP:' + now, 'SUMMARY:' + icsEsc(`Day ${i + 1}: ${d.title}`), 'DESCRIPTION:' + icsEsc(d.items.map(x => (x.time ? to12(x.time) + ' ' : '- ') + x.text).join('\n') + '\nMeals: ' + mealText(p, it, i)), 'DTSTART;VALUE=DATE:' + ymd(day), 'DTEND;VALUE=DATE:' + ymd(addDays(day, 1)), 'TRANSP:TRANSPARENT', 'END:VEVENT');
-    d.items.filter(x => x.time).forEach((x, k) => { const [hh, mm] = x.time.split(':'); const st = `${ymd(day)}T${hh}${mm}00`, endH = String(Math.min(23, +hh + 1)).padStart(2, '0');
-      L.push('BEGIN:VEVENT', `UID:${p.key}-it-${i}-${x.id}@road-trip-planner`, 'DTSTAMP:' + now, 'SUMMARY:' + icsEsc(x.text.length > 70 ? x.text.slice(0, 68) + '…' : x.text), 'DESCRIPTION:' + icsEsc(x.text), 'DTSTART:' + st, 'DTEND:' + `${ymd(day)}T${endH}${mm}00`, 'END:VEVENT'); });
+    d.items.filter(x => x.time).forEach((x, k) => { const [hh, mm] = x.time.split(':'); const st = `${ymd(day)}T${hh}${mm}00`, late = +hh >= 23, endH = late ? '23' : String(+hh + 1).padStart(2, '0'), endM = late ? '59' : mm;
+      L.push('BEGIN:VEVENT', `UID:${p.key}-it-${i}-${x.id}@road-trip-planner`, 'DTSTAMP:' + now, 'SUMMARY:' + icsEsc(x.text.length > 70 ? x.text.slice(0, 68) + '…' : x.text), 'DESCRIPTION:' + icsEsc(x.text), 'DTSTART:' + st, 'DTEND:' + `${ymd(day)}T${endH}${endM}00`, 'END:VEVENT'); });
     void untimed;
   });
   L.push('END:VCALENDAR'); return L.map(fold).join('\r\n') + '\r\n';
@@ -2192,7 +2211,7 @@ window.VLSide();
   const seasons = document.getElementById('seasons'); (seasons || plans).parentNode.insertBefore(close, seasons || plans);
   const draw = () => { const [cur] = VL.cur ? VL.cur() : [0], p = D.plans[cur] || D.plans[0];
     bar.innerHTML = `<button class="tpprev" data-tpstep="-1" aria-label="Previous trip"${cur <= 0 ? ' disabled' : ''}>‹</button><div class="tpnow" style="--pc:${esc(p.color)}"><span class="bl" aria-hidden="true"></span><span><small>Trip ${cur + 1} of ${D.plans.length}</small><b>${esc(p.name)}</b> <em>${esc(p.nights)}</em></span></div><button class="tpprev" data-tpstep="1" aria-label="Next trip"${cur >= D.plans.length - 1 ? ' disabled' : ''}>›</button><button class="tpall" data-tpopen aria-expanded="${B.classList.contains('browse')}">${B.classList.contains('browse') ? 'Hide trips ▴' : `Browse all ${D.plans.length} trips ▾`}</button>`; };
-  const open = on => { B.classList.toggle('browse', on); draw(); window.dispatchEvent(new Event('resize')); if (on) close.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const open = on => { if (on && (B.dataset.view || 'loops') !== 'loops') return; B.classList.toggle('browse', on); draw(); window.dispatchEvent(new Event('resize')); if (on) close.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const side = window.VLSide; window.VLSide = () => { side(); draw(); };
   bar.addEventListener('click', e => { if (e.target.closest('[data-tpopen]')) return open(!B.classList.contains('browse')); const s = e.target.closest('[data-tpstep]'); if (s) { const [cur] = VL.cur(); VL.pick(Math.max(0, Math.min(D.plans.length - 1, cur + +s.dataset.tpstep)), 0); } });
   close.addEventListener('click', e => { if (e.target.closest('[data-tpx]')) open(false); });
