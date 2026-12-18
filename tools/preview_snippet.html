@@ -1164,12 +1164,19 @@ function render(S, dt) {
   if (sg.kind === 'drive') {
     const P = sg.L.path, f = S.rm ? 1 : ease(u), d = f * P.len, look = clamp(P.len * .03, .4, 6);
     pos = at(P, d);
-    const ahead = at(P, Math.min(P.len, d + look)), behind = at(P, Math.max(0, d - look * .3));
-    head = hav(behind, ahead) > 0.01 ? brg(behind, ahead) : S.head || 0; S.head = head;
-    const camT = at(P, Math.min(P.len, d + look * 1.4));
     zoom = P.len < 30 ? 12.7 : P.len < 60 ? 12.2 : P.len < 160 ? 11.5 : P.len < 350 ? 10.9 : 10.4;
+    // the rig faces along about one rig-length of road (it is drawn a fixed size on screen, so that is a distance in miles)
+    const rigMi = Math.max(56, Math.min(120, Math.min(innerWidth, innerHeight) * .085)) * 24901.46 * Math.cos(pos[1] * Math.PI / 180) / (512 * Math.pow(2, zoom));
+    const hl = clamp(rigMi, .12, look), ahead = at(P, Math.min(P.len, d + hl)), behind = at(P, Math.max(0, d - hl * .5));
+    const h0 = hav(behind, ahead) > 0.005 ? brg(behind, ahead) : S.head || 0;
+    head = S.jump || S.head == null ? h0 : angLerp(S.head, h0, 1 - Math.exp(-dt * 7)); S.head = head;
     const k = S.jump ? 1 : 1 - Math.exp(-dt * 2.2), kc = S.jump ? 1 : 1 - Math.exp(-dt * 4);
     S.camB = S.jump ? head : angLerp(S.camB, head, k);
+    // aim straight ahead of the rig along the camera's own bearing, by a share of the screen height, so the rig stays
+    // centred left-right (a point further along the route drifts sideways on bends, off the edge of a phone screen)
+    const vh = (S.el && S.el.clientHeight) || innerHeight || 700, mipx = 24901.46 * Math.cos(pos[1] * Math.PI / 180) / (512 * Math.pow(2, zoom));
+    const ah = Math.min(look * 1.4, .2 * vh * mipx / Math.cos(pitch * Math.PI / 180)), br = S.camB * Math.PI / 180;
+    const camT = [pos[0] + ah * Math.sin(br) / (69.05 * Math.cos(pos[1] * Math.PI / 180)), pos[1] + ah * Math.cos(br) / 69.05];
     S.camC = S.jump || !S.camC ? camT : [S.camC[0] + (camT[0] - S.camC[0]) * kc, S.camC[1] + (camT[1] - S.camC[1]) * kc];
     cam = S.camC; bearing = S.camB;
     // waypoint captions as the rig passes them
