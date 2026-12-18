@@ -1170,14 +1170,14 @@ function render(S, dt) {
     const hl = clamp(rigMi, .12, look), ahead = at(P, Math.min(P.len, d + hl)), behind = at(P, Math.max(0, d - hl * .5));
     const h0 = hav(behind, ahead) > 0.005 ? brg(behind, ahead) : S.head || 0;
     head = S.jump || S.head == null ? h0 : angLerp(S.head, h0, 1 - Math.exp(-dt * 7)); S.head = head;
-    const k = S.jump ? 1 : 1 - Math.exp(-dt * 2.2), kc = S.jump ? 1 : 1 - Math.exp(-dt * 4);
+    const k = S.jump ? 1 : 1 - Math.exp(-dt * 2.2);
     S.camB = S.jump ? head : angLerp(S.camB, head, k);
     // aim straight ahead of the rig along the camera's own bearing, by a share of the screen height, so the rig stays
     // centred left-right (a point further along the route drifts sideways on bends, off the edge of a phone screen)
     const vh = (S.el && S.el.clientHeight) || innerHeight || 700, mipx = 24901.46 * Math.cos(pos[1] * Math.PI / 180) / (512 * Math.pow(2, zoom));
     const ah = Math.min(look * 1.4, .2 * vh * mipx / Math.cos(pitch * Math.PI / 180)), br = S.camB * Math.PI / 180;
     const camT = [pos[0] + ah * Math.sin(br) / (69.05 * Math.cos(pos[1] * Math.PI / 180)), pos[1] + ah * Math.cos(br) / 69.05];
-    S.camC = S.jump || !S.camC ? camT : [S.camC[0] + (camT[0] - S.camC[0]) * kc, S.camC[1] + (camT[1] - S.camC[1]) * kc];
+    S.camC = camT;   // tied to the rig (the bearing above carries the smoothing), so it never drifts out of frame
     cam = S.camC; bearing = S.camB;
     // waypoint captions as the rig passes them
     if (S.playing && !S.dragging) { const prev = S.lastToastD == null ? d : S.lastToastD; sg.L.wps.forEach(w => { if (w.d > prev && w.d <= d + 0.01) toast(S, w); }); }
