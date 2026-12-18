@@ -4348,7 +4348,7 @@ function open(M) {
   const rng = el.querySelector('.vlp-scrub input');
   rng.addEventListener('input', () => { S.dragging = true; seek(S, rng.value / 1000 * S.tl.T, true); });
   rng.addEventListener('change', () => { S.dragging = false; });
-  const onRig = () => { drawBadge(S); if (S.vehEl) S.vehEl.innerHTML = topSVG(rigGet()); if (S.setVehImg) S.setVehImg(); if (S.setVehSvg) S.setVehSvg(); };
+  const onRig = () => { drawBadge(S); if (S.vehEl) S.vehEl.innerHTML = topSVG(rigGet()); if (S.setVehImg) S.setVehImg(); if (S.setVehSvg) S.setVehSvg(); if (S.rig3d) S.rig3d.rebuild(); };
   rigCb.push(onRig);
   seek(S, 0, true);
   S.raf = requestAnimationFrame(now => frame(S, now));
@@ -4439,6 +4439,45 @@ function toast(S, w) {
   if (S.wpHit) S.wpHit(w);
 }
 /* ---- 3D map (GitHub site) ---- */
+// your rig as a real 3D model on the map: drawn by three.js inside MapLibre's own WebGL context, sitting on the
+// terrain, turned to the road's heading, and scaled so it stays the same size on screen as the camera zooms
+function rigLayer(S, m) {
+  const L = { id: 'rig3d', type: 'custom', renderingMode: '3d', ok: false, pos: null, head: 0 };
+  let T = null, M4 = null, renderer, scene, cam, holder, model = null, lenU = 300, built = '';
+  const wantPx = () => Math.max(56, Math.min(120, Math.min(innerWidth, innerHeight) * .085));
+  L.rebuild = () => {
+    if (!T) return; const c = rigGet(), key = JSON.stringify(c); if (key === built) return; built = key;
+    if (model) { holder.remove(model); try { model.userData.dispose && model.userData.dispose(); } catch (e) {} }
+    model = build3D(T, Object.assign({}, c, { awning: c.awning === 'out' ? 'in' : c.awning }));
+    const bb = new T.Box3().setFromObject(model); lenU = Math.max(1, bb.max.x - bb.min.x);
+    model.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); model.traverse(o => { o.frustumCulled = false; }); holder.add(model);
+    m.triggerRepaint();
+  };
+  L.onAdd = (map, gl) => {
+    loadThree().then(TT => {
+      T = TT; scene = new T.Scene(); cam = new T.PerspectiveCamera(); M4 = cam.projectionMatrix.constructor; holder = new T.Group(); scene.add(holder);   // (the bundle has no Matrix4 export: borrow the class)
+      scene.add(new T.HemisphereLight(0xffffff, 0x5d5446, 1.9)); const sun = new T.DirectionalLight(0xffffff, 1.9); sun.position.set(-140, 420, 220); scene.add(sun);
+      renderer = new T.WebGLRenderer({ canvas: map.getCanvas(), context: gl, antialias: true }); renderer.autoClear = false;
+      L.rebuild(); L.ok = true;
+      try { map.setLayoutProperty('veh', 'visibility', 'none'); map.setPaintProperty('veh-halo', 'circle-radius', wantPx() * .55); } catch (e) {}
+      map.triggerRepaint();
+    }).catch(() => {});
+  };
+  L.render = (gl, args) => {
+    if (!L.ok || !L.pos || !model) return;
+    try {
+      const zoom = m.getZoom(), mpp = 40075016.686 * Math.cos(L.pos[1] * Math.PI / 180) / (512 * Math.pow(2, zoom));
+      let elev = 0; try { elev = m.queryTerrainElevation(L.pos) || 0; } catch (e) {}
+      const mc = maplibregl.MercatorCoordinate.fromLngLat(L.pos, elev), s = wantPx() * mpp / lenU * mc.meterInMercatorCoordinateUnits();
+      const pm = args && args.defaultProjectionData ? args.defaultProjectionData.mainMatrix : args;
+      const mat = new M4().makeTranslation(mc.x, mc.y, mc.z).scale(new T.Vector3(s, -s, s)).multiply(new M4().makeRotationX(Math.PI / 2)).multiply(new M4().makeRotationY((90 - L.head) * Math.PI / 180));
+      cam.projectionMatrix = new M4().fromArray(pm).multiply(mat);
+      renderer.resetState(); renderer.render(scene, cam);
+    } catch (e) { L.ok = false; try { m.setLayoutProperty('veh', 'visibility', 'visible'); } catch (x) {} }
+  };
+  L.onRemove = () => { try { model && model.userData.dispose && model.userData.dispose(); } catch (e) {} };
+  return L;
+}
 function setupGL(S, stage) {
   const M = S.M, ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
   const box = document.createElement('div'); box.className = 'vlp-gl'; stage.appendChild(box);
@@ -4474,6 +4513,7 @@ function setupGL(S, stage) {
       // then swap in a top-down render of the 3D rig where WebGL allows (keeps the flat marker otherwise)
       if (!rig3dOff) rig3dTopImage(rigGet()).then(url => { if (tok !== S.vehTok) return; const im = new Image(); im.onload = () => { if (tok !== S.vehTok) return; got3d = true; try { if (m.hasImage('veh')) m.removeImage('veh'); m.addImage('veh', im, { pixelRatio: 4 }); S.veh3d = true; } catch (e) {} }; im.src = url; }).catch(() => {}); };
     S.setVehImg();
+    if (!rig3dOff) { S.rig3d = rigLayer(S, m); try { m.addLayer(S.rig3d); } catch (e) { S.rig3d = null; } }
     S.glReady = true; S.jump = true; if (S.seg >= 0) S.onSeg(S.tl.segs[S.seg]);
   });
   S.marker = null;
@@ -4481,6 +4521,7 @@ function setupGL(S, stage) {
     if (S.rm) { if (L) m.fitBounds(L.path.pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(L.path.pts[0], L.path.pts[0])), { padding: 80, duration: 0, pitch: 0, bearing: 0 }); else m.jumpTo({ center: M.stops[sg.stop].ll, zoom: 12.5, pitch: 0, bearing: 0 }); } };
   S.draw = (S2, v) => {
     if (S.glReady) { const src = m.getSource('veh'); if (src) src.setData({ type: 'Feature', properties: { h: v.head || 0 }, geometry: { type: 'Point', coordinates: v.pos } }); }
+    if (S.rig3d) { S.rig3d.pos = v.pos; S.rig3d.head = v.head || 0; if (S.rm) m.triggerRepaint(); }
     if (!S.rm) m.jumpTo({ center: v.cam, zoom: v.zoom, pitch: v.pitch, bearing: v.bearing });
     else if (v.sg.kind === 'stay' && S.rmSeg !== S.seg) { S.rmSeg = S.seg; }
     if (S.glReady && S.done && (++S.doneN % 4 === 0 || S.jump)) { const P = S.done.P, d = S.done.d, pts = []; for (let i = 0; i < P.pts.length && P.cum[i] <= d; i++) pts.push(P.pts[i]); pts.push(at(P, d)); if (pts.length > 1) m.getSource('done').setData(fc([line(pts)])); }
