@@ -990,6 +990,8 @@ async function roadify(S) {
     await new Promise(r => setTimeout(r, 350));
   }
 }
+// the road still ahead must not share the gold of the road already driven: trips without their own colour, or one close to gold, get teal
+function legCol(c) { const m = /^#?([0-9a-f]{6})$/i.exec(String(c || '')); if (!m) return '#2bb3c0'; const n = parseInt(m[1], 16), d = Math.hypot((n >> 16) - 0xe8, ((n >> 8) & 255) - 0xb5, (n & 255) - 0x4a); return d < 90 ? '#2bb3c0' : '#' + m[1]; }
 function nearestD(P, q) { // distance along the path of the closest vertex, and how far off it is
   let best = Infinity, bd = 0; const step = Math.max(1, Math.floor(P.pts.length / 1500));
   for (let i = 0; i < P.pts.length; i += step) { const d = hav(P.pts[i], q); if (d < best) { best = d; bd = P.cum[i]; } }
@@ -1283,7 +1285,7 @@ function setupGL(S, stage) {
     m.addSource('camps', { type: 'geojson', data: fc(M.stops.filter(s => s.ll).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: s.ll } }))) });
     m.addLayer({ id: 'trip', type: 'line', source: 'trip', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-opacity': .45, 'line-width': 3 } });
     m.addLayer({ id: 'leg-case', type: 'line', source: 'leg', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': 9, 'line-opacity': .85 } });
-    m.addLayer({ id: 'leg', type: 'line', source: 'leg', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': M.color, 'line-width': 5 } });
+    m.addLayer({ id: 'leg', type: 'line', source: 'leg', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': legCol(M.color), 'line-width': 5 } });
     m.addLayer({ id: 'done', type: 'line', source: 'done', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#e8b54a', 'line-width': 5.5 } });
     m.addLayer({ id: 'wp', type: 'circle', source: 'wp', paint: { 'circle-radius': 7, 'circle-color': ['get', 'c'], 'circle-stroke-color': '#1b130c', 'circle-stroke-width': 2, 'circle-pitch-alignment': 'map' } });
     m.addLayer({ id: 'camps', type: 'circle', source: 'camps', paint: { 'circle-radius': 9, 'circle-color': '#2f5d46', 'circle-stroke-color': '#f4efe2', 'circle-stroke-width': 3, 'circle-pitch-alignment': 'map' } });
@@ -1332,7 +1334,7 @@ function setupSVG(S, stage) {
   const pl = pts => pts.map(p => pxy(p).map(v => v.toFixed(2)).join(',')).join(' ');
   let h = '';
   M.legs.forEach(L => { h += `<polyline points="${pl(L.path.pts)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`; });
-  h += `<polyline class="vlp-leg" points="" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline class="vlp-leg2" points="" fill="none" stroke="${M.color}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline class="vlp-done" points="" fill="none" stroke="#e8b54a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+  h += `<polyline class="vlp-leg" points="" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline class="vlp-leg2" points="" fill="none" stroke="${legCol(M.color)}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline class="vlp-done" points="" fill="none" stroke="#e8b54a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
   M.legs.forEach(L => L.wps.forEach(w => { const [x, y] = pxy(w.ll); h += `<circle class="vlp-wp" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1" fill="${WPC[w.k] || '#e8b54a'}" stroke="#1b130c" data-r="7"/>`; }));
   M.stops.forEach(s => { if (!s.ll) return; const [x, y] = pxy(s.ll); h += `<g class="vlp-camp" data-x="${x.toFixed(3)}" data-y="${y.toFixed(3)}"><circle r="20" fill="#2f5d46" fill-opacity=".25" stroke="#2f5d46" stroke-width="3"/><circle r="11" fill="#2f5d46" stroke="#f4efe2" stroke-width="2.5"/><path d="M-6 4L0 -6L6 4Z" fill="#f4efe2"/></g>`; });
   h += `<g class="vlp-car"></g>`;
