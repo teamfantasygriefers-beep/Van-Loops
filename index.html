@@ -5013,7 +5013,42 @@ function rigSave(c) {
 const LIB3 = (window.LOOPS_LIB || 'lib/') + 'rig3d-three.js';
 let T3p = null;
 // van bodies modelled from a text description with Meshy, slimmed for the web (lib/rigs/*.glb); the drawn bodies stay as the fallback
-const RIGGLB = {}, GLBURL = { transit: 'rigs/van_transit.glb', sprinter: 'rigs/van_sprinter.glb', promaster: 'rigs/van_promaster.glb' }, GLBP = {};
+const RIGGLB = {}, GLBURL = { transit: 'rigs/van2_transit.glb', sprinter: 'rigs/van2_sprinter.glb', promaster: 'rigs/van2_promaster.glb' }, GLBP = {};
+// each body as modelled, in inches: wheel centres, and where the cargo-side glass goes (rear pane, sliding-door pane, bottom, top; heights for the lowest roof)
+const GLBFIT = { transit: { w: [51.4, 196.8], glass: [[15, 77], [87, 141]], gy: [56.5, 70.5] }, sprinter: { w: [55.3, 200], glass: [[14, 71.5], [81, 146.5]], gy: [57, 77] }, promaster: { w: [64.7, 203.2], glass: [[12, 89], [98, 146]], gy: [54, 74.5] } };
+// soft outdoor reflections for the paint and glass: bright haze at the horizon, blue above, dark ground (none on an older cached 3D library)
+function rigEnv(T, renderer) {
+  if (!T.PMREMGenerator || !T.MeshPhysicalMaterial) return null;
+  const geo = new T.BoxGeometry(10, 10, 10, 24, 24, 24), p = geo.attributes.position, col = new Float32Array(p.count * 3), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i) / Math.hypot(p.getX(i), p.getY(i), p.getZ(i)); col.set(y > 0 ? mix([1.5, 1.5, 1.45], [.6, .8, 1.1], Math.sqrt(y)) : mix([.5, .47, .42], [.16, .15, .13], Math.min(1, -y * 3)), i * 3); }
+  geo.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+  const mat = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, toneMapped: false }), sc = new T.Scene(); sc.add(new T.Mesh(geo, mat));
+  try { const pm = new T.PMREMGenerator(renderer), rt = pm.fromScene(sc, .02); pm.dispose(); return rt.texture; } catch (e) { return null; } finally { geo.dispose(); mat.dispose(); }
+}
+// rig paint: the model's texture holds everything but the paint; its mask says where the paint goes (B), how rough (G) and where clear coat is (R).
+// Stripes and the cargo windows are worked out per pixel from the position on the body.
+function rigPaint(T, src, bands, glass) {
+  const maps = { map: src.map, roughnessMap: src.roughnessMap, roughness: 1, metalness: 0 };
+  const mt = T.MeshPhysicalMaterial ? new T.MeshPhysicalMaterial(Object.assign(maps, { clearcoatMap: src.roughnessMap, clearcoat: 1, clearcoatRoughness: .06 })) : new T.MeshStandardMaterial(maps);
+  const bl = bands.slice(0, 5); while (bl.length < 5) bl.push(bl[bl.length - 1]);
+  const gl = glass.slice(0, 2); while (gl.length < 2) gl.push([0, 0, 0, 0]);
+  mt.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, { uBandY: { value: bl.map(b => b[1]) }, uBandC: { value: bl.map(b => new T.Color(b[2])) }, uGlass: { value: gl.map(([a, b, c, d]) => new T.Quaternion((a + b) / 2, (c + d) / 2, (b - a) / 2, (d - c) / 2)) } });
+    sh.vertexShader = 'varying vec3 vRigP;\nvarying vec3 vRigN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vRigP = position; vRigN = normal;');
+    sh.fragmentShader = 'varying vec3 vRigP;\nvarying vec3 vRigN;\nuniform float uBandY[5];\nuniform vec3 uBandC[5];\nuniform vec4 uGlass[2];\n' + sh.fragmentShader
+      .replace('#include <map_fragment>', `#include <map_fragment>
+  float rigG = 0.0, rigF = 0.0;
+  { float pm = texture2D( roughnessMap, vRoughnessMapUv ).b; vec3 pc = uBandC[4];
+    for ( int i = 3; i >= 0; i -- ) if ( vRigP.y < uBandY[i] ) pc = uBandC[i];
+    diffuseColor.rgb += pc * pm;
+    if ( abs( vRigN.z ) > .5 ) for ( int i = 0; i < 2; i ++ ) if ( uGlass[i].z > 0.0 ) {
+      vec2 q = abs( vRigP.xy - uGlass[i].xy ) - uGlass[i].zw + 4.0; float d = length( max( q, 0.0 ) ) + min( max( q.x, q.y ), 0.0 ) - 4.0, w = max( fwidth( d ), .05 );
+      rigF = max( rigF, 1.0 - smoothstep( -w, w, d - 1.2 ) ); rigG = max( rigG, 1.0 - smoothstep( -w, w, d ) ); }
+    diffuseColor.rgb = mix( diffuseColor.rgb, mix( vec3( .012 ), vec3( .022, .026, .03 ), rigG ), rigF ); }`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n  roughnessFactor = mix( roughnessFactor, mix( .6, .05, rigG ), rigF );');
+  };
+  return mt;
+}
 let GLBT = null;
 // one van body at a time, when that van is first drawn; a 'vl-rig-glb' event then redraws whatever showed the drawn stand-in
 function loadGlb(k) {
@@ -5144,15 +5179,19 @@ function build3D(T, c) {
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (let i = 0; i < sp.count; i++) { v.fromBufferAttribute(sp, i).applyMatrix4(mw); const x = -v.x, y = v.y, z = -v.z; pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }   // the model faces -x: turn it round
     const s = (xF - xR) / (x1 - x0), top = (y1 - y0) * s, f = top - beltW > 1 ? (roofW - beltW) / (top - beltW) : 1;
-    for (let i = 0; i < sp.count; i++) { let y = (pos[i * 3 + 1] - y0) * s; if (y > beltW) y = beltW + (y - beltW) * f; pos[i * 3] = xR + (pos[i * 3] - x0) * s; pos[i * 3 + 1] = y; pos[i * 3 + 2] *= s; }
+    // slide the wheels (kept round) onto this van's real wheelbase; the body between them stretches to suit
+    const fit = GLBFIT[vk0], u = (xF - xR) / S.L, R = S.tire + 2, from = [0, fit.w[0] - R, fit.w[0] + R, fit.w[1] - R, fit.w[1] + R, S.L], to = [0, S.wheels[0] - R, S.wheels[0] + R, S.wheels[1] - R, S.wheels[1] + R, S.L];
+    const warp = x => { let j = 1; while (j < 5 && x > from[j]) j++; return to[j - 1] + (x - from[j - 1]) * (to[j] - to[j - 1]) / (from[j] - from[j - 1]); };
+    for (let i = 0; i < sp.count; i++) { let y = (pos[i * 3 + 1] - y0) * s; if (y > beltW) y = beltW + (y - beltW) * f; pos[i * 3] = xR + warp((pos[i * 3] - x0) * s / u) * u; pos[i * 3 + 1] = y; pos[i * 3 + 2] *= s; }
     const geo = keep(new T.BufferGeometry()); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
     if (sn) { const nr = new Float32Array(sn.count * 3); for (let i = 0; i < sn.count; i++) { v.fromBufferAttribute(sn, i).applyMatrix4(nm).normalize(); nr[i * 3] = -v.x; nr[i * 3 + 1] = v.y / Math.max(.2, f); nr[i * 3 + 2] = -v.z; const l = Math.hypot(nr[i * 3], nr[i * 3 + 1], nr[i * 3 + 2]) || 1; nr[i * 3] /= l; nr[i * 3 + 1] /= l; nr[i * 3 + 2] /= l; } geo.setAttribute('normal', new T.Float32BufferAttribute(nr, 3)); }
     if (m0.geometry.attributes.uv) geo.setAttribute('uv', m0.geometry.attributes.uv);
     if (m0.geometry.index) geo.setIndex(m0.geometry.index);
     if (!sn) geo.computeVertexNormals();
-    const paint = (col, clip) => { const mt = keep(m0.material.clone()); mt.color = new T.Color(col); mt.side = T.FrontSide; if (clip) mt.clippingPlanes = clip; return mt; };   // white paint in the texture takes the rig's colour
-    if (!bands) add(new T.Mesh(geo, paint(c.color)));
-    else bands.forEach(([b1, b2, col]) => add(new T.Mesh(geo, paint(col, [new T.Plane(new T.Vector3(0, 1, 0), -b1), new T.Plane(new T.Vector3(0, -1, 0), b2)]))));
+    // cargo glass lines up with the cab glass: its height goes through the same roof stretch
+    const belt = S.belt || Math.min(S.win.belt[0][1], S.win.belt[1][1]), r0 = Math.min(...Object.values(S.roofs).map(r => Math.max(...r.map(q => q[1])))), gy = h => wy(Y(belt + (h - belt) * (V.roofH - belt) / (r0 - belt)));
+    const panes = (c.windows > 0 ? (c.windows >= 2 ? fit.glass : [fit.glass[1]]) : []).map(([a, b]) => [xR + a * u, xR + b * u, gy(fit.gy[0]), gy(fit.gy[1])]);
+    add(new T.Mesh(geo, keep(rigPaint(T, m0.material, bands || [[-1e4, 1e4, c.color]], panes))));
     glbOn = true; return true;
   };
   if (V && glbVan()) { /* body, glass, lights and wheels all come with the generated model */ }
@@ -5352,8 +5391,9 @@ function makeViewer(T) {
   const R = new T.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.localClippingEnabled = true;
   el.appendChild(R.domElement); el.insertAdjacentHTML('beforeend', '<span class="vlr-3dh">Drag to turn · scroll to zoom</span>');
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 16 / 9, 5, 6000);
-  scene.add(new T.HemisphereLight(0xe3edf5, 0x4b3d2d, 1.35));
-  const sun = new T.DirectionalLight(0xffffff, 2.5); sun.position.set(-170, 330, -260); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -280, right: 280, top: 280, bottom: -280, near: 10, far: 1400 }); sun.shadow.bias = -.0006; scene.add(sun);
+  const env = scene.environment = rigEnv(T, R); if (env) scene.environmentIntensity = .8;
+  scene.add(new T.HemisphereLight(0xe3edf5, 0x4b3d2d, env ? .5 : 1.35));
+  const sun = new T.DirectionalLight(0xffffff, env ? 2.1 : 2.5); sun.position.set(-170, 330, -260); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -280, right: 280, top: 280, bottom: -280, near: 10, far: 1400 }); sun.shadow.bias = -.0006; scene.add(sun);
   const fill = new T.DirectionalLight(0xffe9cc, .75); fill.position.set(240, 160, 260); scene.add(fill);
   const ground = new T.Mesh(new T.CircleGeometry(360, 48), new T.ShadowMaterial({ opacity: .33 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   let obj = null, yaw = .62, pitch = .2, dist = 640, alive = true, dirty = true, last = 0, drag = null;
@@ -5374,7 +5414,7 @@ function makeViewer(T) {
     set(c) { lastC = c; if (obj) { scene.remove(obj); obj.userData.dispose && obj.userData.dispose(); } obj = build3D(T, c); scene.add(obj); const bb = new T.Box3().setFromObject(obj), sz = bb.getSize(new T.Vector3()); tgt.set((bb.min.x + bb.max.x) / 2, sz.y * .42, 0); dist = Math.max(sz.x * 1.55, sz.y * 3.4, 380); dirty = true; },
     snapshot() { place(); R.render(scene, cam); return R.domElement.toDataURL('image/png'); },
     view(y, p) { yaw = y; if (p != null) pitch = p; last = performance.now() + 1e9; dirty = true; },
-    dispose() { alive = false; ro.disconnect(); if (obj) obj.userData.dispose && obj.userData.dispose(); ground.geometry.dispose(); ground.material.dispose(); R.dispose(); el.remove(); } };
+    dispose() { alive = false; ro.disconnect(); if (obj) obj.userData.dispose && obj.userData.dispose(); ground.geometry.dispose(); ground.material.dispose(); if (env) env.dispose(); R.dispose(); el.remove(); } };
   return api;
 }
 let V3 = null, V3p = null, rig3dMode = ls.get('vl_rig3d', '3d'), rig3dOff = false;
@@ -5400,9 +5440,9 @@ async function rig3dTopImage(c) {
   const r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
   let grp = null;
   try {
-    r.setPixelRatio(1); r.setSize(W, H, false); r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.ACESFilmicToneMapping; r.setClearColor(0x000000, 0);
-    const scene = new T.Scene(); grp = build3D(T, Object.assign({}, DEF, c, { awning: c.awning === 'out' ? 'in' : c.awning })); scene.add(grp);
-    scene.add(new T.HemisphereLight(0xffffff, 0x6b6250, 1.7)); const sun = new T.DirectionalLight(0xffffff, 1.7); sun.position.set(140, 420, 180); scene.add(sun);
+    r.setPixelRatio(1); r.setSize(W, H, false); r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.ACESFilmicToneMapping; r.setClearColor(0x000000, 0); r.localClippingEnabled = true;
+    const scene = new T.Scene(), env = scene.environment = rigEnv(T, r); if (env) scene.environmentIntensity = .8; grp = build3D(T, Object.assign({}, DEF, c, { awning: c.awning === 'out' ? 'in' : c.awning })); scene.add(grp);
+    scene.add(new T.HemisphereLight(0xffffff, 0x6b6250, env ? .7 : 1.7)); const sun = new T.DirectionalLight(0xffffff, 1.7); sun.position.set(140, 420, 180); scene.add(sun);
     const bb = new T.Box3().setFromObject(grp), cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, len = bb.max.x - bb.min.x;
     const hh = len / 2 / Math.max(.55, Math.min(.95, .7 * len / 291));
     const D = hh / Math.tan(4 * Math.PI / 180), cam = new T.PerspectiveCamera(8, W / H, D * .5, D * 2); cam.up.set(1, 0, 0); cam.position.set(cx, bb.max.y + D, cz); cam.lookAt(cx, bb.max.y, cz);
@@ -5726,8 +5766,8 @@ function rigLayer(S, m) {
   L.onAdd = (map, gl) => {
     loadThree().then(TT => {
       T = TT; scene = new T.Scene(); cam = new T.PerspectiveCamera(); M4 = cam.projectionMatrix.constructor; holder = new T.Group(); scene.add(holder);   // (the bundle has no Matrix4 export: borrow the class)
-      scene.add(new T.HemisphereLight(0xffffff, 0x5d5446, 1.9)); const sun = new T.DirectionalLight(0xffffff, 1.9); sun.position.set(-140, 420, 220); scene.add(sun);
-      renderer = new T.WebGLRenderer({ canvas: map.getCanvas(), context: gl, antialias: true }); renderer.autoClear = false;
+      L.hemi = new T.HemisphereLight(0xffffff, 0x5d5446, 1.9); scene.add(L.hemi); const sun = new T.DirectionalLight(0xffffff, 1.9); sun.position.set(-140, 420, 220); scene.add(sun);
+      renderer = new T.WebGLRenderer({ canvas: map.getCanvas(), context: gl, antialias: true }); renderer.autoClear = false; renderer.localClippingEnabled = true;
       L.rebuild(); L.ok = true; window.addEventListener('vl-rig-glb', () => { built = ''; L.rebuild(); });
       try { map.setLayoutProperty('veh', 'visibility', 'none'); map.setPaintProperty('veh-halo', 'circle-radius', wantPx() * .55); } catch (e) {}
       map.triggerRepaint();
@@ -5741,12 +5781,20 @@ function rigLayer(S, m) {
       const mc = maplibregl.MercatorCoordinate.fromLngLat(L.pos, elev), s = wantPx() * mpp / lenU * mc.meterInMercatorCoordinateUnits();
       const pm = args && args.defaultProjectionData ? args.defaultProjectionData.mainMatrix : args;
       const mat = new M4().makeTranslation(mc.x, mc.y, mc.z).scale(new T.Vector3(s, -s, s)).multiply(new M4().makeRotationX(Math.PI / 2)).multiply(new M4().makeRotationY((90 - L.head) * Math.PI / 180));
-      cam.projectionMatrix = new M4().fromArray(pm).multiply(mat);
+      // MapLibre gives one combined matrix; glossy paint also needs to know where the eye is: the point that projects to x = y = w = 0
+      const full = new M4().fromArray(pm).multiply(mat), iv = full.clone().invert().elements, eye = [iv[8] / iv[11], iv[9] / iv[11], iv[10] / iv[11]];
+      if (eye.every(isFinite)) { cam.position.set(...eye); full.multiply(new M4().makeTranslation(...eye)); } else cam.position.set(0, 0, 0);
+      cam.projectionMatrix = full;
       // last layer drawn: clear depth so hillsides never slice through the (deliberately oversized) rig
+      if (!L.envDone) {   // reflections, made once inside the map's draw call; then give the map its framebuffer back
+        L.envDone = true; const fb = gl.getParameter(gl.FRAMEBUFFER_BINDING), vp = gl.getParameter(gl.VIEWPORT); renderer.resetState();
+        const env = rigEnv(T, renderer); if (env) { scene.environment = env; scene.environmentIntensity = .8; L.hemi.intensity = .8; L.env = env; }
+        renderer.resetState(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(vp[0], vp[1], vp[2], vp[3]);
+      }
       renderer.resetState(); renderer.clearDepth(); renderer.render(scene, cam);
     } catch (e) { L.ok = false; try { m.setLayoutProperty('veh', 'visibility', 'visible'); } catch (x) {} }
   };
-  L.onRemove = () => { try { model && model.userData.dispose && model.userData.dispose(); } catch (e) {} };
+  L.onRemove = () => { try { if (L.env) L.env.dispose(); } catch (e) {} try { model && model.userData.dispose && model.userData.dispose(); } catch (e) {} };
   return L;
 }
 function setupGL(S, stage) {

@@ -15,3 +15,4 @@ models/node_modules/
 models/viewer/three.js
 models/viewer/*.glb
 threeb/node_modules/
+.venv/

@@ -24,39 +24,26 @@ procedurally from measured outlines (`MSPEC`, `VSPEC`, `CAMPER`, `TEAR` in previ
 3. Grey blotches in the texture; side windows baked in that don't follow the rig's window setting (None/One/Two).
 
 ## The cleanup (`finish.sh <src.s.glb> <base> <work prefix> <out.glb>`)
-1. `smooth.mjs`: light feature-preserving smoothing (moves only along the normal, ignores neighbours across
-   creases, limited near layered surfaces at door gaps), then crease-aware normals rebuilt; normal map dropped.
-   `REGION='{"L":233.1,"bp":141,"hLo":28,"top":2.5,"iters":40,"crease":75,"cap":0.015,"zIn":33}'` adds a strong
-   flattening pass on the side panels behind the cab (removes the invented recesses). L/bp from `vspec.json`.
-2. `dump.mjs` + `bake.py`: maps every texel to real inches (wheels moved onto the real wheelbase, roof squashed to
-   the base roof) and repaints: side panels behind the cab → plain paint; measured seams back (B-pillar both sides;
-   sliding-door edge, track and handle on the passenger side = +z in app coordinates; ProMaster rub strip); rear
-   doors → two glass panes + centre seam; roof/rear blotches → paint; underside dark; paint lifted to white.
-   Writes base colour + mask texture: R = clear coat, G = roughness, B = paint (takes the rig colour).
-3. `put.mjs`: puts the textures back; then resize 1024, webp (base lossy q88, mask LOSSLESS — lossy smears the
-   mask into white lines), quantize.
-`viewer/` is a standalone test page (`index.html` + `mshot.py`; needs a three bundle with RoomEnvironment:
-build `pipeline/threeb/mtest_entry.js` to `viewer/three.js`). Mode "baked" = how the app should render it.
+1. `smooth.mjs`: light feature-preserving smoothing, crease-aware normals, normal map dropped.
+2. `dump.mjs` + `panels.py`: splits long edges on the big panels, takes the roof antenna off, snaps the side panels behind
+   the cab and the roof to a fitted smooth surface (Meshy's dents and invented recesses go), then re-unwraps with xatlas
+   (wide gutters, so no light seam lines).
+3. `bake.py`: carries the old texture to the new atlas and repaints: panels plain, measured seams, sliding-door track and
+   handle, rear glass, clean cab glass. Per-van boxes in `vspec.json` under `fix` (read off flat inch-grid views) remove
+   badges, plate text, smears and extra cladding. Output: base colour with the paint TAKEN OUT (black where painted) + mask
+   (R clear coat, G roughness, B paint). Colour = base + rig colour * B, which filters without pale halos.
+4. `put.mjs`: new geometry and textures in; resize 1024, webp (mask lossless), quantize.
+`viewer/` is a standalone test page (`mshot.py`, mode "baked"; build `pipeline/threeb/mtest_entry.js` to `viewer/three.js`).
 
-## State when handed over (Dec 18 2026, late)
-- Transit cleaned to a good look (`finish.sh src/transit.s.glb transit /tmp/tr out.glb` with the REGION above).
-  Remaining artefact: faint light lines along UV-island edges, because Meshy's UV atlas has tiny gutters and the
-  mipmaps mix islands. Planned fix (started): re-unwrap with xatlas (`pip install xatlas`; pack resolution 2048,
-  padding 12), rasterise the new atlas, sample the old texture through the old UVs, apply the same bake rules,
-  fill gutters from the nearest texel, downsample to 1024.
-- Sprinter and ProMaster: same run still to do (REGION with their own L/bp; check the wipe and seams on renders).
-- NOT yet in the app (preview_snippet `glbVan` → `paint()`):
-  - MeshPhysicalMaterial: map; roughnessMap = mask (G); clearcoat 1 with clearcoatMap = mask (R);
-    metalness 0; no normalMap; tint only where mask B = 1 (onBeforeCompile on map_fragment:
-    `diffuseColor.rgb = mix(c, c * uPaint, mask.b)`; material.color white). Stripe bands = one material per band.
-  - Reflections: `scene.environment` from PMREMGenerator + RoomEnvironment in the viewer, the trip-preview map
-    layer (MapLibre custom layer: generate once, then `renderer.resetState()`), and rig3dTopImage.
-    Rebuild lib/rig3d-three.js with MeshPhysicalMaterial, PMREMGenerator, RoomEnvironment exported.
-  - Side windows from the setting: in the shader, rounded rectangles from `VSPEC[base].cargo` (One = cargo[1],
-    Two = both), in object space (x along the van, y up; `wx(X(inches))`, `wy(Y(inches))`), only where
-    |normal.z| > .5 on the outer skin; glass colour ~0.03 and roughness ~0.05, thin dark frame.
-  - x-warp in glbVan so the model's wheels land on VSPEC wheels (piecewise linear with breakpoints at
-    wheel ± (tire + 2"), like bake.py), keeping the wheels round.
+Install a result: copy to `lib/rigs/van2_<base>.glb` and `artifact/lib/rigs/`, plus a base64 `.glb.js` copy there.
+Change the file prefix (`GLBURL` in preview_snippet) whenever the texture format changes, so old cached pages don't mix.
+
+## State (Dec 19 2026)
+Transit, Sprinter and ProMaster are cleaned and in the app: `rigPaint` (clear coat, stripes and cargo windows in the
+shader), `rigEnv` (soft sky reflections), `GLBFIT` (model wheel centres and window places), wheels moved to the real wheelbase.
+The map layer recovers the eye position from MapLibre's matrix; glossy paint goes white without it.
+
+Still to do:
 - Then: the accessories (rack, roof tent, solar, ladder, awning, bikes, kayak, spare, pop-top) must sit on the
   model's real roof/body; and the six other rig types one at a time (SUV ≈ 4Runner, roof-tent truck ≈ Tacoma
   Double Cab, truck camper ≈ F-250 crew long bed + slide-in camper, teardrop ≈ RAV4 + nuCamp TAG, Class B,

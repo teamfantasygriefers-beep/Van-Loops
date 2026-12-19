@@ -13,7 +13,7 @@ window.render = async ({ url, mode, color = '#f4f4f2', yaw = .62, pitch = .18, d
   if (mode === 'geo') mat = new T.MeshStandardMaterial({ color: '#dddddd', roughness: .45, metalness: 0 });
   else if (mode === 'asis') { mat = m0.material.clone(); mat.color = new T.Color(color); }
   else if (mode === 'baked') { const o = m0.material; mat = new T.MeshPhysicalMaterial({ map: o.map, roughnessMap: o.roughnessMap, clearcoatMap: o.roughnessMap, roughness: 1, metalness: 0, clearcoat: 1, clearcoatRoughness: .06 });
-    const pc = new T.Color(color); mat.onBeforeCompile = sh => { sh.uniforms.uPaint = { value: pc }; sh.fragmentShader = 'uniform vec3 uPaint;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  { float pm = texture2D( roughnessMap, vRoughnessMapUv ).b; diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * uPaint, pm ); }'); }; }
+    const pc = new T.Color(color); mat.onBeforeCompile = sh => { sh.uniforms.uPaint = { value: pc }; sh.fragmentShader = 'uniform vec3 uPaint;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  { float pm = texture2D( roughnessMap, vRoughnessMapUv ).b; diffuseColor.rgb += uPaint * pm; }'); }; }
   else { const o = m0.material; mat = new T.MeshPhysicalMaterial({ map: o.map, color: new T.Color(color), normalMap: mode === 'new-nonormal' ? null : o.normalMap, roughnessMap: null, metalnessMap: null, roughness: rough, metalness: 0, clearcoat: cc, clearcoatRoughness: .08 }); }
   const mesh = new T.Mesh(geo, mat); mesh.applyMatrix4(m0.matrixWorld); scene.add(mesh);
   if (mode === 'asis') { scene.add(new T.HemisphereLight(0xffffff, 0x6b6250, 1.7)); const s = new T.DirectionalLight(0xffffff, 1.7); s.position.set(1.4, 4.2, 1.8); scene.add(s); }
