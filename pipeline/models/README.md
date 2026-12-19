@@ -68,4 +68,6 @@ windshield line, cargo sides, roof and rear doors snapped to fitted surfaces (`p
 Each roof is its own model, from its own picture (the low-roof picture edited to the mid and high roof, image-to-image, 12 credits, then 30 for the 3D):
 keys `transit`, `transit_mid`, `transit_high` → `van3_transit*.glb`; `glbKey` in the app picks one by roof, and a pop-top uses the low roof. The taller two also
 have the brow over the cab fitted to the measured roof line. `prep.sh <meshy original> <key> <work dir>` makes the two `src/` files. `rear.py` draws the rear doors of all five van bodies (edges, hinges, glass, handle, blank plate, high brake light; sizes per van in its `REAR` table),
-and both car.py and panels.py flatten the door skins first. The old text-made Transit (panels.py route) is retired; panels.py, shape.py and bake.py still make the Sprinter and ProMaster.
+and both car.py and panels.py flatten the door skins first. The cab doors are
+smoothed the same way (front handle drawn at its measured place), and shading that a folded edge borrowed from its back is corrected. panels.py closes the holes left by the
+roof antenna and makes the Sprinter and ProMaster windshields one simple curved sheet. The old text-made Transit (panels.py route) is retired; panels.py, shape.py and bake.py still make the Sprinter and ProMaster.

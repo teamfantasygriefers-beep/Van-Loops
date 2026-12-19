@@ -83,6 +83,16 @@ if VAN:      # the cargo sides, the roof and the rear doors are single pressings
     w = ramp(H, 30, 34) * ramp(HT - 2.4 - H, 0, 2) * ramp(31 - az, 0, 3) * (np.abs(X - R(H, az)) < 2.5) * (X < 14)
     gr = np.stack([-np.ones_like(X), R(H + e, az) - R(H - e, az), sg * (R(H, az + e) - R(H, np.abs(az - e)))], 1); gr /= np.linalg.norm(gr, axis=1, keepdims=True)
     print('rear moved', np.percentile(np.abs(X - R(H, az))[w > .9], [50, 95]).round(2)); X = X * (1 - w) + R(H, az) * w; n = n * (1 - w[:, None]) + gr * w[:, None]; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+if VAN:      # cab doors: one smooth skin below the windows (the dents round the handle go; the handle is drawn back below)
+    f_ = (n[:, 2] * sg > .75) & (X > bp + 1) & (X < 188) & (H > 14) & (H < 43) & (arch > 6) & (az > 30) & ~wh; D_ = separable(H[f_], X[f_], az[f_], (10, 52), (bp - 4, 192), 4, 9, .3)
+    w = ramp(X, bp - 3, bp + 1) * ramp(188 - X, 0, 12) * ramp(H, 12, 15) * ramp(49 + 3 * ramp(166 - X, 0, 8) - H, 0, 3) * ramp(arch, 3, 8) * (np.abs(az - D_(H, X)) < 3) * ~wh
+    gr = np.stack([-(D_(H, X + e) - D_(H, X - e)), -(D_(H + e, X) - D_(H - e, X)), sg], 1); gr /= np.linalg.norm(gr, axis=1, keepdims=True)
+    print('cab doors moved', np.percentile(np.abs(az - D_(H, X))[w > .9], [50, 95]).round(2)); Z = Z * (1 - w) + sg * D_(H, X) * w; n = n * (1 - w[:, None]) + gr * w[:, None]; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    # hood edge and bumper: shading that points away from its own surface is replaced by the surface's
+    Q = np.stack([X, H, Z], 1); fn = np.cross(Q[I[:, 1]] - Q[I[:, 0]], Q[I[:, 2]] - Q[I[:, 0]]); fn /= np.linalg.norm(fn, axis=1, keepdims=True) + 1e-12; dt = (n[I] * fn[:, None]).sum(2); fn *= np.sign(np.median(dt)); dt *= np.sign(np.median(dt))
+    q_ = (X > 222) & (H > 14) & (H < 24) & (np.abs(Z) < 28) & (n[:, 1] < -.4); n[q_] += [1.5, .4, 0]; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12      # the fold over the lower grille faces the ground and shows as black wedges
+    cx, ch = X[I].mean(1), H[I].mean(1); bf = ((cx > 190) & (ch > 45) | (cx > 205) & (ch > 8) & (ch < 30)) & ~wh[I].any(1); hood = (cx > 200) & (cx < 224) & (ch > 46) & (fn[:, 1] > .85); bad = ((dt < .45) | hood[:, None] & (dt < .95)) & bf[:, None]; fi, co_ = np.where(bad); k0 = len(X)
+    src_ = I[fi, co_]; X, H, Z, wh = np.r_[X, X[src_]], np.r_[H, H[src_]], np.r_[Z, Z[src_]], np.r_[wh, wh[src_]]; n = np.r_[n, fn[fi]]; I[fi, co_] = k0 + np.arange(len(fi)); print('shading fixed on', len(fi), 'corners')
 # panes: one smooth curved surface each (the modelled ones are wavy, which shows in reflections). Glass triangles get vertices of their own.
 tx = np.asarray(Image.open(base_p).convert('L')).astype(np.float32) / 255; cu = (OUV[:, [0, 0, 1]] * .6 + OUV[:, [1, 2, 2]] * .4).reshape(-1, 2)
 dark = (ndimage.map_coordinates(tx, [cu[:, 1] * tx.shape[0] - .5, cu[:, 0] * tx.shape[1] - .5], order=1, mode='nearest') < C.get('glassLum', .3)).reshape(-1, 3).sum(1) >= 2
@@ -124,7 +134,7 @@ def box(b): return (x > b[0]) & (x < b[1]) & (h > b[2]) & (h < b[3]) & (az >= b[
 anyb = lambda k: np.any([box(b) for b in C.get(k, [])] or [np.zeros(len(x), bool)], 0)
 wheel = np.min([np.hypot(x - w, h - t) for w in (w0, w1)], 0) < t + .8
 lampb = anyb('lamps'); li = np.zeros((SZ, SZ), bool); li[got] = lampb & ((lum < .9) | (sat > .1)); lamp = ndimage.binary_opening(ndimage.binary_fill_holes(ndimage.binary_closing(li, iterations=7)), iterations=3)[got] & lampb & ((lum > .15) | (sat > .12))   # lens and reflector, not the white paint round them
-under = (ny < -.5) & (h < 24)
+under = (ny < -.5) & (h < (np.where(x > 205, 13, 24) if VAN else 24))
 noP = anyb('nopaint'); force = anyb('paint') & ~wheel & (np.min([np.hypot(x - w, h - t) for w in (w0, w1)], 0) > (VAN or {}).get('archTrim', 0)) & (~under | (az > 30))                                       # smears on the tailgate and the like
 glass = anyb('glass') & (lum < C.get('glassLum', .4)) & (sat < .15) & (ny < (.95 if VAN else .75))
 if VAN: glass |= (x > 160) & (nx > .2) & (h > VAN['wsTop'][0]) & (h < VAN['wsTop'][1]) & (np.hypot(np.maximum(az - VAN['wsTop'][2] + 3, 0), np.maximum(h - VAN['wsTop'][1] + 3, 0)) < 3)
@@ -138,9 +148,11 @@ if VAN:      # plain cargo sides and rear doors, then the measured seams, the sl
     archr = np.min([np.hypot(x - w, h - t) for w in (w0, w1)], 0)
     wipe = sd & (x > 9) & (x < bp - 1.2) & (h > S['rocker'] + 1) & (archr > VAN['archTrim']) | (nx < -.5) & (x < 14) & (h > VAN['rearLow']) & (az < 31) | (ny > .6) & (h > HT - 11) & ~((x > bp) & glass)      # the windshield leans back far enough to look like roof
     wipe |= (x > 9) & (x < bp - 1.2) & ((az > 33) & (h > S['rocker'] + 2) & (archr > VAN['archTrim'] + 1) & (ny > -.5) | (h > 76))     # whichever way the little creased bits face
+    wipe |= (az > 29) & (x > bp + .5) & (x < 190) & (h > S['rocker'] + 3) & (archr > VAN['archTrim'] + 1) & ((h < 48.5) & (x < 165) | (h < 47) & (lum > .5) & (sat < .14)) & (np.abs(nz) > .5)      # cab door skin: old handle, mirror shadow
     wipe &= ~lamp; glass &= ~wipe
     share = np.where(wipe, 1, share).astype(np.float32); rough = np.where(wipe, .3, rough); cc = None
     pas = sd & (z > 0) & (h > S['rocker'] + 1.5) & (h < HT - 4); draw(np.abs(x - sl), .22, pas); draw(np.abs(x - bp), .25, sd & (h > S['rocker'] + 1.5) & (h < HT - 4)); draw(np.abs(h - tr[2]), .35, pas & (x > tr[0]) & (x < sl)); draw(np.maximum(np.abs(x - bp + 9) - 4, np.abs(h - 45) - .7), 0, pas)
+    a, b, c_ = S['handles'][0]; draw(np.maximum(np.abs(x - (a + b) / 2) - (b - a) / 2, np.abs(h - c_) - .8), 0, sd)
     q_ = anyb('blank') & (nx < -.3); own[q_] = .06; share[q_] = 0      # no lettering on the bumper
     share *= 1 - line; own = np.where(line[:, None] > .05, .12, own)
 rough = np.clip(rough, .45, 1) * (1 - share) + .3 * share; rough[glass] = .06; rough[lamp] = .12; rough[under] = .9; cc = np.maximum(share, (glass | lamp)).astype(np.float32)

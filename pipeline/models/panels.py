@@ -52,6 +52,16 @@ if 'antenna' in VS['fix']:      # take the roof antenna off: it isn't part of th
     g = np.arange(a - 6, b + 6, 2.); lv = np.array([np.median(Hh[nb & (np.abs(X - q) < 4)]) if (nb & (np.abs(X - q) < 4)).any() else np.nan for q in g]); ok = ~np.isnan(lv)
     line = np.interp(X, g[ok], lv[ok]); up = (np.abs(Z) < 4) & (X > a) & (X < b) & (Hh > line + 1.2); gone = up[I].all(1)
     I, CU = I[~gone], CU[~gone]; 
+    Hf = np.array([X, Hh, Z]).T; _, wd = np.unique(np.round(Hf, 2), axis=0, return_inverse=True); wd = wd.ravel(); J = wd[I]      # close the hole it leaves: a fan over each open loop, in plain paint
+    de = np.r_[J[:, [0, 1]], J[:, [1, 2]], J[:, [2, 0]]]; dv = np.r_[I[:, [0, 1]], I[:, [1, 2]], I[:, [2, 0]]]; k1, k2 = de[:, 0] * 10 ** 7 + de[:, 1], de[:, 1] * 10 ** 7 + de[:, 0]
+    op = ~np.isin(k1, k2) & (de[:, 0] != de[:, 1]); q_ = dv[op]; on = (np.abs(Z[q_]) < 8).all(1) & (X[q_] > a - 8).all(1) & (X[q_] < b + 10).all(1) & (Hh[q_] > 60).all(1); oe, ov = de[op][on], dv[op][on]
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    m_ = wd.max() + 1; lab = connected_components(coo_matrix((np.ones(len(oe)), (oe[:, 0], oe[:, 1])), (m_, m_)), directed=False)[1][oe[:, 0]] if len(oe) else np.zeros(0, int)
+    near = np.where((np.abs(np.abs(Z[I]).mean(1) - 14) < 5) & (np.abs(X[I].mean(1) - a) < 12) & (Hh[I].mean(1) > 82))[0]; pu = CU[near[len(near) // 2]].mean(0)
+    for l_ in np.unique(lab):
+        ed_ = ov[lab == l_]; p_ = np.unique(ed_); c_ = len(X); X = np.r_[X, X[p_].mean()]; Hh = np.r_[Hh, Hh[p_].mean()]; Z = np.r_[Z, Z[p_].mean()]; n = np.r_[n, n[p_].mean(0)[None]]
+        I = np.r_[I, np.stack([ed_[:, 1], ed_[:, 0], np.full(len(ed_), c_)], 1)]; CU = np.r_[CU, np.tile(pu, (len(ed_), 3, 1))]
+    print('closed', len(np.unique(lab)), 'holes'); sg = np.sign(Z); az = np.abs(Z); line = np.interp(X, g[ok], lv[ok])
     sk = (np.abs(Z) < 5) & (X > a) & (X < b) & (Hh > line - 2.5); Hh[sk] = line[sk]          # its foot goes flush with the skin around it
     sl_ = np.gradient(np.interp(g, g[ok], lv[ok]), g); gn = np.stack([-np.interp(X, g, sl_), np.ones_like(X), np.zeros_like(X)], 1); n[sk] = (gn / np.linalg.norm(gn, axis=1, keepdims=True))[sk]
     hmax = Hh[np.unique(I)].max(); print('antenna: dropped', gone.sum(), 'faces; roof now', round(hmax, 1))
@@ -109,6 +119,16 @@ sel = (np.abs(X - R(Hh, az)) < 4) & (X < 14) & (Hh > b0) & (Hh < t0 + 1) & (az <
 w = ramp(Hh, b0, b0 + 3) * ramp(t0 + 1 - Hh, 0, 2) * ramp(zr - az, 0, 2)
 gr = np.stack([-np.ones_like(X), R(Hh + e, az) - R(Hh - e, az), sg * (R(Hh, az + e) - R(Hh, np.abs(az - e)))], 1)
 print('rear'); apply(sel, w, 'x', R(Hh, az), gr)
+# windshield and the front of the roof: one smooth surface, so the glass is even and the closed holes don't show
+h0, h1 = {'sprinter': 53.8, 'promaster': 51.8}[key] + 2, hmax - 5
+fit = (n[:, 0] > .3) & (X > 140) & (Hh > 74) & (Hh < h1 + 1) & (az < 28); R = separable(Hh[fit], az[fit], X[fit], (70, hmax), (0, 32), 5, 10, .4)
+sel = (np.abs(X - R(Hh, az)) < 5) & (X > 140) & (Hh > 76) & (Hh < h1) & (az < 31) & (n[:, 0] > -.3); w = ramp(Hh, 76, 82) * ramp(h1 - Hh, 0, 6) * ramp(31 - az, 0, 5)
+gr = np.stack([np.ones_like(X), -(R(Hh + e, az) - R(Hh - e, az)), -sg * (R(Hh, az + e) - R(Hh, np.abs(az - e)))], 1); print('front'); apply(sel, w, 'x', R(Hh, az), gr)
+A = lambda h_, a_: np.stack([np.ones_like(h_), (h_ - 66) / 10, ((h_ - 66) / 10) ** 2, (a_ / 20) ** 2, (a_ / 20) ** 4, (h_ - 66) / 10 * (a_ / 20) ** 2], 1)      # the glass itself: a simple curved sheet
+fit = (n[:, 0] > .3) & (X > 160) & (Hh > h0 + 1) & (Hh < 78) & (az < 32); ok = np.ones(fit.sum(), bool)
+for _ in range(10): c = np.linalg.lstsq(A(Hh[fit], az[fit])[ok], X[fit][ok], rcond=None)[0]; r = X[fit] - A(Hh[fit], az[fit]) @ c; ok = np.abs(r) < max(.4, 2.5 * np.median(np.abs(r)))
+Rg = lambda h_, a_: A(h_, a_) @ c; sel = (np.abs(X - Rg(Hh, az)) < 4.5) & (X > 160) & (Hh > h0) & (Hh < 84) & (az < 34.5) & (n[:, 0] > 0); w = ramp(Hh, h0, h0 + 1.5) * ramp(84 - Hh, 0, 6) * ramp(34.5 - az, 0, 2)
+gr = np.stack([np.ones_like(X), -(Rg(Hh + e, az) - Rg(Hh - e, az)), -sg * (Rg(Hh, az + e) - Rg(Hh, np.abs(az - e)))], 1); print('glass'); apply(sel, w, 'x', Rg(Hh, az), gr)
 
 X[(X < 0)] = 0; X[X > VS['L']] = VS['L']
 P = np.stack([-(X / s + x0), Hh / s + y0, -Z / s], 1).astype(np.float32); N = np.stack([-n[:, 0], n[:, 1], -n[:, 2]], 1).astype(np.float32)

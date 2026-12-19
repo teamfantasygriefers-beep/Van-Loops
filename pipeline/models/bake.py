@@ -111,6 +111,7 @@ col[under] = DARK
 cg = (col.mean(1) < .42) & (S_ < .12) & ~under & (((NX > .2) & (NY > .1) & (OH > belt + 5) & (np.abs(Z) < hw_ - 2) & (X > bp + 8)) | ((X > bp + 1) & (OH > belt + 2) & side & (np.abs(Z) < hw_ + .6)))
 if 'wsTop' in FX:      # windshield top edge, straight across where the antenna stood
     m = (np.abs(Z) < 24) & (NX > .2) & (OX > 160) & (OH > FX['wsTop'] - 8) & (OH < FX['wsTop'] + 14); t = m & (OH >= FX['wsTop']); col[t] = PAINT; paint_force |= t; cg = (cg | (m & (OH < FX['wsTop']))) & ~t
+    m = (np.abs(Z) < 40) & (NX > .2) & (X > 150); T_ = 77.5; t = m & (Hm >= T_); col[t] = PAINT; paint_force |= t; cg = (cg | (m & (Hm < T_) & (Hm > 62) & (np.abs(Z) < np.minimum(33, 33 - (Hm - 72) * .3)))) & ~t; paint_force &= ~(m & cg)      # straight top edge at a real height
 col[cg] = GLASS; glass |= cg
 # 5. boxes measured on the flat views (vspec "fix"): smears back to paint, badges off, blank plate, headlamps kept as lamps
 keep = np.zeros(len(col), bool)
@@ -134,6 +135,7 @@ paintm *= 1 - seam; col = col * (1 - seam[:, None]) + SEAM * seam[:, None]
 own = np.where(edge[:, None], np.minimum(col, .12), col)            # what is left once the paint is taken out
 rough = mr[got][:, 1].copy(); rough = rough * (1 - paintm) + .3 * paintm; rough = np.where(lamp, .12, rough); rough = np.where(glass, .06, rough)
 cc = np.maximum(paintm, (glass | lamp).astype(np.float32))
+m = (X > 205) & ((Hm < 24) | (key == 'promaster') & (Hm < 31) & (np.abs(Z) < 35) & (NX > .3)) & ((paintm > .02) | (Sf > .15)); own[m] = .05; paintm[m] = 0; cc[m] = 0      # no paint or red in the front bumper's lamp pockets
 own, paintm, rough, cc = reardoors.paint(key, X, Hm, Z, NX, own, paintm, rough, cc)
 # colour is stored with the paint taken out (black under paint), so colour = texture + rig colour * mask.B filters without halos
 lin = np.clip(own, 0, 1) ** 2.2 * (1 - paintm[:, None]); col = lin ** (1 / 2.2)
