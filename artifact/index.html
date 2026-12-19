@@ -4064,14 +4064,14 @@ function geom(c) {
       g.roofs = [[xe + 6, xs - 8, roof - 8 * k]]; g.awY = roof; }
   } else if (b === 'classc') {
     // Sprinter cab-chassis (the measured Sprinter cab) with a coach box: about a Winnebago View 24D, 25'6" long, 170" wheelbase
-    const CL = 306, k = 1.25, xL = 210 - CL * k / 2, dx = 264.8 - 194.1, cab0 = 221;
+    const CL = 306, k = 1.25, xL = 210 - CL * k / 2, dx = 264.8 - 194.1, cab0 = 207;
     const sp = geom(Object.assign({}, c, { base: 'sprinter', roof: 'std', pop: 'none', windows: 0, _x0: xL + dx * k }));
     const up = sp.v3.up, X = v => +(xL + v * k).toFixed(1), Y = h => +(GY - up - h * k).toFixed(1);
     const P = (pts, open) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${X(x)} ${Y(y)}`).join('') + (open ? '' : 'Z');
     const cabPts = clipX(sp.v3.outline, cab0 - dx).map(([x, y]) => [x + dx, y]);
     const rw = 94.8, rArch = 18.5, rTire = VSPEC.sprinter.tire, rRock = 24;
     const archPts = arcAround(rw, rTire, rArch, rRock);
-    const bottom = [[cab0, rRock], ...archPts.slice().reverse(), [4, rRock]];
+    const bottom = [[cab0, rRock], ...archPts, [4, rRock]];
     const box = [[0, 28], [0, 112], [2, 116.5], [7, 118], [232, 118], [246, 117], [256, 113], [261, 106], [261.5, 99], [258, 95.5], [250, 94.5], [cab0, 94.5], ...bottom];
     const cid = uid(), cream = '#f1ede2', dk = '#2a2d30';
     g.clip = P(box) + P(cabPts);
@@ -4080,14 +4080,14 @@ function geom(c) {
     // body-color graphics sweeping forward along the coach, and the overcab band
     g.parts += `<path d="${P([[0, 30], [120, 34], [200, 46], [cab0, 50], [cab0, 41], [200, 38], [120, 27], [0, 25]])}" fill="${c.color}" opacity=".9"/><path d="${P([[cab0 + 2, 100], [258.5, 98.5], [260.5, 103], [cab0 + 2, 104.5]])}" fill="${c.color}" opacity=".9"/>`;
     g.glass = inCab(sp.glass) + `<path d="${P([[14, 64], [52, 64], [52, 90], [14, 90]])}"/><path d="${P([[132, 66], [178, 66], [178, 92], [132, 92]])}"/><path d="${P([[232, 101.5], [252, 101.5], [254.5, 108], [232, 108]])}"/>`;
-    g.detail = inCab(sp.detail) + `<path d="${P([[60, 40], [104, 40], [104, 56], [60, 56]])}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/><path d="${P([[186, 30], [214, 30], [214, 48], [186, 48]])}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>` +
+    g.detail = inCab(sp.detail) + `<path d="${P([[60, 40], [104, 40], [104, 56], [60, 56]])}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/><path d="${P([[172, 30], [200, 30], [200, 48], [172, 48]])}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>` +
       `<path d="${P([[110, 118], [146, 118], [146, 126], [112, 126]])}" fill="#dfe3e4" stroke="#8d949a" stroke-width="1"/><path d="${P([[-1, 26], [10, 26], [10, 31], [-1, 31]])}" fill="${dk}"/><path d="${P([[0.5, 36], [2.5, 36], [2.5, 52], [0.5, 52]])}" fill="#c2302b"/>`;
     g.archD = [`<path d="${P(archPts)}" fill="#1a1c1e"/>`, sp.archD[1]]; g.cabV = sp.v3;
     g.ownTrim = true; g.lights = null; g.win = null;
     g.wheels = [X(rw), sp.wheels[1]]; g.R = sp.R;
     g.roofs = [[X(8), X(228), Y(118)]];
     g.rear = X(0); g.front = sp.front; g.bot = Y(rRock); g.beltY = Y(60); g.hood = sp.hood; g.sticker = [X(24), Y(44)]; g.awY = Y(104); g.k = k; g.up = up; g.beltIn = 60;
-    g.v3 = null; g.classc = true; g.cab0 = X(cab0);
+    g.v3 = null; g.classc = true; g.cab0 = X(cab0); g.coach = { X, Y, k, box, cab0, rw, rArch, rTire, cut: cab0 - dx };
   } else if (MSPEC[b === 'teardrop' ? 'tow' : b]) {
     // measured vehicles (dimensions.com side elevations, traced): 4Runner, Tacoma Double Cab, F-250 Crew Cab long bed, RAV4
     const S = MSPEC[b === 'teardrop' ? 'tow' : b], TR = b === 'teardrop';
@@ -4440,7 +4440,7 @@ const RIGGLB = {}, GLBURL = { transit: 'rigs/van3_transit.glb', transit_mid: 'ri
 // the bodies are already fitted to the measured outline (real inches). The Transit has a body of its own for each roof; the others are the tallest roof, with the part above the windows lowered. Here: cargo-glass bottom and top, and how much to brighten the modelled rims
 const GLBFIT = { transit: { gy: [56, 75], rim: 1, base: 'low' }, transit_mid: { gy: [56, 75], rim: 1, base: 'mid' }, transit_high: { gy: [56, 75], rim: 1, base: 'high' }, sprinter: { gy: [53, 78], rim: 1 }, promaster: { gy: [52.5, 75], rim: 1 }, suv: { rim: .95 }, rtt: { rim: .95 }, camper: { rim: .95 } };
 // which body a rig uses (pop-tops sit on the low roof)
-const glbKey = c => c.base === 'transit' && (!c.pop || c.pop === 'none') && GLBURL['transit_' + c.roof] ? 'transit_' + c.roof : c.base;
+const glbKey = c => c.base === 'transit' && (!c.pop || c.pop === 'none') && GLBURL['transit_' + c.roof] ? 'transit_' + c.roof : { classb: 'sprinter', classc: 'sprinter', teardrop: 'suv' }[c.base] || c.base;   // the camper van and the RV are Sprinters, the teardrop's tow car is the SUV
 const RIMC = { stock: '#b9bec2', at: '#2b2e31', lifted: '#a5793f' };
 // height of the measured outline at x inches, for one of the roofs (the same rule as top_line in models/shape.py)
 function rigTop(S, roof) { const p = [...S.roofs[roof], ...S.ws, ...S.front.slice(0, 5)].sort((a, b) => a[0] - b[0]); return x => { x = Math.max(12, Math.min(226, x)); let i = 1; while (i < p.length - 1 && p[i][0] < x) i++; const [a, b] = [p[i - 1], p[i]], t = b[0] - a[0] ? Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0]))) : 0; return a[1] + (b[1] - a[1]) * t; }; }
@@ -4600,32 +4600,34 @@ function build3D(T, c) {
   const V = g.v3;
   let glbOn = false, glbHalf = null;
   const glbVan = () => {   // the generated van body, scaled to this rig's length, ground and roof line so the drawn gear still fits
-    const car = !V, vk0 = car ? c.base : V.S === VSPEC.transit ? (GLBURL['transit_' + V.rv] ? 'transit_' + V.rv : 'transit') : V.S === VSPEC.promaster ? 'promaster' : 'sprinter', src = c.base === 'classb' ? null : RIGGLB[vk0];
-    if (!src && c.base !== 'classb') loadGlb(vk0);
+    const V = g.v3 || g.cabV, coach = g.coach, tow = c.base === 'teardrop', car = !V, vk0 = car ? glbKey(c) : V.S === VSPEC.transit ? (GLBURL['transit_' + V.rv] ? 'transit_' + V.rv : 'transit') : V.S === VSPEC.promaster ? 'promaster' : 'sprinter', src = RIGGLB[vk0];
+    if (!src) loadGlb(vk0);
     let m0 = null; if (src) src.traverse(o => { if (o.isMesh && !m0) m0 = o; }); if (!m0) return false;
-    const { S, X, Y } = V || g.ms, u = (X(S.L) - X(0)) / S.L, sp = m0.geometry.attributes.position, sn = m0.geometry.attributes.normal, mw = m0.matrixWorld, nm = new T.Matrix4().copy(mw).invert().transpose(), v = new T.Vector3(), N = sp.count, pos = new Float32Array(N * 3), nr = new Float32Array(N * 3);
+    let { S, X, Y } = V || g.ms;
+    if (tow) { const X0 = X, Y0 = Y, r = S.L / MSPEC.suv.L, rt = S.roof[2], b = 47, f = (rt - b) / (MSPEC.suv.roof[2] * r - b); S = MSPEC.suv; X = v => X0(v * r); Y = h => { const q = h * r; return Y0(q > b ? b + (q - b) * f : q); }; }   // the SUV at the tow car's length and roof height
+    const rearX = coach ? coach.X(coach.rw) : X(S.wheels[0]), u = (X(S.L) - X(0)) / S.L, sp = m0.geometry.attributes.position, sn = m0.geometry.attributes.normal, mw = m0.matrixWorld, nm = new T.Matrix4().copy(mw).invert().transpose(), v = new T.Vector3(), N = sp.count, pos = new Float32Array(N * 3), nr = new Float32Array(N * 3);
     let x0 = 1e9, x1 = -1e9, y0 = 1e9;
     for (let i = 0; i < N; i++) { v.fromBufferAttribute(sp, i).applyMatrix4(mw); pos[i * 3] = -v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = -v.z; x0 = Math.min(x0, -v.x); x1 = Math.max(x1, -v.x); y0 = Math.min(y0, v.y); }   // the model faces -x: turn it round
     // only the part above the window tops changes with the roof choice; the wheels turn about the axle, the body rides at its own height
     const s = S.L / (x1 - x0), hOf = r => Math.max(...S.roofs[r].map(q => q[1])), rk = car ? [''] : Object.keys(S.roofs), top0 = car ? '' : GLBFIT[vk0].base || rk.reduce((a, b) => hOf(b) > hOf(a) ? b : a), cur = car ? '' : rk.find(r => Math.abs(hOf(r) - V.roofH) < .01) || top0, t0 = car ? null : rigTop(S, top0), t1 = car ? null : rigTop(S, cur);
     const raise = cur === top0 ? (x, h) => h : (x, h) => { const a = t0(x), m = Math.min(S.win.top, a - 2); return h > m ? m + (h - m) * Math.max(.1, Math.min(1.5, (t1(x) - m) / (a - m))) : h; };
-    const rw = g.R / (S.tire * u);
+    const rw = g.R / (S.tire * u), drop = coach ? new Uint8Array(N).fill(1) : null;
     for (let i = 0; i < N; i++) {
       const x = (pos[i * 3] - x0) * s, h = (pos[i * 3 + 1] - y0) * s, w = S.wheels.find(w => Math.hypot(x - w, h - S.tire) < S.tire + .6);
       v.fromBufferAttribute(sn, i).applyMatrix4(nm); let nx = -v.x, ny = v.y, nz = -v.z;
-      if (w != null) { pos[i * 3] = wx(X(w)) + (x - w) * u * rw; pos[i * 3 + 1] = h * u * rw; }
-      else { pos[i * 3] = wx(X(x)); pos[i * 3 + 1] = wy(Y(raise(x, h))); if (cur !== top0) { const fh = Math.max(.1, raise(x, h + .5) - raise(x, h - .5)), fx = (raise(x + 1, h) - raise(x - 1, h)) / 2; nx -= ny * fx / fh; ny /= fh; } }
+      if (w != null) { pos[i * 3] = wx(w === S.wheels[0] ? rearX : X(w)) + (x - w) * u * rw; pos[i * 3 + 1] = h * u * rw; if (coach) { drop[i] = w === S.wheels[0] ? 2 : 0; if (w === S.wheels[0]) pos[i * 3 + 2] += Math.sign(pos[i * 3 + 2]) * 4 / s; } }
+      else { if (coach && x > coach.cut - 3) drop[i] = 0; pos[i * 3] = wx(X(coach ? Math.max(x, coach.cut - 3) : x)); pos[i * 3 + 1] = wy(Y(raise(x, h))); if (cur !== top0) { const fh = Math.max(.1, raise(x, h + .5) - raise(x, h - .5)), fx = (raise(x + 1, h) - raise(x - 1, h)) / 2; nx -= ny * fx / fh; ny /= fh; } }
       pos[i * 3 + 2] *= s * u; const l = Math.hypot(nx, ny, nz) || 1; nr[i * 3] = nx / l; nr[i * 3 + 1] = ny / l; nr[i * 3 + 2] = nz / l;
     }
     const geo = keep(new T.BufferGeometry()); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(nr, 3));
-    geo.setAttribute('uv', m0.geometry.attributes.uv); if (m0.geometry.index) geo.setIndex(m0.geometry.index);
-    const fit = GLBFIT[vk0], panes = (!car && c.windows > 0 ? (c.windows >= 2 ? S.cargo : [S.cargo[1]]) : []).map(([a, b]) => [wx(X(a)), wx(X(b)), wy(Y(fit.gy[0])), wy(Y(fit.gy[1]))]);
-    add(new T.Mesh(geo, keep(rigPaint(T, m0.material, bands || [[-1e4, 1e4, c.color]], panes, [wx(X(S.wheels[0])), wx(X(S.wheels[1])), g.R, g.R * .62], [RIMC[c.wheels] || RIMC.stock, fit.rim]))));
+    geo.setAttribute('uv', m0.geometry.attributes.uv); if (m0.geometry.index) { if (coach) { const a = m0.geometry.index.array, o = []; for (let i = 0; i < a.length; i += 3) { const d = [drop[a[i]], drop[a[i + 1]], drop[a[i + 2]]], rear = d.filter(v => v === 2).length; if (rear === 3 || (!rear && d.includes(0))) o.push(a[i], a[i + 1], a[i + 2]); } geo.setIndex(o); } else geo.setIndex(m0.geometry.index); }   // an RV keeps the cab and the wheels
+    const fit = GLBFIT[vk0], panes = (!car && !coach && c.windows > 0 ? (c.windows >= 2 ? S.cargo : [S.cargo[1]]) : []).map(([a, b]) => [wx(X(a)), wx(X(b)), wy(Y(fit.gy[0])), wy(Y(fit.gy[1]))]);
+    add(new T.Mesh(geo, keep(rigPaint(T, m0.material, !coach && bands || [[-1e4, 1e4, c.color]], panes, [wx(rearX), wx(X(S.wheels[1])), g.R, g.R * .62], [RIMC[c.wheels] || RIMC.stock, fit.rim]))));
     // half-width of the body at a height, so roof gear and the awning touch the real skin
-    glbHalf = y => { let m = 0; for (let i = 0; i < N; i++) if (Math.abs(pos[i * 3 + 1] - y) < 2.5 && Math.abs(pos[i * 3]) < S.L * u * .3) m = Math.max(m, Math.abs(pos[i * 3 + 2])); return m || hw; };
+    const mid = wx(X(S.L / 2)); glbHalf = coach ? null : y => { let m = 0; for (let i = 0; i < N; i++) if (Math.abs(pos[i * 3 + 1] - y) < 2.5 && Math.abs(pos[i * 3] - mid) < S.L * u * .3) m = Math.max(m, Math.abs(pos[i * 3 + 2])); return m || hw; };
     glbOn = true; return true;
   };
-  if ((V || (g.ms && GLBFIT[c.base])) && glbVan()) { /* body, glass, lights and wheels all come with the generated model */ }
+  if ((V || g.cabV || (g.ms && GLBFIT[glbKey(c)])) && glbVan()) { /* body, glass, lights and wheels all come with the generated model */ }
   else if (V) {
     const { S, X, Y, k } = V, P = pts => pts.map(([x, y]) => [X(x), Y(y)]);
     // van width profiles: Transit narrows most above the windows, ProMaster is the boxiest; high roofs pull in more
@@ -4672,7 +4674,6 @@ function build3D(T, c) {
       box(wx(X(mr[0])) - 1, wx(X(mr[0])) + 4, wy(Y(mr[2] + 3)) - 1.2, wy(Y(mr[2] + 3)) + 1.2, sd * (mz - 1), sd * (mz + 5), mDark, false);
       const fz = hwAt(wx(X(S.fog[1])), wy(Y((S.fog[2] + S.fog[3]) / 2))); box(wx(X(S.fog[0])), wx(X(S.fog[1])), wy(Y(S.fog[2])), wy(Y(S.fog[3])), sd * (fz - 12), sd * (fz - 2), mLite, false);
     });
-    if (c.base === 'classb') { const r0 = V.span; ext(densify(P([[r0[0] - 4, V.roofH - 1], [r0[0] + 8, V.roofH + 3.5], [r0[1] - 10, V.roofH + 3.5], [r0[1] + 14, V.roofH - 3]]), 5), W - 4, 3, std(shade(c.color, .12), { roughness: .5 }), 0, sculpt); }
   } else {
     // other vehicles: extrude their side outline (pickup cab + bed, SUV, Class C box and cab, car + teardrop), then shape it
     const polys = pathPolys(g.clip), MS = g.ms;
@@ -4688,7 +4689,7 @@ function build3D(T, c) {
       // the cab is a Sprinter front: shape it like one; the coach box stays square-sided
       const cp = polys[1], xs = cp.map(q => wx(q[0])), ys = cp.map(q => wy(q[1])), kk = g.k || 1.25, x0 = wx(g.cab0), cabP = widthProfile({ xF: Math.max(...xs), xR: Math.min(...xs), xA: Math.max(...xs) - 34 * kk, y0: Math.min(...ys), yB: Math.min(...ys) + .5 * (Math.max(...ys) - Math.min(...ys)), yT: Math.max(...ys), tb: .05, tk: .03, nr: .08, nc: .13, rc: 15 * kk, tc: 0, rr: 1 });
       prof = (x, y) => x < x0 ? 1 : cabP(x, y);
-      ext(polys[0], W + 10, 5, std('#f1ede2', { roughness: .55 })); ext(densify(cp, 5), W - 6, 5, mBody, 0, sculpt);
+      ext(densify(cp, 5), W - 6, 5, mBody, 0, sculpt);
       if (g.cabV) { const { S, X, Y } = g.cabV, P = pts => pts.map(([x, y]) => [X(x), Y(y)]);
         ext(P(S.fbump).map(([x, y]) => [x + 1.2, y + .5]), W - 3, 2, mDark, 0, sculpt);
         [1, -1].forEach(sd => ext(P(S.head), 18, 1, mLite, sd * (cabHW - 9.5), sculpt));
@@ -4725,13 +4726,9 @@ function build3D(T, c) {
       S.mirror.forEach(mp => { const xs = mp.map(q => WX(q[0])), ys = mp.map(q => WY(q[1])), x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys), mz = hwAt((x1 + x2) / 2, (y1 + y2) / 2);
         [1, -1].forEach(sd => { box(x1, x2, y1, y2, sd * (mz + 2), sd * (mz + 9 * k), mDark); box(x2 - 3, x2, (y1 + y2) / 2 - 1.2, (y1 + y2) / 2 + 1.2, sd * (mz - 1), sd * (mz + 3), mDark, false); }); });
     }
-    if (g.trailer) { const m = g.trailer.match(/<path d="([^"]+)" fill="#c9cdd1"/); if (m) pathPolys(m[1]).forEach(p => ext(p, 74, 6, std('#c9cdd1', { roughness: .3, metalness: .4 }))); const cm = g.trailerWheel ? [0, ...g.trailerWheel] : g.trailer.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/); if (cm) { const r = +cm[3], geo = keep(new T.CylinderGeometry(r, r, 76, 24)); geo.rotateX(Math.PI / 2); const t = add(new T.Mesh(geo, mTire)); t.position.set(wx(+cm[1]), wy(+cm[2]), 0); } }
-    if (g.trailer3) { const T3 = g.trailer3, two = m => { const x = m.clone(); x.side = T.DoubleSide; return keep(x); }, mS = keep(std(T3.stc, { roughness: .5, side: T.DoubleSide })), mD = two(mDark);
-      [1, -1].forEach(sd => { decal(T3.stripe, sd * 37.4, mS); T3.dark.forEach(p => decal(p, sd * 37.4, mD)); T3.glass.forEach(p => decal(p, sd * 37.4, mGlass)); });
-      const [t1, t2, ty1, ty2] = g.tongue; box(wx(t1), wx(t2) - 6, wy(ty1) - 1.5, wy(ty1) + 1.5, -2, 2, mDark); box(wx(t2) - 6, wx(t2), Math.min(wy(ty1), wy(ty2)) - 1.5, Math.max(wy(ty1), wy(ty2)) + 1.5, -2, 2, mDark); }
     const gl = (g.glass.match(/<path d="([^"]+)"(?! class)/g) || []).map(x => x.match(/d="([^"]+)"/)[1]);
     const zOf = p => c.base === 'classc' ? (p[0][0] < g.cab0 ? hw + 5.3 : hw - 2.7) : hw + .3;
-    [1, -1].forEach(sd => gl.forEach(dd => pathPolys(dd).forEach(p => c.base === 'classc' ? (p[0][0] < g.cab0 ? decal(p, sd * zOf(p), mGlass) : sdecal(p, sd, .3, mGlass, cabHW)) : MS && MP ? sdecal(p, sd, .3, mGlass) : decal(p, sd * zOf(p), mGlass))));
+    [1, -1].forEach(sd => gl.forEach(dd => pathPolys(dd).forEach(p => c.base === 'classc' ? (p[0][0] < g.cab0 ? null : sdecal(p, sd, .3, mGlass, cabHW)) : MS && MP ? sdecal(p, sd, .3, mGlass) : decal(p, sd * zOf(p), mGlass))));
     // measured trim: bumpers, cladding, flares, pillars, mirrors and lights on both sides
     if (g.m3) { const two = m => { const x = m.clone(); x.side = T.DoubleSide; return keep(x); }, mD = two(mDark), mL = two(mLite), mR = two(mRed); [1, -1].forEach(sd => { g.m3.dark.forEach(p => sdecal(p, sd, .35, mD)); g.m3.head.forEach(p => sdecal(p, sd, .4, mL)); g.m3.tail.forEach(p => sdecal(p, sd, .4, mR)); }); }
     if (!g.m3 && !g.classc) { box(wx(g.front) - 4, wx(g.front) + 1.5, wy(g.bot), wy(g.bot - 12), -hw - 1, hw + 1, mDark); box(wx(g.rear) - 1.5, wx(g.rear) + 4, wy(g.bot), wy(g.bot - 12), -hw - 1, hw + 1, mDark); }
@@ -4744,15 +4741,65 @@ function build3D(T, c) {
       xs.forEach(x => { box(wx(x) - 1 * k, wx(x) + 1 * k, b0, t0, z1, z2, mR); box(wx(x) - 3 * k, wx(x) + 3 * k, b0 - .3 * k, b0 + .7 * k, sd * (rackZ - 1.6 * k), sd * (rackZ + 1.4 * k), mR); });
       box(wx(xs[0]), wx(xs[2]), b0 + (t0 - b0) * .52, b0 + (t0 - b0) * .52 + 1.4 * k, z1, z2, mR); box(wx(ra), wx(rb), t0 - 2 * k, t0 - .2 * k, z1, z2, mR); });
     for (let i = 0; i < 5; i++) { const x = wx(ra + 4 * k + (rb - ra - 8 * k) * i / 4); box(x - 1 * k, x + 1 * k, t0 - 1.2 * k, t0, -rackZ, rackZ, mR); } }
+  // parts for camper boxes. panel(): a rounded panel d thick, on a side (at = +1 / -1, a and b run along the body) or on the rear wall (at = 0, a and b run across); win(): a framed window
+  const panels = (WX, WY, k, hz, xr, mFr, mGl) => {
+    const panel = (a, b, h1, h2, rad, d, at, out, mat) => { const rear = !at, u1 = rear ? a * k : WX(a), u2 = rear ? b * k : WX(b), v1 = WY(h1), v2 = WY(h2), q = rad * k, sh = new T.Shape(); sh.moveTo(u1 + q, v1); sh.lineTo(u2 - q, v1); sh.quadraticCurveTo(u2, v1, u2, v1 + q); sh.lineTo(u2, v2 - q); sh.quadraticCurveTo(u2, v2, u2 - q, v2); sh.lineTo(u1 + q, v2); sh.quadraticCurveTo(u1, v2, u1, v2 - q); sh.lineTo(u1, v1 + q); sh.quadraticCurveTo(u1, v1, u1 + q, v1);
+      const pg = keep(new T.ExtrudeGeometry(sh, { depth: d * k, bevelEnabled: false, curveSegments: 5 })), m = new T.Mesh(pg, mat); if (rear) { pg.rotateY(-Math.PI / 2); pg.translate(WX(xr) - (out - d) * k, 0, 0); } else pg.translate(0, 0, at > 0 ? hz + (out - d) * k : -hz - out * k); return add(m, false); };
+    return { panel, win: (a, b, h1, h2, at) => { panel(a, b, h1, h2, 2.6, 1, at, .8, mFr); panel(a + 1.4, b - 1.4, h1 + 1.4, h2 - 1.4, 1.8, 1, at, 1, mGl); } };
+  };
+  // a flat slab with rounded corners and edges: x1..x2, y1..y2, half-width z (scene units), corner radius r, edge bev
+  const slab3 = (x1, x2, y1, y2, z, r, bev, mat, to = grp) => { const q = new T.Shape(), R0 = r - bev, X1 = x1 + bev, X2 = x2 - bev, Z = z - bev; q.moveTo(X1 + R0, -Z); q.lineTo(X2 - R0, -Z); q.quadraticCurveTo(X2, -Z, X2, -Z + R0); q.lineTo(X2, Z - R0); q.quadraticCurveTo(X2, Z, X2 - R0, Z); q.lineTo(X1 + R0, Z); q.quadraticCurveTo(X1, Z, X1, Z - R0); q.lineTo(X1, -Z + R0); q.quadraticCurveTo(X1, -Z, X1 + R0, -Z);
+    const gq = keep(new T.ExtrudeGeometry(q, { depth: Math.max(.1, y2 - y1 - 2 * bev), bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 6 })); gq.rotateX(-Math.PI / 2); gq.translate(0, y1 + bev, 0); const m = new T.Mesh(gq, mat); m.castShadow = m.receiveShadow = true; to.add(m); return m; };
+  const roofGear = c.rack || c.rtt || c.kayak || c.solar, mCream = std('#f1ede2', { roughness: .42, metalness: .04 }), mTrim = std('#1d2022', { roughness: .6 }), mPane = std('#141c22', { roughness: .08, metalness: .3 }), mAlu = std('#b4b9bc', { roughness: .35, metalness: .7 }), mCap = std('#f7f5ee', { roughness: .5 }), mAmber = std('#e8922a', { emissive: '#8a4a08', emissiveIntensity: .35, roughness: .3 });
+  const roofVent = (x, y, k, w) => { slab3(x - w / 2 * k, x + w / 2 * k, y, y + 2.4 * k, w / 2 * k, 1.5 * k, .3 * k, mTrim); slab3(x - (w / 2 + 1) * k, x + (w / 2 + 1) * k, y + 2 * k, y + 4.4 * k, (w / 2 + 1) * k, 2.5 * k, .9 * k, mCap); };
+  const roofAC = (x, y, k) => { slab3(x - 15 * k, x + 15 * k, y, y + 9 * k, 13 * k, 5 * k, 2.6 * k, mCap); [-1, 1].forEach(i => box(x - 15.1 * k, x - 14.6 * k, y + 3 * k, y + 6 * k, i * 2 * k, i * 9 * k, mTrim, false)); };
+  // half-width of a camper box, where an awning mounts
+  const boxZ = c.base === 'camper' ? 44 * g.k : g.coach ? 46 * g.k : g.trailer3 ? 30.5 * g.k : 0;
+  if (c.base === 'classb') { const { X, Y, k, roofH, span } = g.v3, a = wx(X(span[0] + 2)), b = wx(X(span[1] - 12)), y = wy(Y(roofH)), hz = Math.min(hw, (glbHalf ? glbHalf(y - 8 * k) : hw)) - 7 * k;
+    // camper van: a low roof cap with the air conditioner, fan and vent on it, and side steps
+    slab3(a, b, y - 3 * k, y + 3.5 * k, hz, 9 * k, 2.6 * k, std(shade(c.color, .06), { roughness: .4 }));
+    if (!roofGear) { roofAC((a + b) / 2, y + 3.2 * k, k); roofVent(a + 18 * k, y + 3.2 * k, k, 15); roofVent(b - 17 * k, y + 3.2 * k, k, 15); }
+    const S = g.v3.S, z = (glbHalf ? glbHalf(wy(Y(24))) : hw); [1, -1].forEach(sd => { box(wx(X(S.wheels[0] + 24)), wx(X(S.wheels[1] - 24)), wy(Y(10.5)), wy(Y(12.5)), sd * (z - 6 * k), sd * (z + 3 * k), mTrim); }); }
+  if (g.coach) { const { X, Y, k, box: prof0, cab0, rw, rArch, rTire } = g.coach, WX = x => wx(X(x)), WY = h => wy(Y(h)), P = pts => pts.map(([x, h]) => [X(x), Y(h)]), hz = 46 * k, { panel, win } = panels(WX, WY, k, hz, 0, mTrim, mPane), mCol = std(c.stripe === 'none' ? c.color : c.stripeColor, { roughness: .42, side: T.DoubleSide });
+    // motorhome box: rounded shell over the cab, graphics, framed windows, entry door with a step, lockers, vents
+    ext(P(prof0), 2 * hz, 3 * k, mCream);
+    { const r = rArch * k - .5, lg = keep(new T.CylinderGeometry(r, r, 2 * hz - 6 * k, 28, 1, true, Math.PI / 2, Math.PI)); lg.rotateX(Math.PI / 2); const m = add(new T.Mesh(lg, std('#121314', { side: T.DoubleSide, roughness: 1 })), false); m.position.set(WX(rw), WY(rTire), 0); }
+    box(WX(6), WX(rw - rArch - 1), WY(21), WY(25.5), -hz + 5 * k, hz - 5 * k, mTrim); box(WX(rw + rArch + 1), WX(cab0 + 2), WY(19), WY(25.5), -hz + 5 * k, hz - 5 * k, mTrim);
+    [1, -1].forEach(at => { const z = at * (hz + .25 * k);
+      decal(P([[3.5, 47], [60, 46], [130, 50], [180, 56], [cab0 - 3.5, 62], [cab0 - 3.5, 54], [180, 47.5], [130, 42], [60, 39.5], [3.5, 40]]), z, mCol); decal(P([[3.5, 37.5], [60, 37], [130, 39.5], [cab0 - 3.5, 49], [cab0 - 3.5, 47], [130, 37.5], [60, 35], [3.5, 35.5]]), z, keep(Object.assign(mTrim.clone(), { side: T.DoubleSide })));
+      win(12, 50, 66, 92, at); win(226, 249, 100, 111, at); panel(58, 74, 27.5, 34, 1, .5, at, .5, mCap);
+      if (at > 0) { panel(157, 185, 30, 103, 3, .6, at, .5, mTrim); panel(157.7, 184.3, 30.7, 102.3, 2.6, .6, at, .8, mCap); panel(162, 180, 74, 95, 2.6, .6, at, 1.1, mTrim); panel(163.2, 178.8, 75.2, 93.8, 1.8, .6, at, 1.3, mPane); panel(159.5, 161.7, 60, 66, .6, .9, at, 1.6, mTrim); panel(187.5, 189, 48, 78, .6, 1.6, at, 1.8, mAlu); box(WX(158), WX(184), WY(22), WY(23.5), hz - 4 * k, hz + 8 * k, mAlu); win(104, 146, 70, 92, at); }
+      else { win(112, 170, 66, 92, at); panel(120, 150, 27.5, 34, 1, .5, at, .5, mCap); panel(62, 80, 62, 80, 1, .5, at, .5, mCap); for (let i = 0; i < 6; i++) panel(64, 78, 64.5 + i * 2.4, 65.6 + i * 2.4, .3, .4, at, .7, mTrim); }
+      panel(at > 0 ? 35.5 : -41, at > 0 ? 41 : -35.5, 38, 52, 1, .8, 0, .9, mRed); });
+    win(-30, 2, 66, 92, 0); box(WX(-3.5), WX(3), WY(24), WY(30), -hz + 3 * k, hz - 3 * k, mTrim); panel(-9, 9, 40, 48, .6, .5, 0, .5, mAlu);
+    [-34, -6, 0, 6, 34].forEach(z => box(WX(253.5), WX(258), WY(112), WY(113.8), (z - 1.6) * k, (z + 1.6) * k, mAmber, false));
+    if (!roofGear) { const y = WY(117.6); roofAC(WX(128), y, k); roofVent(WX(34), y, k, 15); roofVent(WX(196), y, k, 15); } }
+  if (g.trailer3) { const E = TEAR, k = g.k, T3 = g.trailer3, tx = g.trailerWheel[0] - E.axle * k, WX = x => wx(tx + x * k), WY = h => h * k, PX = pts => pts.map(([x, h]) => [tx + x * k, GY - h * k]), hz = 30 * k, { panel } = panels(WX, WY, k, hz, 1, mTrim, mPane), mSk = std('#cfd3d6', { roughness: .3, metalness: .45 }), mS3 = std(T3.stc, { roughness: .45 });
+    // teardrop: a smooth curved shell, doors with round windows, a galley hatch, fenders, and an A-frame tongue
+    let body = E.body; for (let i = 0; i < 2; i++) body = body.flatMap((q, j) => { const n = body[(j + 1) % body.length]; return q[1] < 18 && n[1] < 18 ? [q, n] : [[q[0] * .75 + n[0] * .25, q[1] * .75 + n[1] * .25], [q[0] * .25 + n[0] * .75, q[1] * .25 + n[1] * .75]]; });
+    body = body.filter((q, j) => !j || Math.hypot(q[0] - body[j - 1][0], q[1] - body[j - 1][1]) > .3); ext(PX(body), 2 * hz, 2.6 * k, mSk);
+    // strips that follow the shell's curve: the nose window, the galley hatch seam and the aluminium edges
+    const top = body.filter(q => q[1] > 24), cx0 = 62, cy0 = 40, strip = (keepPt, z1, z2, off, mat) => { const q = top.filter(keepPt).sort((a, b) => Math.atan2(a[1] - cy0, a[0] - cx0) - Math.atan2(b[1] - cy0, b[0] - cx0)), v = [], ix = []; q.forEach((pt, i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, x = WX(pt[0] + dy / l * off), y = WY(pt[1] - dx / l * off); v.push(x, y, z1 * k, x, y, z2 * k); if (i) { const n = i * 2; ix.push(n - 2, n, n - 1, n - 1, n, n + 1); } });
+      if (q.length < 2) return; const sg = keep(new T.BufferGeometry()); sg.setAttribute('position', new T.Float32BufferAttribute(v, 3)); sg.setIndex(ix); sg.computeVertexNormals(); add(new T.Mesh(sg, keep(Object.assign(mat.clone(), { side: T.DoubleSide }))), false); };
+    strip(q => q[0] > 108 && q[1] > 49.5 && q[1] < 69.5, -21, 21, .3, mTrim); strip(q => q[0] > 109 && q[1] > 51 && q[1] < 68.5, -19.5, 19.5, .5, mPane);
+    [1, -1].forEach(at => { strip(() => true, at * 26.4, at * 27.6, .25, mAlu);
+      panel(5, E.len - 3, 22, 26, .4, .3, at, .3, mS3); panel(74, 105, 28, 63, 5, .5, at, .4, mTrim); panel(74.6, 104.4, 28.6, 62.4, 4.6, .5, at, .6, mSk);
+      [[7.6, .9, mAlu], [6.4, 1.1, mPane]].forEach(([r, o, m]) => { const pg = keep(new T.CylinderGeometry(r * k, r * k, .6 * k, 30)); pg.rotateX(Math.PI / 2); const q = add(new T.Mesh(pg, m), false); q.position.set(WX(90), WY(50), at * (hz + (o - .3) * k)); }); panel(76.5, 80, 42, 44, .6, .9, at, 1.4, mTrim); [34, 57].forEach(h => panel(103.6, 106.4, h - 1.5, h + 1.5, .4, .6, at, .9, mAlu));
+      panel(48, 66, 50, 62, 2.4, .6, at, .5, mTrim); panel(49.2, 64.8, 51.2, 60.8, 1.8, .6, at, .7, mPane);
+      // fender: a bent strip round the wheel
+      { const R1 = E.tire + 3, a0 = .12, n = 16, o = []; for (let i = 0; i <= n; i++) { const t = a0 + (Math.PI - 2 * a0) * i / n; o.push([E.axle + R1 * Math.cos(t), E.tire + R1 * .92 * Math.sin(t)]); } for (let i = n; i >= 0; i--) { const t = a0 + (Math.PI - 2 * a0) * i / n; o.push([E.axle + (R1 - 1) * Math.cos(t), E.tire + (R1 - 1) * .92 * Math.sin(t)]); } const fm = ext(PX(o), 12 * k, 0, mTrim, at * (hz + 5.6 * k)); fm.castShadow = true; }
+      panel(at > 0 ? 21 : -25, at > 0 ? 25 : -21, 25, 34, .8, 1.6, 0, 1.2, mRed); });
+    panel(-24, 24, 36, 36.8, .2, 2, 0, .6, mTrim); panel(-4, 4, 30, 32, .6, 2, 0, 1.4, mTrim); panel(-27, 27, 17.5, 21.5, 1, 2, 0, 2.4, mTrim);
+    if (!c.kayak) roofVent(WX(72), WY(74), k, 14);
+    // tongue: two rails meeting at the coupler, a box and a jack
+    const [t1, t2, ty1, ty2] = g.tongue, xa = WX(E.len - 4), xc = wx(t2) - 8 * k, ya = wy(ty1), yc = wy(ty2); [1, -1].forEach(sd => { const L = Math.hypot(xc - xa, 20 * k), m = box(-L / 2, L / 2, -1.5 * k, 1.5 * k, -1 * k, 1 * k, mTrim); m.position.set((xa + xc) / 2, ya, sd * 10 * k); m.rotation.y = Math.atan2(sd * 20 * k, xc - xa); });
+    box(xc - 3 * k, wx(t2) + 2 * k, Math.min(ya, yc) - 1.5 * k, Math.max(ya, yc) + 1.5 * k, -2 * k, 2 * k, mTrim); slab3(WX(E.len + 4), WX(E.len + 18), ya + 1.5 * k, ya + 13 * k, 13 * k, 2 * k, .7 * k, mAlu); box(WX(E.len + 25), WX(E.len + 27), 6 * k, ya + 12 * k, -1 * k, 1 * k, mAlu); { const jg = keep(new T.CylinderGeometry(3 * k, 3 * k, 2 * k, 18)); jg.rotateX(Math.PI / 2); const j = add(new T.Mesh(jg, mTire)); j.position.set(WX(E.len + 26), 3 * k, 0); } }
   // slide-in camper: rounded shell, stripes, framed windows, rear door, vents and corner jacks. Inches: x from the truck's rear bumper, height, z
-  const campZ = 44 * (g.k || 1.25);
+  const campZ = boxZ;
   if (c.base === 'camper' && g.ms) { const { X, Y, k } = g.ms, WX = x => wx(X(x)), WY = h => wy(Y(h)), xr = -CAMPER.rear, gear = c.rack || c.rtt || c.kayak || c.solar;
     const mSh = std('#efe9da', { roughness: .42, metalness: .04 }), mSt = std(c.stripe === 'none' ? shade(c.color, -.1) : c.stripeColor, { roughness: .42 }), mFr = std('#1d2022', { roughness: .6 }), mGl = std('#141c22', { roughness: .08, metalness: .3 }), mAl = std('#b4b9bc', { roughness: .35, metalness: .7 }), mWh = std('#f7f5ee', { roughness: .5 }), mAm = std('#e8922a', { emissive: '#8a4a08', emissiveIntensity: .35, roughness: .3 });
     ext(CAMPER.shell.map(([x, h]) => [X(x), Y(h)]), 2 * campZ, 3.2 * k, mSh);
-    // a rounded panel d thick: on a side (at = +1 / -1, a and b run along the body) or on the rear wall (at = 0, a and b run across)
-    const panel = (a, b, h1, h2, rad, d, at, out, mat) => { const rear = !at, u1 = rear ? a * k : WX(a), u2 = rear ? b * k : WX(b), v1 = WY(h1), v2 = WY(h2), q = rad * k, sh = new T.Shape(); sh.moveTo(u1 + q, v1); sh.lineTo(u2 - q, v1); sh.quadraticCurveTo(u2, v1, u2, v1 + q); sh.lineTo(u2, v2 - q); sh.quadraticCurveTo(u2, v2, u2 - q, v2); sh.lineTo(u1 + q, v2); sh.quadraticCurveTo(u1, v2, u1, v2 - q); sh.lineTo(u1, v1 + q); sh.quadraticCurveTo(u1, v1, u1 + q, v1);
-      const pg = keep(new T.ExtrudeGeometry(sh, { depth: d * k, bevelEnabled: false, curveSegments: 5 })), m = new T.Mesh(pg, mat); if (rear) { pg.rotateY(-Math.PI / 2); pg.translate(WX(xr) - (out - d) * k, 0, 0); } else pg.translate(0, 0, at > 0 ? campZ + (out - d) * k : -campZ - out * k); return add(m, false); };
-    const win = (a, b, h1, h2, at) => { panel(a, b, h1, h2, 2.6, 1, at, .8, mFr); panel(a + 1.4, b - 1.4, h1 + 1.4, h2 - 1.4, 1.8, 1, at, 1, mGl); };
+    const { panel, win } = panels(WX, WY, k, campZ, xr, mFr, mGl);
     [1, -1].forEach(at => { box(WX(-1.5), WX(111.5), WY(55.6), WY(60), at * (campZ - 7 * k), at * (campZ + .1 * k), mSh); panel(xr + 3.5, 108.5, 70, 73.5, .2, .3, at, .25, mSt); panel(xr + 3.5, 167, 104, 107, .2, .3, at, .25, mSt);
       win(8, 42, 78, 98, at); win(126, 158, 91.5, 102, at);
       if (at < 0) { panel(58, 82, 59.5, 68.5, 1.2, .5, at, .5, mWh); panel(60, 63, 63, 65, .4, .5, at, .8, mFr); } else { panel(66, 84, 76, 92, 1, .5, at, .5, mWh); for (let i = 0; i < 6; i++) panel(68, 82, 78 + i * 2.2, 79 + i * 2.2, .3, .4, at, .7, mFr); }
@@ -4779,6 +4826,7 @@ function build3D(T, c) {
     const lip = new T.Mesh(keep(new T.TorusGeometry(rr * .95, rad * .045, 6, 32)), mRim); lip.position.set(0, 0, face); wg.add(lip);
     const cg = new T.CylinderGeometry(rad * .17, rad * .17, 1.8, 16); cg.rotateX(Math.PI / 2); put(cg, mRim, 0, 0, face + sd * .3, false);
     return wg; };
+  if (g.trailerWheel) [1, -1].forEach(sd => mkWheel(wx(g.trailerWheel[0]), g.trailerWheel[2], g.trailerWheel[2], sd * (31.5 * g.k + tw / 2), sd));
   if (!glbOn) g.wheels.forEach(x => [1, -1].forEach(sd => mkWheel(wx(x), R, R, sd * (hw - tw / 2 - 1), sd)));
   // high-roof vans: the roof's transverse ribs
   if (!glbOn && g.v3 && !g.pop && c.base !== 'classb' && g.roofs[0] && ((g.v3.rv === 'high') || (c.base === 'transit' && g.v3.rv === 'mid'))) { const [ra, rb, ry] = g.roofs[0], mRib = std(c.color, { roughness: .55 });
@@ -4809,8 +4857,7 @@ function build3D(T, c) {
     let tentTop = null, tx1 = 0, tx2 = 0;
     if (tent) { const tl = 84 * k, th = 12 * k; if (RT) { tx1 = ra + 2; tx2 = tx1 + tl; } else { tx2 = rb - 6; tx1 = Math.max(ra + 2, tx2 - tl); }
       // a closed hard-shell tent: rounded tray and lid, the soft seal between them, ribs on the lid, latches and hinges
-      const tz = RT ? Math.min(28 * k, hw - 4) : Math.min(28 * k, hw - 4), slab = (a, b, y1, y2, z, r, bev, mat) => { const x1 = RX(a), x2 = RX(b), q = new T.Shape(), R0 = r - bev, X1 = x1 + bev, X2 = x2 - bev, Z = z - bev; q.moveTo(X1 + R0, -Z); q.lineTo(X2 - R0, -Z); q.quadraticCurveTo(X2, -Z, X2, -Z + R0); q.lineTo(X2, Z - R0); q.quadraticCurveTo(X2, Z, X2 - R0, Z); q.lineTo(X1 + R0, Z); q.quadraticCurveTo(X1, Z, X1, Z - R0); q.lineTo(X1, -Z + R0); q.quadraticCurveTo(X1, -Z, X1 + R0, -Z);
-        const gq = keep(new T.ExtrudeGeometry(q, { depth: Math.max(.1, y2 - y1 - 2 * bev), bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 6 })); gq.rotateX(-Math.PI / 2); gq.translate(0, y1 + bev, 0); const m = new T.Mesh(gq, mat); m.castShadow = m.receiveShadow = true; rg.add(m); return m; };
+      const tz = Math.min(28 * k, hw - 4), slab = (a, b, y1, y2, z, r, bev, mat) => slab3(RX(a), RX(b), y1, y2, z, r, bev, mat, rg);
       const mShell = std('#33383b', { roughness: .42, metalness: .15 }), mSeal = std('#15171a', { roughness: .95 }), mLatch = std('#b9bec2', { roughness: .3, metalness: .7 }), mGold = std('#e8b54a', { roughness: .6 });
       slab(tx1, tx2, rackTop, rackTop + th * .42, tz, 5 * k, 1.1 * k, mTent); slab(tx1 + 1 * k, tx2 - 1 * k, rackTop + th * .38, rackTop + th * .54, tz - 1 * k, 4.4 * k, .3 * k, mSeal); slab(tx1, tx2, rackTop + th * .5, rackTop + th * .95, tz, 5 * k, 1.6 * k, mShell);
       for (let i = 0; i < 5; i++) { const z = (i - 2) * tz * .34; slab(tx1 + 9 * k, tx2 - 9 * k, rackTop + th * .9, rackTop + th, 1.5 * k, 1.2 * k, .5 * k, mShell).position.z = z; }
@@ -4832,7 +4879,7 @@ function build3D(T, c) {
       for (let y = bot + 4; y < top; y += 12 * k) box(lx - 1, lx + 1, y, y + 1.6, 6, 23, mDark, false);
       [bot + 6, (bot + top) / 2, top - 8].forEach(y => box(lx, wx(backX) + 1, y - .8, y + .8, 12, 15, mDark, false)); }
     // awning: case and canopy on the near (driver) side, or where the base mounts it
-    const aw = g.aw ? g.aw.slice(0, 2) : [Math.max(g.rear + 18, ra + 8), rb - 34], awY = wy(g.aw ? g.aw[2] : g.awY != null ? g.awY : ry0) + (glbHalf && !RT && c.base !== 'camper' ? (g.v3 ? -4 : 5) * k : 0), zA = c.base === 'camper' ? -campZ - 2 * k : RT && g.aw ? -rackZ - 2 * k : glbHalf ? -glbHalf(awY - (g.v3 ? 5 : 14 * k)) - 1 : g.trailer3 && g.aw ? -39 : -hw - 2;
+    const aw = g.aw ? g.aw.slice(0, 2) : [Math.max(g.rear + 18, ra + 8), rb - 34], awY = wy(g.aw ? g.aw[2] : g.awY != null ? g.awY : ry0) + (glbHalf && !RT && !boxZ ? (g.v3 ? -4 : 5) * k : 0), zA = boxZ ? -boxZ - 2 * k : RT && g.aw ? -rackZ - 2 * k : glbHalf ? -glbHalf(awY - (g.v3 ? 5 : 14 * k)) - 1 : -hw - 2;
     if (c.awning === 'in') { const ag = keep(new T.CylinderGeometry(3.5, 3.5, aw[1] - aw[0], 12)); ag.rotateZ(Math.PI / 2); const am = add(new T.Mesh(ag, std('#6c7276', { roughness: .5 }))); am.position.set((wx(aw[0]) + wx(aw[1])) / 2, awY - 4, zA - 2); }
     if (c.awning === 'out') { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 8; const x2 = cv.getContext('2d'); for (let i = 0; i < 8; i++) { x2.fillStyle = i % 2 ? '#f4efe2' : c.stripeColor; x2.fillRect(i * 8, 0, 8, 8); } const tex = keep(new T.CanvasTexture(cv)); tex.colorSpace = T.SRGBColorSpace; tex.wrapS = T.RepeatWrapping; tex.repeat.set((aw[1] - aw[0]) / 64, 1);
       const a1 = wx(aw[0]), a2 = wx(aw[1]), y1 = awY - 4, z1 = zA; quad([a1, y1, z1], [a2, y1, z1], [a2, y1 - 14, z1 - 70], [a1, y1 - 14, z1 - 70], keep(new T.MeshStandardMaterial({ map: tex, side: T.DoubleSide, roughness: .9 })));

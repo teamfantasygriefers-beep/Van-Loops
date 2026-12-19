@@ -1,14 +1,14 @@
 # Rig models (Meshy)
 
-The rig builder (`pipeline/preview_snippet.html`, `build3D` → `glbVan`) draws the three vans, the SUV and the two pickups from models in `lib/rigs/`, loaded one at a time
-by `loadGlb`. Everything else (Class B/C, teardrop) is still drawn from measured outlines (`MSPEC`, `VSPEC`, `CAMPER`, `TEAR`).
+The rig builder (`pipeline/preview_snippet.html`, `build3D` → `glbVan`) draws every rig from models in `lib/rigs/`, loaded one at a time
+by `loadGlb`. No model of their own: Class B (Sprinter body plus a roof cap), Class C (Sprinter cab and wheels, cut at `coach.cut`, plus a drawn box) and the teardrop's tow car (the SUV at the tow car's size);
+`glbKey` picks the body. Camper boxes, the trailer and all gear are drawn in `build3D` at real sizes (`CAMPER`, `TEAR`, `g.coach`); plain drawn bodies remain as stand-ins until a model loads.
 The owner logs the Meshy CLI in (device login in their own terminal); never print tokens, device codes or signed URLs.
 Ask the owner before spending credits beyond what they approved, and show them the picture.
 
 In the app: `rigPaint` (clear coat, stripes and cargo windows in the shader), `rigEnv` (soft sky reflections), `GLBFIT` (glass heights, rim brightness).
 Roof gear and the awning take their width from the body (`glbHalf`). Change the file prefix in `GLBURL` whenever the texture format changes, so old cached pages don't mix.
 `viewer/` is a standalone test page (`mshot.py`, mode "baked"; build `pipeline/threeb/mtest_entry.js` to `viewer/three.js`).
-Still to do: teardrop, Class B, Class C.
 
 ## How the models are made: from a picture (car.sh)
 `car.sh src/suv.s.glb suv <work prefix> <out glb>` → `lib/rigs/car_suv.glb` (copy to `artifact/lib/rigs/` too, plus the `.glb.js` base64 copy).
