@@ -495,6 +495,13 @@ for p, raw in zip(PLANS, RAW):
     q["legsP"] = [_enc(_rdp(l, 0.0006)) for l in splitLL(raw["route"], [tuple(s[1]) for s in raw["stops"]])]
     q["stopsLL"] = [list(s[1]) for s in raw["stops"]]
     SPLANS.append(q)
+# every trip stop, for tools/services.py (dump stations, water, propane, laundry, showers and groceries near each camp)
+_SS = {}
+for _p, _raw in zip(PLANS, RAW):
+    for _i, _s in enumerate(_raw["stops"]):
+        if _i < len(_p["legs"]) and _p["legs"][_i]["to"] not in _SS: _SS[_p["legs"][_i]["to"]] = [round(_s[1][0], 4), round(_s[1][1], 4)]
+_ssp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "van-loops", "data", "service_stops.json")
+json.dump(_SS, open(_ssp, "w"), ensure_ascii=False, separators=(",", ":"))
 # for gen_maps.py (the full-screen map's data.json and the KML download)
 json.dump([dict({k: v for k, v in p.items() if k not in ("legsGeo", "legsGP")}, stopsLL=[list(s[1]) for s in raw["stops"]], route=[[round(x, 5), round(y, 5)] for l in splitLL(raw["route"], [tuple(s[1]) for s in raw["stops"]]) for x, y in _rdp(l, 0.0004)]) for p, raw in zip(PLANS, RAW)],
           open("plans_final.json", "w"), ensure_ascii=False)
