@@ -12,7 +12,7 @@ import sys, json, os
 import numpy as np
 from scipy import ndimage
 import xatlas
-import shape
+import shape, rear
 pre, key = sys.argv[1:3]
 VS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vspec.json')))[key]
 rd = lambda n, t, k: np.fromfile(f'{pre}_{n}.bin', t).reshape(-1, k)
@@ -38,7 +38,7 @@ def split(P, N, I, CU, mask, longest):
 for _ in range(5):
     s_ = VS['L'] / np.ptp(P[:, 0]); X_ = (P[:, 0].max() - P[:, 0]) * s_; H_ = (P[:, 1] - P[:, 1].min()) * s_
     m_ = (X_ > 2) & (X_ < np.interp(VS['fix']['bp'], VS['wheels'], VS['wheels']) + 16) & (H_ > 17) & ((np.abs(P[:, 2]) * s_ > 28) | (H_ > H_.max() - 8)) & (np.hypot(N[:, 1], N[:, 2]) > .5)
-    P, N, I, CU = split(P, N, I, CU, m_, 5.0 / s_)
+    P, N, I, CU = split(P, N, I, CU, m_ | (X_ < 14) & (H_ > 24), 5.0 / s_)
 print('after splitting', len(I), 'triangles')
 
 # inches, forward +x, passenger side +z (as in bake.py)
@@ -77,7 +77,7 @@ def separable(u, v, val, ur, vr, su, sv, keep):
 def apply(sel, w, axis, new, grad):
     """move to the fitted surface by weight w along one axis; normals follow the fitted surface"""
     global n
-    tgt = {'z': Z, 'h': Hh}[axis]; d = np.abs(new - tgt)[sel & (w > .99)]
+    tgt = {'z': Z, 'h': Hh, 'x': X}[axis]; d = np.abs(new - tgt)[sel & (w > .99)]
     tgt[sel] += (w * (new - tgt))[sel]; g = grad / np.linalg.norm(grad, axis=1, keepdims=True)
     n[sel] = (n * (1 - w[:, None]) + g * w[:, None])[sel]; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
     print(f'  {sel.sum()} vertices, moved median {np.median(d):.2f} in, 95% {np.percentile(d, 95):.2f} in')
@@ -101,6 +101,14 @@ sel = (np.abs(Hh - G(az, X)) < 3) & (n[:, 1] > -.2) & (az < zr) & (X > 4) & (X <
 w = ramp(zr - az, 0, 5) * ramp(X, 4, 10) * ramp(xf - X, 0, 10)
 gr = np.stack([-(G(az, X + e) - G(az, X - e)), np.ones_like(X), -sg * (G(az + e, X) - G(np.abs(az - e), X))], 1)
 print('roof'); apply(sel, w, 'h', G(az, X), gr)
+# rear doors: one flat-curved pressing (the modelled dents, recesses and lumps go; rear.py draws the details)
+D = rear.REAR[key]; zr, b0, t0 = D['edge'] + 1, D['bottom'], hmax - 3
+fit = (n[:, 0] < -.75) & (X < 12) & (Hh > b0 + 2) & (Hh < t0) & (az < zr)
+R = separable(Hh[fit], az[fit], X[fit], (b0 - 3, hmax), (0, zr + 2), 5, 9, .3)
+sel = (np.abs(X - R(Hh, az)) < 4) & (X < 14) & (Hh > b0) & (Hh < t0 + 1) & (az < zr)
+w = ramp(Hh, b0, b0 + 3) * ramp(t0 + 1 - Hh, 0, 2) * ramp(zr - az, 0, 2)
+gr = np.stack([-np.ones_like(X), R(Hh + e, az) - R(Hh - e, az), sg * (R(Hh, az + e) - R(Hh, np.abs(az - e)))], 1)
+print('rear'); apply(sel, w, 'x', R(Hh, az), gr)
 
 X[(X < 0)] = 0; X[X > VS['L']] = VS['L']
 P = np.stack([-(X / s + x0), Hh / s + y0, -Z / s], 1).astype(np.float32); N = np.stack([-n[:, 0], n[:, 1], -n[:, 2]], 1).astype(np.float32)

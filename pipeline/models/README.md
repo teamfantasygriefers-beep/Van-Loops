@@ -65,5 +65,7 @@ Still to do:
 ### Vans through car.py (Transit)
 `car.sh src/transit.car.glb transit <work prefix> <out glb>` → `lib/rigs/van3_transit.glb`. The `van` block in `cars.json` adds: front moved onto the measured
 windshield line, cargo sides, roof and rear doors snapped to fitted surfaces (`panelfit.py`), measured seams, sliding door, rear glass and handle.
-The body is the LOW roof (`base: 'low'` in GLBFIT); the app stretches plain side panel (`band`) for the mid and high roofs, so the mesh is cut exactly
-at those heights (`cuts`; keep the two in step). The old text-made Transit (panels.py route) is retired; panels.py, shape.py and bake.py still make the Sprinter and ProMaster.
+Each roof is its own model, from its own picture (the low-roof picture edited to the mid and high roof, image-to-image, 12 credits, then 30 for the 3D):
+keys `transit`, `transit_mid`, `transit_high` → `van3_transit*.glb`; `glbKey` in the app picks one by roof, and a pop-top uses the low roof. The taller two also
+have the brow over the cab fitted to the measured roof line. `prep.sh <meshy original> <key> <work dir>` makes the two `src/` files. `rear.py` draws the rear doors of all five van bodies (edges, hinges, glass, handle, blank plate, high brake light; sizes per van in its `REAR` table),
+and both car.py and panels.py flatten the door skins first. The old text-made Transit (panels.py route) is retired; panels.py, shape.py and bake.py still make the Sprinter and ProMaster.

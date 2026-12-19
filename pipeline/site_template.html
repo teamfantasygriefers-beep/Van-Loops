@@ -5013,9 +5013,11 @@ function rigSave(c) {
 const LIB3 = (window.LOOPS_LIB || 'lib/') + 'rig3d-three.js';
 let T3p = null;
 // van and SUV bodies modelled with Meshy, slimmed for the web (lib/rigs/*.glb); the drawn bodies stay as the fallback
-const RIGGLB = {}, GLBURL = { transit: 'rigs/van3_transit.glb', sprinter: 'rigs/van2_sprinter.glb', promaster: 'rigs/van2_promaster.glb', suv: 'rigs/car_suv.glb' }, GLBP = {};
-// the bodies are already fitted to the measured outline (real inches; tallest roof unless base says which, then the taller roofs stretch the plain side in band: at the cargo body, at the cab). Here: cargo-glass bottom and top, and how much to brighten the modelled rims
-const GLBFIT = { transit: { gy: [56, 75], rim: 1, base: 'low', band: [[73.5, 76], [76, 78]] }, sprinter: { gy: [53, 78], rim: 1.7 }, promaster: { gy: [52.5, 75], rim: 2.4 }, suv: { rim: .95 } };
+const RIGGLB = {}, GLBURL = { transit: 'rigs/van3_transit.glb', transit_mid: 'rigs/van3_transit_mid.glb', transit_high: 'rigs/van3_transit_high.glb', sprinter: 'rigs/van2_sprinter.glb', promaster: 'rigs/van2_promaster.glb', suv: 'rigs/car_suv.glb' }, GLBP = {};
+// the bodies are already fitted to the measured outline (real inches). The Transit has a body of its own for each roof; the others are the tallest roof, with the part above the windows lowered. Here: cargo-glass bottom and top, and how much to brighten the modelled rims
+const GLBFIT = { transit: { gy: [56, 75], rim: 1, base: 'low' }, transit_mid: { gy: [56, 75], rim: 1, base: 'mid' }, transit_high: { gy: [56, 75], rim: 1, base: 'high' }, sprinter: { gy: [53, 78], rim: 1.7 }, promaster: { gy: [52.5, 75], rim: 2.4 }, suv: { rim: .95 } };
+// which body a rig uses (pop-tops sit on the low roof)
+const glbKey = c => c.base === 'transit' && (!c.pop || c.pop === 'none') && GLBURL['transit_' + c.roof] ? 'transit_' + c.roof : c.base;
 const RIMC = { stock: '#b9bec2', at: '#2b2e31', lifted: '#a5793f' };
 // height of the measured outline at x inches, for one of the roofs (the same rule as top_line in models/shape.py)
 function rigTop(S, roof) { const p = [...S.roofs[roof], ...S.ws, ...S.front.slice(0, 5)].sort((a, b) => a[0] - b[0]); return x => { x = Math.max(12, Math.min(226, x)); let i = 1; while (i < p.length - 1 && p[i][0] < x) i++; const [a, b] = [p[i - 1], p[i]], t = b[0] - a[0] ? Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0]))) : 0; return a[1] + (b[1] - a[1]) * t; }; }
@@ -5063,7 +5065,7 @@ function loadGlb(k) {
   return GLBP[k] = ld.loadAsync(href).catch(viaJs).then(gl => { gl.scene.updateMatrixWorld(true); RIGGLB[k] = gl.scene; try { window.dispatchEvent(new CustomEvent('vl-rig-glb', { detail: k })); } catch (e) {} }).catch(() => {});
 }
 const glbWait = k => Promise.race([loadGlb(k), new Promise(r => setTimeout(r, 4000))]);
-const loadThree = () => T3p || (T3p = import(new URL(LIB3, document.baseURI).href).then(T => { GLBT = T; return glbWait(rigGet().base).then(() => T); }).catch(e => { T3p = null; throw e; }));
+const loadThree = () => T3p || (T3p = import(new URL(LIB3, document.baseURI).href).then(T => { GLBT = T; return glbWait(glbKey(rigGet())).then(() => T); }).catch(e => { T3p = null; throw e; }));
 const WID = { transit: 81, sprinter: 79.7, promaster: 82.7, classb: 79.7, classc: 90, suv: 76, camper: 80, rtt: 77, teardrop: 73 };
 // SVG path (absolute M/L/H/V/Q/C/Z) to polygons
 function pathPolys(d) {
@@ -5175,7 +5177,7 @@ function build3D(T, c) {
   const V = g.v3;
   let glbOn = false, glbHalf = null;
   const glbVan = () => {   // the generated van body, scaled to this rig's length, ground and roof line so the drawn gear still fits
-    const car = !V, vk0 = car ? c.base : V.S === VSPEC.transit ? 'transit' : V.S === VSPEC.promaster ? 'promaster' : 'sprinter', src = c.base === 'classb' ? null : RIGGLB[vk0];
+    const car = !V, vk0 = car ? c.base : V.S === VSPEC.transit ? (GLBURL['transit_' + V.rv] ? 'transit_' + V.rv : 'transit') : V.S === VSPEC.promaster ? 'promaster' : 'sprinter', src = c.base === 'classb' ? null : RIGGLB[vk0];
     if (!src && c.base !== 'classb') loadGlb(vk0);
     let m0 = null; if (src) src.traverse(o => { if (o.isMesh && !m0) m0 = o; }); if (!m0) return false;
     const { S, X, Y } = V || g.ms, u = (X(S.L) - X(0)) / S.L, sp = m0.geometry.attributes.position, sn = m0.geometry.attributes.normal, mw = m0.matrixWorld, nm = new T.Matrix4().copy(mw).invert().transpose(), v = new T.Vector3(), N = sp.count, pos = new Float32Array(N * 3), nr = new Float32Array(N * 3);
@@ -5183,7 +5185,7 @@ function build3D(T, c) {
     for (let i = 0; i < N; i++) { v.fromBufferAttribute(sp, i).applyMatrix4(mw); pos[i * 3] = -v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = -v.z; x0 = Math.min(x0, -v.x); x1 = Math.max(x1, -v.x); y0 = Math.min(y0, v.y); }   // the model faces -x: turn it round
     // only the part above the window tops changes with the roof choice; the wheels turn about the axle, the body rides at its own height
     const s = S.L / (x1 - x0), hOf = r => Math.max(...S.roofs[r].map(q => q[1])), rk = car ? [''] : Object.keys(S.roofs), top0 = car ? '' : GLBFIT[vk0].base || rk.reduce((a, b) => hOf(b) > hOf(a) ? b : a), cur = car ? '' : rk.find(r => Math.abs(hOf(r) - V.roofH) < .01) || top0, t0 = car ? null : rigTop(S, top0), t1 = car ? null : rigTop(S, cur);
-    const bnd = GLBFIT[vk0].band, raise = cur === top0 ? (x, h) => h : bnd ? (x, h) => { const d = Math.max(0, t1(x) - t0(x)), q = Math.max(0, Math.min(1, (x - S.seams.bpillar + 3) / 10)), lo = bnd[0][0] + (bnd[1][0] - bnd[0][0]) * q, hi = bnd[0][1] + (bnd[1][1] - bnd[0][1]) * q; return h <= lo ? h : h >= hi ? h + d : h + d * (h - lo) / (hi - lo); } : (x, h) => { const a = t0(x), m = Math.min(S.win.top, a - 2); return h > m ? m + (h - m) * Math.max(.1, Math.min(1.5, (t1(x) - m) / (a - m))) : h; };
+    const raise = cur === top0 ? (x, h) => h : (x, h) => { const a = t0(x), m = Math.min(S.win.top, a - 2); return h > m ? m + (h - m) * Math.max(.1, Math.min(1.5, (t1(x) - m) / (a - m))) : h; };
     const rw = g.R / (S.tire * u);
     for (let i = 0; i < N; i++) {
       const x = (pos[i * 3] - x0) * s, h = (pos[i * 3 + 1] - y0) * s, w = S.wheels.find(w => Math.hypot(x - w, h - S.tire) < S.tire + .6);
@@ -5448,7 +5450,7 @@ function rig3dDispose() { if (V3) { V3.dispose(); V3 = null; } V3p = null; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-r3]'); if (!b || !rigDraft) return; rig3dMode = b.dataset.r3; ls.set('vl_rig3d', rig3dMode); rig3dShow(rigDraft); });
 // the rig rendered from straight above with the 3D model (front up, 160x400 px): the trip-preview map marker
 async function rig3dTopImage(c) {
-  const T = await loadThree(); await glbWait(c.base);
+  const T = await loadThree(); await glbWait(glbKey(c));
   const W = 160, H = 400, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
   let grp = null;
@@ -5463,7 +5465,7 @@ async function rig3dTopImage(c) {
     return cv.toDataURL('image/png');
   } finally { try { grp && grp.userData.dispose && grp.userData.dispose(); } catch (e) {} r.dispose(); try { r.forceContextLoss(); } catch (e) {} }
 }
-window.VLRig = { _geom: c => geom(Object.assign({}, DEF, c)), _build3D: build3D, _glb: k => glbWait(k), _top3D: rig3dTopImage, _loadThree: loadThree, _makeViewer: makeViewer, get: rigGet, set: rigSave, sideSVG, topSVG, open: rigOpen, close: rigClose, onChange: f => rigCb.push(f), button: (label) => `<button type="button" class="vlp-btn ghost" data-vlrig>${esc(label || '🚐 My rig')}</button>` };
+window.VLRig = { _geom: c => geom(Object.assign({}, DEF, c)), _build3D: build3D, _glb: k => glbWait(typeof k === 'string' ? k : glbKey(k)), _top3D: rig3dTopImage, _loadThree: loadThree, _makeViewer: makeViewer, get: rigGet, set: rigSave, sideSVG, topSVG, open: rigOpen, close: rigClose, onChange: f => rigCb.push(f), button: (label) => `<button type="button" class="vlp-btn ghost" data-vlrig>${esc(label || '🚐 My rig')}</button>` };
 
 /* =====================  TRIP PREVIEW  ===================== */
 const KX = Math.cos(38.5 * Math.PI / 180);

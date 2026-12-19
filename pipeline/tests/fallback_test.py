@@ -15,6 +15,6 @@ with sync_playwright() as p:
     pg.route('**/*', route)
     pg.goto(B+'index.html'); pg.wait_for_timeout(1200)
     for base in ["transit","sprinter","promaster","suv"]:
-      print(base, pg.evaluate("""async (base) => { const T = await VLRig._loadThree(); await VLRig._glb(base); const g = VLRig._build3D(T, { base, roof: "high", color: "#2e5d8a" }); let tex = 0; g.traverse(o => { if (o.isMesh && o.material && o.material.map) tex++; }); return 'children ' + g.children.length + ', textured meshes ' + tex; }""", base))
+      print(base, pg.evaluate("""async (base) => { const T = await VLRig._loadThree(); await VLRig._glb({ base, roof: "high" }); const g = VLRig._build3D(T, { base, roof: "high", color: "#2e5d8a" }); let tex = 0; g.traverse(o => { if (o.isMesh && o.material && o.material.map) tex++; }); return 'children ' + g.children.length + ', textured meshes ' + tex; }""", base))
     print('top image', len(pg.evaluate("async () => (await VLRig._top3D({ base: 'sprinter', roof: 'high', color: '#fff' })).length")) if False else pg.evaluate("async () => (await VLRig._top3D({ base: 'sprinter', roof: 'high', color: '#ffffff' })).length"))
     print('errors', errs[:3]); b.close()

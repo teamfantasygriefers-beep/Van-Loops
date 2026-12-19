@@ -6,7 +6,7 @@ Then:
   - side panels behind the cab are repainted plain paint (Meshy invents windows and door pairs there),
   - the real seams go back at their measured places (B-pillar both sides; sliding-door edge, track and handle on the
     passenger side only), plus the ProMaster's black rub strip,
-  - the rear doors get two real glass panes with a centre seam,
+  - the rear doors are redrawn by rear.py (edges, hinges, glass, handle, plate, brake light),
   - grey blotches on the roof, sides and rear become paint, the underside goes dark,
   - badges, number plates, smears and cab-glass reflections are cleaned with the boxes in vspec.json ("fix").
 Outputs a base colour with the paint taken out (black where painted) and a mask: R = clear coat, G = roughness, B = paint.
@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 from texlib import raster, spread
+import rear as reardoors
 
 pre, base_p, mr_p, key, outp = sys.argv[1:6]
 VS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vspec.json')))[key]
@@ -133,6 +134,7 @@ paintm *= 1 - seam; col = col * (1 - seam[:, None]) + SEAM * seam[:, None]
 own = np.where(edge[:, None], np.minimum(col, .12), col)            # what is left once the paint is taken out
 rough = mr[got][:, 1].copy(); rough = rough * (1 - paintm) + .3 * paintm; rough = np.where(lamp, .12, rough); rough = np.where(glass, .06, rough)
 cc = np.maximum(paintm, (glass | lamp).astype(np.float32))
+own, paintm, rough, cc = reardoors.paint(key, X, Hm, Z, NX, own, paintm, rough, cc)
 # colour is stored with the paint taken out (black under paint), so colour = texture + rig colour * mask.B filters without halos
 lin = np.clip(own, 0, 1) ** 2.2 * (1 - paintm[:, None]); col = lin ** (1 / 2.2)
 outb = base.copy(); outb[got] = col

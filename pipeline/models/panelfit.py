@@ -29,18 +29,3 @@ def separable(u, v, val, ur, vr, su, sv, keep):
         f = profile(u[ok], (val - gfun(v))[ok], np.ones(ok.sum()), *ur, su); gfun = profile(v[ok], (val - f(u))[ok], np.ones(ok.sum()), *vr, sv)
         r = val - f(u) - gfun(v); ok = np.abs(r) < max(keep, 2.5 * np.median(np.abs(r)))
     return lambda a, b: f(a) + gfun(b)
-
-def cut(P, N, I, CU, h0):
-    """put vertices exactly on the height h0 (P[:, 1]): every triangle that crosses it is sliced along it"""
-    d = P[:, 1] - h0; d = np.where(np.abs(d) < .02, 0, d); s = np.sign(d)[I]; cr = (s.min(1) < 0) & (s.max(1) > 0); P, N = list(P), list(N); new = {}; F, C = [I[~cr]], [CU[~cr]]; f2, c2 = [], []
-    def mid(a, b, ca, cb):
-        t = d[a] / (d[a] - d[b]); k = (min(a, b), max(a, b))
-        if k not in new: new[k] = len(P); P.append(P[a] + (P[b] - P[a]) * t); q = N[a] + (N[b] - N[a]) * t; N.append(q / (np.linalg.norm(q) + 1e-12))
-        return new[k], ca + (cb - ca) * t
-    for v, c, g in zip(I[cr], CU[cr], s[cr]):
-        z = np.flatnonzero(g == 0)
-        if len(z): i = z[0]; v, c = np.roll(v, -i), np.roll(c, -i, 0); m, cm = mid(v[1], v[2], c[1], c[2]); f2 += [[v[0], v[1], m], [v[0], m, v[2]]]; c2 += [[c[0], c[1], cm], [c[0], cm, c[2]]]; continue
-        i = int(np.flatnonzero(g == (-1 if (g < 0).sum() == 1 else 1))[0]); v, c = np.roll(v, -i), np.roll(c, -i, 0)
-        m1, c1 = mid(v[0], v[1], c[0], c[1]); m2, c2_ = mid(v[0], v[2], c[0], c[2]); f2 += [[v[0], m1, m2], [m1, v[1], v[2]], [m1, v[2], m2]]; c2 += [[c[0], c1, c2_], [c1, c[1], c[2]], [c1, c[2], c2_]]
-    if f2: F.append(np.array(f2)); C.append(np.array(c2))
-    return np.array(P), np.array(N), np.concatenate(F).astype(np.int64), np.concatenate(C)
