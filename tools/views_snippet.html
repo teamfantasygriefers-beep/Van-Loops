@@ -350,9 +350,10 @@ h1 .vlhome:hover,h1 .vlhome:focus-visible{text-shadow:0 0 18px rgba(234,176,74,.
 .itcr{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:4px 0}
 .itjrb{display:flex;flex-direction:column;gap:6px;margin:6px 0}.itjrb textarea{width:100%;font:inherit;font-size:14px;border-radius:8px;border:1px solid var(--line);padding:6px;background:var(--card);color:inherit}.itjrb label{font-size:13.5px;display:flex;gap:6px;align-items:center}.itjrb label input{flex:1}
 .stars button{border:0;background:none;font-size:20px;cursor:pointer;color:light-dark(#c9c2b3,#5a5f66);padding:0 2px}.stars button[aria-pressed=true]{color:#e8a93a}
-.tdcard{border:2px solid #eab04a;border-radius:14px;padding:12px 14px;margin:0 0 16px;background:var(--card)}.tdh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13.5px}.tdk{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#d99a1c}
-.tdcard h3{margin:6px 0 4px}.tddr,.tdm,.tdc{font-size:14px;margin:4px 0}.tdl{margin:6px 0;padding-left:18px;font-size:14px}.tdl li{margin:2px 0}.tdwx{display:block;font-size:14px;margin:4px 0}.tdc .ok{color:light-dark(#2d6a3a,#9fe08f);font-weight:700}.tdc .no{color:var(--soft)}
-.tda{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}.tda a.vlp-btn{text-decoration:none}
+.tdy{border:2px solid #eab04a;border-radius:14px;padding:12px 14px;margin:0 0 16px;background:var(--card)}.tdy-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13.5px}.tdy-k{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#d99a1c}
+.tdy h3{margin:6px 0 4px}.tdy-dr,.tdy-m,.tdy-c{font-size:14px;margin:4px 0}.tdy-l{margin:6px 0;padding-left:18px;font-size:14px}.tdy-l li{margin:2px 0}.tdy-wx{display:block;font-size:14px;margin:4px 0}.tdy-c .ok{color:light-dark(#2d6a3a,#9fe08f);font-weight:700}.tdy-c .no{color:var(--soft)}
+.tdy-sv{font-size:13.5px;margin:4px 0}.svcl{font-size:13.5px}
+.tdy-a{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}.tdy-a a.vlp-btn{text-decoration:none}
 .vlsb{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .vlsrch{position:fixed;inset:0;z-index:9000;background:rgba(10,14,12,.55);display:flex;justify-content:center;align-items:flex-start;padding:8vh 12px 12px}.vlsi{position:relative;width:min(640px,100%);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
 .vlsi input{width:100%;font-size:17px;padding:10px 40px 10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit}.vlsi .x{position:absolute;top:18px;right:20px;border:0;background:none;font-size:22px;cursor:pointer;color:inherit}
@@ -2326,8 +2327,8 @@ function pkRuns(p, it) {
   it.days.forEach((d, di) => {
     const drive = isDriveDay(p, it, di), g = p.legs[d.stop], home = d.stop === p.legs.length - 1;
     if (!cur) cur = { start: di, where: 'at home before you leave', town: START.home ? 'home' : START.name, days: [] };
-    else if (drive && !home && di - cur.start >= hold - 1) { runs.push(cur); cur = { start: di, where: `on the drive to ${g.to}`, town: g.to.split(' / ').pop(), days: [] }; }
-    else if (!home && di - cur.start >= hold + 1) { runs.push(cur); cur = { start: di, where: `a town run near ${g.to}`, town: g.to.split(' / ').pop(), days: [] }; }
+    else if (drive && !home && di - cur.start >= hold - 1) { runs.push(cur); cur = { start: di, where: `on the drive to ${g.to}`, town: g.to.split(' / ').pop(), stop: g.to, days: [] }; }
+    else if (!home && di - cur.start >= hold + 1) { runs.push(cur); cur = { start: di, where: `a town run near ${g.to}`, town: g.to.split(' / ').pop(), stop: g.to, days: [] }; }
     cur.days.push(di);
   });
   if (cur) runs.push(cur);
@@ -2464,7 +2465,7 @@ function drawPack() {
   h += `<section class="pksec"><h3>Food: what to cook and what to buy</h3><p class="soft">Meals set to Cook in the itinerary, grouped into shopping runs your ${kitHas('fridge') ? 'fridge' : 'cooler'} can carry (about ${shop.hold} days of cold food). Amounts are for ${KS.adults} adult${KS.adults > 1 ? 's' : ''}${KS.kids ? ` and ${KS.kids} kid${KS.kids > 1 ? 's' : ''}` : ''}.</p>${nCook ? `<p><button type="button" class="vlp-btn" data-pkauto>Fill in ${nCook} open meal${nCook > 1 ? 's' : ''} with recipes${KS.set ? ' my kit can make' : ''}</button></p>` : ''}`;
   shop.runs.forEach((run, ri) => {
     const ing = Object.values(run.ing).sort((a, b) => (a.keep === b.keep ? 0 : a.keep === 'c' ? -1 : 1) || a.name.localeCompare(b.name));
-    h += `<div class="pkrun"><div class="pkrh"><b>Shopping run ${ri + 1}</b> · ${esc(run.where)} <span class="soft">· days ${run.days[0] + 1}–${run.days[run.days.length - 1] + 1}</span>${ri ? ` <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('grocery store near ' + run.town)}" target="_blank" rel="noopener">Groceries near ${esc(run.town)} ↗</a>` : ''}</div><div class="pkrb"><div class="pkmeals">`;
+    h += `<div class="pkrun"><div class="pkrh"><b>Shopping run ${ri + 1}</b> · ${esc(run.where)} <span class="soft">· days ${run.days[0] + 1}–${run.days[run.days.length - 1] + 1}</span>${ri ? (gx => gx ? ` <a href="https://www.google.com/maps/search/?api=1&query=${gx[1]},${gx[2]}" target="_blank" rel="noopener">${esc(gx[0] || 'Supermarket')}, ${gx[3]} mi from camp ↗</a>` : ` <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('grocery store near ' + run.town)}" target="_blank" rel="noopener">Groceries near ${esc(run.town)} ↗</a>`)(run.stop && window.VLSvcRec && (window.VLSvcRec(run.stop) || {}).g ? window.VLSvcRec(run.stop).g[0] : null) : ''}</div><div class="pkrb"><div class="pkmeals">`;
     run.days.forEach(di => { const d = it.days[di], home = d.stop === p.legs.length - 1;
       h += `<div class="pkday"><span class="pkdn">Day ${di + 1}</span>${MEALS.map(([m, name]) => { const x = mealGet(p, it, di, m), fixed = (di === 0 && m === 'b') || (home && m === 'd');
         return `<div class="pkm"><span class="pkmn">${name}</span>${fixed ? '<span class="soft">at home</span>' : x.m === 'cook' ? recOpts(di, m, x) : `<span class="soft">eating out${x.pick ? ': ' + esc(x.pick.split(' · ')[0]) : ''}</span>`}${fixed ? '' : `<button type="button" class="lnk pksw" data-pksw="${di}|${m}|${x.m === 'cook' ? 'out' : 'cook'}">${x.m === 'cook' ? 'eat out' : 'cook'}</button>`}</div>`; }).join('')}</div>`; });
@@ -2618,16 +2619,17 @@ function todayHtml() {
   const ll = (p.stopsLL || (p.stopsXY || []).map(s => unxy(s.xy || s)))[L], day = addDays(TD.from, di), b = bkGet(p, L);
   const fk = ll ? ll.map(v => v.toFixed(2)).join(',') : '', fc = TODAYFC[fk], fi = fc && fc.daily ? fc.daily.time.indexOf(day) : -1;
   if (ll && !fc && !home) forecast(ll).then(j => { TODAYFC[fk] = j || { daily: null }; if (view === 'home') drawHome(); });
-  const wx = fi >= 0 ? `<span class="tdwx"><b>${Math.round(fc.daily.temperature_2m_max[fi])}° / ${Math.round(fc.daily.temperature_2m_min[fi])}°F</b>${fc.daily.precipitation_probability_max[fi] >= 20 ? ` · ${fc.daily.precipitation_probability_max[fi]}% chance of rain` : ''} <span class="soft">forecast for ${esc(g.to.split(' / ')[0])}</span></span>` : '';
+  const wx = fi >= 0 ? `<span class="tdy-wx"><b>${Math.round(fc.daily.temperature_2m_max[fi])}° / ${Math.round(fc.daily.temperature_2m_min[fi])}°F</b>${fc.daily.precipitation_probability_max[fi] >= 20 ? ` · ${fc.daily.precipitation_probability_max[fi]}% chance of rain` : ''} <span class="soft">forecast for ${esc(g.to.split(' / ')[0])}</span></span>` : '';
   const items = d.items.filter(x => x.kind !== 'leave').slice(0, 7).map(x => `<li>${x.time ? `<b>${esc(to12(x.time))}</b> ` : ''}${esc(x.text.length > 110 ? x.text.slice(0, 108) + '…' : x.text)}</li>`).join('');
   const meals = MEALS.map(([m, name]) => { const x = mealGet(p, it, di, m), r = RC.find(y => y.id === x.rec); return `${name}: ${x.m === 'cook' ? (r ? esc(r.n) : 'cook') : 'out' + (x.pick ? ' at ' + esc(x.pick.split(' · ')[0]) : '')}`; }).join(' · ');
   const dir = ll && !home ? `https://www.google.com/maps/dir/?api=1&destination=${ll[1]},${ll[0]}&travelmode=driving` : '';
   const head = di0 < 0 ? `Your trip starts in ${-di0} day${di0 === -1 ? '' : 's'}: here's day 1` : `Today · Day ${di + 1} of ${it.days.length}`;
-  return `<section class="tdcard" aria-label="Today on your trip"><div class="tdh"><span class="tdk">${esc(head)}</span><b>${esc(p.name)}</b><span class="soft">${esc(fmtShort(day))}</span></div>
-    <h3>${esc(d.title)}</h3>${d._t ? `<p class="tddr">Leave ${esc(to12(d._t.leave))} · about ${esc(durTxt(d._t.drive))} driving · arrive around <b>${esc(to12(d._t.arrive))}</b>${d._t.breaks && d._t.breaks.length ? ` · stretch breaks ${esc(d._t.breaks.join(', '))}` : ''}</p>` : ''}
-    ${rigHtml(p, L)}${wx}<ul class="tdl">${items}</ul><p class="tdm">${meals}</p>
-    ${home ? '' : `<p class="tdc">Tonight: <b>${esc(String(g.camp || g.to).split(' · ')[0])}</b>${b.on ? ` · <span class="ok">booked${b.site ? ', site ' + esc(b.site) : ''}${b.conf ? ', #' + esc(b.conf) : ''}${b.cin ? ', check in ' + esc(to12(b.cin)) : ''}</span>` : ' · <span class="no">not marked booked</span>'}</p>`}
-    <div class="tda">${dir ? `<a class="vlp-btn" href="${dir}" target="_blank" rel="noopener">Directions to camp ↗</a>` : ''}<button type="button" class="lnk" data-homego="itin">Full itinerary</button><button type="button" class="lnk" data-homego="pack">Packing and food</button></div></section>`;
+  return `<section class="tdy" aria-label="Today on your trip"><div class="tdy-h"><span class="tdy-k">${esc(head)}</span><b>${esc(p.name)}</b><span class="soft">${esc(fmtShort(day))}</span></div>
+    <h3>${esc(d.title)}</h3>${d._t ? `<p class="tdy-dr">Leave ${esc(to12(d._t.leave))} · about ${esc(durTxt(d._t.drive))} driving · arrive around <b>${esc(to12(d._t.arrive))}</b>${d._t.breaks && d._t.breaks.length ? ` · stretch breaks ${esc(d._t.breaks.join(', '))}` : ''}</p>` : ''}
+    ${rigHtml(p, L)}${wx}<ul class="tdy-l">${items}</ul><p class="tdy-m">${meals}</p>
+    ${home ? '' : `<p class="tdy-c">Tonight: <b>${esc(String(g.camp || g.to).split(' · ')[0])}</b>${b.on ? ` · <span class="ok">booked${b.site ? ', site ' + esc(b.site) : ''}${b.conf ? ', #' + esc(b.conf) : ''}${b.cin ? ', check in ' + esc(to12(b.cin)) : ''}</span>` : ' · <span class="no">not marked booked</span>'}</p>`}
+    ${home ? '' : (sl => sl ? `<p class="tdy-sv">Near camp: ${sl}</p>` : '')(svcLine(g.to))}
+    <div class="tdy-a">${dir ? `<a class="vlp-btn" href="${dir}" target="_blank" rel="noopener">Directions to camp ↗</a>` : ''}<button type="button" class="lnk" data-homego="itin">Full itinerary</button><button type="button" class="lnk" data-homego="pack">Packing and food</button></div></section>`;
 }
 window.VLTodayHtml = todayHtml;
 // site-wide search: trips, campgrounds, hikes and (on the site) every US campground
@@ -2659,6 +2661,14 @@ function srchOpen() {
 (() => { const tabs = document.getElementById('views'); if (!tabs || document.getElementById('vlSrchBtn')) return; const b = document.createElement('button'); b.id = 'vlSrchBtn'; b.type = 'button'; b.className = 'vlsb'; b.setAttribute('aria-label', 'Search'); b.title = 'Search ( / )'; b.textContent = '🔍 Search'; tabs.appendChild(b); b.addEventListener('click', e => { e.stopPropagation(); srchOpen(); });
   document.addEventListener('keydown', e => { if (e.key === '/' && !/input|textarea|select/i.test((e.target.tagName || '')) && !e.target.isContentEditable) { e.preventDefault(); srchOpen(); } }); })();
 
+// services near each camp (site only: data/services.json, refreshed monthly from OpenStreetMap by .github/workflows/services.yml)
+let SVC = null, SVCp = null;
+const SVCN = { d: 'Dump station', w: 'Water fill', p: 'Propane', l: 'Laundry', s: 'Showers', g: 'Groceries' };
+function svcLoad() { if (SVC || SVCp || !/^https?:$/.test(location.protocol) || !document.querySelector('link[rel=manifest]')) return; SVCp = fetch('data/services.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { SVC = j || {}; if (window.VL && VL.redraw) VL.redraw(); if (view === 'home') drawHome(); if (view === 'pack' && window.VLDrawPack) VLDrawPack(); }).catch(() => { SVC = {}; }); }
+const svcRec = stop => { svcLoad(); return SVC && SVC[stop] || null; };
+function svcLine(stop) { const r = svcRec(stop); if (!r) return ''; return Object.keys(SVCN).filter(k => r[k] && r[k].length).map(k => { const x = r[k][0]; return `<a href="https://www.google.com/maps/search/?api=1&query=${x[1]},${x[2]}" target="_blank" rel="noopener">${SVCN[k]}</a> ${x[3]} mi${x[0] ? ` <span class="soft">(${esc(x[0])}${x[4] ? ', ' + esc(x[4]) : ''})</span>` : ''}`; }).join(' · '); }
+window.VLSvcLine = svcLine; window.VLSvcRec = svcRec;
+{ const _VLA = window.VLAlong; window.VLAlong = (p, L) => { const base = _VLA(p, L), home = L === p.legs.length - 1, sv = home ? '' : svcLine(p.legs[L].to); return base + (sv ? `<dt>Near camp</dt><dd class="svcl">${sv}</dd>` : ''); }; }
 window.VLBookRec = bkGet;
 window.VLCostHtml = costHtml;
 window.VLDayExtra = (p, it, di) => { const d = it.days[di], drive = isDriveDay(p, it, di), home = d.stop === p.legs.length - 1; return (drive ? rigHtml(p, d.stop) : '') + (drive && !home ? bkHtml(p, d.stop) : '') + jrHtml(p, di); };
