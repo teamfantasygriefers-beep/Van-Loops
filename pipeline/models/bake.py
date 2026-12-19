@@ -34,21 +34,10 @@ x, y, z = -P[:, 0], P[:, 1], -P[:, 2]
 nx, ny, nz = -N[:, 0], N[:, 1], -N[:, 2]
 L = VS['L']; s = L / (x.max() - x.min())
 xu = (x - x.min()) * s; h = (y - y.min()) * s; zi = z * s
-# wheels: find the model's tyre contact patches and move them onto the real wheelbase, keeping the wheels round
-low = h < 3
-def centres(sel):
-    xs = np.sort(xu[sel]); cl = [[xs[0]]]
-    for v in xs[1:]:
-        (cl.append([v]) if v - cl[-1][-1] > 8 else cl[-1].append(v))
-    return [float(np.mean(c)) for c in cl if len(c) > 5]
-mc = centres(low)
-m0, m1 = mc[0], mc[-1]; w0, w1 = VS['wheels']; R = VS['tire'] + 2
-xs_ = [0, m0 - R, m0 + R, m1 - R, m1 + R, L]; xt_ = [0, w0 - R, w0 + R, w1 - R, w1 + R, L]
-xi = np.interp(xu, xs_, xt_)
-belt = VS['belt']; hmax = h.max(); roof0 = min(VS['roofs'].values())
-f = (roof0 - belt) / (hmax - belt)
-hs = np.where(h <= belt, h, belt + (h - belt) * f)          # height in the app's base-roof frame
-print(f'{key}: model wheels {m0:.1f}/{m1:.1f} -> {w0}/{w1}; model height {hmax:.1f} in -> roof {roof0}')
+# panels.py has already fitted the body to the measured outline, so these are real inches; the frame the "fix" boxes were read in comes along
+xi, hs = xu, h; m0, m1 = VS['wheels']; hmax = h.max(); roof0 = max(VS['roofs'].values()); belt = VS['belt']
+OLD = np.fromfile(pre + '_old.bin', np.float32).reshape(-1, 2).astype(np.float64)
+print(f'{key}: roof {hmax:.1f} in')
 
 # rasterise: every texel gets its interpolated position and normal
 def raster(tri_uv, H, W):
@@ -85,6 +74,7 @@ else: tri_of, bary = raster(UV[I], H, W)
 got = tri_of >= 0
 T = I[tri_of[got]]; B = bary[got]
 def interp(arr): return (arr[T[:, 0]] * B[:, 0:1].T[0] + arr[T[:, 1]] * B[:, 1:2].T[0] + arr[T[:, 2]] * B[:, 2:3].T[0])
+OX = interp(OLD[:, 0]); OH = interp(OLD[:, 1])
 X = interp(xi); Hh = interp(hs); Hm = interp(h); Z = interp(zi)
 NX = interp(nx); NY = interp(ny); NZ = interp(nz); nl = np.sqrt(NX ** 2 + NY ** 2 + NZ ** 2) + 1e-9; NX /= nl; NY /= nl; NZ /= nl
 
@@ -94,19 +84,22 @@ glass = np.zeros(len(col), bool); paint_force = np.zeros(len(col), bool)
 # 0. paint that is merely shaded grey in the texture: lift to clean white (first, so the steps below can override it)
 lift = (S_ < .08) & (L_ > .82); col[lift] = PAINT
 
-hw_ = np.percentile(np.abs(Z[(np.abs(NZ) > .8) & (Hh > 30) & (Hh < 70) & (X < VS['fix']['bp'])]), 99)   # body half-width behind the cab
+hw_ = np.percentile(np.abs(Z[(np.abs(NZ) > .8) & (Hh > 30) & (Hh < 70) & (X < VS['seams']['bpillar'])]), 99)   # body half-width behind the cab
 side = ((np.abs(NZ) > .6) & (NZ * Z > 0)) | ((np.abs(Z) > hw_ - 5) & (NZ * Z > -.2) & (np.abs(NX) < .8) & (NY < .8))
 rear = (NX < -.6) & (X < 22)
 roof = (NY > .6) & (Hm > hmax - 10)
 under = (NY < -.5) & (Hm < 30) & ~((np.abs(Z) > hw_ - 4) & (NY > -.85))
-bp = VS['fix']['bp']; sl = VS['seams']['slider']; tr = VS['seams']['track']; top_m = hmax - 2.5
+bp = VS['seams']['bpillar']; sl = VS['seams']['slider']; tr = VS['seams']['track']; top_m = hmax - 2.5
 # keep the wheel arches and lips as they are
 arch = np.zeros(len(col), bool)
-for w in VS['wheels']: arch |= np.hypot(X - w, Hh - VS['tire']) < VS['arch'] + 4
+for w in VS['wheels']: arch |= np.hypot(X - w, Hh - VS['tire']) < VS['arch'] + 3
 # 1. side panels behind the cab: plain paint (removes Meshy's invented windows, doors and handles)
-wipe = side & (X < bp - 1.2) & (X > 1.5) & (Hh > 27) & (Hm < top_m) & ~arch & ((S_ < .2) | (X > 10))
-for a, b, lo, hi in VS['fix'].get('side', []): wipe |= side & (X > a) & (X < b) & (Hh > lo) & (Hh < hi) & ~arch    # cladding we don't want
+wipe = side & (X < bp - 1.2) & (X > 1.5) & (Hh > VS['rocker'] + 6) & (Hm < top_m) & ~arch & ((S_ < .2) | (X > 10))
+for a, b, lo, hi in VS['fix'].get('side', []): wipe |= side & (OX > a) & (OX < b) & (OH > lo) & (OH < hi) & ~arch    # cladding we don't want
 col[wipe] = PAINT; paint_force |= wipe
+if key != 'transit':      # bits of dark wheel liner that stick out past the real arch (the Transit has black arch trim there)
+    for w in VS['wheels']:
+        r_ = np.hypot(X - w, Hh - VS['tire']); m = (np.abs(Z) > hw_ - 7) & (r_ > VS['arch'] + 1) & (r_ < VS['arch'] + 10) & (Hh > VS['rocker'] + 1) & (Hh < 32) & (X > VS['wheels'][0] - VS['arch'] - 7) & (X < VS['wheels'][1]); col[m] = PAINT; paint_force |= m
 # 2. measured seams and handles
 FX = VS['fix']; seam = np.zeros(len(col), np.float32)
 def soft(d, w, sel):
@@ -119,7 +112,7 @@ pas = side & (Z > 0)
 soft(np.abs(X - sl), .4, pas & (Hh > lowr))
 soft(np.abs(Hh - tr[2]), .5, pas & (X > tr[0]) & (X < sl))
 for (h0, h1) in [(bp - 13, bp - 5)]:
-    soft(np.maximum(np.abs(X - (h0 + h1) / 2) - (h1 - h0) / 2, np.abs(Hh - FX['handleY']) - .8), 0, pas)
+    soft(np.maximum(np.abs(X - (h0 + h1) / 2) - (h1 - h0) / 2, np.abs(Hh - 45) - .8), 0, pas)
 if VS.get('strip'):
     a, b, lo, hi = VS['strip']; soft(np.abs(Hh - (lo + hi) / 2), (hi - lo) / 2, side & (X > a) & (X < b) & ~arch)
 # 3. rear doors: two glass panes with a centre seam; grey blotches around them become paint
@@ -127,27 +120,28 @@ hw = np.abs(Z[side & (np.abs(Hh - 60) < 4)]).max() if (side & (np.abs(Hh - 60) <
 rt = min(roof0 - 6, 78); rz = hw - 8
 rg = rear & (Hh > 52) & (Hh < rt) & (np.abs(Z) > 2.5) & (np.abs(Z) < rz)
 col[rg] = GLASS; glass |= rg
-rb = rear & ~rg & (Hh > 40) & (Hm < top_m) & (S_ < .15) & (L_ > .4)
+rb = rear & ~rg & (OH > 40) & (Hm < top_m) & (S_ < .15) & (L_ > .4)
 col[rb] = PAINT; paint_force |= rb
-soft(np.abs(Z), .4, rear & (Hh > 27))
+soft(np.abs(Z), .4, rear & (OH > 27))
 # 4. roof blotches -> paint, underside -> dark
 rf = roof & (S_ < .15) & (L_ > .4); col[rf] = PAINT; paint_force |= rf
 col[under] = DARK
 # cab glass: one clean dark tint, without the reflections and faces Meshy painted into it
-cg = (col.mean(1) < .42) & (S_ < .12) & ~under & (((NX > .2) & (NY > .1) & (Hh > belt + 5) & (np.abs(Z) < hw_ - 2) & (X > bp + 8)) | ((X > bp + 1) & (Hh > belt + 2) & side & (np.abs(Z) < hw_ + .6)))
+cg = (col.mean(1) < .42) & (S_ < .12) & ~under & (((NX > .2) & (NY > .1) & (OH > belt + 5) & (np.abs(Z) < hw_ - 2) & (X > bp + 8)) | ((X > bp + 1) & (OH > belt + 2) & side & (np.abs(Z) < hw_ + .6)))
 if 'wsTop' in FX:      # windshield top edge, straight across where the antenna stood
-    m = (np.abs(Z) < 12) & (NX > .2) & (X > 160) & (Hh > FX['wsTop'] - 8) & (Hh < FX['wsTop'] + 14); t = m & (Hh >= FX['wsTop']); col[t] = PAINT; paint_force |= t; cg = (cg | (m & (Hh < FX['wsTop']))) & ~t
+    m = (np.abs(Z) < 24) & (NX > .2) & (OX > 160) & (OH > FX['wsTop'] - 8) & (OH < FX['wsTop'] + 14); t = m & (OH >= FX['wsTop']); col[t] = PAINT; paint_force |= t; cg = (cg | (m & (OH < FX['wsTop']))) & ~t
 col[cg] = GLASS; glass |= cg
 # 5. boxes measured on the flat views (vspec "fix"): smears back to paint, badges off, blank plate, headlamps kept as lamps
 keep = np.zeros(len(col), bool)
 def boxes(k):
     m = np.zeros(len(col), bool)
-    for end, z0, z1, h0, h1 in FX[k]: m |= ((NX > .2) & (X > 190) & (Z > z0) & (Z < z1) if end == 'front' else ((NX < -.3) | ((NY > .2) & (X < 14))) & (X < 22) & (-Z > z0) & (-Z < z1)) & (Hh > h0) & (Hh < h1)
+    for end, z0, z1, h0, h1 in FX[k]: m |= ((NX > .2) & (X > 190) & (Z > z0) & (Z < z1) if end == 'front' else ((NX < -.3) | ((NY > .2) & (X < 14))) & (X < 22) & (-Z > z0) & (-Z < z1)) & (OH > h0) & (OH < h1)
     return m
 m = boxes('paint'); col[m] = PAINT; paint_force |= m
+m = (OX > FX['lamp'][0] - 3) & (L_ > .3) & (NX > -.3) & (((OH >= FX['lamp'][2] - .5) & (OH < FX['lamp'][2] + 5) & (S_ < .12)) | ((OH > 34) & (OH < FX['lamp'][1]) & (key == 'transit') & (np.abs(Z) > 16))); col[m] = PAINT; paint_force |= m    # smears round the headlamps
 m = boxes('dark') & ~paint_force & (L_ < .97); col[m] = np.array([.05, .052, .056]); keep |= m
 m = boxes('plate'); col[m] = np.array([.78, .79, .8]); keep |= m; paint_force &= ~m
-lx, l0, l1, lz = FX['lamp']; m = (X > lx) & (Hh > l0) & (Hh < l1) & (np.abs(Z) > lz) & (L_ < .9) & (L_ > .2) & (NX > -.2) & ~paint_force; keep |= m; lamp = m
+lx, l0, l1, lz = FX['lamp']; m = (OX > lx) & (OH > l0) & (OH < l1) & (np.abs(Z) > lz) & (L_ < .9) & (L_ > .2) & (NX > -.2) & ~paint_force; keep |= m; lamp = m
 
 Lf = col.mean(1); Sf = col.max(1) - col.min(1)
 paintm = ((Lf > .68) & (Sf < .12) & ~glass & ~under & ~keep).astype(np.float32); paintm = np.maximum(paintm, paint_force.astype(np.float32))

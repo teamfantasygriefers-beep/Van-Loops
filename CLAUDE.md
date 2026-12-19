@@ -24,7 +24,7 @@ drives ≤ ~6–7 h, ≥ 2 nights per stop, kid-friendly hikes, vegetarian-frien
 - `tools/`: scripts the workflows and the daily forum refresh use (keep `tools/preview_snippet.html`,
   `tools/views_snippet.html`, `tools/build_page.py`, `tools/inject.py` in step with `pipeline/`).
 - `supabase/`: SQL for accounts, alerts, passport leaderboard, push (already run by the owner).
-- `pipeline/models/`: the Meshy van-model cleanup (three vans done; gear fit and other rigs to do). Read `pipeline/models/README.md`.
+- `pipeline/models/`: the Meshy van-model cleanup (three vans and their gear done; other rigs to do). Read `pipeline/models/README.md`.
 
 ## Build, test, ship
 On the owner's Windows PC: use Git Bash with `pipeline/.venv/Scripts` first on PATH (it has `python3`) and `PYTHONUTF8=1`.

@@ -12,6 +12,7 @@ import sys, json, os
 import numpy as np
 from scipy import ndimage
 import xatlas
+import shape
 pre, key = sys.argv[1:3]
 VS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vspec.json')))[key]
 rd = lambda n, t, k: np.fromfile(f'{pre}_{n}.bin', t).reshape(-1, k)
@@ -45,7 +46,7 @@ s = VS['L'] / np.ptp(P[:, 0]); x0, y0 = (-P[:, 0]).min(), P[:, 1].min()
 X = (-P[:, 0] - x0) * s; Hh = (P[:, 1] - y0) * s; Z = -P[:, 2] * s
 n = np.stack([-N[:, 0], N[:, 1], -N[:, 2]], 1); hmax = Hh.max(); sg = np.sign(Z); az = np.abs(Z)
 xs = np.sort(X[Hh < 3]); cl = np.split(xs, np.where(np.diff(xs) > 8)[0] + 1); mc = [c.mean() for c in cl if len(c) > 5]; m0, m1 = mc[0], mc[-1]
-w0, w1 = VS['wheels']; bp = np.interp(VS['fix']['bp'], [w0, w1], [m0, m1])      # B-pillar in model inches
+w0, w1 = VS['wheels']
 if 'antenna' in VS['fix']:      # take the roof antenna off: it isn't part of the body height
     a, b = VS['fix']['antenna']; nb = (np.abs(Z) > 6) & (np.abs(Z) < 16) & (X > a - 8) & (X < b + 8) & (n[:, 1] > .2) & (Hh > 60)
     g = np.arange(a - 6, b + 6, 2.); lv = np.array([np.median(Hh[nb & (np.abs(X - q) < 4)]) if (nb & (np.abs(X - q) < 4)).any() else np.nan for q in g]); ok = ~np.isnan(lv)
@@ -54,6 +55,10 @@ if 'antenna' in VS['fix']:      # take the roof antenna off: it isn't part of th
     sk = (np.abs(Z) < 5) & (X > a) & (X < b) & (Hh > line - 2.5); Hh[sk] = line[sk]          # its foot goes flush with the skin around it
     sl_ = np.gradient(np.interp(g, g[ok], lv[ok]), g); gn = np.stack([-np.interp(X, g, sl_), np.ones_like(X), np.zeros_like(X)], 1); n[sk] = (gn / np.linalg.norm(gn, axis=1, keepdims=True))[sk]
     hmax = Hh[np.unique(I)].max(); print('antenna: dropped', gone.sum(), 'faces; roof now', round(hmax, 1))
+# remember where each point was in the frame the vspec "fix" boxes were read in (wheels moved, height squashed to the base roof)
+R_ = VS['tire'] + 2; OX = np.interp(X, [0, m0 - R_, m0 + R_, m1 - R_, m1 + R_, VS['L']], [0, w0 - R_, w0 + R_, w1 - R_, w1 + R_, VS['L']])
+OH = np.where(Hh <= VS['belt'], Hh, VS['belt'] + (Hh - VS['belt']) * (min(VS['roofs'].values()) - VS['belt']) / (hmax - VS['belt']))
+X, Hh, Z, n, wheel = shape.fit(X, Hh, Z, n, key, m0, m1, VS['fix']); m0, m1 = w0, w1; bp = VS['seams']['bpillar']; hmax = Hh[np.unique(I)].max(); print('fitted to the measured outline; roof', round(hmax, 1))
 ramp = lambda v, a, b: np.clip((v - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((v - a) / (b - a), 0, 1))
 
 def profile(t, v, w, lo, hi, sig):
@@ -77,9 +82,9 @@ def apply(sel, w, axis, new, grad):
     n[sel] = (n * (1 - w[:, None]) + g * w[:, None])[sel]; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
     print(f'  {sel.sum()} vertices, moved median {np.median(d):.2f} in, 95% {np.percentile(d, 95):.2f} in')
 
-arch = np.min([np.hypot(X - m, Hh - VS['tire']) for m in (m0, m1)], 0) - VS['arch']
+arch = np.min([np.hypot(X - m, Hh - VS['tire']) for m in (m0, m1)], 0) - VS['arch']; arch[wheel] = -9
 # sides
-hlo, hhi = 20., hmax - 5
+hlo, hhi = 15., hmax - 5
 fit = (n[:, 2] * sg > .8) & (X > 4) & (X < bp - 2) & (Hh > hlo - 3) & (Hh < hhi + 1) & (arch > 7)
 rough = separable(Hh[fit], X[fit], az[fit], (hlo - 4, hhi + 2), (0, bp), 2.5, 25, .5)
 out = fit & (az > rough(Hh, X) - 2)                                   # skin only, not an inner layer
@@ -97,6 +102,7 @@ w = ramp(zr - az, 0, 5) * ramp(X, 4, 10) * ramp(xf - X, 0, 10)
 gr = np.stack([-(G(az, X + e) - G(az, X - e)), np.ones_like(X), -sg * (G(az + e, X) - G(np.abs(az - e), X))], 1)
 print('roof'); apply(sel, w, 'h', G(az, X), gr)
 
+X[(X < 0)] = 0; X[X > VS['L']] = VS['L']
 P = np.stack([-(X / s + x0), Hh / s + y0, -Z / s], 1).astype(np.float32); N = np.stack([-n[:, 0], n[:, 1], -n[:, 2]], 1).astype(np.float32)
 # re-unwrap; faces keep their order, so the old UVs stay addressable per corner
 used, I = np.unique(I, return_inverse=True); I = I.reshape(-1, 3); P, N = P[used], N[used]
@@ -108,4 +114,5 @@ lo, hi = 20.0, 4000.0; best = None                                    # largest 
 at.generate(co, po)
 print('atlas', at.width, at.height, 'pages', at.atlas_count, 'charts', at.chart_count, 'use', round(float(np.mean(at.utilization)), 2))
 vm, idx, uv = at[0]
+np.c_[OX, OH][used][first][vm].astype(np.float32).tofile(pre + '_old.bin')
 CU.astype(np.float32).tofile(pre + '_ouv.bin'); P[first][vm].tofile(pre + '_pos.bin'); N[first][vm].tofile(pre + '_nrm.bin'); uv.astype(np.float32).tofile(pre + '_uv.bin'); idx.astype(np.uint32).tofile(pre + '_idx.bin')

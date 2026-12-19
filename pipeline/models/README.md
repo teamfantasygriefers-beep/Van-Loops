@@ -25,6 +25,9 @@ procedurally from measured outlines (`MSPEC`, `VSPEC`, `CAMPER`, `TEAR` in previ
 
 ## The cleanup (`finish.sh <src.s.glb> <base> <work prefix> <out.glb>`)
 1. `smooth.mjs`: light feature-preserving smoothing, crease-aware normals, normal map dropped.
+2. `shape.py` (called by panels.py): warps the body onto the measured outline (VSPEC) at the tallest roof: sill, window line,
+   window top, roof, wheels, B-pillar. The app lowers the part above the windows for shorter roofs and scales the wheels.
+   The `fix` boxes in vspec.json are in the older squashed frame; panels.py passes those coordinates along (`_old.bin`).
 2. `dump.mjs` + `panels.py`: splits long edges on the big panels, takes the roof antenna off, snaps the side panels behind
    the cab and the roof to a fitted smooth surface (Meshy's dents and invented recesses go), then re-unwraps with xatlas
    (wide gutters, so no light seam lines).
@@ -40,12 +43,12 @@ Change the file prefix (`GLBURL` in preview_snippet) whenever the texture format
 
 ## State (Dec 19 2026)
 Transit, Sprinter and ProMaster are cleaned and in the app: `rigPaint` (clear coat, stripes and cargo windows in the
-shader), `rigEnv` (soft sky reflections), `GLBFIT` (model wheel centres and window places), wheels moved to the real wheelbase.
+shader), `rigEnv` (soft sky reflections), `GLBFIT` (glass heights, rim brightness), `rigTop` (roof outline). Roof gear and the
+awning take their width from the body (`glbHalf`); stock/all-terrain/lifted changes tyre size, ride height and rim colour.
 The map layer recovers the eye position from MapLibre's matrix; glossy paint goes white without it.
 
 Still to do:
-- Then: the accessories (rack, roof tent, solar, ladder, awning, bikes, kayak, spare, pop-top) must sit on the
-  model's real roof/body; and the six other rig types one at a time (SUV ≈ 4Runner, roof-tent truck ≈ Tacoma
+- the six other rig types one at a time (SUV ≈ 4Runner, roof-tent truck ≈ Tacoma
   Double Cab, truck camper ≈ F-250 crew long bed + slide-in camper, teardrop ≈ RAV4 + nuCamp TAG, Class B,
   Class C ≈ Winnebago View 24D). Plan: Meshy text-to-image reference (brand-free) → multi-image/image-to-3d
   (meshy-7) → same cleanup. Ask the owner before spending credits beyond what they approved.

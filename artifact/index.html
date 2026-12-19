@@ -4437,8 +4437,11 @@ const LIB3 = (window.LOOPS_LIB || 'lib/') + 'rig3d-three.js';
 let T3p = null;
 // van bodies modelled from a text description with Meshy, slimmed for the web (lib/rigs/*.glb); the drawn bodies stay as the fallback
 const RIGGLB = {}, GLBURL = { transit: 'rigs/van2_transit.glb', sprinter: 'rigs/van2_sprinter.glb', promaster: 'rigs/van2_promaster.glb' }, GLBP = {};
-// each body as modelled, in inches: wheel centres, and where the cargo-side glass goes (rear pane, sliding-door pane, bottom, top; heights for the lowest roof)
-const GLBFIT = { transit: { w: [51.4, 196.8], glass: [[15, 77], [87, 141]], gy: [56.5, 70.5] }, sprinter: { w: [55.3, 200], glass: [[14, 71.5], [81, 146.5]], gy: [57, 77] }, promaster: { w: [64.7, 203.2], glass: [[12, 89], [98, 146]], gy: [54, 74.5] } };
+// the bodies are already fitted to the measured outline (tallest roof, real inches); here: cargo-glass bottom and top, and how much to brighten the modelled rims
+const GLBFIT = { transit: { gy: [56, 75], rim: 3.2 }, sprinter: { gy: [53, 78], rim: 1.7 }, promaster: { gy: [52.5, 75], rim: 2.4 } };
+const RIMC = { stock: '#b9bec2', at: '#2b2e31', lifted: '#a5793f' };
+// height of the measured outline at x inches, for one of the roofs (the same rule as top_line in models/shape.py)
+function rigTop(S, roof) { const p = [...S.roofs[roof], ...S.ws, ...S.front.slice(0, 5)].sort((a, b) => a[0] - b[0]); return x => { x = Math.max(12, Math.min(226, x)); let i = 1; while (i < p.length - 1 && p[i][0] < x) i++; const [a, b] = [p[i - 1], p[i]], t = b[0] - a[0] ? Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0]))) : 0; return a[1] + (b[1] - a[1]) * t; }; }
 // soft outdoor reflections for the paint and glass: bright haze at the horizon, blue above, dark ground (none on an older cached 3D library)
 function rigEnv(T, renderer) {
   if (!T.PMREMGenerator || !T.MeshPhysicalMaterial) return null;
@@ -4450,20 +4453,21 @@ function rigEnv(T, renderer) {
 }
 // rig paint: the model's texture holds everything but the paint; its mask says where the paint goes (B), how rough (G) and where clear coat is (R).
 // Stripes and the cargo windows are worked out per pixel from the position on the body.
-function rigPaint(T, src, bands, glass) {
+function rigPaint(T, src, bands, glass, wheel, rim) {
   const maps = { map: src.map, roughnessMap: src.roughnessMap, roughness: 1, metalness: 0 };
   const mt = T.MeshPhysicalMaterial ? new T.MeshPhysicalMaterial(Object.assign(maps, { clearcoatMap: src.roughnessMap, clearcoat: 1, clearcoatRoughness: .06 })) : new T.MeshStandardMaterial(maps);
   const bl = bands.slice(0, 5); while (bl.length < 5) bl.push(bl[bl.length - 1]);
   const gl = glass.slice(0, 2); while (gl.length < 2) gl.push([0, 0, 0, 0]);
   mt.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, { uBandY: { value: bl.map(b => b[1]) }, uBandC: { value: bl.map(b => new T.Color(b[2])) }, uGlass: { value: gl.map(([a, b, c, d]) => new T.Quaternion((a + b) / 2, (c + d) / 2, (b - a) / 2, (d - c) / 2)) } });
+    Object.assign(sh.uniforms, { uBandY: { value: bl.map(b => b[1]) }, uBandC: { value: bl.map(b => new T.Color(b[2])) }, uWheel: { value: new T.Quaternion(...wheel) }, uRim: { value: new T.Color(rim[0]) }, uRimK: { value: rim[1] }, uGlass: { value: gl.map(([a, b, c, d]) => new T.Quaternion((a + b) / 2, (c + d) / 2, (b - a) / 2, (d - c) / 2)) } });
     sh.vertexShader = 'varying vec3 vRigP;\nvarying vec3 vRigN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vRigP = position; vRigN = normal;');
-    sh.fragmentShader = 'varying vec3 vRigP;\nvarying vec3 vRigN;\nuniform float uBandY[5];\nuniform vec3 uBandC[5];\nuniform vec4 uGlass[2];\n' + sh.fragmentShader
+    sh.fragmentShader = 'varying vec3 vRigP;\nvarying vec3 vRigN;\nuniform float uBandY[5];\nuniform vec3 uBandC[5];\nuniform vec4 uGlass[2];\nuniform vec4 uWheel;\nuniform vec3 uRim;\nuniform float uRimK;\n' + sh.fragmentShader
       .replace('#include <map_fragment>', `#include <map_fragment>
   float rigG = 0.0, rigF = 0.0;
   { float pm = texture2D( roughnessMap, vRoughnessMapUv ).b; vec3 pc = uBandC[4];
     for ( int i = 3; i >= 0; i -- ) if ( vRigP.y < uBandY[i] ) pc = uBandC[i];
     diffuseColor.rgb += pc * pm;
+    if ( pm < .5 && min( distance( vRigP.xy, uWheel.xz ), distance( vRigP.xy, uWheel.yz ) ) < uWheel.w ) diffuseColor.rgb = uRim * clamp( sqrt( dot( diffuseColor.rgb, vec3( .333 ) ) ) * uRimK, .08, 1.0 );
     if ( abs( vRigN.z ) > .5 ) for ( int i = 0; i < 2; i ++ ) if ( uGlass[i].z > 0.0 ) {
       vec2 q = abs( vRigP.xy - uGlass[i].xy ) - uGlass[i].zw + 4.0; float d = length( max( q, 0.0 ) ) + min( max( q.x, q.y ), 0.0 ) - 4.0, w = max( fwidth( d ), .05 );
       rigF = max( rigF, 1.0 - smoothstep( -w, w, d - 1.2 ) ); rigG = max( rigG, 1.0 - smoothstep( -w, w, d ) ); }
@@ -4592,29 +4596,31 @@ function build3D(T, c) {
     bands.forEach(([y1, y2, col]) => { const m = std(col, { roughness: .38, metalness: .12, clippingPlanes: [new T.Plane(new T.Vector3(0, 1, 0), -y1), new T.Plane(new T.Vector3(0, -1, 0), y2)] }); ext(pts, depth, bev, m, 0, deform); });
   };
   const V = g.v3;
-  let glbOn = false;
+  let glbOn = false, glbHalf = null;
   const glbVan = () => {   // the generated van body, scaled to this rig's length, ground and roof line so the drawn gear still fits
     const vk0 = V.S === VSPEC.transit ? 'transit' : V.S === VSPEC.promaster ? 'promaster' : 'sprinter', src = c.base === 'classb' ? null : RIGGLB[vk0];
     if (!src && c.base !== 'classb') loadGlb(vk0);
     let m0 = null; if (src) src.traverse(o => { if (o.isMesh && !m0) m0 = o; }); if (!m0) return false;
-    const { S, X, Y } = V, xF = wx(X(S.L)), xR = wx(X(0)), roofW = wy(Y(V.roofH)), beltW = wy(Y(S.belt || (S.win && S.win.belt ? Math.min(S.win.belt[0][1], S.win.belt[1][1]) : 48)));
-    const sp = m0.geometry.attributes.position, sn = m0.geometry.attributes.normal, mw = m0.matrixWorld, nm = new T.Matrix4().copy(mw).invert().transpose(), v = new T.Vector3(), pos = new Float32Array(sp.count * 3);
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    for (let i = 0; i < sp.count; i++) { v.fromBufferAttribute(sp, i).applyMatrix4(mw); const x = -v.x, y = v.y, z = -v.z; pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }   // the model faces -x: turn it round
-    const s = (xF - xR) / (x1 - x0), top = (y1 - y0) * s, f = top - beltW > 1 ? (roofW - beltW) / (top - beltW) : 1;
-    // slide the wheels (kept round) onto this van's real wheelbase; the body between them stretches to suit
-    const fit = GLBFIT[vk0], u = (xF - xR) / S.L, R = S.tire + 2, from = [0, fit.w[0] - R, fit.w[0] + R, fit.w[1] - R, fit.w[1] + R, S.L], to = [0, S.wheels[0] - R, S.wheels[0] + R, S.wheels[1] - R, S.wheels[1] + R, S.L];
-    const warp = x => { let j = 1; while (j < 5 && x > from[j]) j++; return to[j - 1] + (x - from[j - 1]) * (to[j] - to[j - 1]) / (from[j] - from[j - 1]); };
-    for (let i = 0; i < sp.count; i++) { let y = (pos[i * 3 + 1] - y0) * s; if (y > beltW) y = beltW + (y - beltW) * f; pos[i * 3] = xR + warp((pos[i * 3] - x0) * s / u) * u; pos[i * 3 + 1] = y; pos[i * 3 + 2] *= s; }
-    const geo = keep(new T.BufferGeometry()); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
-    if (sn) { const nr = new Float32Array(sn.count * 3); for (let i = 0; i < sn.count; i++) { v.fromBufferAttribute(sn, i).applyMatrix4(nm).normalize(); nr[i * 3] = -v.x; nr[i * 3 + 1] = v.y / Math.max(.2, f); nr[i * 3 + 2] = -v.z; const l = Math.hypot(nr[i * 3], nr[i * 3 + 1], nr[i * 3 + 2]) || 1; nr[i * 3] /= l; nr[i * 3 + 1] /= l; nr[i * 3 + 2] /= l; } geo.setAttribute('normal', new T.Float32BufferAttribute(nr, 3)); }
-    if (m0.geometry.attributes.uv) geo.setAttribute('uv', m0.geometry.attributes.uv);
-    if (m0.geometry.index) geo.setIndex(m0.geometry.index);
-    if (!sn) geo.computeVertexNormals();
-    // cargo glass lines up with the cab glass: its height goes through the same roof stretch
-    const belt = S.belt || Math.min(S.win.belt[0][1], S.win.belt[1][1]), r0 = Math.min(...Object.values(S.roofs).map(r => Math.max(...r.map(q => q[1])))), gy = h => wy(Y(belt + (h - belt) * (V.roofH - belt) / (r0 - belt)));
-    const panes = (c.windows > 0 ? (c.windows >= 2 ? fit.glass : [fit.glass[1]]) : []).map(([a, b]) => [xR + a * u, xR + b * u, gy(fit.gy[0]), gy(fit.gy[1])]);
-    add(new T.Mesh(geo, keep(rigPaint(T, m0.material, bands || [[-1e4, 1e4, c.color]], panes))));
+    const { S, X, Y } = V, u = (X(S.L) - X(0)) / S.L, sp = m0.geometry.attributes.position, sn = m0.geometry.attributes.normal, mw = m0.matrixWorld, nm = new T.Matrix4().copy(mw).invert().transpose(), v = new T.Vector3(), N = sp.count, pos = new Float32Array(N * 3), nr = new Float32Array(N * 3);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9;
+    for (let i = 0; i < N; i++) { v.fromBufferAttribute(sp, i).applyMatrix4(mw); pos[i * 3] = -v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = -v.z; x0 = Math.min(x0, -v.x); x1 = Math.max(x1, -v.x); y0 = Math.min(y0, v.y); }   // the model faces -x: turn it round
+    // only the part above the window tops changes with the roof choice; the wheels turn about the axle, the body rides at its own height
+    const s = S.L / (x1 - x0), hOf = r => Math.max(...S.roofs[r].map(q => q[1])), rk = Object.keys(S.roofs), top0 = rk.reduce((a, b) => hOf(b) > hOf(a) ? b : a), cur = rk.find(r => Math.abs(hOf(r) - V.roofH) < .01) || top0, t0 = rigTop(S, top0), t1 = rigTop(S, cur);
+    const raise = cur === top0 ? (x, h) => h : (x, h) => { const a = t0(x), m = Math.min(S.win.top, a - 2); return h > m ? m + (h - m) * Math.max(.1, Math.min(1.5, (t1(x) - m) / (a - m))) : h; };
+    const rw = g.R / (S.tire * u);
+    for (let i = 0; i < N; i++) {
+      const x = (pos[i * 3] - x0) * s, h = (pos[i * 3 + 1] - y0) * s, w = S.wheels.find(w => Math.hypot(x - w, h - S.tire) < S.tire + .6);
+      v.fromBufferAttribute(sn, i).applyMatrix4(nm); let nx = -v.x, ny = v.y, nz = -v.z;
+      if (w != null) { pos[i * 3] = wx(X(w)) + (x - w) * u * rw; pos[i * 3 + 1] = h * u * rw; }
+      else { pos[i * 3] = wx(X(x)); pos[i * 3 + 1] = wy(Y(raise(x, h))); if (cur !== top0) { const fh = Math.max(.1, raise(x, h + .5) - raise(x, h - .5)), fx = (raise(x + 1, h) - raise(x - 1, h)) / 2; nx -= ny * fx / fh; ny /= fh; } }
+      pos[i * 3 + 2] *= s * u; const l = Math.hypot(nx, ny, nz) || 1; nr[i * 3] = nx / l; nr[i * 3 + 1] = ny / l; nr[i * 3 + 2] = nz / l;
+    }
+    const geo = keep(new T.BufferGeometry()); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.Float32BufferAttribute(nr, 3));
+    geo.setAttribute('uv', m0.geometry.attributes.uv); if (m0.geometry.index) geo.setIndex(m0.geometry.index);
+    const fit = GLBFIT[vk0], panes = (c.windows > 0 ? (c.windows >= 2 ? S.cargo : [S.cargo[1]]) : []).map(([a, b]) => [wx(X(a)), wx(X(b)), wy(Y(fit.gy[0])), wy(Y(fit.gy[1]))]);
+    add(new T.Mesh(geo, keep(rigPaint(T, m0.material, bands || [[-1e4, 1e4, c.color]], panes, [wx(X(S.wheels[0])), wx(X(S.wheels[1])), g.R, g.R * .62], [RIMC[c.wheels] || RIMC.stock, fit.rim]))));
+    // half-width of the body at a height, so roof gear and the awning touch the real skin
+    glbHalf = y => { let m = 0; for (let i = 0; i < N; i++) if (Math.abs(pos[i * 3 + 1] - y) < 2.5 && Math.abs(pos[i * 3]) < S.L * u * .3) m = Math.max(m, Math.abs(pos[i * 3 + 2])); return m || hw; };
     glbOn = true; return true;
   };
   if (V && glbVan()) { /* body, glass, lights and wheels all come with the generated model */ }
@@ -4763,11 +4769,13 @@ function build3D(T, c) {
   }
   const off = rg.userData.pivot ? [-rg.position.x, -rg.position.y] : [0, rg.position.y ? 0 : 0];
   const RX = x => wx(x) + off[0], RY = y => wy(y) + off[1];
+  const hwBody = hw;
   if (roofT) {
+    const hw = glbHalf ? Math.min(hwBody, glbHalf(wy(roofT[2]) - 4) + 5) : hwBody;   // roof gear is as wide as the real roof
     const k = g.k || 1.25, up = g.up || 0, IN = h => GY - up - h * k, RT = c.base === 'rtt', [ra, rb, ry0] = roofT, ry = RY(ry0), cab = RT ? g.roofs[1] : null;
     const rackOn = RT ? c.rack : (c.rack || c.kayak || c.rtt || (c.solar && c.base === 'suv')), tent = RT || c.rtt;
     const rackTop = RT ? ry : ry + (rackOn ? 6 : 0), mTent = std('#4a5054', { roughness: .7 }), mSun = std('#1e3550', { roughness: .2, metalness: .5 });
-    if (rackOn && !RT) { [1, -1].forEach(sd => rbox(RX(ra), RX(rb), rackTop - 2.5, rackTop, sd * (hw - 9), sd * (hw - 6), mDark)); for (let x = ra + 4; x < rb; x += 34) rbox(RX(x) - 1.5, RX(x) + 1.5, ry, rackTop, -hw + 6, hw - 6, mDark); }
+    if (rackOn && !RT) { [1, -1].forEach(sd => rbox(RX(ra), RX(rb), rackTop - 2.5, rackTop, sd * (hw - 9), sd * (hw - 6), mDark)); for (let x = ra + 4; x < rb; x += 34) { rbox(RX(x) - 1.5, RX(x) + 1.5, rackTop - 2.2, rackTop - .3, -hw + 6, hw - 6, mDark); [1, -1].forEach(sd => rbox(RX(x) - 2.5, RX(x) + 2.5, ry - 2.5, rackTop - 2, sd * (hw - 10), sd * (hw - 6.5), mDark)); } }
     const cabTop = cab ? wy(cab[2]) + (c.rack ? 5 * k : 0) : 0;
     if (cab && c.rack) { [cab[0] + 4, cab[1] - 4].forEach(x => box(wx(x) - 1.3, wx(x) + 1.3, wy(cab[2]), cabTop, -hw + 7, hw - 7, mDark)); [1, -1].forEach(sd => box(wx(cab[0]), wx(cab[1]), cabTop - 1.3, cabTop + 1.3, sd * (hw - 9), sd * (hw - 6), mDark)); }
     let tentTop = null, tx1 = 0, tx2 = 0;
@@ -4777,10 +4785,12 @@ function build3D(T, c) {
     if (c.solar) { let x1, x2, y; if (RT) { x1 = cab[0] + 3; x2 = cab[1] - 7; y = cabTop + .4; } else { x1 = ra + 6; x2 = tent ? tx1 - 4 : rb - 12; y = rackTop + .4; }
       if (x2 - x1 > 12) (RT ? box : rbox)(RT ? wx(x1) : RX(x1), RT ? wx(x2) : RX(x2), y, y + 3, -hw + 11, hw - 11, mSun); }
     if (c.kayak) { const kl = 140 * k, base = tentTop != null ? tentTop : RT ? cabTop : rackTop, kc = RT ? (ra + Math.max(cab[1], tx2)) / 2 : (ra + rb) / 2 + 8 * k, r = 7 * k;
-      const hw2 = 13 * k, pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24, x = -kl / 2 + kl * t, w = hw2 * Math.pow(Math.max(0, 1 - Math.pow(2 * t - 1, 2)), .62); pts.push([x, w]); } for (let i = 23; i > 0; i--) pts.push([pts[i][0], -pts[i][1]]);
-      const hs = new T.Shape(pts.map(([x, z]) => new T.Vector2(x, z))), hg = keep(new T.ExtrudeGeometry(hs, { depth: 7 * k, bevelEnabled: true, bevelThickness: 2.5 * k, bevelSize: 2.5 * k, bevelSegments: 3, curveSegments: 4 })); hg.rotateX(-Math.PI / 2);
-      const km = new T.Mesh(hg, std('#e0703a', { roughness: .45 })); km.position.set(RT ? wx(kc) : RX(kc), base + 2.5 * k, tent ? 0 : hw - 24); km.castShadow = true; (RT ? grp : rg).add(km);
-      const cg2 = keep(new T.CylinderGeometry(1, 1, 1, 20)), ck = new T.Mesh(cg2, std('#5a2c14', { roughness: .8 })); ck.scale.set(15 * k, 1, 7 * k); ck.position.set(km.position.x - 6 * k, base + 12.4 * k, km.position.z); (RT ? grp : rg).add(ck); }
+      // hull: pointed ends that rise a little, round sides
+      const NS = 30, NR = 16, hp = [], hi = []; for (let i = 0; i <= NS; i++) { const t = i / NS, e = Math.abs(2 * t - 1), f = Math.pow(Math.max(0, 1 - Math.pow(e, 2.4)), .8) + .015, x = -kl / 2 + kl * t, cy = 5.5 * k + 5 * k * Math.pow(e, 3);
+        for (let j = 0; j < NR; j++) { const a = j / NR * Math.PI * 2; hp.push(x, cy + Math.sin(a) * (Math.sin(a) > 0 ? 4.5 : 5.5) * k * Math.pow(f, .7), Math.cos(a) * 12 * k * f); if (i < NS) { const p = i * NR + j, q = i * NR + (j + 1) % NR; hi.push(p, q, p + NR, q, q + NR, p + NR); } } }
+      const hg = keep(new T.BufferGeometry()); hg.setAttribute('position', new T.Float32BufferAttribute(hp, 3)); hg.setIndex(hi); hg.computeVertexNormals();
+      const km = new T.Mesh(hg, std('#e0703a', { roughness: .35, side: T.DoubleSide })); km.position.set(RT ? wx(kc) : RX(kc), base, tent ? 0 : hw - 17 * k); km.castShadow = true; (RT ? grp : rg).add(km);
+      const cg2 = keep(new T.CylinderGeometry(1, 1, 1, 20)), ck = new T.Mesh(cg2, std('#2a1c14', { roughness: .8 })); ck.scale.set(15 * k, 1.4, 7 * k); ck.position.set(km.position.x - 6 * k, base + 9.9 * k, km.position.z); (RT ? grp : rg).add(ck); }
     if (c.light) { const lx2 = RT ? cab[1] - 2 : rb + 2, ly = RT ? cabTop : rackOn ? rackTop : ry; (RT ? box : rbox)((RT ? wx : RX)(lx2 - 5 * k), (RT ? wx : RX)(lx2), ly + .5, ly + .5 + 4.5 * k, -hw * .62, hw * .62, mDark); (RT ? box : rbox)((RT ? wx : RX)(lx2) - .6, (RT ? wx : RX)(lx2) + .3, ly + 1.4, ly + 4.5 * k - .4, -hw * .6, hw * .6, mLite); }
     // rear ladder on the back face (rails 12" apart), hooking onto the roof
     const backX = g.backX != null ? g.backX : g.rear, hitchX = g.hitchX != null ? g.hitchX : g.rear;
@@ -4789,18 +4799,21 @@ function build3D(T, c) {
       for (let y = bot + 4; y < top; y += 12 * k) box(lx - 1, lx + 1, y, y + 1.6, 6, 23, mDark, false);
       [bot + 6, (bot + top) / 2, top - 8].forEach(y => box(lx, wx(backX) + 1, y - .8, y + .8, 12, 15, mDark, false)); }
     // awning: case and canopy on the near (driver) side, or where the base mounts it
-    const aw = g.aw ? g.aw.slice(0, 2) : [Math.max(g.rear + 18, ra + 8), rb - 34], awY = wy(g.aw ? g.aw[2] : g.awY != null ? g.awY : ry0), zA = g.trailer3 && g.aw ? -39 : -hw - 2;
+    const aw = g.aw ? g.aw.slice(0, 2) : [Math.max(g.rear + 18, ra + 8), rb - 34], awY = wy(g.aw ? g.aw[2] : g.awY != null ? g.awY : ry0) - (glbHalf ? 4 * k : 0), zA = glbHalf ? -glbHalf(awY - 5) - 1 : g.trailer3 && g.aw ? -39 : -hw - 2;
     if (c.awning === 'in') { const ag = keep(new T.CylinderGeometry(3.5, 3.5, aw[1] - aw[0], 12)); ag.rotateZ(Math.PI / 2); const am = add(new T.Mesh(ag, std('#6c7276', { roughness: .5 }))); am.position.set((wx(aw[0]) + wx(aw[1])) / 2, awY - 4, zA - 2); }
     if (c.awning === 'out') { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 8; const x2 = cv.getContext('2d'); for (let i = 0; i < 8; i++) { x2.fillStyle = i % 2 ? '#f4efe2' : c.stripeColor; x2.fillRect(i * 8, 0, 8, 8); } const tex = keep(new T.CanvasTexture(cv)); tex.colorSpace = T.SRGBColorSpace; tex.wrapS = T.RepeatWrapping; tex.repeat.set((aw[1] - aw[0]) / 64, 1);
       const a1 = wx(aw[0]), a2 = wx(aw[1]), y1 = awY - 4, z1 = zA; quad([a1, y1, z1], [a2, y1, z1], [a2, y1 - 14, z1 - 70], [a1, y1 - 14, z1 - 70], keep(new T.MeshStandardMaterial({ map: tex, side: T.DoubleSide, roughness: .9 })));
       box(a1, a2, y1 - 3, y1 + 1, z1 - 3, z1 + 1, std('#454a4e')); [a1, a2].forEach(x => box(x - 1, x + 1, 0, y1 - 14, z1 - 71, z1 - 69, std('#6c7276'))); }
     // bikes on a hitch tray, crosswise (27.5" wheels)
     if (c.bikes) { const ty = wy(g.hitchY != null ? g.hitchY : IN(24)), hx = wx(hitchX), r = 13.5 * k, wz = 21 * k;
-      box(hx - 30 * k, hx + 1, ty - 3.5 * k, ty - 2 * k, -wz - 4, wz + 4, mDark); box(hx - 10 * k, hx - 8 * k, ty - 3 * k, ty + 28 * k, -2, 2, mDark);
-      [['#c2502e', -16], ['#2f6f9e', -24]].forEach(([col, dx]) => { const bx = hx + dx * k, m = std(col, { roughness: .4 });
-        [-wz, wz].forEach(z => { const t = add(new T.Mesh(keep(new T.TorusGeometry(r, 1.3 * k, 6, 24)), mTire)); t.rotation.y = Math.PI / 2; t.position.set(bx, ty + r, z); });
-        box(bx - 1, bx + 1, ty + r + 14 * k, ty + r + 16 * k, -wz * .75, wz * .55, m); box(bx - 1, bx + 1, ty + r, ty + r + 16 * k, -2, 2, m);
-        box(bx - 1, bx + 1, ty + r, ty + r + 15 * k, wz * .55 - 1, wz * .55 + 1, m); box(bx - 13 * k, bx + 14 * k, ty + 38.5 * k - 1, ty + 38.5 * k + 1, wz * .7 - 1, wz * .7 + 1, mDark); box(bx - 1.5, bx + 1.5, ty + 33 * k, ty + 34.5 * k, -wz * .4 - 4, -wz * .4 + 4, mDark); }); }
+      const tube = (x, p, q, rad, mat) => { const a = new T.Vector3(x, ty + p[1] * k, p[0] * k), b2 = new T.Vector3(x, ty + q[1] * k, q[0] * k), d = b2.clone().sub(a), m = add(new T.Mesh(keep(new T.CylinderGeometry(rad * k, rad * k, d.length(), 8)), mat)); m.position.copy(a.add(b2).multiplyScalar(.5)); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); };
+      box(hx - 27 * k, hx + 3, ty - 4 * k, ty - 2 * k, -1.5 * k, 1.5 * k, mDark); box(hx - 6 * k, hx - 4.4 * k, ty - 3 * k, ty + 26 * k, -1.2 * k, 1.2 * k, mDark);
+      [['#c2502e', -13, 1], ['#2f6f9e', -24, -1]].forEach(([col, dx, d]) => { const bx = hx + dx * k, m = std(col, { roughness: .35 }), at = (z, y) => [z * d, y];
+        box(bx - 2 * k, bx + 2 * k, ty - 2 * k, ty - .8 * k, -wz - 9 * k, wz + 9 * k, mDark);
+        [-wz, wz].forEach(z => { const t = add(new T.Mesh(keep(new T.TorusGeometry(r - 1 * k, 1 * k, 8, 28)), mTire)); t.rotation.y = Math.PI / 2; t.position.set(bx, ty + r, z); });
+        const back = at(-21, 13.5), front = at(21, 13.5), bb = at(-4, 12), seat = at(-9, 30), head = at(13, 32), low = at(14.3, 27);   // a diamond frame, bikes facing opposite ways so the bars clear
+        [[bb, seat], [seat, head], [bb, low], [head, low]].forEach(([p, q]) => tube(bx, p, q, .8, m)); [[back, bb], [back, seat], [low, front]].forEach(([p, q]) => tube(bx, p, q, .5, m));
+        tube(bx, seat, at(-10.4, 35.5), .5, mDark); box(bx - 1.6 * k, bx + 1.6 * k, ty + 35 * k, ty + 36.6 * k, (-10.4 * d - 5) * k, (-10.4 * d + 5) * k, mDark); tube(bx, head, at(12, 37), .5, mDark); box(bx - 11 * k, bx + 11 * k, ty + 36.5 * k, ty + 37.7 * k, (12 * d - .6) * k, (12 * d + .6) * k, mDark); }); }
     // spare on a swing-out carrier, crosswise (31" tire)
     if (c.spare) { const sp0 = g.spareAt || [c.base === 'camper' ? g.rear : backX, IN(c.base === 'camper' ? 30 : Math.max(30, Math.min(44, (g.beltIn || 40) - 3)))];
       const r = 15.5 * k, w = 10.5 * k, sg = keep(new T.CylinderGeometry(r, r, w, 28)); sg.rotateZ(Math.PI / 2); const sp = add(new T.Mesh(sg, mTire)); sp.position.set(wx(sp0[0]) - 2.5 * k - w / 2, wy(sp0[1]), g.spareAt ? 0 : hw * .35);
