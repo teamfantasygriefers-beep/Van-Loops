@@ -8,7 +8,7 @@ national_parks.json. Adds to each campground record:
   r[14] Loops camp page slug (if on a trip), r[15..18] Recreation.gov id / max vehicle ft / fit histogram / sites,
   r[19] access road code "2WD" / "HC" / "4x4" or None (from data/access/<ST>.json, written by tools/access_roads.py)
 Run: python tools/score_camps.py  (also run by the nationwide refresh workflow after each fetch)."""
-import difflib, json, math, os, re
+import difflib, json, math, os, re, sys
 
 DATA = "data"
 REGION = {"CA": "California", "WA": "Pacific Northwest", "OR": "Pacific Northwest", "NV": "Great Basin", "AZ": "Desert Southwest", "NM": "Desert Southwest", "UT": "Utah", "HI": "Hawaii"}
@@ -140,6 +140,10 @@ def main():
         if "_meta" in idx: idx["_meta"]["total"] = sum(v["n"] for k, v in idx.items() if len(k) == 2)
         print(st, len(rows), "top picks", top, "forum-matched", sum(1 for r in rows if r[12]), "on trips", sum(1 for r in rows if "L" in r[11]))
     json.dump(idx, open(f"{DATA}/camps/index.json", "w"), indent=1)
+    # compact files for the Build a route map (every campground as a dot, top picks with names)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import camp_points
+    print("route-map points, top picks:", camp_points.write(DATA))
 
 if __name__ == "__main__":
     main()

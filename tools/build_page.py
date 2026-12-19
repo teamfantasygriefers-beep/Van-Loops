@@ -334,6 +334,62 @@ def _best(v):
     return parts
 for c in CAMPS:
     if c["id"] in PF.PREF: c["best"] = _best(PF.PREF[c["id"]])
+# Campground type, amenities and "top pick" flag for the Build a route filters (same type letters as data/camps/pts.json)
+import sys as _sys, glob as _glob, unicodedata as _ud
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "van-loops", "tools"))
+import camp_points as _CP
+def _slug(x):
+    x = _ud.normalize("NFKD", x).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")[:70]
+_NWS = {}
+for _f in _glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "van-loops", "data", "camps", "[A-Z][A-Z].json")):
+    for _r in json.load(open(_f)):
+        if _r[14]: _NWS.setdefault(_r[14], []).append(_r)
+_TYOVR = {"North Pines (lottery)": "N", "Piñon Flats": "N", "Green River (Dinosaur NM)": "N", "North Fork (ID)": "F", "Amphitheater (Ouray)": "F", "Neosho Park": "A"}
+def _camp_meta(c):
+    rs = _NWS.get(_slug(c["name"]), []); r = max(rs, key=lambda x: x[10] or 0) if rs else None
+    low = " ".join([c["name"], c.get("org", ""), c.get("stop", "")]).lower()
+    if c["kind"] == "rc": t = "S"
+    elif c["name"] in _TYOVR: t = _TYOVR[c["name"]]
+    elif re.search(r"parks canada|denali|\bnp\b|\bnm\b|national park", low): t = "N"
+    elif re.search(r"bc parks|yukon government|alaska state parks|reserve nevada|state parks?\b|\bsp\b|\bsrs\b|\bdnr\b|provincial", low): t = "S"
+    elif "county" in low: t = "L"
+    else:
+        t = _CP.ctype(r[3], r[9], r[0], r[4]) if r else _CP.ctype("F" if c["kind"] == "rg" else "U", c.get("org", ""), c["name"])
+        if c["kind"] == "rg" and t in "UG": t = "F"
+    am = "".join(x for x in _CP.AMEN if r and x in (r[4] or ""))
+    if c["kind"] in ("rc", "rg") and "r" not in am: am += "r"
+    fb = r and ((r[10] or 0) - ((40 + (10 if "B" in (r[11] or "") else 0)) if "L" in (r[11] or "") else 0) >= 25 or "F" in (r[11] or ""))
+    return t, am, 1 if (c.get("best") or fb) else 0
+for c in CAMPS:
+    c["ty"], c["am"], _top = _camp_meta(c)
+    if _top: c["top"] = 1
+# Booking systems that cover many parks ("BC Parks camping", "Vermont State Parks") would list the same
+# name several times; show the place instead and keep the system's name for the booking line.
+import collections as _col
+_cn = _col.Counter(c["name"] for c in CAMPS)
+for c in CAMPS:
+    if _cn[c["name"]] > 1 and c.get("stop") and c["stop"] != c["name"]:
+        c["org"], c["name"] = c["name"], c["stop"]
+# Recreation.gov best-site numbers, for the site-photos workflow (tools/site_photos.py)
+def _norm_site(x):
+    x = re.sub(r"\s+", "", str(x or "")).upper()
+    x = re.sub(r"^SITE[:#.\-]?(?=[A-Z]{0,3}\d)", "", x)
+    return re.sub(r"(?<![0-9])0+(?=[0-9])", "", x)
+_BS = {}
+for _id, _v in PF.PREF.items():
+    if _id.startswith("rg:"):
+        _ss = set()
+        for g in [_v] + _v.get("extra", []):
+            for x in g.get("sites", []):
+                m = re.fullmatch(r"\s*([A-Za-z]*)0*(\d+)\s*[-–]\s*\1?0*(\d+)\s*", str(x))
+                if m and 0 < int(m.group(3)) - int(m.group(2)) <= 30:       # a range like "15-16"
+                    _ss.update(_norm_site(m.group(1) + str(n)) for n in range(int(m.group(2)), int(m.group(3)) + 1))
+                    _ss.add(_norm_site(x))          # double sites are sometimes named "15-16"
+                elif re.search(r"\d", str(x)):
+                    _ss.add(_norm_site(x))
+        _BS[_id[3:]] = sorted(_ss)
+json.dump(_BS, open("best_sites.json", "w"), indent=0, sort_keys=True)
 # ---------- route builder: stop list, drive matrix (OSRM table), known road legs ----------
 _RBS = json.load(open("rb_stops.json"))
 _RBN = {n: i for i, n in enumerate(_RBS["names"])}
@@ -366,6 +422,9 @@ def _encxy(pts, f=10):
         py, px = a, b
     return ''.join(out)
 DATA = dict(WP=json.load(open("wp.json")) if os.path.exists("wp.json") else {}, RC=json.load(open("recipes.json")), FI=json.load(open("fishing.json")), TT=json.load(open("things.json")), HI=json.load(open("history.json")), FT=json.load(open("forum.json")), AL=json.load(open("alerts.json")), MI=MICH, RV=json.load(open("reviewers.json")), camps=CAMPS, trips=TRIPS, areas=CA.AREAS, paths=paths, npaths=NPATHS, plans=[dict({k: v for k, v in p.items() if k != 'legsGeo'}, legsGP=[_encxy(_rdp([tuple(c) for c in l], 0.06)) for l in p['legsGeo']]) for p in PLANS], home=xy(*HOME), towns=TOWNS, W=round((-117.2 - LON0) * K * S), H=round((LAT1 - 35.1) * S), TR=TR, RB=RB)
+# photos of best-site picks (written by the site-photos workflow in the repo)
+_SPF = os.path.join("..", "van-loops", "data", "site_photos.json")
+DATA["SP"] = json.load(open(_SPF)) if os.path.exists(_SPF) else {}
 import np_icons as _NPI
 # National parks (64 as of Oct 2026, Chiricahua newest): [short name, lon, lat, wiki, trips within 60 km, x, y]
 def _npk(a, b, c, d): return math.hypot((c - a) * 111.32 * math.cos(math.radians(b)), (d - b) * 110.57)
@@ -424,6 +483,9 @@ for p, raw in zip(PLANS, RAW):
     q["legsP"] = [_enc(_rdp(l, 0.0006)) for l in splitLL(raw["route"], [tuple(s[1]) for s in raw["stops"]])]
     q["stopsLL"] = [list(s[1]) for s in raw["stops"]]
     SPLANS.append(q)
+# for gen_maps.py (the full-screen map's data.json and the KML download)
+json.dump([dict({k: v for k, v in p.items() if k not in ("legsGeo", "legsGP")}, stopsLL=[list(s[1]) for s in raw["stops"]], route=[[round(x, 5), round(y, 5)] for l in splitLL(raw["route"], [tuple(s[1]) for s in raw["stops"]]) for x, y in _rdp(l, 0.0004)]) for p, raw in zip(PLANS, RAW)],
+          open("plans_final.json", "w"), ensure_ascii=False)
 SDATA = dict(DATA, plans=SPLANS, HG=HG, homeLL=list(HOME), paths=[], npaths=NPATHS, RB=dict(RB, paths=paths, live=True))
 # Site only: split off data the first screen doesn't need into a hashed file fetched right after load
 import hashlib as _hl

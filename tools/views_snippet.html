@@ -169,6 +169,22 @@ details.dbd[open]>*:not(summary),details[open]>.dbody{animation:vlUp .3s ease bo
 .rbmap .pn{fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .rbmap .lb{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:light-dark(#fff,#111);stroke-linejoin:round}
 .rbkey{font-size:13px;color:var(--soft);margin:6px 0 12px}
+.rbf{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:10px 0;background:var(--card)}
+.rbf summary{cursor:pointer;font-weight:800;font-size:14px}.rbf summary .soft{font-weight:600;font-size:12.5px}
+.rbfk{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 6px}
+.rbfk button[data-rbfk]:not(.lnk){display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px 3px 7px;font-size:12.5px;font-weight:600;min-height:30px;opacity:.55}
+.rbfk button[aria-pressed=true]{opacity:1;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media(max-width:600px){.rbfk button[data-rbfk]:not(.lnk){font-size:12px;padding:2px 8px 2px 6px;min-height:28px}}
+.rbfa{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0;font-size:13.5px}.rbfa label{display:inline-flex;align-items:center;gap:5px}.rbfa select{margin-left:4px}
+.rbfn{font-size:12px;color:var(--soft);margin:6px 0 2px}
+.tyd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}.tyd.big{width:13px;height:13px;background:var(--card);border:2px solid var(--ink);vertical-align:-2px}
+.tflag{color:#d99a1c;font-weight:900}
+.rbc.top b{color:inherit}.rbt{align-items:center;justify-content:space-between;cursor:default}.rbt button{flex:none;font-weight:700}
+.rblg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12.5px;color:var(--soft);margin:6px 2px 0}
+.rbsel{position:relative;background:#1f2a24;color:#f4efe2;border:2px solid #eab04a;border-radius:12px;padding:10px 38px 10px 12px;margin:8px 0}.rbsel a,.rbsel .lnk{color:#f3d08a}.rbsel h4{margin:0 0 3px}.rbsel .m{font-size:12.5px;opacity:.85}
+.rbsel .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid #eab04a;background:transparent;color:#f4efe2;font-size:18px;cursor:pointer}
+.rbpop .maplibregl-popup-content{background:#1f2a24;color:#f4efe2}.rbpop .maplibregl-popup-content a,.rbpop .maplibregl-popup-content .lnk{color:#f3d08a}.rbpop.maplibregl-popup-anchor-bottom .maplibregl-popup-tip{border-top-color:#1f2a24}.rbpop.maplibregl-popup-anchor-top .maplibregl-popup-tip{border-bottom-color:#1f2a24}
+.rbmap .nwd{fill:none;stroke-linecap:round;cursor:pointer}.rbmap .nwh{fill:none;stroke-linecap:round;stroke:rgba(10,14,12,.7);pointer-events:none}.rbmap .flg{pointer-events:none}.rbmap .cand{stroke:#fff}.rbmap .cand:hover{stroke:var(--ink)}
 .rbtot{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .rbtot div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--soft)}
 .rbtot b{display:block;font-size:19px;color:var(--ink)}
@@ -922,6 +938,28 @@ const KX = Math.cos(38.5 * Math.PI / 180), pxy = (lo, la) => [(lo + 124.7) * KX 
 const SXY = RB.ll.map(p => pxy(p[0], p[1]));
 const STOPI = Object.fromEntries(RB.names.map((n, i) => [n, i]));
 const PATHS = D.paths && D.paths.length ? D.paths : (RB.paths || []);
+// ---- Campground types, ⚑ top picks and filters (Build a route list and map). Type letters match data/camps/pts.json.
+const CTY = { N: ['National park', '#34d399'], F: ['National forest', '#9bc95b'], B: ['BLM land', '#e2b46c'], A: ['Army Corps and other federal', '#a3acbd'], S: ['State park', '#4aa8ff'], L: ['County or city', '#c592f0'], P: ['Private or RV park', '#ff7eb6'], D: ['Dispersed and primitive', '#b8784a'], G: ['Group, scout and church camps', '#8d8d8d'], U: ['Other or unknown', '#cfc39b'] };
+const CTYK = 'NFBASLPDGU', CAMK = 'sewdr0', CAMN = { s: 'Showers', e: 'Hookups', w: 'Water', d: 'Dump station', r: 'Reservations', '0': 'Free' };
+let RF = { k: 'NFBASLPDU', am: '', top: false, sort: 'area', nw: true };
+try { const f = JSON.parse(localStorage.getItem('vl_rbf') || 'null'); if (f && typeof f === 'object') RF = { k: typeof f.k === 'string' ? f.k.replace(/[^NFBASLPDGU]/g, '') : RF.k, am: typeof f.am === 'string' ? f.am.replace(/[^sewdr0]/g, '') : '', top: !!f.top, sort: ['area', 'top', 'az', 'near'].includes(f.sort) ? f.sort : 'area', nw: f.nw !== false }; } catch (e) {}
+if (!RF.k) RF.k = 'NFBASLPDU';
+const saveRF = () => { try { localStorage.setItem('vl_rbf', JSON.stringify(RF)); } catch (e) {} };
+const STOPC = {}; D.camps.forEach(c => { (STOPC[c.stop] = STOPC[c.stop] || []).push(c); });
+const campOK = c => !!c && (!!c.custom || (RF.k.includes(c.ty || 'U') && [...RF.am].every(a => (c.am || '').includes(a)) && (!RF.top || !!c.top)));
+const stopOK = i => { const cs = STOPC[RB.names[i]]; return !cs || cs.some(campOK); };
+const stopTop = i => (STOPC[RB.names[i]] || []).some(c => c.top);
+const stopTy = i => { const cs = STOPC[RB.names[i]] || []; return (cs.find(campOK) || cs[0] || {}).ty || 'U'; };
+const tyDot = t => `<i class="tyd" style="background:${(CTY[t] || CTY.U)[1]}"></i>`;
+// every US campground as a dot: the site's nationwide block decodes data/camps/pts.json (not in the claude.ai page)
+let NWP = null, NWPp = null, RBHIT = null, RBTOP = null, RBTOPp = null, rbTopN = 12, RBFOPEN = null;
+const rfMask = () => { let t = 0, a = 0; for (const c of RF.k) t |= 1 << CTYK.indexOf(c); for (const c of RF.am) a |= 1 << CAMK.indexOf(c); return { t, a }; };
+const nwOK = (code, m) => !(code & 2) && ((m.t >> (code >> 8)) & 1) && ((code >> 2) & m.a) === m.a && (!RF.top || (code & 1));
+function nwLoad() {
+  if (!NWP && !NWPp && window.VLNWPts) NWPp = window.VLNWPts().then(p => { NWP = p; if (p && vRoute.querySelector('.rbwrap')) drawRoute(); }).catch(() => {});
+  if (!RBTOP && !RBTOPp && window.VLNWTop) RBTOPp = window.VLNWTop().then(t => { RBTOP = t || []; if (RBTOP.length && vRoute.querySelector('.rbwrap')) drawRoute(); }).catch(() => {});
+}
+const flagSvg = (p, k, cls) => `<g class="flg${cls ? ' ' + cls : ''}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${k.toFixed(3)})"><path d="M0 0V-15" stroke="#1d1408" stroke-width="1.7"/><path d="M.8 -15L12 -11L.8 -7Z" fill="#f4b63f" stroke="#1d1408" stroke-width="1.1" stroke-linejoin="round"/></g>`;
 // Campgrounds added from the nationwide list become extra stops after the built-in ones (saved in this browser)
 let XS = []; try { XS = (JSON.parse(localStorage.getItem('vl_rbx') || '[]') || []).filter(x => x && x.ref && Array.isArray(x.ll)); } catch (e) {}
 function regX(x) {
@@ -1063,6 +1101,7 @@ window.VLRouteAdd = x => {
     R.camps.push(id); syncMine(); saveR();
   }
   rbMsg = `Added ${CAMP[id].name} to your route.`;
+  if (vRoute.querySelector('.rbwrap') && vRoute.offsetParent) setTimeout(drawRoute, 0);
   return true;
 };
 window.VLRouteModel = () => { const P = plan(); return { name: 'Your route', loop: R.loop, startDate: R.start, start: { name: START.home ? 'Home' : START.name, ll: START.ll }, stops: P.stops.map(o => ({ name: RB.names[o.s], ll: RB.ll[o.s], nights: o.n, min: o.m, camp: (o.camps.map(id => CAMP[id].name)[0]) || RB.names[o.s] })), legs: P.stops.map(o => { const g = LIVE[o.from + ',' + o.s] || geoFor(o.from, o.s); return g ? g.map(unxy) : null; }).concat(P.back ? [null] : []) }; };
@@ -1243,7 +1282,22 @@ function mapSvg(P) {
   let s = `<svg class="rbmap" id="rbMap" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Map of your route">`;
   const NAT = D.npaths && D.npaths.length && (x1 > SXY[0][0] + 1100 || y0 < -300);
   s += (NAT ? D.npaths : PATHS).map(p => `<path class="st" d="${p.d}" stroke-width="${(1.1 * k).toFixed(2)}"/>`).join('');
-  RB.names.forEach((n, i) => { if (i && !inS.has(i)) s += `<circle class="cand" data-rbstop="${i}" cx="${SXY[i][0].toFixed(1)}" cy="${SXY[i][1].toFixed(1)}" r="${(4 * k).toFixed(2)}"><title>${esc(n)}: click to add</title></circle>`; });
+  // every US campground in view (site), one path per type so thousands of dots stay light; clicks find the nearest
+  const flags = []; RBHIT = null;
+  if (NWP && RF.nw) {
+    const m = rfMask(), byT = {}, hit = [], X0 = x0 - 4 * k, X1 = x0 + w + 4 * k, Y0 = y0 - 4 * k, Y1 = y0 + h + 4 * k;
+    for (let j = 0; j < NWP.n; j++) {
+      const c = NWP.code[j]; if (!nwOK(c, m)) continue;
+      const p = pxy(NWP.lon[j], NWP.lat[j]); if (p[0] < X0 || p[0] > X1 || p[1] < Y0 || p[1] > Y1) continue;
+      const t = CTYK[c >> 8]; (byT[t] = byT[t] || []).push(`M${p[0].toFixed(1)} ${p[1].toFixed(1)}h0`); hit.push([p[0], p[1], j]); if (c & 1) flags.push(p);
+    }
+    const all = Object.values(byT).map(a => a.join('')).join('');
+    if (all) s += `<path class="nwh" d="${all}" stroke-width="${(4.6 * k).toFixed(2)}"/>`;   // one dark ring under every dot, for contrast on any base
+    for (const t in byT) s += `<path class="nwd" d="${byT[t].join('')}" stroke="${CTY[t][1]}" stroke-width="${(3 * k).toFixed(2)}"><title>${esc(CTY[t][0])}: click a dot for details</title></path>`;
+    RBHIT = { pts: hit, n: hit.length };
+  }
+  RB.names.forEach((n, i) => { if (i && !inS.has(i) && stopOK(i)) { s += `<circle class="cand" data-rbstop="${i}" cx="${SXY[i][0].toFixed(1)}" cy="${SXY[i][1].toFixed(1)}" r="${(5 * k).toFixed(2)}" stroke-width="${(1.3 * k).toFixed(2)}" style="fill:${CTY[stopTy(i)][1]}"><title>${esc(n)} (on our trips${stopTop(i) ? ', ⚑ top pick' : ''}): click to add</title></circle>`; if (stopTop(i)) flags.push(SXY[i]); } });
+  s += flags.map(p => flagSvg(p, k)).join('');
   geo.forEach(o => {
     const g = o.g || [SXY[o.a], SXY[o.b]];
     s += `<polyline class="seg${o.g ? '' : ' ap'}${o.long ? ' long' : ''}" stroke-width="${(3 * k).toFixed(2)}" ${o.g ? '' : `stroke-dasharray="${(5 * k).toFixed(1)} ${(5 * k).toFixed(1)}"`} points="${g.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>`;
@@ -1419,7 +1473,13 @@ function rbGLData(P) {
   const fc = f => ({ type: 'FeatureCollection', features: f });
   m.getSource('rl').setData(fc(legs.map(([a, b]) => { const g = geoFor(a, b); return { type: 'Feature', properties: { road: !!g, long: dmin(a, b) > MAXH }, geometry: { type: 'LineString', coordinates: g ? g.map(toLL) : [LLof(a), LLof(b)] } }; })));
   const inS = new Set(P.seq);
-  m.getSource('rc').setData(fc(RB.names.map((n, i) => i && !inS.has(i) ? { type: 'Feature', properties: { i, n }, geometry: { type: 'Point', coordinates: RB.ll[i] } } : null).filter(Boolean)));
+  m.getSource('rc').setData(fc(RB.names.map((n, i) => i && !inS.has(i) && stopOK(i) ? { type: 'Feature', properties: { i, n, col: CTY[stopTy(i)][1] }, geometry: { type: 'Point', coordinates: RB.ll[i] } } : null).filter(Boolean)));
+  if (m.getSource('nw')) {   // every US campground (site), and ⚑ on the top picks
+    const f = [], fl = [];
+    if (NWP && RF.nw) { const mk = rfMask(); for (let j = 0; j < NWP.n; j++) { const c = NWP.code[j]; if (!nwOK(c, mk)) continue; const g = { type: 'Point', coordinates: [NWP.lon[j], NWP.lat[j]] }; f.push({ type: 'Feature', properties: { j, col: CTY[CTYK[c >> 8]][1] }, geometry: g }); if (c & 1) fl.push({ type: 'Feature', properties: {}, geometry: g }); } }
+    RB.names.forEach((n, i) => { if (i && !inS.has(i) && stopOK(i) && stopTop(i)) fl.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: RB.ll[i] } }); });
+    m.getSource('nw').setData(fc(f)); m.getSource('fl').setData(fc(fl));
+  }
   m.getSource('rp').setData(fc(P.stops.map((o, j) => ({ type: 'Feature', properties: { i: o.s, num: String(j + 1), n: RB.names[o.s] }, geometry: { type: 'Point', coordinates: RB.ll[o.s] } }))));
   m.getSource('rh').setData(fc([{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: START.ll } }]));
   if (RBFIT && P.seq.length) { const b = new maplibregl.LngLatBounds(START.ll, START.ll); pts.forEach(i => b.extend(LLof(i))); m.fitBounds(b, { padding: 50, duration: 0, maxZoom: 9 }); RBFIT = false; }
@@ -1437,18 +1497,23 @@ function initRbGL(P) {
     RBGL = m; if (!RBCAM) RBFIT = true;
     m.addControl(new maplibregl.NavigationControl(), 'top-right');
     m.on('load', () => {
-      for (const id of ['rl', 'rc', 'rp', 'rh']) m.addSource(id, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      for (const id of ['rl', 'rc', 'rp', 'rh', 'nw', 'fl']) m.addSource(id, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      try { const cv = document.createElement('canvas'), q = 2; cv.width = 16 * q; cv.height = 20 * q; const g = cv.getContext('2d'); g.scale(q, q); g.strokeStyle = '#1d1408'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(2, 19.5); g.lineTo(2, 2); g.stroke(); g.beginPath(); g.moveTo(2.8, 2); g.lineTo(14.5, 6); g.lineTo(2.8, 10); g.closePath(); g.fillStyle = '#f4b63f'; g.fill(); g.lineWidth = 1.2; g.stroke(); m.addImage('rbflag', g.getImageData(0, 0, cv.width, cv.height), { pixelRatio: q }); } catch (e) {}
+      m.addLayer({ id: 'nw', type: 'circle', source: 'nw', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 1.6, 6, 2.6, 9, 4.5, 12, 6], 'circle-color': ['get', 'col'], 'circle-stroke-color': 'rgba(0,0,0,.5)', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 4, 0, 8, .8] } });
       m.addLayer({ id: 'rl-case', type: 'line', source: 'rl', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#111', 'line-width': 7, 'line-opacity': 0.55 } });
       m.addLayer({ id: 'rl', type: 'line', source: 'rl', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['case', ['get', 'long'], '#ff6b5a', '#f4b63f'], 'line-width': 4, 'line-dasharray': ['case', ['get', 'road'], ['literal', [1, 0]], ['literal', [2, 2]]] } });
-      m.addLayer({ id: 'rc', type: 'circle', source: 'rc', paint: { 'circle-radius': 5, 'circle-color': '#e8e1cf', 'circle-stroke-color': '#222', 'circle-stroke-width': 1 } });
+      m.addLayer({ id: 'rc', type: 'circle', source: 'rc', paint: { 'circle-radius': 6, 'circle-color': ['coalesce', ['get', 'col'], '#e8e1cf'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.6 } });
+      m.addLayer({ id: 'fl', type: 'symbol', source: 'fl', layout: { 'icon-image': 'rbflag', 'icon-anchor': 'bottom-left', 'icon-offset': [-2, 0], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
       m.addLayer({ id: 'rp', type: 'circle', source: 'rp', paint: { 'circle-radius': 11, 'circle-color': '#f4b63f', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
       m.addLayer({ id: 'rp-n', type: 'symbol', source: 'rp', layout: { 'text-field': ['get', 'num'], 'text-font': ['Open Sans Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': '#1d1408' } });
       m.addLayer({ id: 'rp-lab', type: 'symbol', source: 'rp', layout: { 'text-field': ['get', 'n'], 'text-font': ['Open Sans Semibold'], 'text-size': 13, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-optional': true }, paint: { 'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.5 } });
       m.addLayer({ id: 'rh', type: 'symbol', source: 'rh', layout: { 'text-field': '★', 'text-font': ['Open Sans Bold'], 'text-size': 24, 'text-allow-overlap': true }, paint: { 'text-color': '#fff', 'text-halo-color': '#1d2620', 'text-halo-width': 2 } });
-      for (const id of ['rc', 'rp']) { m.on('mouseenter', id, () => m.getCanvas().style.cursor = 'pointer'); m.on('mouseleave', id, () => m.getCanvas().style.cursor = ''); }
+      for (const id of ['rc', 'rp', 'nw']) { m.on('mouseenter', id, () => m.getCanvas().style.cursor = 'pointer'); m.on('mouseleave', id, () => m.getCanvas().style.cursor = ''); }
       const pop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10 });
       m.on('mousemove', 'rc', e => pop.setLngLat(e.lngLat).setText(e.features[0].properties.n + ': click to add').addTo(m)); m.on('mouseleave', 'rc', () => pop.remove());
-      m.on('click', e => { const f = m.queryRenderedFeatures(e.point, { layers: ['rp', 'rc'] })[0]; if (f) { pop.remove(); toggleStop(+f.properties.i); } });
+      m.on('click', async e => { const f = m.queryRenderedFeatures(e.point, { layers: ['rp', 'rc'] })[0]; if (f) { pop.remove(); toggleStop(+f.properties.i); return; }
+        const b = [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], n = m.queryRenderedFeatures(b, { layers: ['nw'] })[0];
+        if (n && NWP && window.VLNWRow) { const j = +n.properties.j, r = await window.VLNWRow(NWP.sts[NWP.st[j]], NWP.row[j]); if (r) new maplibregl.Popup({ maxWidth: '300px', className: 'rbpop' }).setLngLat([NWP.lon[j], NWP.lat[j]]).setHTML(window.VLNWPopup ? window.VLNWPopup(r) : esc(r[0])).addTo(m); } });
       rbGLData(plan());
     });
   } catch (e) { el.textContent = 'Satellite and topo maps need WebGL, which this browser has turned off.'; }
@@ -1485,26 +1550,68 @@ function stopDays(o, j) {
   return (ms.length ? `<div class="rbmust"><b>Must see</b><ul class="must">${ms.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '')
     + `<details class="dbd"><summary>Day by day (${o.n} night${o.n > 1 ? 's' : ''})</summary>${sp.days.map((x, k) => `<div class="dday"><div class="dh"><span class="dn">Day ${o.off + 1 + k}${R.start ? ' · ' + esc(dayDate(o.off + k)) : ''}</span>${k === 0 ? 'Arrive' : esc(nm) + ', day ' + (k + 1)}</div><ul>${x.items.map(t => `<li>${esc(t)}</li>`).join('')}${k === sp.days.length - 1 && sp.leave ? `<li class="lv">Before you leave: ${esc(sp.leave)}</li>` : ''}</ul></div>`).join('')}</details>`;
 }
+window.VLRBRedraw = () => { if (vRoute.querySelector('.rbwrap')) drawRoute(); };
+function rbFilterBar(all, list) {
+  const nOn = all.filter(campOK).length, m = rfMask();
+  let nNW = 0; if (NWP && RF.nw) for (let j = 0; j < NWP.n; j++) if (nwOK(NWP.code[j], m)) nNW++;
+  const open = RBFOPEN != null ? RBFOPEN : (RF.k !== 'NFBASLPDU' || RF.am || RF.top || RF.sort !== 'area');
+  return `<details class="rbf"${open ? ' open' : ''}><summary>Filter and sort campgrounds <span class="soft">· ${nOn} of ${all.length} trip campgrounds${NWP ? ` · ${nNW.toLocaleString()} of ${NWP.n.toLocaleString()} across the US on the map` : ''}</span></summary>
+    <div class="rbfk" role="group" aria-label="Who runs it">${CTYK.split('').map(t => `<button type="button" data-rbfk="${t}" aria-pressed="${RF.k.includes(t)}">${tyDot(t)}${esc(CTY[t][0])}</button>`).join('')}<button type="button" class="lnk" data-rbfk="*">${RF.k.length >= 9 ? 'None' : 'All'}</button></div>
+    <div class="rbfa" role="group" aria-label="Must have">${CAMK.split('').map(a => `<label><input type="checkbox" data-rbfa="${a}"${RF.am.includes(a) ? ' checked' : ''}> ${CAMN[a]}</label>`).join('')}</div>
+    <div class="rbfa"><label class="tp"><input type="checkbox" data-rbftop${RF.top ? ' checked' : ''}> <span class="tflag">⚑</span> Top picks only</label>${window.VLNWPts ? `<label><input type="checkbox" data-rbfnw${RF.nw ? ' checked' : ''}> Show every US campground on the map</label>` : ''}
+    <label>Sort the list <select id="rbfsort">${[['area', 'By area'], ['top', 'Top picks first'], ['az', 'A to Z'], ['near', 'Nearest to my start']].map(([v, l]) => `<option value="${v}"${RF.sort === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
+    <p class="rbfn">⚑ <b>Top pick</b>: praised on the camping forums, or a campground where we know reviewers' best sites. Amenity filters use what each listing reports, so a campground with unknown amenities drops out when you tick one.</p></details>`;
+}
+function rbLegend() {
+  const used = new Set(D.camps.filter(campOK).map(c => c.ty || 'U')); if (NWP && RF.nw) for (const t of RF.k) used.add(t);
+  return `<div class="rblg">${CTYK.split('').filter(t => used.has(t)).map(t => `<span>${tyDot(t)}${esc(CTY[t][0])}</span>`).join('')}<span><span class="tflag">⚑</span> Top pick</span><span><i class="tyd big"></i>Larger dots: on our trips</span></div>`;
+}
+// top picks across the US that aren't on our trips, nearest to the start first (site only: data/camps/top.json)
+const nwTy = r => CTYK[(r[21] || 0) >> 8] || 'U';
+function rbTopList() {
+  if (!RBTOP || !RBTOP.length) return '';
+  const s = START.ll, m = rfMask(), have = new Set(XS.map(x => String(x.ref)));
+  const rows = RBTOP.filter(r => nwOK((r[21] || 0) | 1, m)).map(r => [r, Math.hypot((r[2] - s[0]) * 69.17 * Math.cos(s[1] * Math.PI / 180), (r[1] - s[1]) * 69)]).sort((a, b) => a[1] - b[1]);
+  if (!rows.length) return '';
+  let h = `<div class="carea">⚑ More top picks, not on our trips (${rows.length})</div>`;
+  rows.slice(0, rbTopN).forEach(([r, d]) => { const ref = String(r[8] || r[20] + ':' + r[0]), on = have.has(ref);
+    h += `<div class="rbc rbt"><span><b><span class="tflag">⚑</span> ${esc(r[0])}</b><small>${tyDot(nwTy(r))}${esc(CTY[nwTy(r)][0])}${r[9] ? ' · ' + esc(r[9]) : ''} · ${esc(r[20])} · ${Math.round(d).toLocaleString()} mi${r[13] ? ' · near ' + esc(r[13]) : ''}</small></span><button type="button" class="lnk" data-rbtop="${esc(ref)}"${on ? ' disabled' : ''}>${on ? '✓ Added' : '＋ Add'}</button></div>`; });
+  if (rows.length > rbTopN) h += `<button type="button" class="lnk" data-rbtopmore style="margin:8px 4px">Show ${Math.min(24, rows.length - rbTopN)} more</button>`;
+  return h;
+}
+async function rbShowNW(j) {
+  const box = document.getElementById('rbSel'); if (!box || !NWP || !window.VLNWRow) return;
+  const r = await window.VLNWRow(NWP.sts[NWP.st[j]], NWP.row[j]); if (!r) return;
+  box.hidden = false; box.innerHTML = `<button type="button" class="x" data-rbselx aria-label="Close">×</button>` + (window.VLNWPopup ? window.VLNWPopup(r) : `<b>${esc(r[0])}</b>`);
+  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
 function drawRoute() {
   const keep = vRoute.querySelector('.rblist'), top = keep ? keep.scrollTop : 0;
-  const P = plan(), list = D.camps.filter(c => STOPI[c.stop] != null && (R.area === 'all' || c.area === R.area));
+  nwLoad();
+  const P = plan(), all = D.camps.filter(c => STOPI[c.stop] != null), list = all.filter(c => (R.area === 'all' || c.area === R.area) && (R.camps.includes(c.id) || campOK(c)));
+  const az = (a, b) => a.name.localeCompare(b.name), stLL = START.ll, dist = c => { const q = RB.ll[STOPI[c.stop]]; return q ? Math.hypot((q[0] - stLL[0]) * 69.17 * Math.cos(stLL[1] * Math.PI / 180), (q[1] - stLL[1]) * 69) : 1e9; };
+  if (RF.sort === 'top') list.sort((a, b) => (b.top || 0) - (a.top || 0) || az(a, b)); else if (RF.sort === 'az') list.sort(az); else if (RF.sort === 'near') list.sort((a, b) => dist(a) - dist(b));
   let h = `<h2>Build a route</h2><p class="lead">Tick the campgrounds you want, or click dots on the map. The planner puts the stops in the shortest driving order from your starting point (set it at the top of the page), adds the nights and drive times, and flags any day over 7 hours behind the wheel. Your picks are saved in this browser. Tap <b>Save trip</b> to keep a route in My trips, then ☆ Favorite it to watch every campground on it for open sites.</p>` + myTripsHtml('route');
   h += `<div class="rbwrap"><div class="rbpick"><label style="font-size:13px;font-weight:700">Start from one of the trips<select id="rbFrom"><option value="">Choose a trip to copy…</option>${D.plans.map(p => `<option value="${esc(p.key)}">${esc(p.name)}</option>`).join('')}</select></label>`;
+  h += rbFilterBar(all, list);
   h += `<div class="afilt" role="group" aria-label="Filter by area"><button data-rbarea="all" aria-pressed="${R.area === 'all'}">All</button>${D.areas.map(a => `<button data-rbarea="${esc(a)}" aria-pressed="${R.area === a}">${esc(a)}</button>`).join('')}</div><div class="rblist">`;
   const mineX = Object.values(CAMP).filter(c => c.custom && (R.camps.includes(c.id) || XS.some(x => 'x:' + x.ref === c.id)));
   if (window.VLNWSearch) h += `<div class="rbx"><label for="rbxq" style="font-size:13px;font-weight:700">Add any campground in the US</label><input type="search" id="rbxq" placeholder="Name, like Kirk Creek or Jumbo Rocks" autocomplete="off"><div id="rbxres" role="listbox" aria-label="Campgrounds found"></div></div>`;
   if (mineX.length) { h += `<div class="carea">Added by you</div>`; mineX.forEach(c => { h += `<label class="rbc"><input type="checkbox" data-rbcamp="${esc(c.id)}"${R.camps.includes(c.id) ? ' checked' : ''}><span><b>${esc(c.name)}</b><small>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">booking ↗</a> · ` : ''}<button class="lnk" data-rbxdel="${esc(c.id)}">remove</button></small></span></label>`; }); }
   let last = '';
+  if (!list.length) h += `<p class="soft" style="margin:10px 2px">No trip campgrounds match these filters${R.area !== 'all' ? ' in this area' : ''}.</p>`;
   for (const c of list) {
-    if (c.area !== last) { h += `<div class="carea">${esc(c.area)}</div>`; last = c.area; }
-    h += `<label class="rbc"><input type="checkbox" data-rbcamp="${esc(c.id)}"${R.camps.includes(c.id) ? ' checked' : ''}><span><b>${esc(c.name)}</b><small>${esc(c.stop)} · ${esc(srcName(c))}${c.best ? ' · ★' : ''}</small></span></label>`;
+    if (RF.sort === 'area' && c.area !== last) { h += `<div class="carea">${esc(c.area)}</div>`; last = c.area; }
+    h += `<label class="rbc${c.top ? ' top' : ''}"><input type="checkbox" data-rbcamp="${esc(c.id)}"${R.camps.includes(c.id) ? ' checked' : ''}><span><b>${c.top ? '<span class="tflag" title="Top pick">⚑</span> ' : ''}${esc(c.name)}</b><small>${esc(c.stop)} · ${tyDot(c.ty)}${esc((CTY[c.ty] || CTY.U)[0])} · ${esc(srcName(c))}${RF.sort === 'near' ? ` · ${Math.round(dist(c)).toLocaleString()} mi` : ''}${c.best ? ' · best sites known' : ''}</small></span></label>`;
   }
+  h += rbTopList();
   h += `</div></div><div class="rbout">`;
   h += `<div class="rbopts"><span class="seg" role="group" aria-label="Stop order"><button data-rborder="best" aria-pressed="${R.order === 'best'}">Best order</button><button data-rborder="mine" aria-pressed="${R.order === 'mine'}">My order</button></span>
     <label><input type="checkbox" id="rbLoop"${R.loop ? ' checked' : ''}> Return to ${START.home ? 'home' : esc(START.name)} at the end</label>
     <label>Start date <input type="date" id="rbStart" value="${esc(R.start || '')}"></label>
     ${R.camps.length ? '<button class="lnk" data-rbclear>Clear all</button>' : ''}${R.camps.length ? '<button type="button" class="vlp-btn" data-vlprev="custom">▶ Preview my route</button>' : ''}</div>`;
   h += rbBaseBar() + (rbUseGL() ? '<div id="rbGL" class="rbgl" role="img" aria-label="Satellite or topo map of your route"></div>' : mapSvg(P));
+  h += rbLegend() + `<div id="rbSel" class="rbsel" hidden></div>`;
   h += `<div class="rbkey">Solid lines follow the real roads of a trip leg; dashed lines are straight-line stand-ins for legs no trip drives${RB.live ? ' (real roads load in a moment)' : ''}. Red means over your daily driving limit. Drive times are van-pace estimates without stops.</div>`;
   if (rbMsg) h += `<div class="notice">${esc(rbMsg)}</div>`;
   if (!P.stops.length) h += `<div class="rbempty">Nothing picked yet. Tick a few campgrounds on the left, click dots on the map, or copy one of the trips to tweak it.</div>`;
@@ -1551,6 +1658,17 @@ vRoute.addEventListener('click', async e => {
   const ad = t.closest('[data-rbadd]'); if (ad) return addStopAt(+ad.dataset.rbadd, +ad.dataset.rbat);
   const bb = t.closest('[data-rbbase]'); if (bb) { RBBASE = bb.dataset.rbbase; try { localStorage.setItem('vl_rbbase', RBBASE); } catch (e) {} RBCAM = null; return drawRoute(); }
   const st = t.closest('[data-rbstop]'); if (st) return toggleStop(+st.dataset.rbstop);
+  const fk = t.closest('[data-rbfk]'); if (fk) { const k = fk.dataset.rbfk; RF.k = k === '*' ? (RF.k.length >= 9 ? '' : 'NFBASLPDU') : RF.k.includes(k) ? RF.k.replace(k, '') : RF.k + k; RF.k = CTYK.split('').filter(c => RF.k.includes(c)).join(''); RBFOPEN = true; saveRF(); return drawRoute(); }
+  const tp = t.closest('[data-rbtop]'); if (tp) { const r = (RBTOP || []).find(x => String(x[8] || x[20] + ':' + x[0]) === tp.dataset.rbtop); if (r && window.VLNWToAdd && window.VLRouteAdd(window.VLNWToAdd(r))) { syncMine(); saveR(); } return drawRoute(); }
+  if (t.closest('[data-rbtopmore]')) { rbTopN += 24; return drawRoute(); }
+  if (t.closest('[data-rbselx]')) { const b = document.getElementById('rbSel'); if (b) { b.hidden = true; b.innerHTML = ''; } return; }
+  const mp = t.closest('#rbMap');
+  if (mp && RBHIT && RBHIT.n && !t.closest('.pin,.cand')) {   // nearest US campground dot to the click
+    const ctm = mp.getScreenCTM(); if (!ctm) return; const pt = mp.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const q = pt.matrixTransform(ctm.inverse()), lim = 11 / (ctm.a || 1); let best = -1, bd = lim * lim;
+    for (const [x, y, j] of RBHIT.pts) { const d = (x - q.x) * (x - q.x) + (y - q.y) * (y - q.y); if (d < bd) { bd = d; best = j; } }
+    if (best >= 0) return rbShowNW(best);
+  }
   const od = t.closest('[data-rborder]'); if (od) { if (od.dataset.rborder === 'mine' && R.order === 'best') R.mine = plan().seq; R.order = od.dataset.rborder; return rbChanged(); }
   const up = t.closest('[data-rbup],[data-rbdn]'); if (up) { const s = +(up.dataset.rbup ?? up.dataset.rbdn), i = R.mine.indexOf(s), j = i + (up.dataset.rbup != null ? -1 : 1); if (i >= 0 && j >= 0 && j < R.mine.length) [R.mine[i], R.mine[j]] = [R.mine[j], R.mine[i]]; return rbChanged(); }
   if (t.closest('[data-rbclear]')) { R.camps = []; R.mine = []; rbForm = false; return rbChanged(); }
@@ -1565,8 +1683,13 @@ vRoute.addEventListener('click', async e => {
     return drawRoute();
   }
 });
+vRoute.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('rbf')) RBFOPEN = e.target.open; }, true);
 vRoute.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset.rbfa) { const a = t.dataset.rbfa; RF.am = t.checked ? (RF.am.includes(a) ? RF.am : RF.am + a) : RF.am.replace(a, ''); saveRF(); return drawRoute(); }
+  if (t.hasAttribute('data-rbftop')) { RF.top = t.checked; saveRF(); return drawRoute(); }
+  if (t.hasAttribute('data-rbfnw')) { RF.nw = t.checked; saveRF(); return drawRoute(); }
+  if (t.id === 'rbfsort') { RF.sort = t.value; saveRF(); const l = vRoute.querySelector('.rblist'); if (l) l.scrollTop = 0; return drawRoute(); }
   if (t.dataset.rbcamp) {
     const id = t.dataset.rbcamp;
     if (t.checked) { const s = stopOf(id); if (!R.mine.includes(s) && R.mine.length >= MAXSTOPS) { rbMsg = `Keep it to ${MAXSTOPS} stops or fewer.`; return drawRoute(); } R.camps.push(id); }
