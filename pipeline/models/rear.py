@@ -1,5 +1,5 @@
 """Rear doors for every van: plain paint first, then the door edges, hinges, framed glass, handle, blank plate and high brake
-light drawn at real inches (z across, driver side negative; h from the ground). Used by car.py and bake.py; sizes per van below."""
+light drawn at real inches (z across, driver side negative; h from the ground). Used by car.py; sizes per van below."""
 import numpy as np
 # bottom: door bottom / bumper top. edge: half width of the door pair (beside the lamps). glass: [bottom, top]. lamp: [inner z, bottom, top].
 # white: reversing lamp band to draw when the model's lamp is broken up. handle: [z, h, half width, half height]. plate: [z, h] of its centre
@@ -7,8 +7,8 @@ REAR = {
     'transit': dict(bottom=28.5, edge=30.8, top=76.6, glass=[49, 72.5], lamp=[31.4, 31, 57], handle=[5.2, 42, 3.2, .8], plate=[-16, 36.5], stop=78.6),
     'transit_mid': dict(bottom=28.5, edge=33, top=88.5, glass=[49, 76], lamp=[34.3, 30, 55], handle=[5.2, 42, 3.2, .8], plate=[-16, 36.5], stop=91.5),
     'transit_high': dict(bottom=31, edge=32.3, top=96, glass=[49, 76], lamp=[33.3, 31, 56], handle=[5.2, 42, 3.2, .8], plate=[-16, 37.5], stop=99.5),
-    'sprinter': dict(bottom=24.5, edge=32.2, top=96, glass=[52, 79], lamp=[33, 25, 49], white=[34, 39], handle=[5.5, 43.5, 3.6, .8], plate=[-16, 32], stop=99.5),
-    'promaster': dict(bottom=24, edge=31.2, top=95, glass=[51, 76], lamp=[32, 31, 53], white=[36, 41], handle=[0, 43.5, 1.7, 4], plate=[-16, 33], stop=98.5),
+    'sprinter': dict(bottom=32, edge=32.8, top=96, glass=[55, 79], lamp=[33.8, 32.3, 53], handle=[5.5, 44.5, 3.6, .8], plate=[-16, 39], stop=99.5),
+    'promaster': dict(bottom=29, edge=32.4, top=95, glass=[52, 76], lamp=[33.4, 32.3, 57], handle=[0, 44, 1.7, 4], plate=[-16, 36], stop=98.5),
 }
 def box(u, v, c, r):
     """signed distance to a rounded box; c = centre u, centre v, half width, half height"""

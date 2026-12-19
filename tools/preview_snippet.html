@@ -565,9 +565,9 @@ function rigSave(c) {
 const LIB3 = (window.LOOPS_LIB || 'lib/') + 'rig3d-three.js';
 let T3p = null;
 // van and SUV bodies modelled with Meshy, slimmed for the web (lib/rigs/*.glb); the drawn bodies stay as the fallback
-const RIGGLB = {}, GLBURL = { transit: 'rigs/van3_transit.glb', transit_mid: 'rigs/van3_transit_mid.glb', transit_high: 'rigs/van3_transit_high.glb', sprinter: 'rigs/van2_sprinter.glb', promaster: 'rigs/van2_promaster.glb', suv: 'rigs/car_suv.glb' }, GLBP = {};
+const RIGGLB = {}, GLBURL = { transit: 'rigs/van3_transit.glb', transit_mid: 'rigs/van3_transit_mid.glb', transit_high: 'rigs/van3_transit_high.glb', sprinter: 'rigs/van3_sprinter.glb', promaster: 'rigs/van3_promaster.glb', suv: 'rigs/car_suv.glb' }, GLBP = {};
 // the bodies are already fitted to the measured outline (real inches). The Transit has a body of its own for each roof; the others are the tallest roof, with the part above the windows lowered. Here: cargo-glass bottom and top, and how much to brighten the modelled rims
-const GLBFIT = { transit: { gy: [56, 75], rim: 1, base: 'low' }, transit_mid: { gy: [56, 75], rim: 1, base: 'mid' }, transit_high: { gy: [56, 75], rim: 1, base: 'high' }, sprinter: { gy: [53, 78], rim: 1.7 }, promaster: { gy: [52.5, 75], rim: 2.4 }, suv: { rim: .95 } };
+const GLBFIT = { transit: { gy: [56, 75], rim: 1, base: 'low' }, transit_mid: { gy: [56, 75], rim: 1, base: 'mid' }, transit_high: { gy: [56, 75], rim: 1, base: 'high' }, sprinter: { gy: [53, 78], rim: 1 }, promaster: { gy: [52.5, 75], rim: 1 }, suv: { rim: .95 } };
 // which body a rig uses (pop-tops sit on the low roof)
 const glbKey = c => c.base === 'transit' && (!c.pop || c.pop === 'none') && GLBURL['transit_' + c.roof] ? 'transit_' + c.roof : c.base;
 const RIMC = { stock: '#b9bec2', at: '#2b2e31', lifted: '#a5793f' };

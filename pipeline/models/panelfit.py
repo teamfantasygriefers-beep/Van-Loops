@@ -1,4 +1,4 @@
-"""True smooth panels for van bodies: mesh splitting and robust fitted surfaces (used by car.py; panels.py has the older copy)."""
+"""True smooth panels for van bodies: mesh splitting and robust fitted surfaces (used by car.py)."""
 import numpy as np
 from scipy import ndimage
 ramp = lambda v, a, b: np.clip((v - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((v - a) / (b - a), 0, 1))
