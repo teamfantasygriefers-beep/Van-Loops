@@ -421,7 +421,19 @@ def _encxy(pts, f=10):
             out.append(chr(v + 63))
         py, px = a, b
     return ''.join(out)
-DATA = dict(WP=json.load(open("wp.json")) if os.path.exists("wp.json") else {}, RC=json.load(open("recipes.json")), FI=json.load(open("fishing.json")), TT=json.load(open("things.json")), HI=json.load(open("history.json")), FT=json.load(open("forum.json")), AL=json.load(open("alerts.json")), MI=MICH, RV=json.load(open("reviewers.json")), camps=CAMPS, trips=TRIPS, areas=CA.AREAS, paths=paths, npaths=NPATHS, plans=[dict({k: v for k, v in p.items() if k != 'legsGeo'}, legsGP=[_encxy(_rdp([tuple(c) for c in l], 0.06)) for l in p['legsGeo']]) for p in PLANS], home=xy(*HOME), towns=TOWNS, W=round((-117.2 - LON0) * K * S), H=round((LAT1 - 35.1) * S), TR=TR, RB=RB)
+# towns along the roads we route (for stretch-break suggestions): the routing via towns plus the map's town labels
+import vias as _VI
+def _tname(k):
+    k = re.sub(r"(?<=[a-z])([A-Z]{2})$", r", \1", k)       # EurekaNV -> Eureka, NV (keeps Eureka, CA distinct)
+    k = re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", k)
+    return {"Salt Lake": "Salt Lake City"}.get(k, k)
+_BT = {}
+for _k, (_lo, _la) in _VI.T.items():
+    if re.match(r"I\d", _k): continue          # junction waypoints, not towns
+    _BT[_tname(re.sub(r"\d+$", "", _k))] = [round(_lo, 3), round(_la, 3)]
+for _t in TOWNS: _BT.setdefault(_t["name"], [round(v, 3) for v in unxy_py(_t["xy"])] if "unxy_py" in globals() else None)
+BTOWNS = [[n, ll[0], ll[1]] for n, ll in _BT.items() if ll]
+DATA = dict(BT=BTOWNS, WP=json.load(open("wp.json")) if os.path.exists("wp.json") else {}, RC=json.load(open("recipes.json")), FI=json.load(open("fishing.json")), TT=json.load(open("things.json")), HI=json.load(open("history.json")), FT=json.load(open("forum.json")), AL=json.load(open("alerts.json")), MI=MICH, RV=json.load(open("reviewers.json")), camps=CAMPS, trips=TRIPS, areas=CA.AREAS, paths=paths, npaths=NPATHS, plans=[dict({k: v for k, v in p.items() if k != 'legsGeo'}, legsGP=[_encxy(_rdp([tuple(c) for c in l], 0.06)) for l in p['legsGeo']]) for p in PLANS], home=xy(*HOME), towns=TOWNS, W=round((-117.2 - LON0) * K * S), H=round((LAT1 - 35.1) * S), TR=TR, RB=RB)
 # photos of best-site picks (written by the site-photos workflow in the repo)
 _SPF = os.path.join("..", "van-loops", "data", "site_photos.json")
 DATA["SP"] = json.load(open(_SPF)) if os.path.exists(_SPF) else {}

@@ -343,6 +343,22 @@ h1 .vlhome:hover,h1 .vlhome:focus-visible{text-shadow:0 0 18px rgba(234,176,74,.
 .pki .amt{color:var(--soft);font-weight:700}.pki .cold{color:light-dark(#2565a8,#8cc3ff)}.pki .own{font-size:11.5px;font-weight:700;color:light-dark(#2d6a3a,#9fe08f)}.pki .miss{font-size:11.5px;font-weight:700;color:light-dark(#a3261b,#ffa28f)}
 .pkcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 20px}.pkcol h4{margin:10px 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 @media print{body.pkprint *{visibility:hidden}body.pkprint #vPack,body.pkprint #vPack *{visibility:visible}body.pkprint #vPack{position:absolute;left:0;top:0;width:100%;color:#000;background:#fff}body.pkprint .pkkit,body.pkprint .itact,body.pkprint .itbar select,body.pkprint .pksw,body.pkprint [data-pkauto]{display:none}}
+.rigw{border-left:4px solid #d99a1c;background:light-dark(#fdf3dc,#3a2f17);padding:7px 10px;border-radius:8px;margin:6px 0;font-size:13.5px}.rigw.hard{border-left-color:#c0392b;background:light-dark(#fbe3df,#3d1c18)}.rigw a{font-size:12.5px}
+.itbrk{font-size:13px;color:var(--soft);margin:2px 0 6px}
+.itbk,.itjr,.itcost{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0;background:var(--card)}.itbk summary,.itjr summary,.itcost summary{cursor:pointer;font-size:14px;font-weight:700}.itbk.on summary{color:light-dark(#2d6a3a,#9fe08f)}
+.itbkf,.itcf{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 4px;font-size:13.5px}.itbkf label,.itcf label{display:inline-flex;align-items:center;gap:5px}.itbkf input[type=text]{width:9em}.itbkf .w input{width:16em}.itcf input{width:5.5em}
+.itcr{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:4px 0}
+.itjrb{display:flex;flex-direction:column;gap:6px;margin:6px 0}.itjrb textarea{width:100%;font:inherit;font-size:14px;border-radius:8px;border:1px solid var(--line);padding:6px;background:var(--card);color:inherit}.itjrb label{font-size:13.5px;display:flex;gap:6px;align-items:center}.itjrb label input{flex:1}
+.stars button{border:0;background:none;font-size:20px;cursor:pointer;color:light-dark(#c9c2b3,#5a5f66);padding:0 2px}.stars button[aria-pressed=true]{color:#e8a93a}
+.tdcard{border:2px solid #eab04a;border-radius:14px;padding:12px 14px;margin:0 0 16px;background:var(--card)}.tdh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13.5px}.tdk{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#d99a1c}
+.tdcard h3{margin:6px 0 4px}.tddr,.tdm,.tdc{font-size:14px;margin:4px 0}.tdl{margin:6px 0;padding-left:18px;font-size:14px}.tdl li{margin:2px 0}.tdwx{display:block;font-size:14px;margin:4px 0}.tdc .ok{color:light-dark(#2d6a3a,#9fe08f);font-weight:700}.tdc .no{color:var(--soft)}
+.tda{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}.tda a.vlp-btn{text-decoration:none}
+.vlsb{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.vlsrch{position:fixed;inset:0;z-index:9000;background:rgba(10,14,12,.55);display:flex;justify-content:center;align-items:flex-start;padding:8vh 12px 12px}.vlsi{position:relative;width:min(640px,100%);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.vlsi input{width:100%;font-size:17px;padding:10px 40px 10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit}.vlsi .x{position:absolute;top:18px;right:20px;border:0;background:none;font-size:22px;cursor:pointer;color:inherit}
+.vlsr{max-height:60vh;overflow:auto;margin-top:8px;display:flex;flex-direction:column}.vlsh{display:grid;grid-template-columns:auto 1fr;gap:0 10px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;padding:8px 4px;cursor:pointer;font:inherit}.vlsh:hover,.vlsh:focus{background:light-dark(#f4efe2,#2a3330)}
+.vlsh .k{grid-row:span 2;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;align-self:center;padding:2px 7px;border-radius:999px;background:light-dark(#e9e2cf,#3a3f45)}.vlsh .k-trip{background:#eab04a;color:#1b130c}.vlsh small{color:var(--soft);font-size:12.5px}
+@media print{body.itprint *{visibility:hidden}body.itprint #vItin,body.itprint #vItin *{visibility:visible}body.itprint #vItin{position:absolute;left:0;top:0;width:100%;color:#000;background:#fff}body.itprint .itact,body.itprint .itbar,body.itprint .itmdef,body.itprint .itcost,body.itprint .itgrip,body.itprint [data-itdel],body.itprint [data-itadd],body.itprint .itsort,body.itprint select{display:none}body.itprint details:not([open])>*:not(summary){display:none}}
 </style>
 <script>
 const wayBits = w => String(w || '').split(/;\s*/).map(x => x.trim()).filter(Boolean);
@@ -668,6 +684,7 @@ function drawHome() {
 </div>
     ${PS ? `<button type="button" class="hpass" data-vlpp>${PS.patch}<div><b>${esc(PS.rank)} · ${PS.total.toLocaleString()} pts</b><span>${PS.np63} park${PS.np63 === 1 ? '' : 's'} · ${PS.fifty} state${PS.fifty === 1 ? '' : 's'} · ${PS.badges} badge${PS.badges === 1 ? '' : 's'} · Open your passport</span></div></button>` : ''}</div>`;
   if (last) h += `<div class="hlast">Pick up where you left off: ${planCard(last)}</div>`;
+  if (window.VLTodayHtml) { try { h += window.VLTodayHtml(); } catch (e) {} }
   h += `<div class="htiles">
     ${tile('browse', '🗺', 'Trips', `${D.plans.length} loops from weekend getaways to every state, with day-by-day plans`, true)}
     ${tile('camps', '⛺', 'Find a campground', nw ? 'Over 25,000 across the US, with road access and rig fit' : 'Every campground on the trips, with the best sites to book', true)}
@@ -2072,7 +2089,7 @@ function wpList(p, L) {
 const inTxt = m => { if (m == null) return ''; if (m < 10) return 'right at the start'; const r = Math.round(m / 5) * 5, h = Math.floor(r / 60), mm = r % 60; return `~${h ? h + ':' + String(mm).padStart(2, '0') + ' hr' : mm + ' min'} in`; };
 const wpPop = (x, g) => `<h4>${esc(WPK[x.k][0])}: ${esc(x.nm)}</h4><div>${esc(x.full)}</div><div style="margin-top:4px;opacity:.8">${x.near ? `${x.off} mi from camp at ${esc(g.to)}` : `${esc(inTxt(x.min))} on ${esc(g.frm)} → ${esc(g.to)}${x.off >= 2 ? ` · about ${x.off} mi off the route` : ''}`}${x.approx ? ' · pin marks the town' : ''}</div>${/^https:/.test(x.url || '') ? `<div style="margin-top:4px"><a href="${esc(x.url)}" target="_blank" rel="noopener">${x.k === 'm' ? 'MICHELIN Guide' : 'Read the review'} ↗</a></div>` : ''}`;
 window.VLAlong = (p, L) => {
-  const all = wpList(p, L); if (!all.length) return '';
+  const rw = window.VLRigWarn ? window.VLRigWarn(p, L) : '', all = wpList(p, L); if (!all.length) return rw ? `<dt>Road limits</dt><dd>${rw}</dd>` : '';
   const g = p.legs[L], xs = all.filter(x => !x.near && (x.k === 's' || x.k === 'h')), nf = all.filter(x => !x.near && 'emc'.includes(x.k)).length, nr = [];
   if (!xs.length && !nf) return '';
   const nearHtml = (nf ? `<li class="ae"><span class="ak k-e">•</span>${nf} food stop${nf > 1 ? 's' : ''} on the way: see Food on this leg below, or the orange and red pins on the map</li>` : '') + (nr.length ? `<li class="ae anear"><span class="ak">⌂</span>Near camp: ${nr.map(x => `<span class="nc"><i class="k-${x.k}">${WPK[x.k][1]}</i>${/^https:/.test(x.url || '') ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nm)}</a>` : esc(x.nm)} <span class="soft">${x.off} mi</span></span>`).join(' ')}</li>` : '');
@@ -2106,14 +2123,15 @@ function itTimes(p, it) {
     const lp = mealGet(p, it, di, 'l').pick, lw = lp && wl.find(w => w.k === 'e' && w.full === lp);
     const lunch = D >= 90 && t0 + D > 11.5 * 60 && t0 < 14 * 60 ? { lunch: true, at: lw ? lw.f * D : Math.min(D - 20, Math.max(D * 0.45, 11.75 * 60 - t0)), dur: mealGet(p, it, di, 'l').m === 'out' ? 50 : 35 } : null;
     if (lunch && lunch.at < D) stops.push(lunch);
+    if (window.VLBreaks) window.VLBreaks(p, d.stop, D, stops).forEach(b => stops.push(b));
     stops.sort((a, b) => a.at - b.at);
-    let delay = 0, lunchAt = '';
-    stops.forEach(s => { const t = t0 + s.at + delay; if (s.lunch) lunchAt = hm(t); else if (!s.x.time || s.x.auto) { s.x.time = hm(t); s.x.auto = true; } delay += s.dur; });
+    let delay = 0, lunchAt = ''; const brks = [];
+    stops.forEach(s => { const t = t0 + s.at + delay; if (s.lunch) lunchAt = hm(t); else if (s.brk) brks.push(to12(hm(t)) + (s.town ? ' near ' + s.town : '')); else if (!s.x.time || s.x.auto) { s.x.time = hm(t); s.x.auto = true; } delay += s.dur; });
     const arrive = t0 + D + delay;
     d.items.forEach(x => { if ((!x.time || x.auto) && x.kind === 'plan' && /^Set up camp/i.test(x.text)) { x.time = hm(arrive); x.auto = true; } });
     let after = arrive + 45;
     d.items.forEach(x => { if ((!x.time || x.auto) && x.kind === 'must' && !/on the drive|on the way/i.test(x.text)) { x.time = hm(after); x.auto = true; after += 75; } });
-    d._t = { leave: dr.time, drive: D, stopsMin: delay, arrive: hm(arrive), lunch: lunchAt };
+    d._t = { leave: dr.time, drive: D, stopsMin: delay, arrive: hm(arrive), lunch: lunchAt, breaks: brks };
   });
 }
 const durTxt = m => { m = Math.round(m / 15) * 15; const h = Math.floor(m / 60), r = m % 60; return h ? `${h}${r ? `:${String(r).padStart(2, '0')}` : ''} hr` : `${r} min`; };
@@ -2129,14 +2147,15 @@ function drawItin() {
   let h = `<h2>Itinerary builder</h2><p class="lead">Pick a trip and shape each day: set times, reorder, drop what you won't do and add must-sees, hikes, food, kid stops and history from that day's stop. It saves on this device as you go.</p>
   <div class="itbar"><label>Trip <select id="itPlan">${Object.entries(groups).map(([gname, ps]) => `<optgroup label="${esc((typeof GL !== 'undefined' && GL[gname]) || gname)}">${ps.map(x => `<option value="${esc(x.key)}"${x.key === itKey ? ' selected' : ''}>${esc(x.name)} (${esc(x.nights)})</option>`).join('')}</optgroup>`).join('')}</select></label>
   <span class="itdates">${TD.from ? `Starts <b>${esc(fmtShort(TD.from))}</b> (from Trip dates at the top)` : 'Add Trip dates at the top to put real dates on each day.'}</span></div>
-  <div class="itact"><button type="button" class="vlp-btn" data-vlprev="${esc(p.key)}">▶ Preview this trip</button><button class="lnk" data-itcal>Add to calendar</button><button class="lnk" data-itcopy>Copy as text</button><button class="lnk" data-itshow>See this trip on the map</button><button class="lnk" data-pkgo2>Packing and food</button><button class="lnk" data-itshop>Shopping list</button><button class="lnk" data-itreset>Reset to the suggested plan</button></div>
+  <div class="itact"><button type="button" class="vlp-btn" data-vlprev="${esc(p.key)}">▶ Preview this trip</button><button class="lnk" data-itcal>Add to calendar</button><button class="lnk" data-itcopy>Copy as text</button><button class="lnk" data-itshow>See this trip on the map</button><button class="lnk" data-pkgo2>Packing and food</button><button class="lnk" data-itshop>Shopping list</button><button class="lnk" data-itprint>Print</button><button class="lnk" data-itjcopy>Copy journal</button><button class="lnk" data-itreset>Reset to the suggested plan</button></div>
   <div class="itmdef"><span>Meals on this trip</span><span class="itmseg" role="group" aria-label="Meals on this trip"><button data-itmdef="cook" aria-pressed="${it.meal !== 'out'}">Mostly cook at camp</button><button data-itmdef="out" aria-pressed="${it.meal === 'out'}">Mostly eat out</button></span><span class="soft">Lunch on driving days is set to eat out, with food stops along the way. Change any meal below. The Food and Vegetarian-friendly settings at the top filter the picks.</span></div>
+  ${window.VLCostHtml ? window.VLCostHtml(p, it) : ''}
   ${itMsg ? `<div class="tmsg" role="status">${itMsg}</div>` : ''}`;
   it.days.forEach((d, di) => {
     const opts = itAdd === di ? itOptions(p, d) : [];
-    h += `<section class="itday" data-day="${di}"><div class="itdh"><span class="dn">Day ${di + 1}</span><b>${esc(d.title)}</b>${fmtDay(di) ? `<span class="itdt">${esc(fmtDay(di))}</span>` : ''}<button class="lnk itsort" data-itsort="${di}" title="Put timed items in order">Sort by time</button></div>${d._t ? `<div class="itdrive">Leave ${esc(to12(d._t.leave))} · about ${esc(durTxt(d._t.drive))} driving${d._t.stopsMin ? ` + ${esc(durTxt(d._t.stopsMin))} of stops` : ''} · arrive around <b>${esc(to12(d._t.arrive))}</b><span class="soft"> · change the Drive time to leave earlier or later and the stops will follow</span></div>` : ''}
+    h += `<section class="itday" data-day="${di}"><div class="itdh"><span class="dn">Day ${di + 1}</span><b>${esc(d.title)}</b>${fmtDay(di) ? `<span class="itdt">${esc(fmtDay(di))}</span>` : ''}<button class="lnk itsort" data-itsort="${di}" title="Put timed items in order">Sort by time</button></div>${d._t ? `<div class="itdrive">Leave ${esc(to12(d._t.leave))} · about ${esc(durTxt(d._t.drive))} driving${d._t.stopsMin ? ` + ${esc(durTxt(d._t.stopsMin))} of stops` : ''} · arrive around <b>${esc(to12(d._t.arrive))}</b><span class="soft"> · change the Drive time to leave earlier or later and the stops will follow</span></div>${d._t.breaks && d._t.breaks.length ? `<div class="itbrk">Stretch breaks for the little one: ${esc(d._t.breaks.join(' · '))}</div>` : ''}` : ''}
     <ol class="itlist" data-day="${di}">${d.items.map((x, k) => `<li class="itrow k-${esc(x.kind)}" draggable="true" data-day="${di}" data-k="${k}"><span class="itgrip" aria-hidden="true">⋮⋮</span><input class="ittime" type="time" value="${esc(x.time)}" aria-label="Time" data-day="${di}" data-k="${k}"><span class="itkind">${esc(IKIND[x.kind] || 'Plan')}</span><textarea class="ittext" rows="1" aria-label="Item" data-day="${di}" data-k="${k}">${esc(x.text)}</textarea><span class="itbtns"><button data-itmv="${di}|${k}|-1" aria-label="Move up"${k === 0 ? ' disabled' : ''}>↑</button><button data-itmv="${di}|${k}|1" aria-label="Move down"${k === d.items.length - 1 ? ' disabled' : ''}>↓</button><button data-itdel="${di}|${k}" aria-label="Remove">✕</button></span></li>`).join('') || '<li class="itempty">Nothing planned yet: a rest day, or add something below.</li>'}</ol>
-    ${mealsHtml(p, it, di)}
+    ${mealsHtml(p, it, di)}${window.VLDayExtra ? window.VLDayExtra(p, it, di) : ''}
     ${itAdd === di ? `<div class="itadd"><div class="itaddh">Add to day ${di + 1}</div><div class="itchips">${opts.map(([k, t], n) => `<button class="itchip k-${k}" data-itpick="${di}|${n}"><span>${esc(IKIND[k])}</span> ${esc(t.length > 90 ? t.slice(0, 88) + '…' : t)}</button>`).join('') || '<span class="soft">Everything suggested for this stop is already in the day.</span>'}</div>
       <form class="itcustom" data-day="${di}"><input type="time" name="time" aria-label="Time"><input name="text" placeholder="Your own item, e.g. Nap time, Ice cream in town" aria-label="Your own item" maxlength="200"><button>Add</button></form><button class="lnk" data-itaddclose>Done adding</button></div>` : `<button class="lnk itaddb" data-itadd="${di}">+ Add to this day</button>`}</section>`;
   });
@@ -2157,6 +2176,8 @@ function itIcs(p, it) {
       L.push('BEGIN:VEVENT', `UID:${p.key}-it-${i}-${x.id}@road-trip-planner`, 'DTSTAMP:' + now, 'SUMMARY:' + icsEsc(x.text.length > 70 ? x.text.slice(0, 68) + '…' : x.text), 'DESCRIPTION:' + icsEsc(x.text), 'DTSTART:' + st, 'DTEND:' + `${ymd(day)}T${endH}${endM}00`, 'END:VEVENT'); });
     void untimed;
   });
+  p.legs.forEach((g, Lg) => { const b = (window.VLBookRec || (() => ({})))(p, Lg); if (!b.cancel || !/^\d{4}-\d\d-\d\d$/.test(b.cancel)) return; const dd = addDays(b.cancel, -1);
+    L.push('BEGIN:VEVENT', `UID:${p.key}-cancel-${Lg}@road-trip-planner`, 'DTSTAMP:' + now, 'SUMMARY:' + icsEsc(`Last day to cancel: ${String(g.camp || g.to).split(' · ')[0]}`), 'DESCRIPTION:' + icsEsc(`Cancel by ${b.cancel}${b.conf ? ' · confirmation ' + b.conf : ''}`), 'DTSTART;VALUE=DATE:' + ymd(dd), 'DTEND;VALUE=DATE:' + ymd(b.cancel), 'END:VEVENT'); });
   L.push('END:VCALENDAR'); return L.map(fold).join('\r\n') + '\r\n';
 }
 document.addEventListener('click', async e => {
@@ -2247,6 +2268,7 @@ const kitHas = id => KS.have.includes(id === 'fire' ? 'lighter' : id);
 const reqOK = req => req.split('|').some(kitHas);
 const recMissing = r => (r.gear || []).filter(q => !reqOK(q));
 const reqLabel = q => q.split('|').map(g => g === 'fire' ? 'a campfire' : (KIT[g] || [g])[0].toLowerCase()).join(' or ');
+window.VLKids = () => KS.kids;
 window.VLRecNeeds = r => KS.set ? recMissing(r).map(reqLabel) : [];   // the itinerary's recipe picker marks what your kit can't make
 // amounts: scaled from the recipe's 3 servings (two adults and a toddler) to who's eating
 const famF = () => (KS.adults + 0.5 * KS.kids) / 2.5;
@@ -2497,6 +2519,154 @@ function pkText(p, it) {
     if (t.classList.contains('pkrec')) { const d = +t.dataset.day, m = t.dataset.m, day = it.days[d]; day.meals = day.meals || {}; day.meals[m] = Object.assign(day.meals[m] || {}, { rec: t.value }); saveItin(); return drawPack(); }
   });
 })();
+// ---------- Quality of life: road size limits for your rig, bookings, Today, a journal, costs, stretch breaks, search ----------
+// Road size limits, checked where a leg's road passes within r km of the point. Sources: NPS Glacier (Going-to-the-Sun Road
+// general info) and NPS Zion (Large Vehicles; the limits took effect June 7, 2026). Widths and heights in inches; both parks count mirrors.
+const RIGRULE = [
+  { id: 'gtsr', name: 'Going-to-the-Sun Road', ll: [-113.7181, 48.6966], r: 7, len: 252, wid: 96, hgt: 120, hgtSoft: true, part: 'between Avalanche Campground and Rising Sun', alt: 'Ride the park shuttle or a tour over Logan Pass, or drive around the park on US 2.', url: 'https://www.nps.gov/glac/planyourvisit/gtsrinfo.htm' },
+  { id: 'zion', name: 'Zion–Mt. Carmel Highway', ll: [-112.951, 37.2145], r: 5, len: 429, wid: 94, hgt: 136, part: 'between Canyon Junction and the East Entrance', alt: 'Use one of the alternate routes the park lists on its Large Vehicles page.', url: 'https://www.nps.gov/zion/planyourvisit/large-vehicles.htm' }
+];
+const RIGW = { transit: 97.4 };                                   // across the mirrors (Ford: 97.4 in extended, 81.3 in folded)
+const RIGH = { transit: { low: 82.4, mid: 99, high: 108.6 } };   // Ford roof heights
+const ftin = v => `${Math.floor(v / 12)} ft${Math.round(v % 12) ? ' ' + Math.round(v % 12) + ' in' : ''}`;
+function rigDims() {
+  let c = {}; try { c = JSON.parse(localStorage.getItem('vl_rig') || '{}') || {}; } catch (e) {}
+  c = Object.assign({ base: 'transit', roof: 'low', len: 20, name: 'Your rig' }, c);
+  const h0 = (RIGH[c.base] || {})[c.roof === 'high' ? 'high' : c.roof === 'mid' ? 'mid' : 'low'], add = (c.rack ? 5 : 0) + (c.solar ? 3 : 0) + (c.rtt ? 12 : 0) + (c.pop && c.pop !== 'none' ? 3 : 0);
+  return { name: c.name || 'Your rig', base: c.base, len: (+c.len || 20) * 12, wid: RIGW[c.base] || null, hgt: h0 ? h0 + add : null };
+}
+const legLL = (p, L) => (p.legsLL && p.legsLL[L]) || ((p.legsGeo || [])[L] || []).map(unxy);
+const kmBetween = (a, b) => Math.hypot((a[0] - b[0]) * 111.32 * Math.cos(a[1] * Math.PI / 180), (a[1] - b[1]) * 110.57);
+function rigCheck(p, L) {   // [{rule, msg, hard}] for the roads this leg drives
+  const pts = legLL(p, L); if (!pts.length) return [];
+  const rd = rigDims(), out = [];
+  RIGRULE.forEach(R => {
+    if (!pts.some(q => kmBetween(q, R.ll) < R.r)) return;
+    const lim = `${ftin(R.len)} long, ${ftin(R.wid)} wide (mirrors included) or ${ftin(R.hgt)} tall`, over = [];
+    if (rd.len > R.len) over.push(`${ftin(rd.len)} long`);
+    if (rd.wid && rd.wid > R.wid) over.push(`about ${ftin(rd.wid)} across the mirrors`);
+    const tall = rd.hgt && rd.hgt > R.hgt;
+    if (over.length) out.push({ R, hard: true, msg: `${esc(rd.name)} is ${over.join(' and ')}, so it can't drive ${esc(R.name)} ${esc(R.part)}: the limit is ${lim}. ${esc(R.alt)}` });
+    else if (tall) out.push({ R, hard: !R.hgtSoft, msg: `${esc(rd.name)} is about ${ftin(rd.hgt)} tall. ${esc(R.name)} ${esc(R.part)} ${R.hgtSoft ? 'has rock overhangs that are tight above' : 'is closed to vehicles over'} ${ftin(R.hgt)}. ${esc(R.alt)}` });
+    else if (!rd.wid) out.push({ R, hard: false, msg: `${esc(R.name)} ${esc(R.part)} is closed to vehicles over ${lim}. Measure your rig across the mirrors before you count on it.` });
+  });
+  return out;
+}
+const rigHtml = (p, L) => rigCheck(p, L).map(x => `<div class="rigw${x.hard ? ' hard' : ''}">⚠ ${x.msg} <a href="${x.R.url}" target="_blank" rel="noopener">Park rules ↗</a></div>`).join('');
+window.VLRigWarn = rigHtml;
+// bookings: one record per stop, saved in this browser
+let BK = {}; try { BK = JSON.parse(localStorage.getItem('vl_booked') || '{}') || {}; if (typeof BK !== 'object' || Array.isArray(BK)) BK = {}; } catch (e) { BK = {}; }
+const saveBK = () => { try { localStorage.setItem('vl_booked', JSON.stringify(BK)); } catch (e) {} };
+const bkGet = (p, L) => BK[p.key + '|' + L] || {};
+window.VLBooked = (p, L) => !!bkGet(p, L).on;
+function bkHtml(p, L) {
+  const b = bkGet(p, L), g = p.legs[L], k = esc(p.key + '|' + L), camp = String(g.camp || g.to).split(' · ')[0];
+  return `<details class="itbk${b.on ? ' on' : ''}"${b.on ? '' : ''}><summary>${b.on ? `✓ Booked: ${esc(camp)}${b.site ? ', site ' + esc(b.site) : ''}${b.cin ? ' · check in ' + esc(to12(b.cin)) : ''}` : `Booking for ${esc(camp)}: not booked yet`}</summary>
+    <div class="itbkf"><label><input type="checkbox" data-bk="${k}" data-f="on"${b.on ? ' checked' : ''}> Booked</label>
+    <label>Site <input type="text" data-bk="${k}" data-f="site" value="${esc(b.site || '')}" maxlength="20" placeholder="e.g. 14"></label>
+    <label>Confirmation <input type="text" data-bk="${k}" data-f="conf" value="${esc(b.conf || '')}" maxlength="40"></label>
+    <label>Check-in <input type="time" data-bk="${k}" data-f="cin" value="${esc(b.cin || '')}"></label>
+    <label>Cancel by <input type="date" data-bk="${k}" data-f="cancel" value="${esc(b.cancel || '')}"></label>
+    <label class="w">Notes <input type="text" data-bk="${k}" data-f="note" value="${esc(b.note || '')}" maxlength="140" placeholder="gate code, loop, who booked it"></label></div>
+    <p class="soft">Saved in this browser. The calendar file adds a reminder the day before each cancel-by date. Booked a campground you're watching? Pause its alert under Favorites and alerts.</p></details>`;
+}
+document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.bk) return; const k = t.dataset.bk, f = t.dataset.f, b = BK[k] || (BK[k] = {}); b[f] = f === 'on' ? t.checked : String(t.value).slice(0, 140); if (f !== 'on' && t.value && !('on' in b)) b.on = true; if (!b.on && !b.site && !b.conf && !b.cin && !b.cancel && !b.note) delete BK[k]; saveBK(); const d = t.closest('.itbk'); if (d && f === 'on') d.classList.toggle('on', t.checked); });
+// trip journal: a few lines, a rating and the best site per day
+let JR = {}; try { JR = JSON.parse(localStorage.getItem('vl_journal') || '{}') || {}; if (typeof JR !== 'object' || Array.isArray(JR)) JR = {}; } catch (e) { JR = {}; }
+const saveJR = () => { try { localStorage.setItem('vl_journal', JSON.stringify(JR)); } catch (e) {} };
+function jrHtml(p, di) {
+  const k = p.key + '|' + di, j = JR[k] || {};
+  return `<details class="itjr"${j.t ? ' open' : ''}><summary>Journal${j.r ? ' ' + '★'.repeat(j.r) : ''}${j.t ? ' ✎' : ''}</summary><div class="itjrb"><span class="stars" role="group" aria-label="Rate the day">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-jrs="${esc(k)}|${n}" aria-pressed="${(j.r || 0) >= n}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</span>
+    <textarea data-jr="${esc(k)}" rows="3" maxlength="2000" placeholder="What happened today, what the kid loved, what to do differently">${esc(j.t || '')}</textarea>
+    <label>Best site we saw <input type="text" data-jrb="${esc(k)}" value="${esc(j.b || '')}" maxlength="60" placeholder="e.g. Loop B, site 31: shade and a creek"></label></div></details>`;
+}
+document.addEventListener('input', e => { const t = e.target; if (!t.dataset) return; const k = t.dataset.jr || t.dataset.jrb; if (!k) return; const j = JR[k] || (JR[k] = {}); if (t.dataset.jr) j.t = t.value.slice(0, 2000); else j.b = t.value.slice(0, 60); if (!j.t && !j.b && !j.r) delete JR[k]; saveJR(); });
+document.addEventListener('click', e => { const s = e.target.closest && e.target.closest('[data-jrs]'); if (!s) return; const [pk, di, n] = s.dataset.jrs.split('|'), k = pk + '|' + di, j = JR[k] || (JR[k] = {}); j.r = j.r === +n ? 0 : +n; saveJR(); s.parentNode.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i < j.r))); });
+const jrText = (p, it) => it.days.map((d, di) => { const j = JR[p.key + '|' + di]; return j && (j.t || j.b || j.r) ? `Day ${di + 1}${TD.from ? ' (' + fmtShort(addDays(TD.from, di)) + ')' : ''}: ${d.title}${j.r ? ' ' + '★'.repeat(j.r) : ''}\n${j.t || ''}${j.b ? `\nBest site: ${j.b}` : ''}` : ''; }).filter(Boolean).join('\n\n');
+// cost estimate
+let CO = { mpg: 0, gas: 4.5, camp: 35, fees: 0 }; try { Object.assign(CO, JSON.parse(localStorage.getItem('vl_cost') || '{}') || {}); } catch (e) {}
+const MPG = { transit: 16, sprinter: 18, promaster: 15, classb: 16, classc: 11, suv: 22, teardrop: 20, rtt: 20, camper: 14 };
+const legMiles = (p, L) => { const m = String(p.legs[L].drive || '').match(/(\d[\d,]*)\s*mi\b/); if (m) return +m[1].replace(/,/g, ''); const pts = legLL(p, L); let s = 0; for (let i = 1; i < pts.length; i++) s += kmBetween(pts[i - 1], pts[i]); return Math.round(s * 0.621 * 1.15); };
+function costHtml(p, it) {
+  const rd = rigDims(), mpg = CO.mpg || MPG[rd.base] || 16, mi = p.legs.reduce((a, g, L) => a + legMiles(p, L), 0), nights = Math.max(0, it.days.length - 1);
+  const gal = mi / mpg, fuel = gal * CO.gas, camp = nights * CO.camp, tot = fuel + camp + (+CO.fees || 0), $ = v => '$' + Math.round(v).toLocaleString();
+  return `<details class="itcost"><summary><b>Trip cost</b> <span class="soft">· about ${$(tot)} (${$(tot / Math.max(1, it.days.length))} a day) for fuel and camping</span></summary>
+    <div class="itcf"><label>Miles <b>${mi.toLocaleString()}</b></label><label>MPG <input type="number" min="5" max="60" step="0.5" value="${mpg}" data-co="mpg"></label><label>Gas $/gal <input type="number" min="1" max="15" step="0.05" value="${CO.gas}" data-co="gas"></label><label>Camping $/night <input type="number" min="0" max="300" step="1" value="${CO.camp}" data-co="camp"></label><label>Passes and fees $ <input type="number" min="0" max="5000" step="1" value="${CO.fees}" data-co="fees"></label></div>
+    <div class="itcr"><span>Fuel <b>${$(fuel)}</b> <span class="soft">(${Math.round(gal)} gal)</span></span><span>Camping <b>${$(camp)}</b> <span class="soft">(${nights} nights)</span></span>${+CO.fees ? `<span>Fees <b>${$(+CO.fees)}</b></span>` : ''}<span>Total <b>${$(tot)}</b></span></div>
+    <p class="soft">Miles from each leg's drive. Put in your own gas price and campsite fees; an America the Beautiful pass covers national park entry for a year. Food is on the Packing tab.</p></details>`;
+}
+document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.co) return; CO[t.dataset.co] = Math.max(0, +t.value || 0); try { localStorage.setItem('vl_cost', JSON.stringify(CO)); } catch (x) {} if (typeof drawItin === 'function') drawItin(); });
+// stretch breaks for a toddler: about every 2 hours of driving, at the nearest town on the road
+const townNear = ll => { let best = null, bd = 32; (D.BT || []).forEach(t => { const d = kmBetween([t[1], t[2]], ll); if (d < bd) { bd = d; best = t[0]; } }); if (!best) (D.towns || []).forEach(t => { const q = t.xy ? unxy(t.xy) : null; if (!q) return; const d = kmBetween(q, ll); if (d < bd) { bd = d; best = t.name; } }); return best; };
+function legPointAt(p, L, f) { const pts = legLL(p, L); if (pts.length < 2) return null; const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + kmBetween(pts[i - 1], pts[i])); const d = f * cum[cum.length - 1]; let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; const k = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k]; }
+window.VLBreaks = (p, L, D0, stops) => {   // [{at, dur, brk, town}] to add to a drive day
+  if (!(window.VLKids && window.VLKids() > 0) || D0 < 130) return [];
+  const out = []; for (let at = 110; at < D0 - 40; at += 110) { if (stops.some(s => Math.abs(s.at - at) < 45)) continue; const q = legPointAt(p, L, at / D0); out.push({ brk: true, at, dur: 20, town: q ? townNear(q) : null }); }
+  return out;
+};
+// Today: the day you're on (or the first day, before the trip), with tonight's camp, booking and weather
+const FCX = {};
+function forecast(ll) { const k = ll.map(v => v.toFixed(2)).join(','); if (FCX[k]) return FCX[k];
+  return (FCX[k] = fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ll[1].toFixed(3)}&longitude=${ll[0].toFixed(3)}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=16`).then(r => r.ok ? r.json() : null).catch(() => null)); }
+let TODAYFC = {};
+function todayHtml() {
+  if (!TD.from || !D.plans.some(p => p.key === itKey)) return '';
+  const p = D.plans.find(x => x.key === itKey), it = itGet(p); itTimes(p, it);
+  const di0 = Math.round((new Date(today() + 'T12:00:00Z') - new Date(TD.from + 'T12:00:00Z')) / 864e5);
+  if (di0 >= it.days.length || di0 < -60) return '';
+  const di = Math.max(0, di0), d = it.days[di], L = d.stop, home = L === p.legs.length - 1, g = p.legs[L];
+  const ll = (p.stopsLL || (p.stopsXY || []).map(s => unxy(s.xy || s)))[L], day = addDays(TD.from, di), b = bkGet(p, L);
+  const fk = ll ? ll.map(v => v.toFixed(2)).join(',') : '', fc = TODAYFC[fk], fi = fc && fc.daily ? fc.daily.time.indexOf(day) : -1;
+  if (ll && !fc && !home) forecast(ll).then(j => { TODAYFC[fk] = j || { daily: null }; if (view === 'home') drawHome(); });
+  const wx = fi >= 0 ? `<span class="tdwx"><b>${Math.round(fc.daily.temperature_2m_max[fi])}° / ${Math.round(fc.daily.temperature_2m_min[fi])}°F</b>${fc.daily.precipitation_probability_max[fi] >= 20 ? ` · ${fc.daily.precipitation_probability_max[fi]}% chance of rain` : ''} <span class="soft">forecast for ${esc(g.to.split(' / ')[0])}</span></span>` : '';
+  const items = d.items.filter(x => x.kind !== 'leave').slice(0, 7).map(x => `<li>${x.time ? `<b>${esc(to12(x.time))}</b> ` : ''}${esc(x.text.length > 110 ? x.text.slice(0, 108) + '…' : x.text)}</li>`).join('');
+  const meals = MEALS.map(([m, name]) => { const x = mealGet(p, it, di, m), r = RC.find(y => y.id === x.rec); return `${name}: ${x.m === 'cook' ? (r ? esc(r.n) : 'cook') : 'out' + (x.pick ? ' at ' + esc(x.pick.split(' · ')[0]) : '')}`; }).join(' · ');
+  const dir = ll && !home ? `https://www.google.com/maps/dir/?api=1&destination=${ll[1]},${ll[0]}&travelmode=driving` : '';
+  const head = di0 < 0 ? `Your trip starts in ${-di0} day${di0 === -1 ? '' : 's'}: here's day 1` : `Today · Day ${di + 1} of ${it.days.length}`;
+  return `<section class="tdcard" aria-label="Today on your trip"><div class="tdh"><span class="tdk">${esc(head)}</span><b>${esc(p.name)}</b><span class="soft">${esc(fmtShort(day))}</span></div>
+    <h3>${esc(d.title)}</h3>${d._t ? `<p class="tddr">Leave ${esc(to12(d._t.leave))} · about ${esc(durTxt(d._t.drive))} driving · arrive around <b>${esc(to12(d._t.arrive))}</b>${d._t.breaks && d._t.breaks.length ? ` · stretch breaks ${esc(d._t.breaks.join(', '))}` : ''}</p>` : ''}
+    ${rigHtml(p, L)}${wx}<ul class="tdl">${items}</ul><p class="tdm">${meals}</p>
+    ${home ? '' : `<p class="tdc">Tonight: <b>${esc(String(g.camp || g.to).split(' · ')[0])}</b>${b.on ? ` · <span class="ok">booked${b.site ? ', site ' + esc(b.site) : ''}${b.conf ? ', #' + esc(b.conf) : ''}${b.cin ? ', check in ' + esc(to12(b.cin)) : ''}</span>` : ' · <span class="no">not marked booked</span>'}</p>`}
+    <div class="tda">${dir ? `<a class="vlp-btn" href="${dir}" target="_blank" rel="noopener">Directions to camp ↗</a>` : ''}<button type="button" class="lnk" data-homego="itin">Full itinerary</button><button type="button" class="lnk" data-homego="pack">Packing and food</button></div></section>`;
+}
+window.VLTodayHtml = todayHtml;
+// site-wide search: trips, campgrounds, hikes and (on the site) every US campground
+const slugOf = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
+let SRCH = null;
+function srchIndex() {
+  if (SRCH) return SRCH; const out = [];
+  D.plans.forEach((p, i) => { out.push({ k: 'trip', t: p.name, s: `${p.nights} · ${(p.legs || []).slice(0, -1).map(g => g.to.split(' / ')[0]).slice(0, 4).join(', ')}`, go: () => { setView('loops'); VL.pick(i, 0); document.body.classList.add('picked'); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+    (p.legs || []).forEach((g, L) => { ((g.hk && g.hk.list) || []).forEach(h => out.push({ k: 'hike', t: h.n, s: `${h.mi ? h.mi + ' mi · ' : ''}near ${g.to.split(' / ')[0]} · ${p.name}`, go: () => { setView('loops'); VL.pick(i, L); document.body.classList.add('picked'); window.scrollTo({ top: 0, behavior: 'smooth' }); } })); }); });
+  D.camps.forEach(c => out.push({ k: 'camp', t: c.name, s: `${c.stop} · ${c.area}`, go: () => { if (/^https?:$/.test(location.protocol) && document.querySelector('link[rel=manifest]')) location.href = 'camp/' + slugOf(c.name) + '/'; else setView('route'); } }));
+  const seen = new Set(); return (SRCH = out.filter(o => { const key = o.k + o.t.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; }));
+}
+function srchOpen() {
+  let box = document.getElementById('vlSearch'); if (box) { box.querySelector('input').focus(); return; }
+  box = document.createElement('div'); box.id = 'vlSearch'; box.className = 'vlsrch'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Search');
+  box.innerHTML = `<div class="vlsi"><input type="search" placeholder="Search trips, campgrounds and hikes" aria-label="Search" autocomplete="off"><button type="button" class="x" aria-label="Close">×</button><div class="vlsr" role="listbox"></div></div>`;
+  document.body.appendChild(box); const inp = box.querySelector('input'), res = box.querySelector('.vlsr'); let hits = [], tok = 0;
+  const close = () => box.remove();
+  const show = async () => { const q = inp.value.trim().toLowerCase(), my = ++tok; if (q.length < 2) { res.innerHTML = '<p class="soft">Type at least two letters.</p>'; return; }
+    const words = q.split(/\s+/), sc = o => { const t = o.t.toLowerCase(), s = o.s.toLowerCase(); if (!words.every(w => t.includes(w) || s.includes(w))) return -1; return (t.startsWith(q) ? 3 : 0) + (t.includes(q) ? 2 : 0) + (o.k === 'trip' ? 1 : 0); };
+    hits = srchIndex().map(o => [o, sc(o)]).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => x[0]);
+    const draw = more => { res.innerHTML = hits.concat(more || []).map((o, i) => `<button type="button" class="vlsh" data-i="${i}"><span class="k k-${o.k}">${{ trip: 'Trip', hike: 'Hike', camp: 'Campground', nw: 'US campground' }[o.k]}</span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></button>`).join('') || '<p class="soft">Nothing found.</p>'; res._all = hits.concat(more || []); };
+    draw();
+    if (window.VLNWSearch && q.length >= 3) { try { const rows = await window.VLNWSearch(q, []); if (my !== tok) return; draw(rows.slice(0, 6).map(r => ({ k: 'nw', t: r.name, s: r.where, go: () => { if (window.VLRouteAdd && window.VLRouteAdd(r)) { setView('route'); } } }))); } catch (e) {} } };
+  inp.addEventListener('input', show); show(); inp.focus();
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) return close(); const b = e.target.closest('.vlsh'); if (b) { const o = res._all[+b.dataset.i]; close(); o && o.go(); } });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Enter' && e.target === inp) { const f = res.querySelector('.vlsh'); if (f) f.click(); } });
+}
+(() => { const tabs = document.getElementById('views'); if (!tabs || document.getElementById('vlSrchBtn')) return; const b = document.createElement('button'); b.id = 'vlSrchBtn'; b.type = 'button'; b.className = 'vlsb'; b.setAttribute('aria-label', 'Search'); b.title = 'Search ( / )'; b.textContent = '🔍 Search'; tabs.appendChild(b); b.addEventListener('click', e => { e.stopPropagation(); srchOpen(); });
+  document.addEventListener('keydown', e => { if (e.key === '/' && !/input|textarea|select/i.test((e.target.tagName || '')) && !e.target.isContentEditable) { e.preventDefault(); srchOpen(); } }); })();
+
+window.VLBookRec = bkGet;
+window.VLCostHtml = costHtml;
+window.VLDayExtra = (p, it, di) => { const d = it.days[di], drive = isDriveDay(p, it, di), home = d.stop === p.legs.length - 1; return (drive ? rigHtml(p, d.stop) : '') + (drive && !home ? bkHtml(p, d.stop) : '') + jrHtml(p, di); };
+document.addEventListener('click', async e => {
+  const t = e.target; if (!t.closest || !t.closest('#vItin')) return;
+  if (t.closest('[data-itprint]')) { document.body.classList.add('itprint'); setTimeout(() => { try { window.print(); } catch (x) {} document.body.classList.remove('itprint'); }, 50); return; }
+  if (t.closest('[data-itjcopy]')) { const p = D.plans.find(x => x.key === itKey); if (!p) return; const txt = jrText(p, itGet(p)); if (!txt) { itMsg = 'Nothing in the journal yet: open Journal under any day to write a few lines.'; return drawItin(); } let ok = false; try { await navigator.clipboard.writeText(`${p.name}: trip journal\n\n${txt}`); ok = true; } catch (x) {} itMsg = ok ? 'Journal copied.' : `Copy it from here:<textarea class="itta" readonly onfocus="this.select()">${esc(txt)}</textarea>`; return drawItin(); }
+});
 function render() { if (view === 'camps') drawCamps(); if (view === 'itin') drawItin(); if (view === 'pack' && window.VLDrawPack) window.VLDrawPack(); if (view === 'favs') drawFavs(); if (view === 'route') drawRoute(); }
 VL.render = render;
 
