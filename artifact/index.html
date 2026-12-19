@@ -4436,15 +4436,18 @@ function rigSave(c) {
 const LIB3 = (window.LOOPS_LIB || 'lib/') + 'rig3d-three.js';
 let T3p = null;
 // van bodies modelled from a text description with Meshy, slimmed for the web (lib/rigs/*.glb); the drawn bodies stay as the fallback
-const RIGGLB = {}, GLBURL = { promaster: 'rigs/van_promaster.glb' };
-function loadGlbs(T) {
-  if (!T.GLTFLoader || RIGGLB._p) return RIGGLB._p || Promise.resolve();
-  const ld = new T.GLTFLoader();
-  const one = href => ld.loadAsync(href).catch(() => import(href + '.js').then(m => { const bin = atob(m.default), buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i); return new Promise((res, rej) => ld.parse(buf.buffer, '', res, rej)); }));   // .glb.js: the same model as base64, where .glb isn't served
-  RIGGLB._p = Promise.all(Object.entries(GLBURL).map(([k, u]) => one(new URL((window.LOOPS_LIB || 'lib/') + u, document.baseURI).href).then(gl => { gl.scene.updateMatrixWorld(true); RIGGLB[k] = gl.scene; try { window.dispatchEvent(new CustomEvent('vl-rig-glb', { detail: k })); } catch (e) {} }).catch(() => {})));
-  return RIGGLB._p;
+const RIGGLB = {}, GLBURL = { transit: 'rigs/van_transit.glb', sprinter: 'rigs/van_sprinter.glb', promaster: 'rigs/van_promaster.glb' }, GLBP = {};
+let GLBT = null;
+// one van body at a time, when that van is first drawn; a 'vl-rig-glb' event then redraws whatever showed the drawn stand-in
+function loadGlb(k) {
+  const T = GLBT; if (!T || !T.GLTFLoader || !GLBURL[k]) return Promise.resolve();
+  if (GLBP[k]) return GLBP[k];
+  const ld = new T.GLTFLoader(), href = new URL((window.LOOPS_LIB || 'lib/') + GLBURL[k], document.baseURI).href;
+  const viaJs = () => import(href + '.js').then(m => { const bin = atob(m.default), buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i); return new Promise((res, rej) => ld.parse(buf.buffer, '', res, rej)); });   // .glb.js: the same model as base64, where .glb files aren't served
+  return GLBP[k] = ld.loadAsync(href).catch(viaJs).then(gl => { gl.scene.updateMatrixWorld(true); RIGGLB[k] = gl.scene; try { window.dispatchEvent(new CustomEvent('vl-rig-glb', { detail: k })); } catch (e) {} }).catch(() => {});
 }
-const loadThree = () => T3p || (T3p = import(new URL(LIB3, document.baseURI).href).then(T => Promise.race([loadGlbs(T), new Promise(r => setTimeout(r, 5000))]).then(() => T)).catch(e => { T3p = null; throw e; }));
+const glbWait = k => Promise.race([loadGlb(k), new Promise(r => setTimeout(r, 4000))]);
+const loadThree = () => T3p || (T3p = import(new URL(LIB3, document.baseURI).href).then(T => { GLBT = T; return glbWait(rigGet().base).then(() => T); }).catch(e => { T3p = null; throw e; }));
 const WID = { transit: 81, sprinter: 79.7, promaster: 82.7, classb: 79.7, classc: 90, suv: 76, camper: 80, rtt: 77, teardrop: 73 };
 // SVG path (absolute M/L/H/V/Q/C/Z) to polygons
 function pathPolys(d) {
@@ -4557,6 +4560,7 @@ function build3D(T, c) {
   let glbOn = false;
   const glbVan = () => {   // the generated van body, scaled to this rig's length, ground and roof line so the drawn gear still fits
     const vk0 = V.S === VSPEC.transit ? 'transit' : V.S === VSPEC.promaster ? 'promaster' : 'sprinter', src = c.base === 'classb' ? null : RIGGLB[vk0];
+    if (!src && c.base !== 'classb') loadGlb(vk0);
     let m0 = null; if (src) src.traverse(o => { if (o.isMesh && !m0) m0 = o; }); if (!m0) return false;
     const { S, X, Y } = V, xF = wx(X(S.L)), xR = wx(X(0)), roofW = wy(Y(V.roofH)), beltW = wy(Y(S.belt || (S.win && S.win.belt ? Math.min(S.win.belt[0][1], S.win.belt[1][1]) : 48)));
     const sp = m0.geometry.attributes.position, sn = m0.geometry.attributes.normal, mw = m0.matrixWorld, nm = new T.Matrix4().copy(mw).invert().transpose(), v = new T.Vector3(), pos = new Float32Array(sp.count * 3);
@@ -4814,7 +4818,8 @@ function rig3dDispose() { if (V3) { V3.dispose(); V3 = null; } V3p = null; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-r3]'); if (!b || !rigDraft) return; rig3dMode = b.dataset.r3; ls.set('vl_rig3d', rig3dMode); rig3dShow(rigDraft); });
 // the rig rendered from straight above with the 3D model (front up, 160x400 px): the trip-preview map marker
 async function rig3dTopImage(c) {
-  const T = await loadThree(), W = 160, H = 400, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const T = await loadThree(); await glbWait(c.base);
+  const W = 160, H = 400, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
   let grp = null;
   try {
@@ -4828,7 +4833,7 @@ async function rig3dTopImage(c) {
     return cv.toDataURL('image/png');
   } finally { try { grp && grp.userData.dispose && grp.userData.dispose(); } catch (e) {} r.dispose(); try { r.forceContextLoss(); } catch (e) {} }
 }
-window.VLRig = { _geom: c => geom(Object.assign({}, DEF, c)), _build3D: build3D, _top3D: rig3dTopImage, _loadThree: loadThree, _makeViewer: makeViewer, get: rigGet, set: rigSave, sideSVG, topSVG, open: rigOpen, close: rigClose, onChange: f => rigCb.push(f), button: (label) => `<button type="button" class="vlp-btn ghost" data-vlrig>${esc(label || '🚐 My rig')}</button>` };
+window.VLRig = { _geom: c => geom(Object.assign({}, DEF, c)), _build3D: build3D, _glb: k => glbWait(k), _top3D: rig3dTopImage, _loadThree: loadThree, _makeViewer: makeViewer, get: rigGet, set: rigSave, sideSVG, topSVG, open: rigOpen, close: rigClose, onChange: f => rigCb.push(f), button: (label) => `<button type="button" class="vlp-btn ghost" data-vlrig>${esc(label || '🚐 My rig')}</button>` };
 
 /* =====================  TRIP PREVIEW  ===================== */
 const KX = Math.cos(38.5 * Math.PI / 180);
