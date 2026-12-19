@@ -39,7 +39,7 @@ python3 tests/smoke.py        # needs playwright + chromium; expect 4 lines "268
 ```
 Also `node --check` every non-JSON `<script>` block of index.html and artifact/index.html (JSON data blocks
 are not JS). Feature tests: `pipeline/tests/` (rb_test, pk_test, qol_test, it_days, glbshot = 3D rig renders,
-fallback_test = artifact path with .glb blocked). When cached assets change, bump `CACHE` in `sw.js` (now rtp-v28).
+fallback_test = artifact path with .glb blocked). When cached assets change, bump `CACHE` in `sw.js` (now rtp-v29).
 
 Commit: `git add -A index.html artifact/ lib/ data/ tools/ pipeline/ camp/ …`, commit, then
 `git fetch -q origin main && git rebase -q FETCH_HEAD && git push`. Bots push to main often (forum refresh,

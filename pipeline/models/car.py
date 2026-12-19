@@ -112,9 +112,10 @@ if 'skin' in C:      # trucks: the sides and the tailgate onto fitted surfaces (
         f_ = (n[:, 2] * sg > .7) & (X > a) & (X < b) & (H > lo) & (H < hi) & (arch > 0) & (az > 30); D_ = separable(H[f_], X[f_], az[f_], (lo - 2, hi + 2), (a - 3, b + 3), 4, 10, .3)
         w = ramp(X, a, a + 2) * ramp(b - X, 0, 2) * ramp(H, lo, lo + 2) * ramp(hi - H, 0, 2) * ramp(arch, 0, 4) * (np.abs(az - D_(H, X)) < 2.5) * (az > 28) * ~wh
         gr = un(np.stack([-(D_(H, X + e) - D_(H, X - e)), -(D_(H + e, X) - D_(H - e, X)), sg], 1)); print('side moved', np.percentile(np.abs(az - D_(H, X))[w > .9], [50, 95]).round(2)); Z = Z * (1 - w) + sg * D_(H, X) * w; n = un(n * (1 - w[:, None]) + gr * w[:, None]); az = np.abs(Z)
-    lo, hi, zm, xm = K_['tailgate']; f_ = (n[:, 0] < -.8) & (X < xm) & (H > lo) & (H < hi) & (az < zm); out = f_ & ((az > 18) | (H < 36) | (H > 48)); R = separable(H[out], az[out], X[out], (lo - 2, hi + 2), (0, zm + 2), 7, 12, .5)
-    w = ramp(H, lo, lo + 1.5) * ramp(hi - H, 0, 1) * ramp(zm - az, 0, 2) * (X < xm) * (n[:, 0] < .2)
-    gr = un(np.stack([-np.ones_like(X), R(H + e, az) - R(H - e, az), sg * (R(H, az + e) - R(H, np.abs(az - e)))], 1)); print('tailgate moved', np.percentile(np.abs(X - R(H, az))[w > .9], [50, 95]).round(2)); X = X * (1 - w) + R(H, az) * w; n = un(n * (1 - w[:, None]) + gr * w[:, None])
+    if 'tailgate' in K_:
+        lo, hi, zm, xm = K_['tailgate']; f_ = (n[:, 0] < -.8) & (X < xm) & (H > lo) & (H < hi) & (az < zm); out = f_ & ((az > 18) | (H < 36) | (H > 48)); R = separable(H[out], az[out], X[out], (lo - 2, hi + 2), (0, zm + 2), 7, 12, .5)
+        w = ramp(H, lo, lo + 1.5) * ramp(hi - H, 0, 1) * ramp(zm - az, 0, 2) * (X < xm) * (n[:, 0] < .2)
+        gr = un(np.stack([-np.ones_like(X), R(H + e, az) - R(H - e, az), sg * (R(H, az + e) - R(H, np.abs(az - e)))], 1)); print('tailgate moved', np.percentile(np.abs(X - R(H, az))[w > .9], [50, 95]).round(2)); X = X * (1 - w) + R(H, az) * w; n = un(n * (1 - w[:, None]) + gr * w[:, None])
     Q = np.stack([X, H, Z], 1); tx_ = np.asarray(Image.open(base_p).convert('L')).astype(np.float32) / 255; vl = np.zeros(len(X)); vl[I.ravel()] = ndimage.map_coordinates(tx_, [OUV[..., 1].ravel() * tx_.shape[0] - .5, OUV[..., 0].ravel() * tx_.shape[1] - .5], order=1, mode='nearest')
     li_ = np.where((vl > .5) & ~wh)[0]; tr_ = cKDTree(Q[li_])
     for a, b, lo, hi, s_, it in K_['even']:
@@ -133,6 +134,7 @@ for ax, sd, a, b, lo, hi, zm in C['panes']:
         m = dark & (u > a) & (u < b) & (hc > lo) & (hc < hi) & (f > .45) & ((v > zm) if ax == 'z' else ((v > zm) if sd > 0 else (v < zm)))
         c0, c1 = (a + b) / 2, (lo + hi) / 2; A = lambda u_, h_: (lambda U, V: np.stack([np.ones_like(U), U, V, U * U, U * V, V * V], -1))((u_ - c0) / 20, (h_ - c1) / 10); ok = m.copy(); sw = np.sqrt(ar)
         for _ in range(8): c = np.linalg.lstsq(A(u[ok], hc[ok]) * sw[ok, None], v[ok] * sw[ok], rcond=None)[0]; r = v - A(u, hc) @ c; ok = m & (np.abs(r) < max(.25, 2 * np.median(np.abs(r[ok]))))
+        if C.get('paneBig') and ax == 'z' and a >= C['paneBig'][1]: m |= (u > a) & (u < b) & (hc > lo) & (hc < hi) & (v > zm) & (f > .9) & (ar / 2 > C['paneBig'][0]) & (np.abs(r) < .7)     # big flat glass triangles with a bright reflection in the texture: [smallest area, panes from this x forward]
         m &= np.abs(r) < C.get('paneTol', 1.2); vs, loc = np.unique(I[m], return_inverse=True); base_i = len(X); V_, Uv = pick(X[vs], H[vs], Z[vs]); Hv = H[vs]; new = A(Uv, Hv) @ c; new = np.where(np.abs(new - V_) < 1.5, new, V_)
         inner = ~np.isin(vs, np.unique(I[~m])); inner &= ~np.isin(np.round(np.c_[X, H, Z][vs] @ [1, 1e3, 1e6], 2), np.round(np.c_[X, H, Z][np.unique(I[~m])] @ [1, 1e3, 1e6], 2)); new = np.where(inner, new, V_)     # the rim stays joined to the frame
         U, V = (Uv - c0) / 20, (Hv - c1) / 10; du, dv = (c[1] + 2 * c[3] * U + c[4] * V) / 20, (c[2] + c[4] * U + 2 * c[5] * V) / 10
@@ -186,9 +188,10 @@ if VAN:      # plain cargo sides and rear doors, then the measured seams, the sl
     q_ = anyb('blank') & (nx < -.3); own[q_] = .06; share[q_] = 0      # no lettering on the bumper
     share *= 1 - line; own = np.where(line[:, None] > .05, .12, own)
 if 'skin' in C:
-    K_ = C['skin']; a, b, lo, hi, zm = K_['bed']; q_ = (x > a) & (x < b) & (h > lo) & (h < hi) & (az < zm) & ~((nx < -.3) & (x < a + 2)); own[q_] = np.minimum(own[q_], .12); share[q_] = 0      # inside of the bed
+    K_ = C['skin']
+    if 'bed' in K_: a, b, lo, hi, zm = K_['bed']; q_ = (x > a) & (x < b) & (h > lo) & (h < hi) & (az < zm) & ~((nx < -.3) & (x < a + 2)); own[q_] = np.minimum(own[q_], .12); share[q_] = 0      # inside of the bed
     q_ = np.any([(x > a) & (x < b) & (h > lo) & (h < hi) & (az < zm) & (ny > .5) for a, b, lo, hi, zm in K_['tops']], 0) & ~glass & ~lamp; share[q_] = 1; own[q_] = 0      # roof and hood: no baked shadows
-    for a, b, c_ in S['handles']: q_ = (np.abs(nz) > .5) & (az > 28) & (np.hypot(np.maximum(np.abs(x - (a + b) / 2) - (b - a) / 2 - 3.5, 0), np.maximum(np.abs(h - c_) - 2.5, 0)) < 1.5); share[q_] = 1; own[q_] = 0; q_ &= np.hypot(np.maximum(np.abs(x - (a + b) / 2) - (b - a) / 2 + .7, 0), h - c_) < .8; share[q_] = 0; own[q_] = .1
+    for a, b, c_ in S['handles']: q_ = (np.abs(nz) > .5) & (az > 28) & (np.min([np.hypot(x - w, h - t) for w in (w0, w1)], 0) > S['flare'] + .8) & (np.hypot(np.maximum(np.abs(x - (a + b) / 2) - (b - a) / 2 - 3.5, 0), np.maximum(np.abs(h - c_) - 2.5, 0)) < 1.5); share[q_] = 1; own[q_] = 0; q_ &= np.hypot(np.maximum(np.abs(x - (a + b) / 2) - (b - a) / 2 + .7, 0), h - c_) < .8; share[q_] = 0; own[q_] = .1
 rough = np.clip(rough, .45, 1) * (1 - share) + .3 * share; rough[glass] = .06; rough[lamp] = .12; rough[under] = .9; cc = np.maximum(share, (glass | lamp)).astype(np.float32)
 if VAN: own, share, rough, cc = rear.paint(key, x, h, z, nx, own, share, rough, cc)
 lin = np.clip(own, 0, 1) ** 2.2 * (1 - share[:, None])
