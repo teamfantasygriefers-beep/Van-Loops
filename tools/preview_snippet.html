@@ -565,9 +565,9 @@ function rigSave(c) {
 const LIB3 = (window.LOOPS_LIB || 'lib/') + 'rig3d-three.js';
 let T3p = null;
 // van and SUV bodies modelled with Meshy, slimmed for the web (lib/rigs/*.glb); the drawn bodies stay as the fallback
-const RIGGLB = {}, GLBURL = { transit: 'rigs/van3_transit.glb', transit_mid: 'rigs/van3_transit_mid.glb', transit_high: 'rigs/van3_transit_high.glb', sprinter: 'rigs/van3_sprinter.glb', promaster: 'rigs/van3_promaster.glb', suv: 'rigs/car_suv.glb' }, GLBP = {};
+const RIGGLB = {}, GLBURL = { transit: 'rigs/van3_transit.glb', transit_mid: 'rigs/van3_transit_mid.glb', transit_high: 'rigs/van3_transit_high.glb', sprinter: 'rigs/van3_sprinter.glb', promaster: 'rigs/van3_promaster.glb', suv: 'rigs/car_suv.glb', rtt: 'rigs/car_rtt.glb' }, GLBP = {};
 // the bodies are already fitted to the measured outline (real inches). The Transit has a body of its own for each roof; the others are the tallest roof, with the part above the windows lowered. Here: cargo-glass bottom and top, and how much to brighten the modelled rims
-const GLBFIT = { transit: { gy: [56, 75], rim: 1, base: 'low' }, transit_mid: { gy: [56, 75], rim: 1, base: 'mid' }, transit_high: { gy: [56, 75], rim: 1, base: 'high' }, sprinter: { gy: [53, 78], rim: 1 }, promaster: { gy: [52.5, 75], rim: 1 }, suv: { rim: .95 } };
+const GLBFIT = { transit: { gy: [56, 75], rim: 1, base: 'low' }, transit_mid: { gy: [56, 75], rim: 1, base: 'mid' }, transit_high: { gy: [56, 75], rim: 1, base: 'high' }, sprinter: { gy: [53, 78], rim: 1 }, promaster: { gy: [52.5, 75], rim: 1 }, suv: { rim: .95 }, rtt: { rim: .95 } };
 // which body a rig uses (pop-tops sit on the low roof)
 const glbKey = c => c.base === 'transit' && (!c.pop || c.pop === 'none') && GLBURL['transit_' + c.roof] ? 'transit_' + c.roof : c.base;
 const RIMC = { stock: '#b9bec2', at: '#2b2e31', lifted: '#a5793f' };
@@ -865,10 +865,16 @@ function build3D(T, c) {
     // measured trim: bumpers, cladding, flares, pillars, mirrors and lights on both sides
     if (g.m3) { const two = m => { const x = m.clone(); x.side = T.DoubleSide; return keep(x); }, mD = two(mDark), mL = two(mLite), mR = two(mRed); [1, -1].forEach(sd => { g.m3.dark.forEach(p => sdecal(p, sd, .35, mD)); g.m3.head.forEach(p => sdecal(p, sd, .4, mL)); g.m3.tail.forEach(p => sdecal(p, sd, .4, mR)); }); }
     if (g.camper && c.base === 'camper') (g.camper.match(/<path d="[^"]+" fill="#2b3a44"/g) || []).forEach(x => pathPolys(x.match(/d="([^"]+)"/)[1]).forEach(p => [1, -1].forEach(sd => decal(p, sd * ((W + 14) / 2 + .3), mGlass))));
-    if (c.base === 'rtt' && g.bedTop != null) { const [ra, rb, rt] = g.roofs[0]; [1, -1].forEach(sd => { [ra + 2, (ra + rb) / 2, rb - 2].forEach(x => box(wx(x) - 1.3, wx(x) + 1.3, wy(g.bedTop), wy(rt), sd * (hw - 6), sd * (hw - 3), mDark)); box(wx(ra), wx(rb), wy(rt) - 1.3, wy(rt) + 1.3, sd * (hw - 6), sd * (hw - 3), mDark); }); [ra + 2, rb - 2].forEach(x => box(wx(x) - 1.3, wx(x) + 1.3, wy(rt) - 1.3, wy(rt) + 1.3, -hw + 3, hw - 3, mDark)); }
     if (!g.m3 && !g.classc) { box(wx(g.front) - 4, wx(g.front) + 1.5, wy(g.bot), wy(g.bot - 12), -hw - 1, hw + 1, mDark); box(wx(g.rear) - 1.5, wx(g.rear) + 4, wy(g.bot), wy(g.bot - 12), -hw - 1, hw + 1, mDark); }
     if (c.base === 'rtt' && g.bedTop != null) { const [ra, rb] = g.roofs[0]; box(wx(ra + 2), wx(rb - 2), wy(g.bedTop) - .4, wy(g.bedTop) + .25, -hw + 5, hw - 5, mDark, false); }
   }
+  // bed rack: feet on the bed rails, uprights, a mid rail, top rails and crossbars for the tent
+  const rackZ = 31.5 * (g.k || 1.25);
+  if (c.base === 'rtt' && g.bedTop != null) { const [ra, rb, rt] = g.roofs[0], k = g.k || 1.25, b0 = wy(g.bedTop) + (glbOn ? 1.2 * k : 0), t0 = wy(rt), xs = [ra + 4 * k, (ra + rb) / 2, rb - 4 * k], mR = std('#1f2224', { roughness: .55, metalness: .35 });
+    [1, -1].forEach(sd => { const z1 = sd * (rackZ - 1 * k), z2 = sd * (rackZ + 1 * k);
+      xs.forEach(x => { box(wx(x) - 1 * k, wx(x) + 1 * k, b0, t0, z1, z2, mR); box(wx(x) - 3 * k, wx(x) + 3 * k, b0 - .3 * k, b0 + .7 * k, sd * (rackZ - 1.6 * k), sd * (rackZ + 1.4 * k), mR); });
+      box(wx(xs[0]), wx(xs[2]), b0 + (t0 - b0) * .52, b0 + (t0 - b0) * .52 + 1.4 * k, z1, z2, mR); box(wx(ra), wx(rb), t0 - 2 * k, t0 - .2 * k, z1, z2, mR); });
+    for (let i = 0; i < 5; i++) { const x = wx(ra + 4 * k + (rb - ra - 8 * k) * i / 4); box(x - 1 * k, x + 1 * k, t0 - 1.2 * k, t0, -rackZ, rackZ, mR); } }
   // wheels: tire (lugged shoulders off-road), six-spoke rim with a lip and centre cap, on each side
   const tw = Math.max(11, W * .12), R = g.R, wkind = ['stock', 'at', 'lifted'].includes(c.wheels) ? c.wheels : 'stock';
   const mRim = std({ stock: '#c9ccce', at: '#34383b', lifted: '#8c6b3f' }[wkind], { roughness: wkind === 'at' ? .6 : .3, metalness: wkind === 'at' ? .3 : .75 }), mGap = std(wkind === 'stock' ? '#3a3d40' : '#121416', { roughness: .8 });
@@ -911,8 +917,13 @@ function build3D(T, c) {
     if (cab && c.rack) { [cab[0] + 4, cab[1] - 4].forEach(x => box(wx(x) - 1.3, wx(x) + 1.3, wy(cab[2]), cabTop, -hw + 7, hw - 7, mDark)); [1, -1].forEach(sd => box(wx(cab[0]), wx(cab[1]), cabTop - 1.3, cabTop + 1.3, sd * (hw - 9), sd * (hw - 6), mDark)); }
     let tentTop = null, tx1 = 0, tx2 = 0;
     if (tent) { const tl = 84 * k, th = 12 * k; if (RT) { tx1 = ra + 2; tx2 = tx1 + tl; } else { tx2 = rb - 6; tx1 = Math.max(ra + 2, tx2 - tl); }
-      rbox(RX(tx1), RX(tx2), rackTop, rackTop + th, -hw + 4, hw - 4, mTent); rbox(RX(tx1), RX(tx2), rackTop + th - 4 * k, rackTop + th + .5, -hw + 3.5, hw - 3.5, mDark);
-      [1, -1].forEach(sd => rbox(RX(tx1) + 3, RX(tx2) - 3, rackTop + th * .3, rackTop + th * .3 + 2.4, sd * (hw - 4.2), sd * (hw - 3.4), std('#e8b54a'))); tentTop = rackTop + th; }
+      // a closed hard-shell tent: rounded tray and lid, the soft seal between them, ribs on the lid, latches and hinges
+      const tz = RT ? Math.min(28 * k, hw - 4) : Math.min(28 * k, hw - 4), slab = (a, b, y1, y2, z, r, bev, mat) => { const x1 = RX(a), x2 = RX(b), q = new T.Shape(), R0 = r - bev, X1 = x1 + bev, X2 = x2 - bev, Z = z - bev; q.moveTo(X1 + R0, -Z); q.lineTo(X2 - R0, -Z); q.quadraticCurveTo(X2, -Z, X2, -Z + R0); q.lineTo(X2, Z - R0); q.quadraticCurveTo(X2, Z, X2 - R0, Z); q.lineTo(X1 + R0, Z); q.quadraticCurveTo(X1, Z, X1, Z - R0); q.lineTo(X1, -Z + R0); q.quadraticCurveTo(X1, -Z, X1 + R0, -Z);
+        const gq = keep(new T.ExtrudeGeometry(q, { depth: Math.max(.1, y2 - y1 - 2 * bev), bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 6 })); gq.rotateX(-Math.PI / 2); gq.translate(0, y1 + bev, 0); const m = new T.Mesh(gq, mat); m.castShadow = m.receiveShadow = true; rg.add(m); return m; };
+      const mShell = std('#33383b', { roughness: .42, metalness: .15 }), mSeal = std('#15171a', { roughness: .95 }), mLatch = std('#b9bec2', { roughness: .3, metalness: .7 }), mGold = std('#e8b54a', { roughness: .6 });
+      slab(tx1, tx2, rackTop, rackTop + th * .42, tz, 5 * k, 1.1 * k, mTent); slab(tx1 + 1 * k, tx2 - 1 * k, rackTop + th * .38, rackTop + th * .54, tz - 1 * k, 4.4 * k, .3 * k, mSeal); slab(tx1, tx2, rackTop + th * .5, rackTop + th * .95, tz, 5 * k, 1.6 * k, mShell);
+      for (let i = 0; i < 5; i++) { const z = (i - 2) * tz * .34; slab(tx1 + 9 * k, tx2 - 9 * k, rackTop + th * .9, rackTop + th, 1.5 * k, 1.2 * k, .5 * k, mShell).position.z = z; }
+      [1, -1].forEach(sd => { rbox(RX(tx1) + 8 * k, RX(tx2) - 8 * k, rackTop + th * .2, rackTop + th * .27, sd * (tz - .4), sd * (tz + .25), mGold); [.22, .78].forEach(f => { const x = RX(tx1 + (tx2 - tx1) * f); rbox(x - 1 * k, x + 1 * k, rackTop + th * .33, rackTop + th * .64, sd * (tz - .3), sd * (tz + .7 * k), mLatch); }); }); tentTop = rackTop + th; }
     if (c.solar) { let x1, x2, y; if (RT) { x1 = cab[0] + 3; x2 = cab[1] - 7; y = cabTop + .4; } else { x1 = ra + 6; x2 = tent ? tx1 - 4 : rb - 12; y = rackTop + .4; }
       if (x2 - x1 > 12) (RT ? box : rbox)(RT ? wx(x1) : RX(x1), RT ? wx(x2) : RX(x2), y, y + 3, -hw + 11, hw - 11, mSun); }
     if (c.kayak) { const kl = 140 * k, base = tentTop != null ? tentTop : RT ? cabTop : rackTop, kc = RT ? (ra + Math.max(cab[1], tx2)) / 2 : (ra + rb) / 2 + 8 * k, r = 7 * k;
@@ -930,7 +941,7 @@ function build3D(T, c) {
       for (let y = bot + 4; y < top; y += 12 * k) box(lx - 1, lx + 1, y, y + 1.6, 6, 23, mDark, false);
       [bot + 6, (bot + top) / 2, top - 8].forEach(y => box(lx, wx(backX) + 1, y - .8, y + .8, 12, 15, mDark, false)); }
     // awning: case and canopy on the near (driver) side, or where the base mounts it
-    const aw = g.aw ? g.aw.slice(0, 2) : [Math.max(g.rear + 18, ra + 8), rb - 34], awY = wy(g.aw ? g.aw[2] : g.awY != null ? g.awY : ry0) + (glbHalf ? (g.v3 ? -4 : 5) * k : 0), zA = glbHalf ? -glbHalf(awY - (g.v3 ? 5 : 14 * k)) - 1 : g.trailer3 && g.aw ? -39 : -hw - 2;
+    const aw = g.aw ? g.aw.slice(0, 2) : [Math.max(g.rear + 18, ra + 8), rb - 34], awY = wy(g.aw ? g.aw[2] : g.awY != null ? g.awY : ry0) + (glbHalf && !RT ? (g.v3 ? -4 : 5) * k : 0), zA = RT && g.aw ? -rackZ - 2 * k : glbHalf ? -glbHalf(awY - (g.v3 ? 5 : 14 * k)) - 1 : g.trailer3 && g.aw ? -39 : -hw - 2;
     if (c.awning === 'in') { const ag = keep(new T.CylinderGeometry(3.5, 3.5, aw[1] - aw[0], 12)); ag.rotateZ(Math.PI / 2); const am = add(new T.Mesh(ag, std('#6c7276', { roughness: .5 }))); am.position.set((wx(aw[0]) + wx(aw[1])) / 2, awY - 4, zA - 2); }
     if (c.awning === 'out') { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 8; const x2 = cv.getContext('2d'); for (let i = 0; i < 8; i++) { x2.fillStyle = i % 2 ? '#f4efe2' : c.stripeColor; x2.fillRect(i * 8, 0, 8, 8); } const tex = keep(new T.CanvasTexture(cv)); tex.colorSpace = T.SRGBColorSpace; tex.wrapS = T.RepeatWrapping; tex.repeat.set((aw[1] - aw[0]) / 64, 1);
       const a1 = wx(aw[0]), a2 = wx(aw[1]), y1 = awY - 4, z1 = zA; quad([a1, y1, z1], [a2, y1, z1], [a2, y1 - 14, z1 - 70], [a1, y1 - 14, z1 - 70], keep(new T.MeshStandardMaterial({ map: tex, side: T.DoubleSide, roughness: .9 })));
