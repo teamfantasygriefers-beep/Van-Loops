@@ -52,3 +52,12 @@ Still to do:
   Double Cab, truck camper ≈ F-250 crew long bed + slide-in camper, teardrop ≈ RAV4 + nuCamp TAG, Class B,
   Class C ≈ Winnebago View 24D). Plan: Meshy text-to-image reference (brand-free) → multi-image/image-to-3d
   (meshy-7) → same cleanup. Ask the owner before spending credits beyond what they approved.
+
+## Cars (SUV done; trucks next)
+`car.sh src/suv.s.glb suv <work prefix> <out glb>` → `lib/rigs/car_suv.glb` (copy to `artifact/lib/rigs/` too, plus the `.glb.js` base64 copy).
+- Made picture first: Meshy text-to-image (gpt-image-2, 9 credits; plain white paint, black trim, no badges), then image-to-3d (30 credits).
+  Windows, doors and seams come out right this way, unlike the text-only vans, so nothing is painted over or invented.
+- `car.py` + `cars.json`: wheels and heights to the measured outline (MSPEC), shading taken from the full-detail mesh (`src/<key>.hi.npz`),
+  smooth window panes, paint separated. Boxes in `cars.json` are real inches: x from the rear bumper, height, |z| from the centre line.
+- `src/<key>.s.glb`: weld, simplify (ratio .018, error .004), textures to 2048. `src/<key>.hi.npz`: weld, simplify (ratio .2, error .0006), then points (uint16) and normals (int8).
+- App: add the key to `GLBURL` and `GLBFIT` in preview_snippet.html.
