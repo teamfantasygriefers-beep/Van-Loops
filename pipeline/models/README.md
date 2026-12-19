@@ -53,7 +53,7 @@ Still to do:
   Class C ≈ Winnebago View 24D). Plan: Meshy text-to-image reference (brand-free) → multi-image/image-to-3d
   (meshy-7) → same cleanup. Ask the owner before spending credits beyond what they approved.
 
-## Cars (SUV done; trucks next)
+## From a picture: SUV and Transit done (car.sh); Sprinter, ProMaster and trucks next
 `car.sh src/suv.s.glb suv <work prefix> <out glb>` → `lib/rigs/car_suv.glb` (copy to `artifact/lib/rigs/` too, plus the `.glb.js` base64 copy).
 - Made picture first: Meshy text-to-image (gpt-image-2, 9 credits; plain white paint, black trim, no badges), then image-to-3d (30 credits).
   Windows, doors and seams come out right this way, unlike the text-only vans, so nothing is painted over or invented.
@@ -61,3 +61,9 @@ Still to do:
   smooth window panes, paint separated. Boxes in `cars.json` are real inches: x from the rear bumper, height, |z| from the centre line.
 - `src/<key>.s.glb`: weld, simplify (ratio .018, error .004), textures to 2048. `src/<key>.hi.npz`: weld, simplify (ratio .2, error .0006), then points (uint16) and normals (int8).
 - App: add the key to `GLBURL` and `GLBFIT` in preview_snippet.html.
+
+### Vans through car.py (Transit)
+`car.sh src/transit.car.glb transit <work prefix> <out glb>` → `lib/rigs/van3_transit.glb`. The `van` block in `cars.json` adds: front moved onto the measured
+windshield line, cargo sides, roof and rear doors snapped to fitted surfaces (`panelfit.py`), measured seams, sliding door, rear glass and handle.
+The body is the LOW roof (`base: 'low'` in GLBFIT); the app stretches plain side panel (`band`) for the mid and high roofs, so the mesh is cut exactly
+at those heights (`cuts`; keep the two in step). The old text-made Transit (panels.py route) is retired; panels.py, shape.py and bake.py still make the Sprinter and ProMaster.

@@ -11,12 +11,13 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
+from scipy.interpolate import PchipInterpolator
 import xatlas
+from panelfit import ramp, split, cut, separable
 from texlib import raster, spread
 pre, base_p, mr_p, key, outp = sys.argv[1:6]
 HERE = os.path.dirname(os.path.abspath(__file__))
-src = open(os.path.join(HERE, '..', 'preview_snippet.html'), encoding='utf8').read(); i = src.index('{', src.index('const MSPEC')); S = json.JSONDecoder().raw_decode(src[i:])[0][key]
-C = json.load(open(os.path.join(HERE, 'cars.json')))[key]
+src = open(os.path.join(HERE, '..', 'preview_snippet.html'), encoding='utf8').read(); C = json.load(open(os.path.join(HERE, 'cars.json')))[key]; VAN = C.get('van'); i = src.index('{', src.index('const VSPEC' if VAN else 'const MSPEC')); S = json.JSONDecoder().raw_decode(src[i:])[0][key]
 rd = lambda n, t, k: np.fromfile(f'{pre}_{n}.bin', t).reshape(-1, k)
 P = rd('pos', np.float32, 3).astype(float); N = rd('nrm', np.float32, 3).astype(float); UV = rd('uv', np.float32, 2).astype(float); I = rd('idx', np.uint32, 3)
 # shading from the full-detail mesh, per triangle corner: the average of its normals near the corner that agree with the triangle, so creases stay sharp.
@@ -42,16 +43,45 @@ L = S['L']; s = L / np.ptp(P[:, 0]); x0, y0 = (-P[:, 0]).min(), P[:, 1].min()
 X, H, Z = (-P[:, 0] - x0) * s, (P[:, 1] - y0) * s, -P[:, 2] * s; n = np.stack([-N[:, 0], N[:, 1], -N[:, 2]], 1)
 # wheels to their measured places and size (round), the rest of the body follows smoothly; heights by the measured points in cars.json
 (m0, m1), Rm = C['wheels'], C['tyre']; (w0, w1), t = S['wheels'], S['tire']; q = Rm + 4
+if VAN:      # finer mesh on the cargo body and roof, so fitted panels curve smoothly and the app can raise the roof
+    for _ in range(6):
+        fine = (X > 1) & (X < 178) & (H > 14) & (np.abs(Z) > 20) | (H > H.max() - 14) & (X < 178) | (X < 14) & (H > 26)
+        Q, n, I, OUV = split(np.stack([X, H, Z], 1), n, I, OUV, fine, 6); X, H, Z = Q.T
+        top = H > H.max() - 14; Q, n, I, OUV = split(np.stack([X, H, Z], 1), n, I, OUV, top & (np.abs(Z) > 22), 2.6); X, H, Z = Q.T
 wh = np.min([np.hypot(X - m, H - Rm) for m in (m0, m1)], 0) < Rm + .8
-g = np.arange(-20, L + 21.); gx = ndimage.gaussian_filter1d(np.interp(g, [-20, 0, m0 - q, m0 + q, m1 - q, m1 + q, L, L + 20], [-20, 0, w0 - q, w0 + q, w1 - q, w1 + q, L, L + 20]), 3)
-hy = np.interp(H, *C['heights']); fh = (np.interp(H + 1, *C['heights']) - np.interp(H - 1, *C['heights'])) / 2; fx = np.interp(X, g, np.gradient(gx))
+mid = C.get('at', [[], []]); g = np.arange(-20, L + 21.); gx = ndimage.gaussian_filter1d(np.interp(g, [-20, 0, m0 - q, m0 + q, *mid[0], m1 - q, m1 + q, L, L + 20], [-20, 0, w0 - q, w0 + q, *mid[1], w1 - q, w1 + q, L, L + 20]), 3)
+hm = PchipInterpolator(*C['heights']); hy = hm(H); fh = (hm(H + .5) - hm(np.maximum(H - .5, 0))) / (H + .5 - np.maximum(H - .5, 0)); fx = np.interp(X, g, np.gradient(gx))
 k = t / Rm; near = np.abs(X - m0) < np.abs(X - m1)
 X = np.where(wh, np.where(near, w0 + (X - m0) * k, w1 + (X - m1) * k), np.interp(X, g, gx)); H = np.where(wh, H * k, hy)
 n2 = np.stack([n[:, 0] / fx, n[:, 1] / np.maximum(fh, .1), n[:, 2]], 1); n2[wh] = n[wh]; n = n2 / (np.linalg.norm(n2, axis=1, keepdims=True) + 1e-12)
-X = np.clip(X, 0, L); print(f'{key}: height {H.max():.1f} in (measured {S["H"]}), half width without mirrors {np.percentile(np.abs(Z), 99):.1f}')
+if VAN:      # the windshield and roof front onto the measured line: each height shifts by what its front edge is off, fading to nothing at the B-pillar
+    top = np.array([q_ for q_ in S['roofs'][VAN['roof']] + S['ws'] if q_[0] > 155]); top = top[np.argsort(top[:, 1])]; hs = np.arange(S['ws'][0][1], top[:, 1].max() - .3, .5); tx_ = np.interp(hs, top[:, 1], top[:, 0])
+    b_ = np.array([(i_, j_, 8 - i_ - j_) for i_ in range(9) for j_ in range(9 - i_)]) / 8; ct = I[(np.abs(Z[I]).min(1) < 14) & (X[I].max(1) > 140)]; sx, sh_, sz = [(b_ @ q_[ct].T).ravel() for q_ in (X, H, Z)]; sk = np.abs(sz) < 14     # points all over the centre strip
+    mx = np.array([np.percentile(sx[sk & (np.abs(sh_ - q_) < .6)], 99) for q_ in hs]); dx = ndimage.gaussian_filter1d(tx_ - mx, 2); b0 = S['seams']['bpillar'] + 2
+    sh = lambda h_: np.interp(h_, np.r_[hs[0] - 8, hs], np.r_[0, dx]); fr = np.interp(H, hs, mx); u_ = np.clip((X - b0) / (fr - b0), 0, 1) * ~wh; d_ = sh(H); dh = (sh(H + .5) - sh(H - .5)) * u_; gx_ = 1 + d_ / (fr - b0) * ((u_ > 0) & (u_ < 1))
+    X = X + d_ * u_; n = np.stack([n[:, 0] / gx_, n[:, 1] - n[:, 0] * dh / gx_, n[:, 2]], 1); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12; print('windshield moved up to', np.abs(dx).max().round(1), 'in')
+X = np.clip(X, 0, L); print(f'{key}: height {H.max():.1f} in (measured {S.get("H") or max(p[1] for p in S["roofs"][VAN["roof"]])}), half width without mirrors {np.percentile(np.abs(Z), 99):.1f}')
+if VAN:      # the cargo sides, the roof and the rear doors are single pressings: snap them to fitted surfaces. Everything goes by position, so vertices split at creases stay together
+    bp = S['seams']['bpillar']; az, sg, hmax = np.abs(Z), np.sign(Z), H.max(); arch = np.min([np.hypot(X - w, H - t) for w in (w0, w1)], 0) - S['arch']; arch[wh] = -9; e = .5
+    f_ = (n[:, 2] * sg > .8) & (X > 5) & (X < bp - 3) & (H > 13) & (H < hmax - 3) & (arch > 8); hr = (9., hmax)
+    rough = separable(H[f_], X[f_], az[f_], hr, (0, bp), 2.5, 25, .5); f_ &= az > rough(H, X) - 2; F = separable(H[f_], X[f_], az[f_], hr, (0, bp), 3.0, 22, .3)
+    m = (np.abs(az - F(H, X)) < 3.5) & (X > 4) & (X < bp) & (H > 11) & (H < hmax - 2)
+    w = ramp(X, 4, 9) * ramp(bp - X, .5, 4) * ramp(H, 11, 15) * ramp(hmax - 2 - H, 0, 2) * ramp(arch, 4, 9) * m
+    gr = np.stack([-(F(H, X + e) - F(H, X - e)), -(F(H + e, X) - F(H - e, X)), sg], 1); gr /= np.linalg.norm(gr, axis=1, keepdims=True)
+    print('sides moved', np.percentile(np.abs(az - F(H, X))[w > .9], [50, 95]).round(2)); Z = Z * (1 - w) + sg * F(H, X) * w; n = n * (1 - w[:, None]) + gr * w[:, None]; az = np.abs(Z)
+    f_ = (n[:, 1] > .9) & (H > hmax - 5) & (az < 28) & (X > 8) & (X < 160); G = separable(az[f_], X[f_], H[f_], (0, 30), (0, 162), 4, 18, .3)
+    w = ramp(29 - az, 0, 6) * ramp(X, 8, 16) * ramp(160 - X, 0, 12) * (np.abs(H - G(az, X)) < 2.5)
+    gr = np.stack([-(G(az, X + e) - G(az, X - e)), np.ones_like(X), -sg * (G(az + e, X) - G(np.abs(az - e), X))], 1); gr /= np.linalg.norm(gr, axis=1, keepdims=True)
+    print('roof moved', np.percentile(np.abs(H - G(az, X))[w > .9], [50, 95]).round(2)); H = H * (1 - w) + G(az, X) * w; n = n * (1 - w[:, None]) + gr * w[:, None]
+    f_ = (n[:, 0] < -.8) & (X < 12) & (H > 32) & (H < 77.5) & (az < 30); R = separable(H[f_], az[f_], X[f_], (28, 80), (0, 32), 4, 8, .3)
+    w = ramp(H, 30, 34) * ramp(78.5 - H, 0, 2) * ramp(31 - az, 0, 3) * (np.abs(X - R(H, az)) < 2.5) * (X < 14)
+    gr = np.stack([-np.ones_like(X), R(H + e, az) - R(H - e, az), sg * (R(H, az + e) - R(H, np.abs(az - e)))], 1); gr /= np.linalg.norm(gr, axis=1, keepdims=True)
+    print('rear moved', np.percentile(np.abs(X - R(H, az))[w > .9], [50, 95]).round(2)); X = X * (1 - w) + R(H, az) * w; n = n * (1 - w[:, None]) + gr * w[:, None]; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    for h0 in VAN['cuts']: Q, n, I, OUV = cut(np.stack([X, H, Z], 1), n, I, OUV, h0); X, H, Z = Q.T      # where the app stretches the body for taller roofs
 # panes: one smooth curved surface each (the modelled ones are wavy, which shows in reflections). Glass triangles get vertices of their own.
 tx = np.asarray(Image.open(base_p).convert('L')).astype(np.float32) / 255; cu = (OUV[:, [0, 0, 1]] * .6 + OUV[:, [1, 2, 2]] * .4).reshape(-1, 2)
-dark = (ndimage.map_coordinates(tx, [cu[:, 1] * tx.shape[0] - .5, cu[:, 0] * tx.shape[1] - .5], order=1, mode='nearest') < .3).reshape(-1, 3).sum(1) >= 2
+dark = (ndimage.map_coordinates(tx, [cu[:, 1] * tx.shape[0] - .5, cu[:, 0] * tx.shape[1] - .5], order=1, mode='nearest') < C.get('glassLum', .3)).reshape(-1, 3).sum(1) >= 2
+if VAN: cx, ch, cz = [q_[I].mean(1) for q_ in (X, H, Z)]; dark |= (cx > 160) & (ch > VAN['wsTop'][0]) & (ch < VAN['wsTop'][1]) & (np.abs(cz) < VAN['wsTop'][2])
 for ax, sd, a, b, lo, hi, zm in C['panes']:
     for side in ((1, -1) if ax == 'z' else (1,)):
         pick = lambda x_, h_, z_: (z_ * side, x_) if ax == 'z' else (x_, z_)
@@ -60,7 +90,7 @@ for ax, sd, a, b, lo, hi, zm in C['panes']:
         m = dark & (u > a) & (u < b) & (hc > lo) & (hc < hi) & (f > .45) & ((v > zm) if ax == 'z' else ((v > zm) if sd > 0 else (v < zm)))
         c0, c1 = (a + b) / 2, (lo + hi) / 2; A = lambda u_, h_: (lambda U, V: np.stack([np.ones_like(U), U, V, U * U, U * V, V * V], -1))((u_ - c0) / 20, (h_ - c1) / 10); ok = m.copy(); sw = np.sqrt(ar)
         for _ in range(8): c = np.linalg.lstsq(A(u[ok], hc[ok]) * sw[ok, None], v[ok] * sw[ok], rcond=None)[0]; r = v - A(u, hc) @ c; ok = m & (np.abs(r) < max(.25, 2 * np.median(np.abs(r[ok]))))
-        m &= np.abs(r) < 1.2; vs, loc = np.unique(I[m], return_inverse=True); base_i = len(X); V_, Uv = pick(X[vs], H[vs], Z[vs]); Hv = H[vs]; new = A(Uv, Hv) @ c; new = np.where(np.abs(new - V_) < 1.5, new, V_)
+        m &= np.abs(r) < C.get('paneTol', 1.2); vs, loc = np.unique(I[m], return_inverse=True); base_i = len(X); V_, Uv = pick(X[vs], H[vs], Z[vs]); Hv = H[vs]; new = A(Uv, Hv) @ c; new = np.where(np.abs(new - V_) < 1.5, new, V_)
         inner = ~np.isin(vs, np.unique(I[~m])); inner &= ~np.isin(np.round(np.c_[X, H, Z][vs] @ [1, 1e3, 1e6], 2), np.round(np.c_[X, H, Z][np.unique(I[~m])] @ [1, 1e3, 1e6], 2)); new = np.where(inner, new, V_)     # the rim stays joined to the frame
         U, V = (Uv - c0) / 20, (Hv - c1) / 10; du, dv = (c[1] + 2 * c[3] * U + c[4] * V) / 20, (c[2] + c[4] * U + 2 * c[5] * V) / 10
         nn = np.stack([-du, -dv, np.ones_like(du)], 1) * [1, 1, 1] if ax == 'z' else np.stack([np.ones_like(du), -dv, -du], 1) * sd
@@ -88,14 +118,31 @@ lum, sat = col.mean(1), col.max(1) - col.min(1)
 def box(b): return (x > b[0]) & (x < b[1]) & (h > b[2]) & (h < b[3]) & (az >= b[4]) & (az <= b[5])
 anyb = lambda k: np.any([box(b) for b in C.get(k, [])] or [np.zeros(len(x), bool)], 0)
 wheel = np.min([np.hypot(x - w, h - t) for w in (w0, w1)], 0) < t + .8
-lampb = anyb('lamps'); li = np.zeros((SZ, SZ), bool); li[got] = lampb & ((lum < .9) | (sat > .1)); lamp = ndimage.binary_opening(ndimage.binary_closing(li, iterations=5), iterations=3)[got] & lampb & ((lum > .15) | (sat > .12))   # lens and reflector, not the white paint round them
+lampb = anyb('lamps'); li = np.zeros((SZ, SZ), bool); li[got] = lampb & ((lum < .9) | (sat > .1)); lamp = ndimage.binary_opening(ndimage.binary_fill_holes(ndimage.binary_closing(li, iterations=7)), iterations=3)[got] & lampb & ((lum > .15) | (sat > .12))   # lens and reflector, not the white paint round them
 under = (ny < -.5) & (h < 24)
-force = anyb('paint') & ~wheel                                       # smears on the tailgate and the like
-glass = anyb('glass') & (lum < .4) & (sat < .15) & (ny < .75); pillar = anyb('pillars') & (lum < .4)
+noP = anyb('nopaint'); force = anyb('paint') & ~wheel & (np.min([np.hypot(x - w, h - t) for w in (w0, w1)], 0) > (VAN or {}).get('archTrim', 0)) & (~under | (az > 30))                                       # smears on the tailgate and the like
+glass = anyb('glass') & (lum < C.get('glassLum', .4)) & (sat < .15) & (ny < (.95 if VAN else .75))
+if VAN: glass |= (x > 160) & (nx > .2) & (h > VAN['wsTop'][0]) & (h < VAN['wsTop'][1]) & (np.hypot(np.maximum(az - VAN['wsTop'][2] + 3, 0), np.maximum(h - VAN['wsTop'][1] + 3, 0)) < 3)
+pillar = anyb('pillars') & (lum < .4)
 glass &= ~pillar
-share = np.clip((lum - .3) / .45, 0, 1) * (sat < .14) * ~wheel * ~lamp * ~under * ~glass; share = np.maximum(share, force).astype(np.float32)
+share = np.clip((lum - .3) / .45, 0, 1) * (sat < .14) * ~wheel * ~lamp * ~under * ~glass * ~noP; share = np.maximum(share, force).astype(np.float32)
 own = np.where((share > .02)[:, None], np.minimum(col, .12), col); own[glass] = [.035, .04, .045]; own[pillar] = .07; own[under] = .06
-rough = np.clip(rough, .45, 1) * (1 - share) + .3 * share; rough[glass] = .06; rough[lamp] = .12; cc = np.maximum(share, (glass | lamp))
+if VAN:      # plain cargo sides and rear doors, then the measured seams, the sliding door (passenger side) and the rear glass
+    bp, sl, tr = S['seams']['bpillar'], S['seams']['slider'], S['seams']['track']; line = np.zeros(len(x), np.float32); sd = (np.abs(nz) > .6) & (az > 28)
+    def draw(d, hw, sel): line[:] = np.maximum(line, np.where(sel, np.clip((hw - d) / .3 + .5, 0, 1), 0))
+    archr = np.min([np.hypot(x - w, h - t) for w in (w0, w1)], 0)
+    wipe = sd & (x > 9) & (x < bp - 1.2) & (h > S['rocker'] + 1) & (archr > VAN['archTrim']) | (nx < -.5) & (x < 14) & (h > VAN['rearLow']) & (az < 31) | (ny > .6) & (h > 70) & ~((x > bp) & glass)      # the windshield leans back far enough to look like roof
+    wipe |= (x > 9) & (x < bp - 1.2) & ((az > 33) & (h > S['rocker'] + 2) & (archr > VAN['archTrim'] + 1) & (ny > -.5) | (h > 70))     # whichever way the little creased bits face
+    wipe |= (x > bp - 2) & (x < 172) & (h > 76.2) & (az > 22)      # plain above the cab doors: the app stretches this for taller roofs
+    wipe &= ~lamp; glass &= ~wipe
+    share = np.where(wipe, 1, share).astype(np.float32); rough = np.where(wipe, .3, rough); cc = None
+    pas = sd & (z > 0) & (h > S['rocker'] + 1.5) & (h < 77); draw(np.abs(x - sl), .22, pas); draw(np.abs(x - bp), .25, sd & (h > S['rocker'] + 1.5) & (h < 77)); draw(np.abs(h - tr[2]), .35, pas & (x > tr[0]) & (x < sl)); draw(np.maximum(np.abs(x - bp + 9) - 4, np.abs(h - 45) - .7), 0, pas)
+    hz, hh = VAN['rearHandle']; draw(np.maximum(np.abs(z - hz) - 4.5, np.abs(h - hh) - .8), 0, (nx < -.5) & (x < 14))
+    draw(az, .25, (nx < -.5) & (x < 14) & (h > VAN['rearLow']) & (h < 78))
+    a, b, lo, hi, r_ = VAN['rearGlass']; q_ = np.stack([np.abs(az - (a + b) / 2) - (b - a) / 2 + r_, np.abs(h - (lo + hi) / 2) - (hi - lo) / 2 + r_]); d_ = np.hypot(*np.maximum(q_, 0)) + np.minimum(q_.max(0), 0) - r_; rear = (nx < -.5) & (x < 14)
+    rg = rear & (d_ < 0); share = np.where(rear, share * np.clip(d_ / .3 + .5 - 1, 0, 1), share).astype(np.float32); own[rear & (d_ < 1)] = .03; glass = glass | rg
+    share *= 1 - line; own = np.where(line[:, None] > .05, .12, own)
+rough = np.clip(rough, .45, 1) * (1 - share) + .3 * share; rough[glass] = .06; rough[lamp] = .12; rough[under] = .9; cc = np.maximum(share, (glass | lamp))
 lin = np.clip(own, 0, 1) ** 2.2 * (1 - share[:, None])
 ob, om = np.zeros((SZ, SZ, 3), np.float32), np.zeros((SZ, SZ, 3), np.float32); ob[got] = lin ** (1 / 2.2); om[got] = np.stack([cc, rough, share], 1)
 for a, nm in ((ob, 'base'), (om, 'mr')): Image.fromarray((np.clip(spread(a, got), 0, 1) * 255).astype(np.uint8)).save(f'{outp}_{nm}.png')
