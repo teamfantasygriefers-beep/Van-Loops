@@ -1,0 +1,2184 @@
+[
+{
+"id": "oats",
+"n": "Jar oats with berries and peanut butter",
+"m": [
+"b"
+],
+"t": 5,
+"how": "none",
+"veg": 1,
+"kid": 1,
+"ahead": 1,
+"ing": [
+"Rolled oats",
+"Milk or oat milk",
+"Chia seeds",
+"Peanut butter",
+"Berries or a banana",
+"Maple syrup"
+],
+"steps": [
+"At home or the night before, fill jars: 1/2 cup oats, 1/2 cup milk, 1 tsp chia.",
+"Keep them in the cooler overnight.",
+"In the morning, top with peanut butter, fruit and a drizzle of syrup."
+],
+"tip": "No stove and no dishes, so it's good for early departures.",
+"gear": [
+"jars",
+"cooler|fridge"
+],
+"sv": 3,
+"q": [
+[
+1.5,
+"cup"
+],
+[
+1.5,
+"cup"
+],
+[
+2,
+"tbsp"
+],
+[
+3,
+"tbsp"
+],
+[
+1.5,
+"cup"
+],
+[
+2,
+"tbsp"
+]
+],
+"k": [
+"p",
+"c",
+"p",
+"p",
+"f",
+"p"
+]
+},
+{
+"id": "pancakes",
+"n": "Shake-and-pour pancakes",
+"m": [
+"b"
+],
+"t": 20,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Pancake mix",
+"Water",
+"Oil or butter",
+"Blueberries",
+"Maple syrup"
+],
+"steps": [
+"Put mix and water in a clean bottle and shake until smooth.",
+"Heat an oiled pan on medium-low.",
+"Pour small rounds, add blueberries, and flip when bubbles pop.",
+"Keep warm in a foil packet while you cook the rest."
+],
+"tip": "Small silver-dollar pancakes are easier for little hands.",
+"gear": [
+"stove",
+"skillet",
+"spatula",
+"jars"
+],
+"sv": 3,
+"q": [
+[
+2,
+"cup"
+],
+[
+1.5,
+"cup"
+],
+[
+2,
+"tbsp"
+],
+[
+1,
+"cup"
+],
+[
+0.25,
+"cup"
+]
+],
+"k": [
+"p",
+"p",
+"p",
+"f",
+"p"
+]
+},
+{
+"id": "burritos",
+"n": "Breakfast burritos (make-ahead)",
+"m": [
+"b",
+"l"
+],
+"t": 10,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ahead": 1,
+"ing": [
+"Tortillas",
+"Eggs",
+"Black beans",
+"Shredded cheese",
+"Potatoes or tater tots",
+"Salsa"
+],
+"steps": [
+"At home, cook the eggs, potatoes and beans, roll them in tortillas with cheese, and wrap each in foil.",
+"Freeze them; they help keep the cooler cold.",
+"At camp, warm the foil packets in a covered pan on low for 8–10 minutes, turning once."
+],
+"tip": "Make one plain one for the toddler: egg, cheese and beans.",
+"gear": [
+"stove",
+"skillet|foil"
+],
+"sv": 3,
+"q": [
+[
+6,
+""
+],
+[
+8,
+""
+],
+[
+1,
+"can"
+],
+[
+1.5,
+"cup"
+],
+[
+2,
+"cup"
+],
+[
+0.5,
+"cup"
+]
+],
+"k": [
+"f",
+"c",
+"p",
+"c",
+"c",
+"c"
+]
+},
+{
+"id": "eggtacos",
+"n": "Scrambled egg and avocado tacos",
+"m": [
+"b"
+],
+"t": 12,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Eggs",
+"Small tortillas",
+"Avocado",
+"Cheese",
+"Salsa"
+],
+"steps": [
+"Scramble the eggs soft with a little cheese.",
+"Warm the tortillas in the dry pan.",
+"Fill with egg and sliced avocado, with salsa for the grown-ups."
+],
+"gear": [
+"stove",
+"skillet",
+"spatula"
+],
+"sv": 3,
+"q": [
+[
+6,
+""
+],
+[
+8,
+""
+],
+[
+2,
+""
+],
+[
+0.75,
+"cup"
+],
+[
+0.5,
+"cup"
+]
+],
+"k": [
+"c",
+"f",
+"f",
+"c",
+"c"
+]
+},
+{
+"id": "frenchtoast",
+"n": "One-pan French toast",
+"m": [
+"b"
+],
+"t": 15,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Thick bread",
+"Eggs",
+"Milk",
+"Cinnamon",
+"Butter",
+"Maple syrup",
+"Fruit"
+],
+"steps": [
+"Whisk the eggs, a splash of milk and cinnamon in a shallow container.",
+"Dip the bread and fry it in butter until golden on both sides.",
+"Serve with syrup and fruit."
+],
+"gear": [
+"stove",
+"skillet",
+"spatula",
+"bowl"
+],
+"sv": 3,
+"q": [
+[
+8,
+"slices"
+],
+[
+5,
+""
+],
+[
+0.5,
+"cup"
+],
+[
+1,
+"tsp"
+],
+[
+2,
+"tbsp"
+],
+[
+0.25,
+"cup"
+],
+[
+2,
+"cup"
+]
+],
+"k": [
+"f",
+"c",
+"c",
+"p",
+"c",
+"p",
+"f"
+]
+},
+{
+"id": "yogurt",
+"n": "Yogurt parfait bar",
+"m": [
+"b"
+],
+"t": 5,
+"how": "none",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Yogurt (tubs or a big container)",
+"Granola",
+"Fruit",
+"Honey"
+],
+"steps": [
+"Set everything out on the camp table and let everyone layer their own cup."
+],
+"tip": "A good no-cook pick on driving days.",
+"gear": [
+"cooler|fridge"
+],
+"sv": 3,
+"q": [
+[
+32,
+"oz"
+],
+[
+1.5,
+"cup"
+],
+[
+2,
+"cup"
+],
+[
+2,
+"tbsp"
+]
+],
+"k": [
+"c",
+"p",
+"f",
+"p"
+]
+},
+{
+"id": "hashbrown",
+"n": "Skillet potatoes, peppers and eggs",
+"m": [
+"b",
+"d"
+],
+"t": 25,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Small potatoes (pre-boiled at home)",
+"Bell pepper",
+"Onion",
+"Eggs",
+"Cheese",
+"Oil",
+"Salt and pepper"
+],
+"steps": [
+"Slice the pre-boiled potatoes and fry them in oil until crisp.",
+"Add the pepper and onion and cook 5 minutes.",
+"Make wells, crack in the eggs, cover, and cook until set.",
+"Top with cheese."
+],
+"gear": [
+"stove",
+"skillet",
+"lid",
+"spatula",
+"knife",
+"board"
+],
+"sv": 3,
+"q": [
+[
+1.5,
+"lb"
+],
+[
+1,
+""
+],
+[
+1,
+""
+],
+[
+6,
+""
+],
+[
+0.75,
+"cup"
+],
+[
+2,
+"tbsp"
+],
+[
+1,
+"pinch"
+]
+],
+"k": [
+"f",
+"f",
+"f",
+"c",
+"c",
+"p",
+"p"
+]
+},
+{
+"id": "wraps",
+"n": "Hummus veggie wraps",
+"m": [
+"l"
+],
+"t": 10,
+"how": "none",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Tortillas or flatbread",
+"Hummus",
+"Cucumber",
+"Carrots (shredded)",
+"Spinach",
+"Feta"
+],
+"steps": [
+"Spread hummus on the tortilla.",
+"Add veggies and feta, roll up tight, and slice in half."
+],
+"tip": "Pack them before you leave camp for a picnic lunch on the drive.",
+"gear": [
+"knife",
+"board"
+],
+"sv": 3,
+"q": [
+[
+6,
+""
+],
+[
+10,
+"oz"
+],
+[
+1,
+""
+],
+[
+1,
+"cup"
+],
+[
+2,
+"cup"
+],
+[
+4,
+"oz"
+]
+],
+"k": [
+"f",
+"c",
+"f",
+"f",
+"f",
+"c"
+]
+},
+{
+"id": "pbj",
+"n": "PB&J roll-ups and snack plate",
+"m": [
+"l"
+],
+"t": 5,
+"how": "none",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Tortillas or bread",
+"Peanut butter",
+"Jam",
+"Apple slices",
+"Cheese sticks",
+"Crackers"
+],
+"steps": [
+"Spread, roll and slice into pinwheels.",
+"Serve with fruit, cheese and crackers."
+],
+"tip": "The toddler favorite. It holds up well in a lunch box for the road.",
+"gear": [
+"knife"
+],
+"sv": 3,
+"q": [
+[
+6,
+""
+],
+[
+0.5,
+"cup"
+],
+[
+0.33,
+"cup"
+],
+[
+2,
+""
+],
+[
+4,
+""
+],
+[
+1,
+"box"
+]
+],
+"k": [
+"f",
+"p",
+"p",
+"f",
+"c",
+"p"
+]
+},
+{
+"id": "caprese",
+"n": "Caprese sandwiches",
+"m": [
+"l"
+],
+"t": 10,
+"how": "none",
+"veg": 1,
+"ing": [
+"Ciabatta or baguette",
+"Fresh mozzarella",
+"Tomatoes",
+"Basil",
+"Pesto",
+"Olive oil"
+],
+"steps": [
+"Spread pesto on the bread.",
+"Layer mozzarella, tomato and basil, drizzle with oil and add a pinch of salt."
+],
+"gear": [
+"knife",
+"board"
+],
+"sv": 3,
+"q": [
+[
+1,
+"loaf"
+],
+[
+8,
+"oz"
+],
+[
+3,
+""
+],
+[
+1,
+"bunch"
+],
+[
+0.33,
+"cup"
+],
+[
+2,
+"tbsp"
+]
+],
+"k": [
+"f",
+"c",
+"f",
+"f",
+"c",
+"p"
+]
+},
+{
+"id": "quesadilla",
+"n": "Bean and cheese quesadillas",
+"m": [
+"l",
+"d"
+],
+"t": 15,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Tortillas",
+"Shredded cheese",
+"Refried or black beans",
+"Salsa",
+"Sour cream"
+],
+"steps": [
+"Spread beans on half of each tortilla, add cheese, and fold.",
+"Cook in a dry pan on medium until crisp and melty, about 2–3 minutes per side.",
+"Cut into wedges."
+],
+"gear": [
+"stove",
+"skillet",
+"spatula",
+"opener"
+],
+"sv": 3,
+"q": [
+[
+6,
+""
+],
+[
+2,
+"cup"
+],
+[
+1,
+"can"
+],
+[
+0.5,
+"cup"
+],
+[
+0.5,
+"cup"
+]
+],
+"k": [
+"f",
+"c",
+"p",
+"c",
+"c"
+]
+},
+{
+"id": "pastasalad",
+"n": "Make-ahead pasta salad",
+"m": [
+"l",
+"d"
+],
+"t": 5,
+"how": "none",
+"veg": 1,
+"kid": 1,
+"ahead": 1,
+"ing": [
+"Pasta (cooked at home)",
+"Cherry tomatoes",
+"Cucumber",
+"Olives",
+"Mozzarella pearls",
+"Italian dressing",
+"Chickpeas"
+],
+"steps": [
+"At home, toss everything with the dressing and pack it in a sealed container.",
+"It keeps 2–3 days in the cooler. Stir before serving."
+],
+"gear": [
+"jars",
+"cooler|fridge"
+],
+"sv": 3,
+"q": [
+[
+12,
+"oz"
+],
+[
+1.5,
+"cup"
+],
+[
+1,
+""
+],
+[
+0.5,
+"cup"
+],
+[
+8,
+"oz"
+],
+[
+0.5,
+"cup"
+],
+[
+1,
+"can"
+]
+],
+"k": [
+"p",
+"f",
+"f",
+"p",
+"c",
+"p",
+"p"
+]
+},
+{
+"id": "ramen",
+"n": "Upgraded ramen",
+"m": [
+"l",
+"d"
+],
+"t": 10,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Ramen noodles (veg broth)",
+"Frozen peas and corn",
+"Eggs",
+"Green onions",
+"Soy sauce",
+"Sesame oil"
+],
+"steps": [
+"Boil the noodles with the peas and corn.",
+"Crack in an egg and stir gently, or soft-boil the eggs separately.",
+"Season with soy sauce, sesame oil and green onions."
+],
+"tip": "Ready in 10 minutes, good for a late arrival.",
+"gear": [
+"stove",
+"pot"
+],
+"sv": 3,
+"q": [
+[
+3,
+"packs"
+],
+[
+1.5,
+"cup"
+],
+[
+3,
+""
+],
+[
+3,
+""
+],
+[
+1,
+"tbsp"
+],
+[
+1,
+"tsp"
+]
+],
+"k": [
+"p",
+"c",
+"c",
+"f",
+"p",
+"p"
+]
+},
+{
+"id": "chili",
+"n": "One-pot veggie chili",
+"m": [
+"d"
+],
+"t": 30,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ahead": 1,
+"ing": [
+"Canned black beans",
+"Canned kidney beans",
+"Canned diced tomatoes",
+"Corn",
+"Onion",
+"Chili seasoning packet",
+"Cheese",
+"Tortilla chips"
+],
+"steps": [
+"Soften the onion in oil.",
+"Add the beans (drained), tomatoes, corn and seasoning, and simmer 20 minutes.",
+"Top with cheese and chips."
+],
+"tip": "Make it at home and reheat on a driving day; it makes enough for two dinners.",
+"gear": [
+"stove",
+"pot",
+"opener"
+],
+"sv": 3,
+"q": [
+[
+1,
+"can"
+],
+[
+1,
+"can"
+],
+[
+1,
+"can"
+],
+[
+1,
+"can"
+],
+[
+1,
+""
+],
+[
+1,
+"packet"
+],
+[
+1,
+"cup"
+],
+[
+1,
+"bag"
+]
+],
+"k": [
+"p",
+"p",
+"p",
+"p",
+"f",
+"p",
+"c",
+"p"
+]
+},
+{
+"id": "foil",
+"n": "Foil-packet veggies and potatoes",
+"m": [
+"d"
+],
+"t": 35,
+"how": "fire",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Small potatoes",
+"Zucchini",
+"Bell pepper",
+"Onion",
+"Olive oil",
+"Garlic powder",
+"Salt",
+"Heavy-duty foil",
+"Veggie sausages (optional)"
+],
+"steps": [
+"Cut everything into bite-size pieces and toss with oil and seasoning.",
+"Seal in double-layered foil packets.",
+"Cook on campfire coals or a grill for 25–30 minutes, flipping once.",
+"You can also cook them covered in a pan on the stove."
+],
+"tip": "Needs a campfire or grill. Check fire restrictions; the stove version works during bans.",
+"gear": [
+"fire",
+"foil",
+"tongs",
+"knife",
+"board"
+],
+"sv": 3,
+"q": [
+[
+1.5,
+"lb"
+],
+[
+2,
+""
+],
+[
+1,
+""
+],
+[
+1,
+""
+],
+[
+2,
+"tbsp"
+],
+[
+1,
+"tsp"
+],
+[
+1,
+"tsp"
+],
+[
+1,
+"roll"
+],
+[
+4,
+""
+]
+],
+"k": [
+"f",
+"f",
+"f",
+"f",
+"p",
+"p",
+"p",
+"p",
+"c"
+]
+},
+{
+"id": "tacos",
+"n": "Black bean taco night",
+"m": [
+"d"
+],
+"t": 20,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Black beans",
+"Taco seasoning",
+"Tortillas",
+"Lettuce",
+"Tomato",
+"Cheese",
+"Avocado",
+"Salsa",
+"Lime"
+],
+"steps": [
+"Warm the beans with taco seasoning and a splash of water, mashing a little.",
+"Warm the tortillas in the dry pan.",
+"Set out the toppings and let everyone build their own."
+],
+"gear": [
+"stove",
+"pot|skillet",
+"opener",
+"knife",
+"board"
+],
+"sv": 3,
+"q": [
+[
+2,
+"cans"
+],
+[
+1,
+"packet"
+],
+[
+8,
+""
+],
+[
+2,
+"cup"
+],
+[
+2,
+""
+],
+[
+1,
+"cup"
+],
+[
+2,
+""
+],
+[
+0.5,
+"cup"
+],
+[
+1,
+""
+]
+],
+"k": [
+"p",
+"p",
+"f",
+"f",
+"f",
+"c",
+"f",
+"c",
+"f"
+]
+},
+{
+"id": "pesto",
+"n": "One-pot pesto pasta with peas",
+"m": [
+"d"
+],
+"t": 20,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Short pasta",
+"Jarred pesto",
+"Frozen peas",
+"Parmesan",
+"Cherry tomatoes"
+],
+"steps": [
+"Boil the pasta, adding the peas for the last 2 minutes.",
+"Drain, keeping a splash of the water.",
+"Stir in pesto, a little water and parmesan, then add halved tomatoes."
+],
+"gear": [
+"stove",
+"pot",
+"colander"
+],
+"sv": 3,
+"q": [
+[
+12,
+"oz"
+],
+[
+6,
+"oz"
+],
+[
+1,
+"cup"
+],
+[
+0.5,
+"cup"
+],
+[
+1,
+"cup"
+]
+],
+"k": [
+"p",
+"c",
+"c",
+"c",
+"f"
+]
+},
+{
+"id": "curry",
+"n": "Chickpea coconut curry",
+"m": [
+"d"
+],
+"t": 25,
+"how": "stove",
+"veg": 1,
+"ing": [
+"Canned chickpeas",
+"Coconut milk",
+"Curry paste or powder",
+"Spinach",
+"Onion",
+"Instant or pre-cooked rice",
+"Naan"
+],
+"steps": [
+"Soften the onion and stir in the curry paste.",
+"Add the chickpeas and coconut milk and simmer 10 minutes.",
+"Wilt in the spinach. Serve over rice or with warm naan."
+],
+"tip": "Use a mild paste and set some aside before adding heat for the toddler.",
+"gear": [
+"stove",
+"pot",
+"opener"
+],
+"sv": 3,
+"q": [
+[
+2,
+"cans"
+],
+[
+1,
+"can"
+],
+[
+2,
+"tbsp"
+],
+[
+4,
+"cup"
+],
+[
+1,
+""
+],
+[
+2,
+"pouches"
+],
+[
+4,
+""
+]
+],
+"k": [
+"p",
+"p",
+"p",
+"f",
+"f",
+"p",
+"f"
+]
+},
+{
+"id": "pizza",
+"n": "Skillet naan pizzas",
+"m": [
+"l",
+"d"
+],
+"t": 15,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Naan or pita",
+"Pizza sauce",
+"Mozzarella",
+"Toppings (peppers, olives, mushrooms)"
+],
+"steps": [
+"Top the naan with sauce, cheese and toppings.",
+"Cook in a covered pan on low for 5–7 minutes, until the cheese melts and the bottom crisps."
+],
+"gear": [
+"stove",
+"skillet",
+"lid"
+],
+"sv": 3,
+"q": [
+[
+4,
+""
+],
+[
+0.75,
+"cup"
+],
+[
+8,
+"oz"
+],
+[
+1.5,
+"cup"
+]
+],
+"k": [
+"f",
+"p",
+"c",
+"f"
+]
+},
+{
+"id": "burgers",
+"n": "Veggie burgers (or regular)",
+"m": [
+"d"
+],
+"t": 20,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Veggie or beef patties",
+"Buns",
+"Cheese",
+"Lettuce",
+"Tomato",
+"Pickles",
+"Ketchup and mustard"
+],
+"steps": [
+"Cook the patties in the pan or on the campground grill, about 4–5 minutes per side.",
+"Add cheese for the last minute and toast the buns."
+],
+"tip": "The campground grill works if fires are allowed.",
+"gear": [
+"stove|grate",
+"skillet|grate",
+"spatula"
+],
+"sv": 3,
+"q": [
+[
+4,
+""
+],
+[
+4,
+""
+],
+[
+4,
+"slices"
+],
+[
+4,
+"leaves"
+],
+[
+1,
+""
+],
+[
+8,
+""
+],
+[
+1,
+"set"
+]
+],
+"k": [
+"c",
+"f",
+"c",
+"f",
+"f",
+"p",
+"p"
+]
+},
+{
+"id": "grilledcheese",
+"n": "Grilled cheese and tomato soup",
+"m": [
+"l",
+"d"
+],
+"t": 15,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Bread",
+"Cheddar",
+"Butter",
+"Boxed tomato soup"
+],
+"steps": [
+"Heat the soup in a pot.",
+"Butter the bread and grill the sandwiches in a pan until golden and melty.",
+"Cut into strips for dipping."
+],
+"tip": "A good pick for a cold or rainy evening.",
+"gear": [
+"stove",
+"skillet",
+"pot",
+"spatula"
+],
+"sv": 3,
+"q": [
+[
+8,
+"slices"
+],
+[
+6,
+"oz"
+],
+[
+2,
+"tbsp"
+],
+[
+1,
+"carton"
+]
+],
+"k": [
+"f",
+"c",
+"c",
+"p"
+]
+},
+{
+"id": "stirfry",
+"n": "Tofu veggie stir-fry",
+"m": [
+"d"
+],
+"t": 25,
+"how": "stove",
+"veg": 1,
+"ing": [
+"Extra-firm tofu",
+"Bagged stir-fry vegetables",
+"Teriyaki sauce",
+"Instant rice",
+"Oil",
+"Sesame seeds"
+],
+"steps": [
+"Cube the tofu and fry it until golden.",
+"Add the vegetables and cook 5 minutes.",
+"Toss with teriyaki sauce and serve over rice."
+],
+"gear": [
+"stove",
+"skillet",
+"pot",
+"spatula"
+],
+"sv": 3,
+"q": [
+[
+14,
+"oz"
+],
+[
+16,
+"oz"
+],
+[
+0.5,
+"cup"
+],
+[
+2,
+"pouches"
+],
+[
+1,
+"tbsp"
+],
+[
+1,
+"tbsp"
+]
+],
+"k": [
+"c",
+"c",
+"p",
+"p",
+"p",
+"p"
+]
+},
+{
+"id": "mac",
+"n": "Stovetop mac and cheese with broccoli",
+"m": [
+"d"
+],
+"t": 15,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Boxed mac and cheese",
+"Milk",
+"Butter",
+"Frozen broccoli"
+],
+"steps": [
+"Cook the pasta, adding the broccoli for the last 3 minutes.",
+"Drain and stir in the cheese packet, milk and butter."
+],
+"tip": "A quick, low-effort dinner for a driving day.",
+"gear": [
+"stove",
+"pot",
+"colander"
+],
+"sv": 3,
+"q": [
+[
+2,
+"boxes"
+],
+[
+0.5,
+"cup"
+],
+[
+2,
+"tbsp"
+],
+[
+2,
+"cup"
+]
+],
+"k": [
+"p",
+"c",
+"c",
+"c"
+]
+},
+{
+"id": "smores",
+"n": "S'mores and banana boats (dessert)",
+"m": [
+"d"
+],
+"t": 15,
+"how": "fire",
+"veg": 1,
+"kid": 1,
+"ing": [
+"Graham crackers",
+"Chocolate bars",
+"Marshmallows",
+"Bananas",
+"Chocolate chips",
+"Foil"
+],
+"steps": [
+"Toast marshmallows over the coals and sandwich them with chocolate in graham crackers.",
+"Banana boats: slit a banana in its peel, stuff it with chocolate chips and mini marshmallows, wrap in foil, and heat on the coals for 5 minutes."
+],
+"tip": "Needs a campfire. During fire bans, make banana boats in a covered pan on the stove.",
+"gear": [
+"fire",
+"sticks",
+"foil"
+],
+"sv": 3,
+"q": [
+[
+1,
+"box"
+],
+[
+3,
+""
+],
+[
+1,
+"bag"
+],
+[
+3,
+""
+],
+[
+0.5,
+"cup"
+],
+[
+1,
+"roll"
+]
+],
+"k": [
+"p",
+"p",
+"p",
+"f",
+"p",
+"p"
+]
+},
+{
+"id": "oatmeal",
+"n": "Hot oatmeal bar",
+"m": [
+"b"
+],
+"t": 8,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"gear": [
+"stove",
+"kettle|pot"
+],
+"ing": [
+"Quick oats",
+"Milk",
+"Brown sugar",
+"Raisins",
+"Walnuts or almonds",
+"Bananas"
+],
+"q": [
+[
+2,
+"cup"
+],
+[
+0.5,
+"cup"
+],
+[
+3,
+"tbsp"
+],
+[
+0.33,
+"cup"
+],
+[
+0.33,
+"cup"
+],
+[
+2,
+""
+]
+],
+"k": [
+"p",
+"c",
+"p",
+"p",
+"p",
+"f"
+],
+"steps": [
+"Boil about 4 cups of water.",
+"Stir it into the oats in bowls, about 1 part oats to 2 parts water, and let them sit 2 minutes.",
+"Add a splash of milk and let everyone top their own."
+],
+"tip": "Warms everyone up on a cold morning; the same kettle makes the coffee.",
+"sv": 3
+},
+{
+"id": "bagels",
+"n": "Bagel egg sandwiches",
+"m": [
+"b"
+],
+"t": 12,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"gear": [
+"stove",
+"skillet",
+"spatula"
+],
+"ing": [
+"Bagels",
+"Eggs",
+"Cheese slices",
+"Spinach",
+"Butter"
+],
+"q": [
+[
+3,
+""
+],
+[
+4,
+""
+],
+[
+3,
+"slices"
+],
+[
+1,
+"cup"
+],
+[
+1,
+"tbsp"
+]
+],
+"k": [
+"f",
+"c",
+"c",
+"f",
+"c"
+],
+"steps": [
+"Toast the cut bagels face-down in the buttered pan.",
+"Fry or scramble the eggs and melt the cheese on top.",
+"Stack with spinach and close them up."
+],
+"sv": 3
+},
+{
+"id": "shakshuka",
+"n": "One-pan shakshuka",
+"m": [
+"b",
+"d"
+],
+"t": 25,
+"how": "stove",
+"veg": 1,
+"kid": 0,
+"gear": [
+"stove",
+"skillet",
+"lid",
+"opener",
+"knife",
+"board"
+],
+"ing": [
+"Eggs",
+"Crushed tomatoes (28 oz can)",
+"Onion",
+"Bell pepper",
+"Garlic",
+"Cumin and paprika",
+"Feta",
+"Crusty bread"
+],
+"q": [
+[
+6,
+""
+],
+[
+1,
+"can"
+],
+[
+1,
+""
+],
+[
+1,
+""
+],
+[
+2,
+"cloves"
+],
+[
+2,
+"tsp"
+],
+[
+3,
+"oz"
+],
+[
+1,
+"loaf"
+]
+],
+"k": [
+"c",
+"p",
+"f",
+"f",
+"f",
+"p",
+"c",
+"f"
+],
+"steps": [
+"Soften the onion and pepper in oil, then add the garlic and spices.",
+"Pour in the tomatoes and simmer 10 minutes.",
+"Make wells, crack in the eggs, cover and cook until the whites set.",
+"Crumble feta over the top and scoop it up with bread."
+],
+"tip": "Keep the toddler's portion mild: take some sauce out before the spices go in.",
+"sv": 3
+},
+{
+"id": "lentil",
+"n": "One-pot red lentil soup",
+"m": [
+"d"
+],
+"t": 30,
+"how": "stove",
+"veg": 1,
+"kid": 1,
+"gear": [
+"stove",
+"pot",
+"opener",
+"knife",
+"board"
+],
+"ing": [
+"Red lentils",
+"Carrots",
+"Onion",
+"Canned diced tomatoes",
+"Veggie broth (carton)",
+"Cumin",
+"Lemon",
+"Bread"
+],
+"q": [
+[
+1.5,
+"cup"
+],
+[
+2,
+""
+],
+[
+1,
+""
+],
+[
+1,
+"can"
+],
+[
+1,
+"carton"
+],
+[
+1,
+"tsp"
+],
+[
+1,
+""
+],
+[
+1,
+"loaf"
+]
+],
+"k": [
+"p",
+"f",
+"f",
+"p",
+"p",
+"p",
+"f",
+"f"
+],
+"steps": [
+"Soften the onion and carrots in oil.",
+"Add the lentils, tomatoes, broth and cumin.",
+"Simmer about 20 minutes until the lentils fall apart; squeeze in lemon."
+],
+"tip": "Mostly pantry food, so it's a good night three or four into a stretch without a store.",
+"sv": 3
+},
+{
+"id": "nachos",
+"n": "Skillet campfire nachos",
+"m": [
+"d"
+],
+"t": 15,
+"how": "fire",
+"veg": 1,
+"kid": 1,
+"gear": [
+"fire|stove",
+"skillet|dutch",
+"lid|foil",
+"opener"
+],
+"ing": [
+"Tortilla chips",
+"Black beans",
+"Shredded cheese",
+"Salsa",
+"Jalapeños (optional)",
+"Sour cream",
+"Avocado"
+],
+"q": [
+[
+1,
+"bag"
+],
+[
+1,
+"can"
+],
+[
+2,
+"cup"
+],
+[
+0.5,
+"cup"
+],
+[
+0.25,
+"cup"
+],
+[
+0.5,
+"cup"
+],
+[
+1,
+""
+]
+],
+"k": [
+"p",
+"p",
+"c",
+"c",
+"p",
+"c",
+"f"
+],
+"steps": [
+"Layer chips, beans and cheese in the skillet or Dutch oven.",
+"Cover and set it over the coals or on low on the stove for 5–8 minutes until the cheese melts.",
+"Top with salsa, sour cream and avocado."
+],
+"sv": 3
+},
+{
+"id": "potatoes",
+"n": "Campfire baked potatoes",
+"m": [
+"d"
+],
+"t": 50,
+"how": "fire",
+"veg": 1,
+"kid": 1,
+"gear": [
+"fire",
+"foil",
+"tongs"
+],
+"ing": [
+"Russet potatoes",
+"Butter",
+"Sour cream",
+"Shredded cheese",
+"Chives or green onions",
+"Steamed broccoli (optional)"
+],
+"q": [
+[
+3,
+""
+],
+[
+2,
+"tbsp"
+],
+[
+0.5,
+"cup"
+],
+[
+1,
+"cup"
+],
+[
+1,
+"bunch"
+],
+[
+2,
+"cup"
+]
+],
+"k": [
+"f",
+"c",
+"c",
+"c",
+"f",
+"f"
+],
+"steps": [
+"Poke the potatoes, rub with oil and salt, and wrap each twice in foil.",
+"Nestle them in hot coals (not flames) for 45–60 minutes, turning with tongs now and then.",
+"Split them open and load them up."
+],
+"tip": "Start them as soon as the fire has coals; they take a while.",
+"sv": 3
+},
+{
+"id": "kebabs",
+"n": "Veggie and halloumi kebabs",
+"m": [
+"d"
+],
+"t": 25,
+"how": "fire",
+"veg": 1,
+"kid": 1,
+"gear": [
+"grate",
+"sticks",
+"tongs",
+"knife",
+"board"
+],
+"ing": [
+"Halloumi or extra-firm tofu",
+"Zucchini",
+"Bell peppers",
+"Red onion",
+"Cherry tomatoes",
+"Olive oil",
+"Lemon",
+"Pita"
+],
+"q": [
+[
+8,
+"oz"
+],
+[
+2,
+""
+],
+[
+2,
+""
+],
+[
+1,
+""
+],
+[
+1,
+"cup"
+],
+[
+3,
+"tbsp"
+],
+[
+1,
+""
+],
+[
+4,
+""
+]
+],
+"k": [
+"c",
+"f",
+"f",
+"f",
+"f",
+"p",
+"f",
+"f"
+],
+"steps": [
+"Cut everything into big chunks and thread onto skewers.",
+"Brush with oil and lemon and grill over the fire ring's grate, turning, for 10–12 minutes.",
+"Slide off into warm pita."
+],
+"tip": "Soak wooden skewers for 20 minutes first so they don't burn.",
+"sv": 3
+},
+{
+"id": "cornbowls",
+"n": "Grilled corn and black bean bowls",
+"m": [
+"d"
+],
+"t": 20,
+"how": "fire",
+"veg": 1,
+"kid": 1,
+"gear": [
+"grate|stove",
+"tongs",
+"opener",
+"knife",
+"board"
+],
+"ing": [
+"Corn on the cob",
+"Black beans",
+"Instant or pre-cooked rice",
+"Avocado",
+"Lime",
+"Cotija or feta",
+"Salsa"
+],
+"q": [
+[
+3,
+"ears"
+],
+[
+1,
+"can"
+],
+[
+2,
+"pouches"
+],
+[
+2,
+""
+],
+[
+1,
+""
+],
+[
+3,
+"oz"
+],
+[
+0.5,
+"cup"
+]
+],
+"k": [
+"f",
+"p",
+"p",
+"f",
+"f",
+"c",
+"c"
+],
+"steps": [
+"Grill the corn over the fire (or char it in a dry pan) and cut it off the cob.",
+"Warm the rice and beans.",
+"Build bowls with corn, beans, avocado, cheese, salsa and a squeeze of lime."
+],
+"sv": 3
+},
+{
+"id": "cobbler",
+"n": "Dutch-oven peach cobbler (dessert)",
+"m": [
+"d"
+],
+"t": 45,
+"how": "fire",
+"veg": 1,
+"kid": 1,
+"gear": [
+"dutch",
+"fire",
+"tongs"
+],
+"ing": [
+"Canned peaches (2 large cans)",
+"Yellow cake mix",
+"Butter",
+"Cinnamon"
+],
+"q": [
+[
+2,
+"cans"
+],
+[
+1,
+"box"
+],
+[
+0.5,
+"cup"
+],
+[
+1,
+"tsp"
+]
+],
+"k": [
+"p",
+"p",
+"c",
+"p"
+],
+"steps": [
+"Pour the peaches and their juice into the Dutch oven.",
+"Sprinkle the dry cake mix over the top, dot with butter and add cinnamon.",
+"Put on the lid and set it on a bed of coals with more coals on the lid; bake 35–45 minutes."
+],
+"tip": "About 8 coals under and 16 on top for a 12-inch oven.",
+"sv": 3
+}
+]

@@ -1,4 +1,5 @@
 import re
+import sys as _sys0, os as _os0; _sys0.path.insert(0, _os0.path.dirname(_os0.path.abspath(__file__))); from repo_path import REPO as _REPO
 import json, math, html
 import make_maps2 as M  # reuses route geometry (re-renders PNGs as a side effect)
 import plans_jk as JK
@@ -336,13 +337,13 @@ for c in CAMPS:
     if c["id"] in PF.PREF: c["best"] = _best(PF.PREF[c["id"]])
 # Campground type, amenities and "top pick" flag for the Build a route filters (same type letters as data/camps/pts.json)
 import sys as _sys, glob as _glob, unicodedata as _ud
-_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "van-loops", "tools"))
+_sys.path.insert(0, os.path.join(_REPO, "tools"))
 import camp_points as _CP
 def _slug(x):
     x = _ud.normalize("NFKD", x).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")[:70]
 _NWS = {}
-for _f in _glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "van-loops", "data", "camps", "[A-Z][A-Z].json")):
+for _f in _glob.glob(os.path.join(_REPO, "data", "camps", "[A-Z][A-Z].json")):
     for _r in json.load(open(_f)):
         if _r[14]: _NWS.setdefault(_r[14], []).append(_r)
 _TYOVR = {"North Pines (lottery)": "N", "Piñon Flats": "N", "Green River (Dinosaur NM)": "N", "North Fork (ID)": "F", "Amphitheater (Ouray)": "F", "Neosho Park": "A"}
@@ -435,7 +436,7 @@ for _t in TOWNS: _BT.setdefault(_t["name"], [round(v, 3) for v in unxy_py(_t["xy
 BTOWNS = [[n, ll[0], ll[1]] for n, ll in _BT.items() if ll]
 DATA = dict(BT=BTOWNS, WP=json.load(open("wp.json")) if os.path.exists("wp.json") else {}, RC=json.load(open("recipes.json")), FI=json.load(open("fishing.json")), TT=json.load(open("things.json")), HI=json.load(open("history.json")), FT=json.load(open("forum.json")), AL=json.load(open("alerts.json")), MI=MICH, RV=json.load(open("reviewers.json")), camps=CAMPS, trips=TRIPS, areas=CA.AREAS, paths=paths, npaths=NPATHS, plans=[dict({k: v for k, v in p.items() if k != 'legsGeo'}, legsGP=[_encxy(_rdp([tuple(c) for c in l], 0.06)) for l in p['legsGeo']]) for p in PLANS], home=xy(*HOME), towns=TOWNS, W=round((-117.2 - LON0) * K * S), H=round((LAT1 - 35.1) * S), TR=TR, RB=RB)
 # photos of best-site picks (written by the site-photos workflow in the repo)
-_SPF = os.path.join("..", "van-loops", "data", "site_photos.json")
+_SPF = os.path.join(_REPO, "data", "site_photos.json")
 DATA["SP"] = json.load(open(_SPF)) if os.path.exists(_SPF) else {}
 import np_icons as _NPI
 # National parks (64 as of Oct 2026, Chiricahua newest): [short name, lon, lat, wiki, trips within 60 km, x, y]
@@ -500,7 +501,7 @@ _SS = {}
 for _p, _raw in zip(PLANS, RAW):
     for _i, _s in enumerate(_raw["stops"]):
         if _i < len(_p["legs"]) and _p["legs"][_i]["to"] not in _SS: _SS[_p["legs"][_i]["to"]] = [round(_s[1][0], 4), round(_s[1][1], 4)]
-_ssp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "van-loops", "data", "service_stops.json")
+_ssp = os.path.join(_REPO, "data", "service_stops.json")
 json.dump(_SS, open(_ssp, "w"), ensure_ascii=False, separators=(",", ":"))
 # for gen_maps.py (the full-screen map's data.json and the KML download)
 json.dump([dict({k: v for k, v in p.items() if k not in ("legsGeo", "legsGP")}, stopsLL=[list(s[1]) for s in raw["stops"]], route=[[round(x, 5), round(y, 5)] for l in splitLL(raw["route"], [tuple(s[1]) for s in raw["stops"]]) for x, y in _rdp(l, 0.0004)]) for p, raw in zip(PLANS, RAW)],

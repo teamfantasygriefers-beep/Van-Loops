@@ -1,0 +1,105 @@
+{
+"Yosemite Valley": {
+"camp": "Upper Pines, Yosemite Valley · Recreation.gov, released 5 months ahead on the 15th at 7 AM Pacific (gone in minutes) · walk or shuttle to Curry Village's showers and pizza deck. Lower Pines is the same deal; North Pines goes by a 2027 early-access lottery",
+"todo": [
+"Lower Yosemite Fall boardwalk",
+"Mirror Lake",
+"Happy Isles nature center",
+"Bike the Valley loop"
+],
+"hikes": [
+"Lower Yosemite Fall, 1 mi",
+"Mirror Lake, 2.4 mi",
+"Mist Trail to the Vernal Fall footbridge, 1.6 mi"
+],
+"book": [
+{
+"l": "Upper Pines",
+"u": "https://www.recreation.gov/camping/campgrounds/232447"
+},
+{
+"l": "Lower Pines",
+"u": "https://www.recreation.gov/camping/campgrounds/232450"
+},
+{
+"l": "North Pines (lottery)",
+"u": "https://www.recreation.gov/camping/campgrounds/232449"
+}
+],
+"eat": [
+"Curry Village: pizza deck and showers",
+"Degnan's Kitchen in Yosemite Village: deli and bakery",
+"The Ahwahnee: lounge or a look at the great room"
+],
+"note": "Waterfalls peak May–June. Forum members say Upper Pines releases sites at 7 AM on release day; a first-week-of-June site was still won. Check whether Yosemite's peak-hours entry reservation applies; a campground reservation covers entry."
+},
+"Plumas-Eureka": {
+"camp": "Upper Jamison Creek, Plumas-Eureka State Park · ReserveCalifornia, 6 months ahead · open about Memorial Day to Labor Day · trailheads at camp",
+"todo": [
+"Gold-mining museum and stamp mill at the park",
+"Madora and Eureka lakes"
+],
+"hikes": [
+"Madora Lake loop, 1.6 mi",
+"Jamison Falls and Grass Lake, about 4 mi"
+],
+"book": [
+{
+"l": "Plumas-Eureka SP",
+"u": "https://www.reservecalifornia.com/park/692"
+}
+],
+"eat": [
+"Graeagle: mill pond and a small store",
+"Gold Lake Rd: the lodge restaurant at Sardine Lake under the Buttes (dinner; reservations required)",
+"Graeagle: Firewoods Restaurant, 5 mi up Gold Lake Rd, for a night out"
+],
+"note": "Owners point to Graeagle, Plumas NF and Lake Davis as a good stop between Lassen and Tahoe."
+},
+"Manzanita Lake": {
+"camp": "Manzanita Lake, Lassen NP · Recreation.gov · camp store, showers and kayak rentals by the lake",
+"todo": [
+"Paddle Manzanita Lake with Lassen Peak behind it",
+"Loomis Museum"
+],
+"hikes": [
+"Manzanita Lake loop, 1.8 mi, flat",
+"Lily Pond nature trail, about 1 mi (approx.)"
+],
+"book": [
+{
+"l": "Manzanita Lake",
+"u": "https://www.recreation.gov/camping/campgrounds/234039"
+}
+],
+"eat": [
+"Red Bluff: small historic downtown by the Sacramento River",
+"Redding: Turtle Bay Exploration Park and the Sundial Bridge, a big toddler break"
+],
+"note": ""
+},
+"Fowlers": {
+"camp": "Fowlers Campground, McCloud River · Recreation.gov · water, vault toilets",
+"todo": [
+"Lake Siskiyou beach",
+"Drive toward Bunny Flat for Mt. Shasta views"
+],
+"hikes": [
+"Lower → Middle McCloud Falls (approx. 3 mi round trip)",
+"Castle Lake → Heart Lake (approx. 2.5 mi)"
+],
+"book": [
+{
+"l": "Fowlers",
+"u": "https://www.recreation.gov/camping/campgrounds/255119"
+}
+],
+"eat": [
+"Arcata: Wildflower Cafe for breakfast before the drive",
+"Weaverville (halfway on 299): Gold Rush Main Street; Mamma Llama Eatery has vegetarian sandwiches; Joss House State Historic Park",
+"Redding: Turtle Bay Exploration Park and the Sundial Bridge (bridge is free), a big toddler break",
+"Mt. Shasta city: Seven Suns (veg wraps, closes 2 pm), Yaks (separate veg menu) or Shri Ram Indian (vegetarian owners)"
+],
+"note": "Longest day of the loop. 299 is curvy; plan a midday stop."
+}
+}

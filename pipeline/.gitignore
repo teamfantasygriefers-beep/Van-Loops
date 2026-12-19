@@ -1,0 +1,17 @@
+# built by build_page.py / ship.sh
+loops.html
+site_index.html
+site_more.json
+site_more.name
+site_photos.js
+site_photos.name
+plans_final.json
+watch.json
+best_sites.json
+__pycache__/
+*.png
+# model work
+models/node_modules/
+models/viewer/three.js
+models/viewer/*.glb
+threeb/node_modules/
