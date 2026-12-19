@@ -1008,7 +1008,7 @@ const itemText = x => typeof x === 'string' ? x : x && (x.text || x.t || x.txt |
 const homeFromD = D => Array.isArray(D.home) && D.home.length === 2 ? unxy(D.home) : D.home && D.home.xy ? unxy(D.home.xy) : null;
 const startLL = () => { try { const v = window.VLStart && window.VLStart(); const ll = v && (v.ll || v); return Array.isArray(ll) && ll.length === 2 && isFinite(ll[0]) ? ll : null; } catch (e) { return null; } };
 function D_() { return (window.VL && window.VL.D) || null; }
-function planNights(p, i) { const m = String(p.legs[i].days || '').match(/(\d+)\D+(\d+)/); const n = m ? +m[2] - +m[1] + 1 : 1; const ov = ls.get('vl_nights', {}) || {}; return (ov[p.key] && ov[p.key][i]) || n; }
+function planNights(p, i) { const t = String(p.legs[i].days || ''), m = t.match(/(\d+)\D+(\d+)/), W = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 }, w = !m && t.toLowerCase().match(/\b(sun|mon|tue|wed|thu|fri|sat)\w*\s*[–-]\s*(sun|mon|tue|wed|thu|fri|sat)/); const n = m ? +m[2] - +m[1] + 1 : w ? ((W[w[2]] - W[w[1]] + 7) % 7) || 7 : 1; const ov = ls.get('vl_nights', {}) || {}; return (ov[p.key] && ov[p.key][i]) || n; }
 function modelFromPlan(p) {
   const D = D_() || {};
   const nL = p.legs.length;
