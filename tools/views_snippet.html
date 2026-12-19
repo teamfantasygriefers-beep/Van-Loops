@@ -2264,7 +2264,7 @@ let WXC = {}; try { WXC = JSON.parse(localStorage.getItem('vl_wx') || '{}') || {
 const WXP = {};
 function wxFor(ll, from, nights) {
   if (!ll || !from) return Promise.resolve(null);
-  const key = `${ll[0].toFixed(2)},${ll[1].toFixed(2)}|${from.slice(5)}|${nights}`;
+  const key = `v2|${ll[0].toFixed(2)},${ll[1].toFixed(2)}|${from.slice(5)}|${nights}`;
   if (WXC[key]) return Promise.resolve(WXC[key]);
   if (WXP[key]) return WXP[key];
   const y = new Date().getFullYear() - 1, md = from.slice(5);
@@ -2276,6 +2276,10 @@ function wxFor(ll, from, nights) {
     if (!lo.length) return null;
     const avg = a => a.reduce((x, y) => x + y, 0) / a.length, srt = a => a.slice().sort((x, y) => x - y);
     const o = { lo: Math.round(avg(lo)), cold: Math.round(srt(lo)[Math.floor(lo.length * 0.1)]), hi: Math.round(avg(hi)), hot: Math.round(srt(hi)[Math.ceil(hi.length * 0.9) - 1]), wet: +(avg(wet) || 0).toFixed(2), el };
+    // Weather models run 10–20°F warm on nights in dry western high country (cold air drains into the valleys and canyons
+    // where camps sit; Truckee's July normal low is about 43°F, the models say 54°F). There, widen the day-night swing to
+    // the ~39°F typical of dry mountain air, by at most 20°F, so the packing list errs cold.
+    if ((el || 0) >= 3500 && ll[0] < -100 && o.wet < 0.3 && o.hi - o.lo < 39) { const dl = Math.min(20, o.lo - (o.hi - 39)); o.lo -= dl; o.cold -= dl; o.adj = dl; }
     WXC[key] = o; const ks = Object.keys(WXC); if (ks.length > 120) ks.slice(0, ks.length - 120).forEach(k => delete WXC[k]);
     try { localStorage.setItem('vl_wx', JSON.stringify(WXC)); } catch (e) {}
     return o; }).catch(() => null));
@@ -2427,7 +2431,7 @@ function drawPack() {
     ${pkMsg ? `<div class="tmsg" role="status">${pkMsg}</div>` : ''}`;
   // weather strip
   h += `<div class="pkwx">${S.stops.map(s => { const w = wx[s.L]; return `<div class="pkw"><b>${esc(s.name.split(' / ')[0])}</b><span class="soft">${s.nights} night${s.nights > 1 ? 's' : ''} · ${esc(fmtShort(s.from).replace(/^\w+, /, ''))}</span>${w ? `<span class="pkt"><span class="lo">${w.lo}°</span> / <span class="hi">${w.hi}°F</span></span><span class="soft">cold nights ${w.cold}°${w.el != null ? ` · ${w.el.toLocaleString()} ft` : ''}${w.wet >= 0.2 ? ` · rain ${Math.round(w.wet * 100)}% of days` : ''}</span>` : w === null ? '<span class="soft">weather unavailable</span>' : '<span class="soft">looking up the weather…</span>'}</div>`; }).join('')}</div>
-    <p class="soft pkwn">Typical lows and highs for these dates over the last three years at each camp (<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>), not a forecast.</p>`;
+    <p class="soft pkwn">Typical lows and highs for these dates over the last three years at each camp (<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>), not a forecast.${S.stops.some(s => wx[s.L] && wx[s.L].adj) ? ' High-desert and mountain lows are lowered to match the wide day-night swings there, which weather models underestimate.' : ''}</p>`;
   // buy or borrow
   h += `<section class="pksec"><h3>Buy or borrow ${buy.length ? `<span class="soft">· ${buy.length}</span>` : ''}</h3>${!KS.set ? '<p class="soft">Tick your gear under My kit above and this fills in with only what you are missing.</p>' : ''}${buy.length ? `<ul class="pkbuy">${buy.map(([l, why]) => `<li><b>${esc(l)}</b> <span class="soft">${esc(why)}</span> <a href="${shopUrl(l)}" target="_blank" rel="noopener nofollow">Shop ↗</a></li>`).join('')}</ul>` : KS.set ? '<p class="soft">Your kit covers this trip.</p>' : ''}</section>`;
   // food: shopping runs with their meals
