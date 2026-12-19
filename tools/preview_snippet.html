@@ -569,7 +569,8 @@ const RIGGLB = {}, GLBURL = { promaster: 'rigs/van_promaster.glb' };
 function loadGlbs(T) {
   if (!T.GLTFLoader || RIGGLB._p) return RIGGLB._p || Promise.resolve();
   const ld = new T.GLTFLoader();
-  RIGGLB._p = Promise.all(Object.entries(GLBURL).map(([k, u]) => ld.loadAsync(new URL((window.LOOPS_LIB || 'lib/') + u, document.baseURI).href).then(gl => { gl.scene.updateMatrixWorld(true); RIGGLB[k] = gl.scene; try { window.dispatchEvent(new CustomEvent('vl-rig-glb', { detail: k })); } catch (e) {} }).catch(() => {})));
+  const one = href => ld.loadAsync(href).catch(() => import(href + '.js').then(m => { const bin = atob(m.default), buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i); return new Promise((res, rej) => ld.parse(buf.buffer, '', res, rej)); }));   // .glb.js: the same model as base64, where .glb isn't served
+  RIGGLB._p = Promise.all(Object.entries(GLBURL).map(([k, u]) => one(new URL((window.LOOPS_LIB || 'lib/') + u, document.baseURI).href).then(gl => { gl.scene.updateMatrixWorld(true); RIGGLB[k] = gl.scene; try { window.dispatchEvent(new CustomEvent('vl-rig-glb', { detail: k })); } catch (e) {} }).catch(() => {})));
   return RIGGLB._p;
 }
 const loadThree = () => T3p || (T3p = import(new URL(LIB3, document.baseURI).href).then(T => Promise.race([loadGlbs(T), new Promise(r => setTimeout(r, 5000))]).then(() => T)).catch(e => { T3p = null; throw e; }));
