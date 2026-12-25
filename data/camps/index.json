@@ -21,7 +21,7 @@
   "source": "OpenStreetMap contributors (ODbL), via Overpass API",
   "fetched": "2026-12-15",
   "states": 51,
-  "total": 25289
+  "total": 25288
  },
  "AK": {
   "n": 380,
@@ -60,14 +60,14 @@
   "top": 2
  },
  "CA": {
-  "n": 2845,
+  "n": 2844,
   "at": "2026-12-14",
   "kinds": {
    "F": 914,
    "S": 99,
    "L": 55,
    "P": 435,
-   "U": 1342
+   "U": 1341
   },
   "bb": [
    -124.3557,
